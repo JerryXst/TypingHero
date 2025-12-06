@@ -9,6 +9,7 @@ var score_value: int = 10
 var type: String = "STANDARD"
 
 var is_frozen: bool = false
+var is_dying: bool = false
 var freeze_timer: Timer
 var knockback_velocity: Vector2 = Vector2.ZERO
 
@@ -102,6 +103,9 @@ func take_damage(amount: int):
 		die()
 
 func die():
+	if is_dying: return
+	is_dying = true
+	
 	Global.add_score(score_value)
 	
 	# Check for FLAME splash damage (Passive Skill)
