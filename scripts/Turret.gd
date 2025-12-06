@@ -25,6 +25,9 @@ func find_nearest_enemy():
 	var min_dist = INF
 	
 	for enemy in enemies:
+		# Check if strictly somewhat visible on screen
+		if enemy.global_position.y < -50: continue
+		
 		var dist = global_position.distance_to(enemy.global_position)
 		if dist < min_dist:
 			min_dist = dist
