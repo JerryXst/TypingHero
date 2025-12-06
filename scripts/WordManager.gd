@@ -24,6 +24,28 @@ var weapon_words = {
 	"GRENADE": "手雷"
 }
 
+# Icon mappings using existing assets
+# Icon mappings using existing assets
+var icon_map = {
+	# Skills (Reuse Projectiles/Effects with specific colors)
+	"FLAME": {"path": "res://assets/icon_explosion.svg", "color": Color(1, 0.5, 0, 1)}, # Orange
+	"ICE": {"path": "res://assets/icon_bullet.svg", "color": Color(0, 1, 1, 1)}, # Cyan
+	"HEAL": {"path": "res://assets/icon_turret.svg", "color": Color(0, 1, 0, 1)}, # Green
+	"SHIELD": {"path": "res://assets/icon_turret.svg", "color": Color(0, 0.5, 1, 1)}, # Blue
+	"SPEED": {"path": "res://assets/icon_rocket.svg", "color": Color(1, 1, 0, 1)}, # Yellow
+	"POWER": {"path": "res://assets/icon_grenade.svg", "color": Color(1, 0, 0, 1)}, # Red
+
+	# Weapons
+	"PISTOL": {"path": "res://assets/icon_bullet.svg", "color": Color(1, 1, 1, 1)},
+	"RIFLE": {"path": "res://assets/icon_bullet.svg", "color": Color(1, 1, 1, 1)},
+	"SMG": {"path": "res://assets/icon_bullet.svg", "color": Color(1, 1, 1, 1)},
+	"SHOTGUN": {"path": "res://assets/icon_bullet.svg", "color": Color(1, 1, 1, 1)},
+	"SNIPER": {"path": "res://assets/icon_bullet.svg", "color": Color(1, 1, 1, 1)},
+	"LASER": {"path": "res://assets/icon_bullet.svg", "color": Color(0, 1, 1, 1)}, # Cyan
+	"ROCKET": {"path": "res://assets/icon_rocket.svg", "color": Color(1, 1, 1, 1)},
+	"GRENADE": {"path": "res://assets/icon_grenade.svg", "color": Color(1, 1, 1, 1)},
+}
+
 var active_words_left = []
 var active_words_right = []
 
@@ -51,6 +73,11 @@ func _on_spawn_left():
 		"translation": skill_words[random_word],
 		"type": "SKILL"
 	}
+	
+	if icon_map.has(random_word):
+		word_data["icon_path"] = icon_map[random_word].path
+		word_data["icon_color"] = icon_map[random_word].color
+
 	active_words_left.append(word_data)
 	word_spawned.emit(word_data, "left")
 	
@@ -64,6 +91,11 @@ func _on_spawn_right():
 		"translation": weapon_words[random_word],
 		"type": "WEAPON"
 	}
+	
+	if icon_map.has(random_word):
+		word_data["icon_path"] = icon_map[random_word].path
+		word_data["icon_color"] = icon_map[random_word].color
+		
 	active_words_right.append(word_data)
 	word_spawned.emit(word_data, "right")
 	

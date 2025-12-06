@@ -8,6 +8,7 @@ signal expired(text)
 
 @onready var label_en = $VBoxContainer/LabelEN
 @onready var label_cn = $VBoxContainer/LabelCN
+@onready var icon_rect = $VBoxContainer/Icon
 
 func setup(data):
 	text = data.text
@@ -16,8 +17,19 @@ func setup(data):
 	# Wait for ready to set text if nodes aren't ready
 	if is_inside_tree():
 		update_labels()
-
+	
+	# Store data for ready
+	set_meta("setup_data", data)
+		
 func _ready():
+	# Retrieve stored data if setup called before ready
+	if has_meta("setup_data"):
+		var data = get_meta("setup_data")
+		if icon_rect and "icon_path" in data and data.icon_path:
+			icon_rect.texture = load(data.icon_path)
+		if icon_rect and "icon_color" in data:
+			icon_rect.modulate = data.icon_color
+			
 	update_labels()
 
 func update_labels():

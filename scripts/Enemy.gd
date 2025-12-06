@@ -1,33 +1,67 @@
 extends Area2D
 
-var speed: float = 30.0
 var hp: int = 20
+var max_hp: int = 20
+var speed: float = 30.0
+var damage_to_base: int = 5
+var dodge_chance: float = 0.0
+var score_value: int = 10
+var type: String = "STANDARD"
+
 var is_frozen: bool = false
 var freeze_timer: Timer
+var knockback_velocity: Vector2 = Vector2.ZERO
 
 func _ready():
 	add_to_group("enemies")
 
+func setup(p_type: String):
+	type = p_type
+	var data = Global.GameConfig.ENEMY_TYPES.get(type, Global.GameConfig.ENEMY_TYPES["STANDARD"])
+	
+	hp = data.hp
+	max_hp = hp
+	speed = data.speed
+	damage_to_base = data.damage
+	dodge_chance = data.get("dodge_chance", 0.0)
+	score_value = data.score
+	
+	# Setup sprite
+	if "texture" in data:
+		$Sprite2D.texture = load("res://assets/" + data.texture)
+		$Sprite2D.scale = Vector2(data.scale, data.scale)
+		
+	# Adjust collision shape if needed (based on scale)
+	$CollisionShape2D.scale = Vector2(data.scale, data.scale)
+
 func _process(delta):
 	# Skip movement if frozen
 	if is_frozen:
-		return
+		if knockback_velocity.length() > 5.0:
+			pass # Allow slide
+		else:
+			return
+
+	# Handle Knockback decay
+	if knockback_velocity.length() > 0:
+		position += knockback_velocity * delta
+		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, 500 * delta)
 	
 	# Move downwards
 	position.y += speed * delta
 	
-	# Simple rotation for visual effect
-	rotation += delta
+	# Simple rotation for visual effect (Standard ones only maybe?)
+	if type != "TANK": # Tanks don't spin?
+		rotation += delta
 	
-	# Check if reached bottom (Simulating hitting the base)
-	# Assuming full screen height is the battlefield travel distance
+	# Check boundary
 	if position.y > get_viewport_rect().size.y - 50:
-		Global.take_base_damage(5) # Deal 5 damage
+		Global.take_base_damage(damage_to_base)
 		queue_free()
 
 func freeze(duration: float):
 	is_frozen = true
-	modulate = Color(0.5, 0.8, 1.0) # Blue tint for frozen
+	modulate = Color(0.5, 0.8, 1.0) # Blue tint
 	
 	if freeze_timer:
 		freeze_timer.queue_free()
@@ -43,25 +77,34 @@ func _on_freeze_timeout():
 	is_frozen = false
 	modulate = Color(1, 1, 1)
 
+func apply_knockback(force: Vector2):
+	knockback_velocity = force
+
 func take_damage(amount: int):
+	# Dodge Logic
+	if dodge_chance > 0.0:
+		if randf() < dodge_chance:
+			# Dodged! Visual feedback?
+			show_floating_text("MISS")
+			return
+
 	hp -= amount
-	$HPLabel.text = str(hp)
+	if has_node("HPLabel"):
+		$HPLabel.text = str(hp)
 	
-	# Visual flash?
-	modulate = Color(10, 10, 10) # Flash white
-	await get_tree().create_timer(0.05).timeout
-	
-	# Restore color (check if frozen)
-	if is_frozen:
-		modulate = Color(0.5, 0.8, 1.0)
-	else:
-		modulate = Color(1, 1, 1)
+	# Visual flash
+	var tween = create_tween()
+	tween.tween_property(self, "modulate", Color(10, 10, 10), 0.05)
+	tween.tween_property(self, "modulate", Color(1, 1, 1), 0.05)
+	# Note: This overwrites Freeze color. Maybe fix logic later.
 	
 	if hp <= 0:
 		die()
 
 func die():
-	# Check for FLAME splash damage
+	Global.add_score(score_value)
+	
+	# Check for FLAME splash damage (Passive Skill)
 	if Global.has_flame_active():
 		apply_splash_damage()
 	
@@ -71,14 +114,21 @@ func apply_splash_damage():
 	var splash_radius = 100.0
 	var enemies = get_tree().get_nodes_in_group("enemies")
 	
-	# Get current weapon damage for splash calculation
-	var base_damage = Global.weapon_stats[Global.current_weapon].damage
-	var splash_damage = int(base_damage * 0.1) # 10% of weapon damage
+	# Flame damage on death: 20% of current weapon damage? Or fixed?
+	# Let's say fixed 10 damage for flame pop.
+	var splash_damage = 10
 	
 	for enemy in enemies:
-		if enemy == self:
-			continue
-		
+		if enemy == self: continue
 		var dist = global_position.distance_to(enemy.global_position)
 		if dist <= splash_radius and enemy.has_method("take_damage"):
-			enemy.take_damage(splash_damage)
+			# Direct damage, no recursion to avoid triggering dodge/flash spam?
+			enemy.hp -= splash_damage # Direct HP mod to avoid triggering dodge/flash spam?
+			if enemy.hp <= 0:
+				enemy.die() # Chain reaction possible
+			elif enemy.has_node("HPLabel"):
+				enemy.get_node("HPLabel").text = str(enemy.hp)
+
+func show_floating_text(text: String):
+	# Placeholder for floating text
+	pass

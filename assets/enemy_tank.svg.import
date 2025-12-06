@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3gxroal1r0ri"
-valid=false
+uid="uid://e5856borccll"
+path="res://.godot/imported/enemy_tank.svg-69c82084601d968206b9b23fe320acdd.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
-source_file="res://assets/game_assets_projectiles_1764990862751.png"
+source_file="res://assets/enemy_tank.svg"
+dest_files=["res://.godot/imported/enemy_tank.svg-69c82084601d968206b9b23fe320acdd.ctex"]
 
 [params]
 
@@ -34,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

@@ -13,6 +13,18 @@ func _ready():
 func _on_spawn_timer_timeout():
 	var enemy = enemy_scene.instantiate()
 	
+	# Randomize Enemy Type
+	# Weighted random? or pure random?
+	# Let's do simple weighted: Standard 60%, Scout 25%, Tank 15%
+	var roll = randf()
+	var type = "STANDARD"
+	if roll > 0.85:
+		type = "TANK"
+	elif roll > 0.60:
+		type = "SCOUT"
+		
+	enemy.setup(type)
+	
 	# Find the MiddlePanel to spawn inside
 	var main_game = get_node("/root/MainGame")
 	var middle_panel = main_game.get_node("HBoxContainer/MiddlePanel")

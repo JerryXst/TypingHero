@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://copol2rh0hmkh"
-valid=false
+uid="uid://bx541wsf7rf55"
+path="res://.godot/imported/icon_explosion.svg-48d7b31ab5fde280cf6b3f264def542c.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
-source_file="res://assets/rocket_sprite_1764990904241.png"
+source_file="res://assets/icon_explosion.svg"
+dest_files=["res://.godot/imported/icon_explosion.svg-48d7b31ab5fde280cf6b3f264def542c.ctex"]
 
 [params]
 
@@ -34,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

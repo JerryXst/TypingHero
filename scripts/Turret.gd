@@ -1,4 +1,4 @@
-extends ColorRect
+extends TextureRect
 
 var projectile_scene = preload("res://scenes/Projectile.tscn")
 var fire_timer: Timer
@@ -13,7 +13,7 @@ func _ready():
 	# Connect to weapon change signal to update fire rate immediately if needed
 	Global.weapon_changed.connect(_on_weapon_changed)
 
-func _process(delta):
+func _process(_delta):
 	if can_fire:
 		var target = find_nearest_enemy()
 		if target:
@@ -52,7 +52,8 @@ func fire(target):
 		fire_projectile(target, weapon_data)
 	
 	# Start cooldown
-	fire_timer.wait_time = 1.0 / fire_rate
+	var final_fire_rate = fire_rate * Global.get_fire_rate_multiplier()
+	fire_timer.wait_time = 1.0 / final_fire_rate
 	fire_timer.start()
 
 func fire_projectile(target, data):
@@ -65,19 +66,54 @@ func fire_projectile(target, data):
 func fire_instant(target, data):
 	if not is_instance_valid(target): return
 	
-	# Deal damage
-	target.take_damage(data.damage)
+	var start_pos = Vector2(20, -20) # Local offset
+	var global_start = global_position + start_pos
+	var end_pos = target.global_position
 	
+	# Extend the beam past the target to screen edge or fixed distance
+	var dir = (target.global_position - global_start).normalized()
+	var ray_length = 2000.0 # Long enough to go off screen
+	var ray_end = global_start + dir * ray_length
+	
+	# Determine penetration
+	var penetration = data.get("penetration", "NONE")
+	
+	if penetration == "ALL":
+		# Hit ALL enemies in line
+		# Godot intersect_ray only returns first hit.
+		# Ideally use Shapecast or intersect_shape, but simple approach:
+		# Iterate all enemies and check distance to line segment.
+		# Or standard: just deal damage to target if not penetrating? No, user wants penetration.
+		# Simple "Raycast All" simulation
+		var space_state = get_world_2d().direct_space_state
+		# Actually for 2D, ray_query hits first.
+		
+		# Better approach: Check valid enemies close to the beam
+		var enemies = get_tree().get_nodes_in_group("enemies")
+		for enemy in enemies:
+			# Get point on segment
+			var closest_pt = Geometry2D.get_closest_point_to_segment(enemy.global_position, global_start, ray_end)
+			var dist = enemy.global_position.distance_to(closest_pt)
+			if dist < 30.0: # Approximate hit width
+				if enemy.has_method("take_damage"):
+					enemy.take_damage(data.damage)
+					
+	elif penetration == "NONE":
+		# Standard single hit instant weapon (Sniper? No, Sniper is projectile in stats. Maybe just legacy)
+		target.take_damage(data.damage)
+
 	# Visual Beam (Laser)
 	var line = Line2D.new()
 	line.width = 4.0
 	line.default_color = Color(0.2, 1.0, 1.0) # Cyan laser
 	if Global.current_weapon == "SNIPER":
-		line.default_color = Color(1.0, 1.0, 0.0) # Yellow for sniper trail?
+		line.default_color = Color(1.0, 1.0, 0.0)
 	
-	# Points are local to Turret if added as child
-	line.add_point(Vector2(20, -20))
-	line.add_point(target.global_position - global_position)
+	line.add_point(start_pos)
+	
+	# Convert ray_end (global) to local space
+	var ray_end_local = ray_end - global_position
+	line.add_point(ray_end_local) # Draw full beam
 	add_child(line)
 	
 	# Fade out
@@ -88,6 +124,6 @@ func fire_instant(target, data):
 func _on_fire_timer_timeout():
 	can_fire = true
 
-func _on_weapon_changed(new_weapon):
+func _on_weapon_changed(_new_weapon):
 	# Optional: Reset timer or play sound
 	pass

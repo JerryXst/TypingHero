@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dkc6g1j64yaqk"
-valid=false
+uid="uid://cxee25y3jy7pu"
+path="res://.godot/imported/icon_grenade.svg-c4295a5546161cc85f09ab79d9fdf4d2.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
-source_file="res://assets/explosion_sprite_1764990932396.png"
+source_file="res://assets/icon_grenade.svg"
+dest_files=["res://.godot/imported/icon_grenade.svg-c4295a5546161cc85f09ab79d9fdf4d2.ctex"]
 
 [params]
 
@@ -34,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false
