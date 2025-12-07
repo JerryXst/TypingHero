@@ -39,6 +39,10 @@ func setup(p_type: String):
 		
 	# Adjust collision shape if needed (based on scale)
 	$CollisionShape2D.scale = Vector2(data.scale, data.scale)
+	
+	# Initialize HP display
+	if has_node("HPLabel"):
+		$HPLabel.text = str(hp)
 
 func _process(delta):
 	# Skip movement if frozen

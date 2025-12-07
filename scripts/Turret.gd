@@ -85,9 +85,9 @@ func fire(target):
 
 func fire_projectile(target, data):
 	var p = projectile_scene.instantiate()
-	# Spawn from barrel tip - turret sprite has barrel at top (local Y = -32 approx)
-	# Account for rotation
-	var barrel_offset = Vector2(0, -40) # Local position of barrel tip
+	# Spawn from barrel tip - in SVG, barrel top is at y=2, pivot (red circle) at y=22
+	# Relative to pivot: barrel is at (0, -20)
+	var barrel_offset = Vector2(0, -20)
 	var rotated_offset = barrel_offset.rotated(rotation)
 	p.global_position = global_position + rotated_offset
 	p.setup(target, data)

@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://worditem123"]
 
-[ext_resource type="Script" path="res://scripts/WordItem.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://cmywxe856guvn" path="res://scripts/WordItem.gd" id="1_script"]
 
 [node name="WordItem" type="Control"]
 layout_mode = 3
@@ -19,8 +19,6 @@ layout_mode = 2
 size_flags_horizontal = 4
 expand_mode = 1
 stretch_mode = 5
-pivot_offset = Vector2(32, 32)
-rotation = -1.5708
 
 [node name="LabelEN" type="RichTextLabel" parent="VBoxContainer"]
 custom_minimum_size = Vector2(120, 0)
