@@ -12,9 +12,14 @@ var is_frozen: bool = false
 var is_dying: bool = false
 var freeze_timer: Timer
 var knockback_velocity: Vector2 = Vector2.ZERO
+var incoming_damage: int = 0
 
 func _ready():
 	add_to_group("enemies")
+
+func register_incoming_damage(amount: int):
+	incoming_damage += amount
+	if incoming_damage < 0: incoming_damage = 0
 
 func setup(p_type: String):
 	type = p_type

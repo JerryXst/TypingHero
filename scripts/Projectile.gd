@@ -16,6 +16,13 @@ func _ready():
 	$VisibleOnScreenNotifier2D.screen_exited.connect(queue_free)
 	area_entered.connect(_on_area_entered)
 
+func _exit_tree():
+	if is_instance_valid(target):
+		if type != "AOE" and penetration_type == "NONE":
+			if target.has_method("register_incoming_damage"):
+				# Revert the registered incoming damage as it is now either real damage or a miss
+				target.register_incoming_damage(-damage)
+
 func setup(p_target, p_data):
 	target = p_target
 	damage = float(p_data.damage)

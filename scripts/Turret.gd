@@ -28,6 +28,9 @@ func find_nearest_enemy():
 		# Check if strictly somewhat visible on screen
 		if enemy.global_position.y < -50: continue
 		
+		# Skip if effectively dead
+		if enemy.get("hp") - enemy.get("incoming_damage") <= 0: continue
+		
 		var dist = global_position.distance_to(enemy.global_position)
 		if dist < min_dist:
 			min_dist = dist
@@ -65,6 +68,11 @@ func fire_projectile(target, data):
 	p.global_position = global_position + Vector2(20, -20)
 	p.setup(target, data)
 	get_tree().root.add_child(p)
+	
+	# Register incoming damage for logic
+	if is_instance_valid(target) and target.has_method("register_incoming_damage"):
+		if data.get("penetration", "NONE") == "NONE" and data.get("type") != "AOE":
+			target.register_incoming_damage(data.damage)
 
 func fire_instant(target, data):
 	if not is_instance_valid(target): return
