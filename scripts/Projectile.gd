@@ -9,6 +9,7 @@ var penetration_type: String = "NONE" # NONE, ALL, DECAY
 var decay_rate: float = 0.0
 var current_knockback_force: float = 0.0 # From Config
 var hit_list: Array = [] # Track enemies hit to avoid multi-hitting same enemy
+var has_hit: bool = false # Track if projectile has hit its primary target
 
 var explosion_scene = preload("res://scenes/Explosion.tscn")
 
@@ -17,11 +18,11 @@ func _ready():
 	area_entered.connect(_on_area_entered)
 
 func _exit_tree():
-	if is_instance_valid(target):
+	# Only revert incoming damage if this projectile actually registered it
+	if is_instance_valid(target) and not has_hit:
 		if type != "AOE" and penetration_type == "NONE":
 			if target.has_method("register_incoming_damage"):
-				# Revert the registered incoming damage as it is now either real damage or a miss
-				target.register_incoming_damage(-damage)
+				target.register_incoming_damage(-int(damage))
 
 func setup(p_target, p_data):
 	target = p_target
@@ -91,6 +92,10 @@ func _on_area_entered(area):
 		hit_enemy(area)
 
 func hit_enemy(enemy):
+	# Mark as hit to prevent damage reversion in _exit_tree
+	if enemy == target:
+		has_hit = true
+	
 	hit_list.append(enemy) # Don't hit twice
 	
 	# Deal Primary Damage

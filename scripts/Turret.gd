@@ -85,8 +85,11 @@ func fire(target):
 
 func fire_projectile(target, data):
 	var p = projectile_scene.instantiate()
-	# Spawn at top center of turret
-	p.global_position = global_position + Vector2(20, -20)
+	# Spawn from barrel tip - turret sprite has barrel at top (local Y = -32 approx)
+	# Account for rotation
+	var barrel_offset = Vector2(0, -40) # Local position of barrel tip
+	var rotated_offset = barrel_offset.rotated(rotation)
+	p.global_position = global_position + rotated_offset
 	p.setup(target, data)
 	get_tree().root.add_child(p)
 	
