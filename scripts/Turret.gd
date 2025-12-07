@@ -29,7 +29,9 @@ func find_nearest_enemy():
 	
 	for enemy in enemies:
 		# Check if strictly somewhat visible on screen
-		if enemy.global_position.y < -50: continue
+		# User Request: Wait until enemy is 1/3 down the screen
+		var viewport_height = get_viewport_rect().size.y
+		if enemy.global_position.y < (viewport_height / 3.0): continue
 		
 		# Skip if effectively dead
 		if enemy.get("hp") - enemy.get("incoming_damage") <= 0: continue
