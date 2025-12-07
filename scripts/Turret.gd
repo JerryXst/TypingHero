@@ -110,9 +110,10 @@ func fire_projectile(target, data):
 func fire_instant(target, data):
 	if not is_instance_valid(target): return
 	
-	var start_pos = Vector2(20, -20) # Local offset
-	var global_start = global_position + start_pos
-	var end_pos = target.global_position
+	var start_pos_local = Vector2(0, -40) # Muzzle at tip of turret (assuming sprite is ~64px tall, centered)
+	# Turret sprite is Up (-Y). Center is 0,0. Tip is ~ -32? Let's say 0, -32.
+	
+	var global_start = to_global(start_pos_local)
 	
 	# Extend the beam past the target to screen edge or fixed distance
 	var dir = (target.global_position - global_start).normalized()
@@ -124,14 +125,6 @@ func fire_instant(target, data):
 	
 	if penetration == "ALL":
 		# Hit ALL enemies in line
-		# Godot intersect_ray only returns first hit.
-		# Ideally use Shapecast or intersect_shape, but simple approach:
-		# Iterate all enemies and check distance to line segment.
-		# Or standard: just deal damage to target if not penetrating? No, user wants penetration.
-		# Simple "Raycast All" simulation
-		var space_state = get_world_2d().direct_space_state
-		# Actually for 2D, ray_query hits first.
-		
 		# Better approach: Check valid enemies close to the beam
 		var enemies = get_tree().get_nodes_in_group("enemies")
 		for enemy in enemies:
@@ -143,7 +136,6 @@ func fire_instant(target, data):
 					enemy.take_damage(data.damage)
 					
 	elif penetration == "NONE":
-		# Standard single hit instant weapon (Sniper? No, Sniper is projectile in stats. Maybe just legacy)
 		target.take_damage(data.damage)
 
 	# Visual Beam (Laser)
@@ -153,12 +145,12 @@ func fire_instant(target, data):
 	if Global.current_weapon == "SNIPER":
 		line.default_color = Color(1.0, 1.0, 0.0)
 	
-	line.add_point(start_pos)
-	
-	# Convert ray_end (global) to local space
-	var ray_end_local = ray_end - global_position
-	line.add_point(ray_end_local) # Draw full beam
 	add_child(line)
+	# Line2D is child of Turret, so it inherits Turret's Transform (Position + Rotation)
+	# We need to provide points in Turret's LOCAL space.
+	
+	line.add_point(start_pos_local)
+	line.add_point(to_local(ray_end))
 	
 	# Fade out
 	var tween = create_tween()
