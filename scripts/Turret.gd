@@ -100,7 +100,6 @@ func fire_instant(target, data):
 	
 	var start_pos = Vector2(20, -20) # Local offset
 	var global_start = global_position + start_pos
-	var end_pos = target.global_position
 	
 	# Extend the beam past the target to screen edge or fixed distance
 	var dir = (target.global_position - global_start).normalized()
@@ -111,16 +110,7 @@ func fire_instant(target, data):
 	var penetration = data.get("penetration", "NONE")
 	
 	if penetration == "ALL":
-		# Hit ALL enemies in line
-		# Godot intersect_ray only returns first hit.
-		# Ideally use Shapecast or intersect_shape, but simple approach:
-		# Iterate all enemies and check distance to line segment.
-		# Or standard: just deal damage to target if not penetrating? No, user wants penetration.
-		# Simple "Raycast All" simulation
-		var space_state = get_world_2d().direct_space_state
-		# Actually for 2D, ray_query hits first.
-		
-		# Better approach: Check valid enemies close to the beam
+		# Hit ALL enemies in line - check valid enemies close to the beam
 		var enemies = get_tree().get_nodes_in_group("enemies")
 		for enemy in enemies:
 			# Get point on segment
