@@ -110,10 +110,11 @@ func fire_projectile(target, data):
 func fire_instant(target, data):
 	if not is_instance_valid(target): return
 	
-	var start_pos_local = Vector2(0, -40) # Muzzle at tip of turret (assuming sprite is ~64px tall, centered)
-	# Turret sprite is Up (-Y). Center is 0,0. Tip is ~ -32? Let's say 0, -32.
+	var start_pos_local = Vector2(0, -40) # Muzzle at tip of turret
 	
-	var global_start = to_global(start_pos_local)
+	# Manual coordinate transform (Control nodes don't have to_global/to_local)
+	# Rotate local point by turret's rotation, then add global position
+	var global_start = global_position + start_pos_local.rotated(rotation)
 	
 	# Extend the beam past the target to screen edge or fixed distance
 	var dir = (target.global_position - global_start).normalized()
@@ -125,10 +126,8 @@ func fire_instant(target, data):
 	
 	if penetration == "ALL":
 		# Hit ALL enemies in line
-		# Better approach: Check valid enemies close to the beam
 		var enemies = get_tree().get_nodes_in_group("enemies")
 		for enemy in enemies:
-			# Get point on segment
 			var closest_pt = Geometry2D.get_closest_point_to_segment(enemy.global_position, global_start, ray_end)
 			var dist = enemy.global_position.distance_to(closest_pt)
 			if dist < 30.0: # Approximate hit width
@@ -147,10 +146,11 @@ func fire_instant(target, data):
 	
 	add_child(line)
 	# Line2D is child of Turret, so it inherits Turret's Transform (Position + Rotation)
-	# We need to provide points in Turret's LOCAL space.
+	# Convert global ray_end back to local space
+	var ray_end_local = (ray_end - global_position).rotated(-rotation)
 	
 	line.add_point(start_pos_local)
-	line.add_point(to_local(ray_end))
+	line.add_point(ray_end_local)
 	
 	# Fade out
 	var tween = create_tween()
