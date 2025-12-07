@@ -5,6 +5,9 @@ var fire_timer: Timer
 var can_fire: bool = true
 
 func _ready():
+	# Set initial rotation to face UP (sprite naturally faces up, so rotation = 0)
+	rotation = 0
+	
 	fire_timer = Timer.new()
 	fire_timer.one_shot = true
 	fire_timer.timeout.connect(_on_fire_timer_timeout)
@@ -14,41 +17,26 @@ func _ready():
 	Global.weapon_changed.connect(_on_weapon_changed)
 
 func _process(_delta):
-	# Always try to find a target to look at
+	# Always try to find and track targets
 	var target = find_nearest_enemy()
 	
 	if target:
-		# Rotate towards target
-		var angle = (target.global_position - global_position).angle()
-		# Add 90 degrees offset because sprite points UP (-90 deg in Godot space)
-		# Or rather: sprite faces -Y. look_at points +X. To align -Y with +X we need +90 deg.
-		# However, setting rotation directly:
-		# We want local -Y (up) to point to target.
-		# Angle to target is based on +X (Right).
-		# So if target is UP (-90 deg), angle is -PI/2.
-		# If we set rotation to -PI/2, local +X points to target.
-		# Since our sprite's "front" is -Y (Up), we need to rotate +90 deg relative to +X.
-		# So rotation = angle + PI/2.
+		# Calculate angle to target
+		var target_dir = target.global_position - global_position
+		var angle = target_dir.angle()
+		
+		# Sprite faces UP (-Y axis) when rotation = 0
+		# angle() gives us angle from +X axis
+		# To point UP: angle = -PI/2, rotation should be 0
+		# To point RIGHT: angle = 0, rotation should be PI/2
+		# Formula: rotation = angle + PI/2
 		rotation = lerp_angle(rotation, angle + PI / 2, 10 * _delta)
 		
 		if can_fire:
 			fire(target)
 	else:
-		# Reset rotation to point up
-		rotation = lerp_angle(rotation, 0, 5 * _delta) # 0 is upright? No, 0 is Right.
-		# Wait, if sprite is UP, and rotation 0 implies +X is Right. Sprite Up is -Y (Up).
-		# So 0 rotation means Sprite points Up.
-		# If we rotate by PI/2, +X points Down?
-		# Let's stick to standard behavior:
-		# Rotation 0: Node X Right, Y Down. Sprite drawn Up (-Y). Therefore Visual Up.
-		# Target Up (-PI/2). We want Sprite (-Y) to face Target.
-		# Node -Y should align with Target Vector.
-		# Target Vector angle: -PI/2.
-		# Node -Y angle: Rotation - PI/2.
-		# So Rotation - PI/2 = TargetAngle.
-		# Rotation = TargetAngle + PI/2.
-		# If Target is Up (-PI/2): Rotation = 0. Correct.
-		pass
+		# No target - face upward (rotation = 0)
+		rotation = lerp_angle(rotation, 0, 5 * _delta)
 
 func find_nearest_enemy():
 	var enemies = get_tree().get_nodes_in_group("enemies")
@@ -110,11 +98,9 @@ func fire_projectile(target, data):
 func fire_instant(target, data):
 	if not is_instance_valid(target): return
 	
-	var start_pos_local = Vector2(0, -40) # Muzzle at tip of turret
-	
-	# Manual coordinate transform (Control nodes don't have to_global/to_local)
-	# Rotate local point by turret's rotation, then add global position
-	var global_start = global_position + start_pos_local.rotated(rotation)
+	var start_pos = Vector2(20, -20) # Local offset
+	var global_start = global_position + start_pos
+	var end_pos = target.global_position
 	
 	# Extend the beam past the target to screen edge or fixed distance
 	var dir = (target.global_position - global_start).normalized()
@@ -126,8 +112,18 @@ func fire_instant(target, data):
 	
 	if penetration == "ALL":
 		# Hit ALL enemies in line
+		# Godot intersect_ray only returns first hit.
+		# Ideally use Shapecast or intersect_shape, but simple approach:
+		# Iterate all enemies and check distance to line segment.
+		# Or standard: just deal damage to target if not penetrating? No, user wants penetration.
+		# Simple "Raycast All" simulation
+		var space_state = get_world_2d().direct_space_state
+		# Actually for 2D, ray_query hits first.
+		
+		# Better approach: Check valid enemies close to the beam
 		var enemies = get_tree().get_nodes_in_group("enemies")
 		for enemy in enemies:
+			# Get point on segment
 			var closest_pt = Geometry2D.get_closest_point_to_segment(enemy.global_position, global_start, ray_end)
 			var dist = enemy.global_position.distance_to(closest_pt)
 			if dist < 30.0: # Approximate hit width
@@ -135,6 +131,7 @@ func fire_instant(target, data):
 					enemy.take_damage(data.damage)
 					
 	elif penetration == "NONE":
+		# Standard single hit instant weapon (Sniper? No, Sniper is projectile in stats. Maybe just legacy)
 		target.take_damage(data.damage)
 
 	# Visual Beam (Laser)
@@ -144,13 +141,12 @@ func fire_instant(target, data):
 	if Global.current_weapon == "SNIPER":
 		line.default_color = Color(1.0, 1.0, 0.0)
 	
-	add_child(line)
-	# Line2D is child of Turret, so it inherits Turret's Transform (Position + Rotation)
-	# Convert global ray_end back to local space
-	var ray_end_local = (ray_end - global_position).rotated(-rotation)
+	line.add_point(start_pos)
 	
-	line.add_point(start_pos_local)
-	line.add_point(ray_end_local)
+	# Convert ray_end (global) to local space
+	var ray_end_local = ray_end - global_position
+	line.add_point(ray_end_local) # Draw full beam
+	add_child(line)
 	
 	# Fade out
 	var tween = create_tween()
