@@ -37,6 +37,7 @@ func setup(p_target, p_data):
 	if "texture" in p_data:
 		$Sprite2D.texture = load("res://assets/" + p_data.texture)
 		$Sprite2D.scale = Vector2(p_data.get("scale", 0.5), p_data.get("scale", 0.5))
+		$Sprite2D.rotation_degrees = 90 # Align sprite (Up) with movement (Right)
 	
 	# Initial rotation with Predictive Aiming
 	if is_instance_valid(target):

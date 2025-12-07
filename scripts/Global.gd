@@ -5,15 +5,15 @@ extends Node
 class GameConfig:
 	const ENEMY_TYPES = {
 		"STANDARD": {
-			"hp": 20, "speed": 35.0, "damage": 5, "dodge_chance": 0.0,
+			"hp": 20, "speed": 52.5, "damage": 5, "dodge_chance": 0.0,
 			"texture": "enemy_standard.svg", "scale": 1.0, "score": 10
 		},
 		"SCOUT": {
-			"hp": 10, "speed": 60.0, "damage": 3, "dodge_chance": 0.2, # 20% dodge
+			"hp": 10, "speed": 90.0, "damage": 3, "dodge_chance": 0.2, # 20% dodge
 			"texture": "enemy_scout.svg", "scale": 0.8, "score": 15
 		},
 		"TANK": {
-			"hp": 50, "speed": 20.0, "damage": 10, "dodge_chance": 0.0,
+			"hp": 50, "speed": 30.0, "damage": 10, "dodge_chance": 0.0,
 			"texture": "enemy_tank.svg", "scale": 1.2, "score": 25
 		}
 	}
