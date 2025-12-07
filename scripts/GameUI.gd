@@ -2,6 +2,7 @@ extends Control
 
 @onready var hp_label = $HBoxContainer/MiddlePanel/HPLabel
 @onready var game_over_panel = $GameOverPanel
+@onready var weapon_timer_bar = $HBoxContainer/MiddlePanel/WeaponTimerBar
 
 func _ready():
 	# Connect global signals
@@ -9,10 +10,25 @@ func _ready():
 	Global.game_over.connect(_on_game_over)
 	Global.skill_activated.connect(_on_skill_activated)
 	Global.skill_deactivated.connect(_on_skill_deactivated)
+	Global.weapon_changed.connect(_on_weapon_changed)
 	
 	# Initial UI state
 	_on_hp_updated(Global.current_hp)
 	game_over_panel.hide()
+	weapon_timer_bar.hide()
+
+func _process(_delta):
+	# Update weapon timer bar
+	var time_left = Global.get_weapon_time_left()
+	if time_left > 0:
+		weapon_timer_bar.show()
+		weapon_timer_bar.value = time_left
+	else:
+		weapon_timer_bar.hide()
+
+func _on_weapon_changed(_new_weapon):
+	# Force immediate update
+	weapon_timer_bar.value = Global.get_weapon_time_left()
 
 func _on_hp_updated(new_hp):
 	if hp_label:

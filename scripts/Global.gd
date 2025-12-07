@@ -86,6 +86,8 @@ var active_skills: Dictionary = {
 	"POWER": false # State: Damage x2
 }
 var skill_timers: Dictionary = {}
+var weapon_timer: Timer = null
+var weapon_duration: float = 10.0
 
 # Signals
 signal score_updated(new_score)
@@ -97,6 +99,12 @@ signal game_over
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	
+	# Create weapon timer
+	weapon_timer = Timer.new()
+	weapon_timer.one_shot = true
+	weapon_timer.timeout.connect(_on_weapon_timer_timeout)
+	add_child(weapon_timer)
 
 func add_score(amount: int):
 	score += amount
@@ -120,8 +128,20 @@ func take_base_damage(amount: int):
 func set_weapon(weapon_name: String):
 	current_weapon = weapon_name
 	weapon_changed.emit(current_weapon)
+	
+	# Start weapon timer for non-pistol weapons
+	if weapon_name != "PISTOL":
+		weapon_timer.start(weapon_duration)
+	else:
+		weapon_timer.stop()
+	
 func _on_weapon_timer_timeout():
 	set_weapon("PISTOL")
+
+func get_weapon_time_left() -> float:
+	if weapon_timer and not weapon_timer.is_stopped():
+		return weapon_timer.time_left
+	return 0.0
 
 func heal_base(amount: int):
 	current_hp += amount
