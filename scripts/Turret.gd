@@ -14,13 +14,41 @@ func _ready():
 	Global.weapon_changed.connect(_on_weapon_changed)
 
 func _process(_delta):
-	if can_fire:
-		var target = find_nearest_enemy()
-		if target:
+	# Always try to find a target to look at
+	var target = find_nearest_enemy()
+	
+	if target:
+		# Rotate towards target
+		var angle = (target.global_position - global_position).angle()
+		# Add 90 degrees offset because sprite points UP (-90 deg in Godot space)
+		# Or rather: sprite faces -Y. look_at points +X. To align -Y with +X we need +90 deg.
+		# However, setting rotation directly:
+		# We want local -Y (up) to point to target.
+		# Angle to target is based on +X (Right).
+		# So if target is UP (-90 deg), angle is -PI/2.
+		# If we set rotation to -PI/2, local +X points to target.
+		# Since our sprite's "front" is -Y (Up), we need to rotate +90 deg relative to +X.
+		# So rotation = angle + PI/2.
+		rotation = lerp_angle(rotation, angle + PI / 2, 10 * _delta)
+		
+		if can_fire:
 			fire(target)
-		else:
-			# Reset rotation to point up
-			rotation = lerp_angle(rotation, -PI / 2, 5 * _delta)
+	else:
+		# Reset rotation to point up
+		rotation = lerp_angle(rotation, 0, 5 * _delta) # 0 is upright? No, 0 is Right.
+		# Wait, if sprite is UP, and rotation 0 implies +X is Right. Sprite Up is -Y (Up).
+		# So 0 rotation means Sprite points Up.
+		# If we rotate by PI/2, +X points Down?
+		# Let's stick to standard behavior:
+		# Rotation 0: Node X Right, Y Down. Sprite drawn Up (-Y). Therefore Visual Up.
+		# Target Up (-PI/2). We want Sprite (-Y) to face Target.
+		# Node -Y should align with Target Vector.
+		# Target Vector angle: -PI/2.
+		# Node -Y angle: Rotation - PI/2.
+		# So Rotation - PI/2 = TargetAngle.
+		# Rotation = TargetAngle + PI/2.
+		# If Target is Up (-PI/2): Rotation = 0. Correct.
+		pass
 
 func find_nearest_enemy():
 	var enemies = get_tree().get_nodes_in_group("enemies")
