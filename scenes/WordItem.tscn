@@ -19,6 +19,8 @@ layout_mode = 2
 size_flags_horizontal = 4
 expand_mode = 1
 stretch_mode = 5
+pivot_offset = Vector2(32, 32)
+rotation = -1.5708
 
 [node name="LabelEN" type="RichTextLabel" parent="VBoxContainer"]
 custom_minimum_size = Vector2(120, 0)

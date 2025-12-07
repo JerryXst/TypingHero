@@ -18,6 +18,9 @@ func _process(_delta):
 		var target = find_nearest_enemy()
 		if target:
 			fire(target)
+		else:
+			# Reset rotation to point up
+			rotation = lerp_angle(rotation, -PI / 2, 5 * _delta)
 
 func find_nearest_enemy():
 	var enemies = get_tree().get_nodes_in_group("enemies")
