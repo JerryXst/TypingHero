@@ -101,6 +101,7 @@ offset_right = 32.0
 offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 0
+pivot_offset = Vector2(32, 22)
 texture = ExtResource("6_turret_tex")
 expand_mode = 1
 script = ExtResource("3_turret")
