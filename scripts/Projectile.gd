@@ -95,6 +95,10 @@ func hit_enemy(enemy):
 	# Mark as hit to prevent damage reversion in _exit_tree
 	if enemy == target:
 		has_hit = true
+		# Decrement incoming damage as it has arrived
+		if type != "AOE" and penetration_type == "NONE":
+			if target.has_method("register_incoming_damage"):
+				target.register_incoming_damage(-int(damage))
 	
 	hit_list.append(enemy) # Don't hit twice
 	
