@@ -143,5 +143,14 @@ func apply_splash_damage():
 				enemy.get_node("HPLabel").text = str(enemy.hp)
 
 func show_floating_text(text: String):
-	# Placeholder for floating text
-	pass
+	var label = Label.new()
+	label.text = text
+	label.add_theme_color_override("font_color", Color.YELLOW)
+	label.add_theme_font_size_override("font_size", 16)
+	label.position = Vector2(-20, -60) # Above enemy
+	add_child(label)
+	
+	var tween = create_tween()
+	tween.tween_property(label, "position:y", label.position.y - 30, 0.5)
+	tween.parallel().tween_property(label, "modulate:a", 0.0, 0.5)
+	tween.tween_callback(label.queue_free)
