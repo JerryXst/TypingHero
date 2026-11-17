@@ -5,143 +5,100 @@ var fire_timer: Timer
 var can_fire: bool = true
 
 func _ready():
-	# Set initial rotation to face UP (sprite naturally faces up, so rotation = 0)
 	rotation = 0
-	
 	fire_timer = Timer.new()
 	fire_timer.one_shot = true
 	fire_timer.timeout.connect(_on_fire_timer_timeout)
 	add_child(fire_timer)
-	
-	# Connect to weapon change signal to update fire rate immediately if needed
 	Global.weapon_changed.connect(_on_weapon_changed)
+	Global.game_started.connect(_on_game_started)
+	Global.game_over.connect(_on_game_over)
 
-func _process(_delta):
-	# Always try to find and track targets
+func _process(delta):
+	if not Global.is_game_active:
+		rotation = lerp_angle(rotation, 0, 5 * delta)
+		return
 	var target = find_nearest_enemy()
-	
 	if target:
-		# Calculate angle to target
 		var target_dir = target.global_position - global_position
-		var angle = target_dir.angle()
-		
-		# Sprite faces UP (-Y axis) when rotation = 0
-		# angle() gives us angle from +X axis
-		# To point UP: angle = -PI/2, rotation should be 0
-		# To point RIGHT: angle = 0, rotation should be PI/2
-		# Formula: rotation = angle + PI/2
-		rotation = lerp_angle(rotation, angle + PI / 2, 10 * _delta)
-		
+		rotation = lerp_angle(rotation, target_dir.angle() + PI / 2, 10 * delta)
 		if can_fire:
 			fire(target)
 	else:
-		# No target - face upward (rotation = 0)
-		rotation = lerp_angle(rotation, 0, 5 * _delta)
+		rotation = lerp_angle(rotation, 0, 5 * delta)
 
 func find_nearest_enemy():
 	var enemies = get_tree().get_nodes_in_group("enemies")
 	var nearest_enemy = null
 	var min_dist = INF
-	
+	var stats = Global.weapon_stats.get(Global.current_weapon, Global.weapon_stats["PISTOL"])
+	var max_range = stats.get("range", 450.0)
 	for enemy in enemies:
-		# Check if strictly somewhat visible on screen
-		# User Request: Wait until enemy is 1/3 down the screen
+		if not is_instance_valid(enemy) or enemy.get("is_dying"):
+			continue
 		var viewport_height = get_viewport_rect().size.y
-		if enemy.global_position.y < (viewport_height / 3.0): continue
-		
-		# Skip if effectively dead
-		if enemy.get("hp") - enemy.get("incoming_damage") <= 0: continue
-		
+		if enemy.global_position.y < viewport_height / 3.0:
+			continue
+		if enemy.get("hp") - enemy.get("incoming_damage") <= 0:
+			continue
 		var dist = global_position.distance_to(enemy.global_position)
-		if dist < min_dist:
+		if dist <= max_range and dist < min_dist:
 			min_dist = dist
 			nearest_enemy = enemy
-			
 	return nearest_enemy
 
 func fire(target):
+	if not is_instance_valid(target):
+		return
 	can_fire = false
-	
-	var stats = Global.weapon_stats[Global.current_weapon]
-	var fire_rate = stats.fire_rate
-	var base_damage = stats.damage
-	
-	# Apply skill multipliers
-	var final_damage = int(base_damage * Global.get_damage_multiplier())
-	
-	# Create data packet for projectile/effect
-	var weapon_data = stats.duplicate()
-	weapon_data["damage"] = final_damage
-	
+	var stats = Global.weapon_stats.get(Global.current_weapon, Global.weapon_stats["PISTOL"])
+	var weapon_data = stats.duplicate(true)
+	weapon_data["damage"] = int(stats.damage * Global.get_damage_multiplier())
 	if stats.get("type") == "INSTANT":
 		fire_instant(target, weapon_data)
 	else:
 		fire_projectile(target, weapon_data)
-	
-	# Start cooldown
-	var final_fire_rate = fire_rate * Global.get_fire_rate_multiplier()
+	var final_fire_rate = max(0.1, stats.fire_rate * Global.get_fire_rate_multiplier())
 	fire_timer.wait_time = 1.0 / final_fire_rate
 	fire_timer.start()
 
-func fire_projectile(target, data):
-	var p = projectile_scene.instantiate()
-	# Spawn from barrel tip - in SVG, barrel top is at y=2, pivot (red circle) at y=22
-	# Relative to pivot: barrel is at (0, -20)
+func fire_projectile(target, data: Dictionary):
+	var projectile = projectile_scene.instantiate()
 	var barrel_offset = Vector2(0, -20)
-	var rotated_offset = barrel_offset.rotated(rotation)
-	p.global_position = global_position + rotated_offset
-	p.setup(target, data)
-	get_tree().root.add_child(p)
-	
-	# Register incoming damage for logic
+	projectile.global_position = global_position + barrel_offset.rotated(rotation)
+	projectile.setup(target, data)
+	get_tree().root.add_child(projectile)
 	if is_instance_valid(target) and target.has_method("register_incoming_damage"):
 		if data.get("penetration", "NONE") == "NONE" and data.get("type") != "AOE":
-			target.register_incoming_damage(data.damage)
+			target.register_incoming_damage(int(data.damage))
 
-func fire_instant(target, data):
-	if not is_instance_valid(target): return
-	
-	var start_pos = Vector2(20, -20) # Local offset
+func fire_instant(target, data: Dictionary):
+	if not is_instance_valid(target):
+		return
+	var start_pos = Vector2(20, -20)
 	var global_start = global_position + start_pos
-	
-	# Extend the beam past the target to screen edge or fixed distance
-	var dir = (target.global_position - global_start).normalized()
-	var ray_length = 2000.0 # Long enough to go off screen
-	var ray_end = global_start + dir * ray_length
-	
-	# Determine penetration
+	var direction = (target.global_position - global_start).normalized()
+	var ray_length = data.get("range", 800.0)
+	var ray_end = global_start + direction * ray_length
 	var penetration = data.get("penetration", "NONE")
-	
 	if penetration == "ALL":
-		# Hit ALL enemies in line - check valid enemies close to the beam
-		var enemies = get_tree().get_nodes_in_group("enemies")
-		for enemy in enemies:
-			# Get point on segment
+		for enemy in get_tree().get_nodes_in_group("enemies"):
+			if not is_instance_valid(enemy):
+				continue
 			var closest_pt = Geometry2D.get_closest_point_to_segment(enemy.global_position, global_start, ray_end)
-			var dist = enemy.global_position.distance_to(closest_pt)
-			if dist < 30.0: # Approximate hit width
-				if enemy.has_method("take_damage"):
-					enemy.take_damage(data.damage)
-					
-	elif penetration == "NONE":
-		# Standard single hit instant weapon (Sniper? No, Sniper is projectile in stats. Maybe just legacy)
-		target.take_damage(data.damage)
+			if enemy.global_position.distance_to(closest_pt) < 30.0 and enemy.has_method("take_damage"):
+				enemy.take_damage(int(data.damage))
+	else:
+		target.take_damage(int(data.damage))
+	_draw_beam(start_pos, ray_end - global_position)
 
-	# Visual Beam (Laser)
+func _draw_beam(start_pos: Vector2, end_pos: Vector2):
 	var line = Line2D.new()
 	line.width = 4.0
-	line.default_color = Color(0.2, 1.0, 1.0) # Cyan laser
-	if Global.current_weapon == "SNIPER":
-		line.default_color = Color(1.0, 1.0, 0.0)
-	
+	line.default_color = Color(0.2, 1.0, 1.0)
 	line.add_point(start_pos)
-	
-	# Convert ray_end (global) to local space
-	var ray_end_local = ray_end - global_position
-	line.add_point(ray_end_local) # Draw full beam
+	line.add_point(end_pos)
 	add_child(line)
-	
-	# Fade out
 	var tween = create_tween()
 	tween.tween_property(line, "width", 0.0, 0.1)
 	tween.tween_callback(line.queue_free)
@@ -150,5 +107,16 @@ func _on_fire_timer_timeout():
 	can_fire = true
 
 func _on_weapon_changed(_new_weapon):
-	# Optional: Reset timer or play sound
-	pass
+	can_fire = true
+	if fire_timer:
+		fire_timer.stop()
+
+func _on_game_started():
+	can_fire = true
+	if fire_timer:
+		fire_timer.stop()
+
+func _on_game_over():
+	can_fire = false
+	if fire_timer:
+		fire_timer.stop()

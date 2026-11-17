@@ -3,22 +3,259 @@ extends Control
 @onready var hp_label = $HBoxContainer/MiddlePanel/HPLabel
 @onready var game_over_panel = $GameOverPanel
 @onready var weapon_timer_bar = $HBoxContainer/MiddlePanel/WeaponTimerBar
+@onready var middle_panel = $HBoxContainer/MiddlePanel
+@onready var left_panel = $HBoxContainer/LeftPanel
+@onready var right_panel = $HBoxContainer/RightPanel
+
+var score_label: Label
+var input_label: Label
+var weapon_label: Label
+var skill_label: Label
+var time_label: Label
+var pause_button: Button
+var menu_overlay: Panel
+var pause_overlay: Panel
 
 func _ready():
-	# Connect global signals
-	Global.hp_changed.connect(_on_hp_updated)
-	Global.game_over.connect(_on_game_over)
-	Global.skill_activated.connect(_on_skill_activated)
-	Global.skill_deactivated.connect(_on_skill_deactivated)
-	Global.weapon_changed.connect(_on_weapon_changed)
-	
-	# Initial UI state
-	_on_hp_updated(Global.current_hp)
-	game_over_panel.hide()
-	weapon_timer_bar.hide()
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_build_hud()
+	_build_menu_overlay()
+	_build_pause_overlay()
+	_connect_global_signals()
+	_configure_game_over_panel()
+	_show_main_menu()
 
 func _process(_delta):
-	# Update weapon timer bar
+	_update_weapon_timer_bar()
+	_update_time_label()
+	_update_skill_label()
+
+func _connect_global_signals():
+	if not Global.hp_changed.is_connected(_on_hp_updated):
+		Global.hp_changed.connect(_on_hp_updated)
+	if not Global.score_updated.is_connected(_on_score_updated):
+		Global.score_updated.connect(_on_score_updated)
+	if not Global.game_over.is_connected(_on_game_over):
+		Global.game_over.connect(_on_game_over)
+	if not Global.skill_activated.is_connected(_on_skill_changed):
+		Global.skill_activated.connect(_on_skill_changed)
+	if not Global.skill_deactivated.is_connected(_on_skill_changed):
+		Global.skill_deactivated.connect(_on_skill_changed)
+	if not Global.weapon_changed.is_connected(_on_weapon_changed):
+		Global.weapon_changed.connect(_on_weapon_changed)
+	if not Global.input_updated.is_connected(_on_input_updated):
+		Global.input_updated.connect(_on_input_updated)
+	if not Global.pause_changed.is_connected(_on_pause_changed):
+		Global.pause_changed.connect(_on_pause_changed)
+	if not Global.game_started.is_connected(_on_game_started):
+		Global.game_started.connect(_on_game_started)
+
+func _build_hud():
+	score_label = _make_label("SCORE: 0", 18)
+	score_label.position = Vector2(12, 58)
+	middle_panel.add_child(score_label)
+	time_label = _make_label("TIME: 00:00", 16)
+	time_label.position = Vector2(12, 84)
+	middle_panel.add_child(time_label)
+	weapon_label = _make_label("WEAPON: PISTOL", 18)
+	weapon_label.position = Vector2(12, 110)
+	middle_panel.add_child(weapon_label)
+	input_label = _make_label("TYPE: ", 24)
+	input_label.position = Vector2(12, 140)
+	middle_panel.add_child(input_label)
+	skill_label = _make_label("ACTIVE: None", 14)
+	skill_label.position = Vector2(12, 32)
+	left_panel.add_child(skill_label)
+	pause_button = Button.new()
+	pause_button.text = "PAUSE"
+	pause_button.process_mode = Node.PROCESS_MODE_ALWAYS
+	pause_button.custom_minimum_size = Vector2(92, 32)
+	pause_button.position = Vector2(12, 170)
+	pause_button.pressed.connect(_on_pause_pressed)
+	middle_panel.add_child(pause_button)
+
+func _make_label(text: String, font_size: int) -> Label:
+	var label = Label.new()
+	label.text = text
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", Color.WHITE)
+	return label
+
+func _build_menu_overlay():
+	menu_overlay = Panel.new()
+	menu_overlay.name = "MenuOverlay"
+	menu_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
+	menu_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(menu_overlay)
+	var box = VBoxContainer.new()
+	box.set_anchors_preset(Control.PRESET_CENTER)
+	box.offset_left = -290
+	box.offset_top = -230
+	box.offset_right = 290
+	box.offset_bottom = 230
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 14)
+	menu_overlay.add_child(box)
+	var title = _make_label("TYPING HERO", 46)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(title)
+	var version = _make_label(Global.VERSION, 14)
+	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(version)
+	var how_to = RichTextLabel.new()
+	how_to.bbcode_enabled = true
+	how_to.fit_content = true
+	how_to.scroll_active = false
+	how_to.custom_minimum_size = Vector2(580, 170)
+	how_to.text = "[center]Left column: type SKILL words for buffs.\nMiddle column: survive the battlefield.\nRight column: type WEAPON words to change guns for 10 seconds.\nType A-Z, Backspace edits, Esc pauses.\nStop enemies before they reach the base.[/center]"
+	box.add_child(how_to)
+	var start_button = _make_button("START RUN")
+	start_button.pressed.connect(_on_start_pressed)
+	box.add_child(start_button)
+	var quit_button = _make_button("QUIT")
+	quit_button.pressed.connect(_on_quit_pressed)
+	box.add_child(quit_button)
+
+func _build_pause_overlay():
+	pause_overlay = Panel.new()
+	pause_overlay.name = "PauseOverlay"
+	pause_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
+	pause_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	pause_overlay.hide()
+	add_child(pause_overlay)
+	var box = VBoxContainer.new()
+	box.set_anchors_preset(Control.PRESET_CENTER)
+	box.offset_left = -140
+	box.offset_top = -120
+	box.offset_right = 140
+	box.offset_bottom = 120
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 12)
+	pause_overlay.add_child(box)
+	var title = _make_label("PAUSED", 36)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(title)
+	var resume_button = _make_button("RESUME")
+	resume_button.pressed.connect(_on_resume_pressed)
+	box.add_child(resume_button)
+	var restart_button = _make_button("RESTART")
+	restart_button.pressed.connect(_on_restart_pressed)
+	box.add_child(restart_button)
+	var menu_button = _make_button("BACK TO MENU")
+	menu_button.pressed.connect(_on_back_to_menu_pressed)
+	box.add_child(menu_button)
+
+func _make_button(text: String) -> Button:
+	var button = Button.new()
+	button.text = text
+	button.process_mode = Node.PROCESS_MODE_ALWAYS
+	button.custom_minimum_size = Vector2(220, 42)
+	return button
+
+func _configure_game_over_panel():
+	game_over_panel.process_mode = Node.PROCESS_MODE_ALWAYS
+	game_over_panel.hide()
+	var label = game_over_panel.get_node("Label")
+	label.set_anchors_preset(Control.PRESET_CENTER)
+	label.offset_left = -180
+	label.offset_top = -110
+	label.offset_right = 180
+	label.offset_bottom = 80
+	var btn = game_over_panel.get_node("Button")
+	btn.process_mode = Node.PROCESS_MODE_ALWAYS
+	if not btn.pressed.is_connected(_on_restart_pressed):
+		btn.pressed.connect(_on_restart_pressed)
+
+func _show_main_menu():
+	Global.reset_game_state(false)
+	get_tree().paused = true
+	menu_overlay.show()
+	pause_overlay.hide()
+	game_over_panel.hide()
+	_on_hp_updated(Global.current_hp)
+	_on_score_updated(Global.score)
+	_on_weapon_changed(Global.current_weapon)
+	_on_input_updated("", false)
+
+func _on_start_pressed():
+	menu_overlay.hide()
+	pause_overlay.hide()
+	game_over_panel.hide()
+	Global.start_game()
+
+func _on_quit_pressed():
+	get_tree().quit()
+
+func _on_pause_pressed():
+	Global.set_paused(true)
+
+func _on_resume_pressed():
+	Global.set_paused(false)
+
+func _on_back_to_menu_pressed():
+	get_tree().paused = false
+	Global.reset_game_state()
+	get_tree().reload_current_scene()
+
+func _on_restart_pressed():
+	get_tree().paused = false
+	Global.reset_game_state()
+	get_tree().reload_current_scene()
+
+func _on_game_started():
+	_on_hp_updated(Global.current_hp)
+	_on_score_updated(Global.score)
+	_on_weapon_changed(Global.current_weapon)
+	_on_input_updated("", false)
+
+func _on_pause_changed(is_paused: bool):
+	pause_overlay.visible = is_paused
+
+func _on_weapon_changed(new_weapon):
+	weapon_label.text = "WEAPON: %s" % new_weapon
+	weapon_timer_bar.max_value = Global.weapon_duration
+	weapon_timer_bar.value = Global.get_weapon_time_left()
+	if Global.is_game_active and new_weapon != "PISTOL":
+		_play_tone(660.0, 0.08, 0.18)
+
+func _on_score_updated(new_score):
+	score_label.text = "SCORE: %d" % new_score
+
+func _on_hp_updated(new_hp):
+	if not hp_label:
+		return
+	if Global.has_skill("SHIELD"):
+		hp_label.text = "BASE HP: %d (SHIELDED)" % new_hp
+		hp_label.modulate = Color.CYAN
+	else:
+		hp_label.text = "BASE HP: %d" % new_hp
+		hp_label.modulate = Color.RED if new_hp < 30 else Color.WHITE
+
+func _on_input_updated(input_text: String, is_error: bool):
+	input_label.text = "TYPE: %s" % input_text
+	if is_error:
+		_play_tone(180.0, 0.08, 0.16)
+		input_label.modulate = Color.RED
+		var tween = create_tween()
+		tween.tween_property(input_label, "modulate", Color.WHITE, 0.2)
+	else:
+		input_label.modulate = Color.WHITE
+
+func _on_skill_changed(_skill_name):
+	_update_skill_label()
+	_on_hp_updated(Global.current_hp)
+	if Global.is_game_active:
+		_play_tone(880.0, 0.06, 0.12)
+
+func _on_game_over():
+	pause_overlay.hide()
+	game_over_panel.show()
+	_play_tone(110.0, 0.35, 0.18)
+	get_tree().paused = true
+	var label = game_over_panel.get_node("Label")
+	label.text = "GAME OVER\nScore: %d\nTime: %s" % [Global.score, _format_time(Global.elapsed_time)]
+
+func _update_weapon_timer_bar():
 	var time_left = Global.get_weapon_time_left()
 	if time_left > 0:
 		weapon_timer_bar.show()
@@ -26,50 +263,30 @@ func _process(_delta):
 	else:
 		weapon_timer_bar.hide()
 
-func _on_weapon_changed(_new_weapon):
-	# Force immediate update
-	weapon_timer_bar.value = Global.get_weapon_time_left()
+func _update_skill_label():
+	skill_label.text = "ACTIVE: %s" % Global.get_active_skill_summary()
 
-func _on_hp_updated(new_hp):
-	if hp_label:
-		# Check if shielded
-		if "SHIELD" in Global.active_skills:
-			hp_label.text = "BASE HP: %d (SHIELDED)" % new_hp
-			hp_label.modulate = Color.CYAN
-		else:
-			hp_label.text = "BASE HP: %d" % new_hp
-			
-			# Change color based on HP
-			if new_hp < 30:
-				hp_label.modulate = Color.RED
-			else:
-				hp_label.modulate = Color.WHITE
+func _update_time_label():
+	time_label.text = "TIME: %s" % _format_time(Global.elapsed_time)
 
-func _on_skill_activated(skill_name):
-	if skill_name == "SHIELD":
-		_on_hp_updated(Global.current_hp) # Refresh label
+func _format_time(seconds: float) -> String:
+	var total = int(seconds)
+	return "%02d:%02d" % [int(total / 60), total % 60]
 
-func _on_skill_deactivated(skill_name):
-	if skill_name == "SHIELD":
-		_on_hp_updated(Global.current_hp) # Refresh label
-
-func _on_game_over():
-	game_over_panel.show()
-	get_tree().paused = true
-	
-	# Connect restart button if not already connected
-	var btn = game_over_panel.get_node("Button")
-	if btn and not btn.pressed.is_connected(_on_restart_pressed):
-		btn.pressed.connect(_on_restart_pressed)
-
-func _on_restart_pressed():
-	get_tree().paused = false
-	get_tree().reload_current_scene()
-	
-	# Reset Global state manually (Autoloads persist across scene reloads)
-	Global.score = 0
-	Global.resources = 0
-	Global.current_hp = Global.max_hp
-	Global.current_weapon = "PISTOL"
-	Global.active_skills.clear()
-	Global.skill_timers.clear()
+func _play_tone(frequency: float, duration: float, amplitude: float):
+	var player = AudioStreamPlayer.new()
+	var stream = AudioStreamGenerator.new()
+	stream.mix_rate = 22050.0
+	stream.buffer_length = max(duration + 0.05, 0.1)
+	player.stream = stream
+	player.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(player)
+	player.play()
+	var playback = player.get_stream_playback()
+	var frame_count = int(stream.mix_rate * duration)
+	for i in range(frame_count):
+		var fade = 1.0 - float(i) / float(max(frame_count, 1))
+		var sample = sin(TAU * frequency * float(i) / stream.mix_rate) * amplitude * fade
+		playback.push_frame(Vector2(sample, sample))
+	var cleanup = get_tree().create_timer(duration + 0.1, true, false, true)
+	cleanup.timeout.connect(player.queue_free)

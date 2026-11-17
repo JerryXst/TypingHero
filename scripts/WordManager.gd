@@ -1,9 +1,7 @@
 extends Node
 
-signal word_spawned(word_data, column) # column: "left" or "right"
+signal word_spawned(word_data, column)
 
-# Dictionary of words. Key: English, Value: Chinese
-# In a real game, this would be loaded from a JSON or CSV.
 var skill_words = {
 	"FLAME": "火焰",
 	"ICE": "冰冻",
@@ -24,134 +22,166 @@ var weapon_words = {
 	"GRENADE": "手雷"
 }
 
-# Icon mappings using existing assets
-# Icon mappings using existing assets
 var icon_map = {
-	# Skills (Reuse Projectiles/Effects with specific colors)
-	"FLAME": {"path": "res://assets/icon_explosion.svg", "color": Color(1, 0.5, 0, 1)}, # Orange
-	"ICE": {"path": "res://assets/icon_bullet.svg", "color": Color(0, 1, 1, 1)}, # Cyan
-	"HEAL": {"path": "res://assets/icon_turret.svg", "color": Color(0, 1, 0, 1)}, # Green
-	"SHIELD": {"path": "res://assets/icon_turret.svg", "color": Color(0, 0.5, 1, 1)}, # Blue
-	"SPEED": {"path": "res://assets/icon_rocket.svg", "color": Color(1, 1, 0, 1)}, # Yellow
-	"POWER": {"path": "res://assets/icon_grenade.svg", "color": Color(1, 0, 0, 1)}, # Red
-
-	# Weapons
+	"FLAME": {"path": "res://assets/icon_explosion.svg", "color": Color(1, 0.5, 0, 1)},
+	"ICE": {"path": "res://assets/icon_bullet.svg", "color": Color(0, 1, 1, 1)},
+	"HEAL": {"path": "res://assets/icon_turret.svg", "color": Color(0, 1, 0, 1)},
+	"SHIELD": {"path": "res://assets/icon_turret.svg", "color": Color(0, 0.5, 1, 1)},
+	"SPEED": {"path": "res://assets/icon_rocket.svg", "color": Color(1, 1, 0, 1)},
+	"POWER": {"path": "res://assets/icon_grenade.svg", "color": Color(1, 0, 0, 1)},
 	"PISTOL": {"path": "res://assets/icon_bullet.svg", "color": Color(1, 1, 1, 1)},
 	"RIFLE": {"path": "res://assets/icon_bullet.svg", "color": Color(1, 1, 1, 1)},
 	"SMG": {"path": "res://assets/icon_bullet.svg", "color": Color(1, 1, 1, 1)},
 	"SHOTGUN": {"path": "res://assets/icon_bullet.svg", "color": Color(1, 1, 1, 1)},
 	"SNIPER": {"path": "res://assets/icon_bullet.svg", "color": Color(1, 1, 1, 1)},
-	"LASER": {"path": "res://assets/icon_bullet.svg", "color": Color(0, 1, 1, 1)}, # Cyan
+	"LASER": {"path": "res://assets/icon_bullet.svg", "color": Color(0, 1, 1, 1)},
 	"ROCKET": {"path": "res://assets/icon_rocket.svg", "color": Color(1, 1, 1, 1)},
-	"GRENADE": {"path": "res://assets/icon_grenade.svg", "color": Color(1, 1, 1, 1)},
+	"GRENADE": {"path": "res://assets/icon_grenade.svg", "color": Color(1, 1, 1, 1)}
 }
 
-var active_words_left = []
-var active_words_right = []
+var active_words_left: Array = []
+var active_words_right: Array = []
+var word_item_scene = preload("res://scenes/WordItem.tscn")
+var timer_left: Timer
+var timer_right: Timer
+var next_word_id: int = 1
 
 func _ready():
-	# Start spawning timers
-	var timer_left = Timer.new()
-	timer_left.wait_time = 3.0
-	timer_left.autostart = true
-	timer_left.timeout.connect(_on_spawn_left)
-	add_child(timer_left)
+	timer_left = _make_spawn_timer(2.8, Callable(self, "_on_spawn_left"))
+	timer_right = _make_spawn_timer(3.4, Callable(self, "_on_spawn_right"))
+	Global.game_started.connect(reset_words)
+	Global.game_over.connect(_on_game_over)
 
-	var timer_right = Timer.new()
-	timer_right.wait_time = 4.0
-	timer_right.autostart = true
-	timer_right.timeout.connect(_on_spawn_right)
-	add_child(timer_right)
+func _make_spawn_timer(wait_time: float, callback: Callable) -> Timer:
+	var timer = Timer.new()
+	timer.wait_time = wait_time
+	timer.autostart = true
+	timer.timeout.connect(callback)
+	add_child(timer)
+	return timer
 
-var word_item_scene = preload("res://scenes/WordItem.tscn")
+func reset_words():
+	active_words_left.clear()
+	active_words_right.clear()
+	next_word_id = 1
+	for item in get_tree().get_nodes_in_group("word_items"):
+		item.queue_free()
+	_update_timer_speeds()
+
+func _on_game_over():
+	timer_left.stop()
+	timer_right.stop()
 
 func _on_spawn_left():
-	var keys = skill_words.keys()
-	var random_word = keys[randi() % keys.size()]
-	var word_data = {
-		"text": random_word,
-		"translation": skill_words[random_word],
-		"type": "SKILL"
-	}
-	
-	if icon_map.has(random_word):
-		word_data["icon_path"] = icon_map[random_word].path
-		word_data["icon_color"] = icon_map[random_word].color
-
-	active_words_left.append(word_data)
-	word_spawned.emit(word_data, "left")
-	
-	spawn_visual(word_data, "left")
+	if not _can_spawn("left"):
+		_update_timer_speeds()
+		return
+	_spawn_word(skill_words, "SKILL", "left")
+	_update_timer_speeds()
 
 func _on_spawn_right():
-	var keys = weapon_words.keys()
-	var random_word = keys[randi() % keys.size()]
+	if not _can_spawn("right"):
+		_update_timer_speeds()
+		return
+	_spawn_word(weapon_words, "WEAPON", "right")
+	_update_timer_speeds()
+
+func _can_spawn(side: String) -> bool:
+	if not Global.is_game_active:
+		return false
+	var words = active_words_left if side == "left" else active_words_right
+	return words.size() < _max_words_for_side(side)
+
+func _spawn_word(source_words: Dictionary, word_type: String, side: String):
+	var random_word = _pick_available_word(source_words.keys(), side)
+	if random_word == "":
+		return
 	var word_data = {
+		"id": next_word_id,
+		"spawn_order": next_word_id,
 		"text": random_word,
-		"translation": weapon_words[random_word],
-		"type": "WEAPON"
+		"translation": source_words[random_word],
+		"type": word_type,
+		"speed": _current_word_speed()
 	}
-	
+	next_word_id += 1
 	if icon_map.has(random_word):
 		word_data["icon_path"] = icon_map[random_word].path
 		word_data["icon_color"] = icon_map[random_word].color
-		
-	active_words_right.append(word_data)
-	word_spawned.emit(word_data, "right")
-	
-	spawn_visual(word_data, "right")
+	if side == "left":
+		active_words_left.append(word_data)
+	else:
+		active_words_right.append(word_data)
+	word_spawned.emit(word_data, side)
+	spawn_visual(word_data, side)
 
-func spawn_visual(data, side):
+func _pick_available_word(keys: Array, side: String) -> String:
+	var active = active_words_left if side == "left" else active_words_right
+	var active_texts = {}
+	for word in active:
+		active_texts[word.text] = true
+	var candidates = []
+	for key in keys:
+		if not active_texts.has(key):
+			candidates.append(key)
+	if candidates.is_empty():
+		return ""
+	return candidates[randi() % candidates.size()]
+
+func spawn_visual(data: Dictionary, side: String):
 	var instance = word_item_scene.instantiate()
 	instance.setup(data)
-	
-	var main_game = get_node("/root/MainGame")
-	if side == "left":
-		var container = main_game.get_node("HBoxContainer/LeftPanel")
-		container.add_child(instance)
-		# Random X offset or fixed? Let's keep it simple for now
-		instance.position = Vector2(50 + randf() * 100, 0)
-	else:
-		var container = main_game.get_node("HBoxContainer/RightPanel")
-		container.add_child(instance)
-		instance.position = Vector2(50 + randf() * 100, 0)
-	
+	var main_game = get_node_or_null("/root/MainGame")
+	if not main_game:
+		return
+	var container = main_game.get_node("HBoxContainer/LeftPanel" if side == "left" else "HBoxContainer/RightPanel")
+	container.add_child(instance)
+	var usable_width = max(container.size.x - 130.0, 40.0)
+	instance.position = Vector2(20 + randf() * usable_width, 32)
 	instance.expired.connect(_on_word_expired)
 
-func remove_word(text: String):
-	# Check left
+func remove_word_by_id(word_id: int) -> String:
 	for i in range(active_words_left.size()):
-		if active_words_left[i].text == text:
+		if active_words_left[i].id == word_id:
 			active_words_left.remove_at(i)
-			remove_visual(text)
+			remove_visual(word_id)
 			return "left"
-	
-	# Check right
 	for i in range(active_words_right.size()):
-		if active_words_right[i].text == text:
+		if active_words_right[i].id == word_id:
 			active_words_right.remove_at(i)
-			remove_visual(text)
+			remove_visual(word_id)
 			return "right"
-	
 	return ""
 
-func remove_visual(text: String):
-	# Inefficient search, but works for small scale
-	# Ideally we map text -> instance
-	var main_game = get_node("/root/MainGame")
-	var left_panel = main_game.get_node("HBoxContainer/LeftPanel")
-	var right_panel = main_game.get_node("HBoxContainer/RightPanel")
-	
-	for child in left_panel.get_children():
-		if child.has_method("setup") and child.text == text:
-			child.queue_free()
-			return
-			
-	for child in right_panel.get_children():
-		if child.has_method("setup") and child.text == text:
-			child.queue_free()
+func remove_word(text: String):
+	for word in active_words_left + active_words_right:
+		if word.text == text:
+			return remove_word_by_id(word.id)
+	return ""
+
+func remove_visual(word_id: int):
+	for item in get_tree().get_nodes_in_group("word_items"):
+		if item.get("word_id") == word_id:
+			item.queue_free()
 			return
 
-func _on_word_expired(text: String):
-	remove_word(text)
-	# Optional: Penalize player logic here
+func _on_word_expired(word_id: int):
+	remove_word_by_id(word_id)
+
+func _update_timer_speeds():
+	if timer_left:
+		timer_left.wait_time = max(1.2, 2.8 - Global.elapsed_time / 180.0)
+		if timer_left.is_stopped() and Global.is_game_active:
+			timer_left.start()
+	if timer_right:
+		timer_right.wait_time = max(1.5, 3.4 - Global.elapsed_time / 170.0)
+		if timer_right.is_stopped() and Global.is_game_active:
+			timer_right.start()
+
+func _current_word_speed() -> float:
+	return min(92.0, 42.0 + Global.elapsed_time / 8.0)
+
+func _max_words_for_side(side: String) -> int:
+	var base = 4 if side == "left" else 5
+	var bonus = int(min(3.0, Global.elapsed_time / 90.0))
+	return base + bonus
