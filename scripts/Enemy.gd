@@ -54,7 +54,9 @@ func _process(delta):
 	position.y += speed * delta
 	if type != "TANK":
 		rotation += delta
-	if position.y > get_viewport_rect().size.y - 50:
+	var panel := get_parent() as Control
+	var panel_bottom: float = panel.size.y if panel else get_viewport_rect().size.y - 50
+	if position.y > panel_bottom + 40:
 		Global.take_base_damage(damage_to_base)
 		queue_free()
 

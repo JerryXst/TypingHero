@@ -28,21 +28,17 @@ func _process(delta):
 		rotation = lerp_angle(rotation, 0, 5 * delta)
 
 func find_nearest_enemy():
-	var enemies = get_tree().get_nodes_in_group("enemies")
 	var nearest_enemy = null
 	var min_dist = INF
-	var stats = Global.weapon_stats.get(Global.current_weapon, Global.weapon_stats["PISTOL"])
-	var max_range = stats.get("range", 450.0)
-	for enemy in enemies:
+	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if not is_instance_valid(enemy) or enemy.get("is_dying"):
 			continue
-		var viewport_height = get_viewport_rect().size.y
-		if enemy.global_position.y < viewport_height / 3.0:
+		if enemy.position.y < 0:
 			continue
 		if enemy.get("hp") - enemy.get("incoming_damage") <= 0:
 			continue
 		var dist = global_position.distance_to(enemy.global_position)
-		if dist <= max_range and dist < min_dist:
+		if dist < min_dist:
 			min_dist = dist
 			nearest_enemy = enemy
 	return nearest_enemy
@@ -54,6 +50,8 @@ func fire(target):
 	var stats = Global.weapon_stats.get(Global.current_weapon, Global.weapon_stats["PISTOL"])
 	var weapon_data = stats.duplicate(true)
 	weapon_data["damage"] = int(stats.damage * Global.get_damage_multiplier())
+	# 射程跟着实际距离（+120 缓冲），窗口 resize 后不会打不到目标
+	weapon_data["range"] = max(float(stats.get("range", 450.0)), global_position.distance_to(target.global_position) + 120.0)
 	if stats.get("type") == "INSTANT":
 		fire_instant(target, weapon_data)
 	else:
