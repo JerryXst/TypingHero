@@ -46,21 +46,23 @@ func highlight(typed: String) -> void:
 func _refresh_word_label() -> void:
 	if not has_node("WordLabel"):
 		return
-	var lbl: Label = $WordLabel
+	var lbl: RichTextLabel = $WordLabel
 	if word == "":
 		lbl.text = ""
 		return
+	# 逐字高亮：已打对的部分变绿（读词时眼睛能跟上光标）
 	var head: String = word
 	if _typed_prefix != "" and word.begins_with(_typed_prefix):
 		head = "[color=#5cff9d]%s[/color]%s" % [_typed_prefix, word.substr(_typed_prefix.length())]
 	elif _typed_prefix != "":
 		head = "[color=#ff7b7b]%s[/color]" % word
-	var parts := PackedStringArray([head])
+	var lines := PackedStringArray()
+	lines.append("[center][font_size=20]%s[/font_size][/center]" % head)
 	if word_cn != "":
-		parts.append("[color=#9fd8ff]%s[/color]" % word_cn)
+		lines.append("[center][color=#9fd8ff][font_size=14]%s[/font_size][/color][/center]" % word_cn)
 	if word_example != "":
-		parts.append("[color=#b8b8b8][font_size=11]%s[/font_size][/color]" % word_example)
-	lbl.text = "\n".join(parts)
+		lines.append("[center][color=#9a9a9a][font_size=11]%s[/font_size][/color][/center]" % word_example)
+	lbl.text = "\n".join(lines)
 
 
 ## 玩家把这个敌人身上的单词完整打对：记正确、给反馈、消灭。

@@ -8,6 +8,12 @@
 
 # 漏怪 -> 结算 -> 本局单词本生成
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/gameover_test.gd
+
+# 敌人头顶单词标签真的解析了 BBCode + LASER 光束对准目标
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/label_check.gd
+
+# 截图排查用：跑一段真实游戏、射一发激光、存 tests/shot.png
+/Applications/Godot.app/Contents/MacOS/Godot --path . --script res://tests/capture.gd
 ```
 
 两边最后打印 `TEST: PASS` 就算通过。

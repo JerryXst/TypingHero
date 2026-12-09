@@ -63,7 +63,7 @@ func fire(target):
 func fire_projectile(target, data: Dictionary):
 	var projectile = projectile_scene.instantiate()
 	var barrel_offset = Vector2(0, -20)
-	projectile.global_position = global_position + barrel_offset.rotated(rotation)
+	projectile.global_position = global_position + pivot_offset + barrel_offset.rotated(rotation)
 	projectile.setup(target, data)
 	get_tree().root.add_child(projectile)
 	if is_instance_valid(target) and target.has_method("register_incoming_damage"):
@@ -73,32 +73,50 @@ func fire_projectile(target, data: Dictionary):
 func fire_instant(target, data: Dictionary):
 	if not is_instance_valid(target):
 		return
-	var start_pos = Vector2(20, -20)
-	var global_start = global_position + start_pos
-	var direction = (target.global_position - global_start).normalized()
-	var ray_length = data.get("range", 800.0)
-	var ray_end = global_start + direction * ray_length
-	var penetration = data.get("penetration", "NONE")
+	# 炮口在炮塔本地坐标 (0,-20)；Control 是绕 pivot_offset 旋转的，
+	# 所以起点必须是 pivot + 偏移旋转后的结果，否则光束起点会偏出去
+	var muzzle_local: Vector2 = pivot_offset + Vector2(0, -20).rotated(rotation)
+	var global_start: Vector2 = global_position + muzzle_local
+	var to_target: Vector2 = target.global_position - global_start
+	var direction: Vector2 = to_target.normalized() if to_target.length() > 0.01 else Vector2.UP.rotated(rotation)
+	var ray_length: float = float(data.get("range", 800.0))
+	var ray_end: Vector2 = global_start + direction * ray_length
+	var penetration: String = String(data.get("penetration", "NONE"))
+	var beam_end: Vector2 = target.global_position
 	if penetration == "ALL":
+		var farthest: float = 0.0
+		var any_hit := false
 		for enemy in get_tree().get_nodes_in_group("enemies"):
 			if not is_instance_valid(enemy):
 				continue
-			var closest_pt = Geometry2D.get_closest_point_to_segment(enemy.global_position, global_start, ray_end)
+			var closest_pt: Vector2 = Geometry2D.get_closest_point_to_segment(enemy.global_position, global_start, ray_end)
 			if enemy.global_position.distance_to(closest_pt) < 30.0 and enemy.has_method("take_damage"):
 				enemy.take_damage(int(data.damage))
+				var d: float = global_start.distance_to(closest_pt)
+				if d > farthest:
+					farthest = d
+					any_hit = true
+		# 穿透光束只画到最后一个被击中的敌人，不跑到屏幕外
+		beam_end = global_start + direction * (farthest if any_hit else ray_length)
 	else:
 		target.take_damage(int(data.damage))
-	_draw_beam(start_pos, ray_end - global_position)
+		beam_end = target.global_position
+	_draw_beam(global_start, beam_end)
 
-func _draw_beam(start_pos: Vector2, end_pos: Vector2):
-	var line = Line2D.new()
-	line.width = 4.0
+## 光束用全局坐标画，挂到 root 下：Turret 本身带旋转，
+## 挂在它底下会把整条线再转一次，方向就偏了。
+func _draw_beam(from_global: Vector2, to_global: Vector2) -> void:
+	var line := Line2D.new()
+	line.width = 5.0
 	line.default_color = Color(0.2, 1.0, 1.0)
-	line.add_point(start_pos)
-	line.add_point(end_pos)
-	add_child(line)
-	var tween = create_tween()
-	tween.tween_property(line, "width", 0.0, 0.1)
+	line.z_index = 10
+	line.add_point(from_global)
+	line.add_point(to_global)
+	get_tree().root.add_child(line)
+	line.global_position = Vector2.ZERO
+	var tween := create_tween()
+	tween.tween_property(line, "width", 0.0, 0.12)
+	tween.tween_property(line, "modulate:a", 0.0, 0.12)
 	tween.tween_callback(line.queue_free)
 
 func _on_fire_timer_timeout():

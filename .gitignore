@@ -9,3 +9,6 @@
 build/
 export/
 *.zip
+
+# 截图脚本的产物
+tests/shot.png
