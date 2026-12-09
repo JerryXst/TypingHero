@@ -2,17 +2,25 @@ extends Node
 
 # --- Domain Design: Game Configuration ---
 class GameConfig:
+	# 平衡核心：打对单词才是主要输出手段。
+	# 炮火只能把敌人打残，打不死（除非你换上高伤害武器并长时间磨）。
+	# ARTILLERY_DAMAGE_SCALE: 炮火伤害折扣
+	# ARTILLERY_MIN_INTERVAL: 同一只敌人两次吃炮火的最小间隔（秒），
+	#   不加这个的话 RIFLE / LASER 这类高射速武器照样能秒杀。
+	const ARTILLERY_DAMAGE_SCALE := 0.2
+	const ARTILLERY_MIN_INTERVAL := 0.35
+
 	const ENEMY_TYPES = {
 		"STANDARD": {
-			"hp": 20, "speed": 52.5, "damage": 5, "dodge_chance": 0.0,
+			"hp": 50, "speed": 52.5, "damage": 5, "dodge_chance": 0.0,
 			"texture": "enemy_standard.svg", "scale": 1.0, "score": 10
 		},
 		"SCOUT": {
-			"hp": 10, "speed": 90.0, "damage": 3, "dodge_chance": 0.2,
+			"hp": 25, "speed": 90.0, "damage": 3, "dodge_chance": 0.2,
 			"texture": "enemy_scout.svg", "scale": 0.8, "score": 15
 		},
 		"TANK": {
-			"hp": 50, "speed": 30.0, "damage": 10, "dodge_chance": 0.0,
+			"hp": 125, "speed": 30.0, "damage": 10, "dodge_chance": 0.0,
 			"texture": "enemy_tank.svg", "scale": 1.2, "score": 25
 		}
 	}
@@ -93,6 +101,11 @@ signal game_over
 signal game_started
 signal pause_changed(is_paused)
 signal input_updated(input_text, is_error)
+signal combo_changed(combo)
+
+## 连续打对单词的连击数（打错或漏怪归零）
+var word_combo: int = 0
+var best_combo: int = 0
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -130,6 +143,8 @@ func reset_game_state(emit_updates: bool = true):
 	current_hp = max_hp
 	current_weapon = "PISTOL"
 	elapsed_time = 0.0
+	word_combo = 0
+	best_combo = 0
 	is_game_active = false
 	if emit_updates:
 		score_updated.emit(score)
@@ -159,6 +174,22 @@ func add_score(amount: int):
 		return
 	score += amount
 	score_updated.emit(score)
+
+
+## 打对一个单词：连击 +1，返回额外奖励分（连击越高给得越多，封顶）
+func register_word_hit() -> int:
+	word_combo += 1
+	best_combo = max(best_combo, word_combo)
+	combo_changed.emit(word_combo)
+	return mini(word_combo - 1, 9) * 2
+
+
+## 漏怪：连击归零（打错字母不清连击，对小孩子不能太严）
+func break_combo():
+	if word_combo == 0:
+		return
+	word_combo = 0
+	combo_changed.emit(0)
 
 func take_base_damage(amount: int):
 	if not is_game_active or amount <= 0:

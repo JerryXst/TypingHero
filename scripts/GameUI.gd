@@ -12,6 +12,8 @@ var input_label: Label
 var weapon_label: Label
 var skill_label: Label
 var time_label: Label
+var combo_label: Label
+var hint_label: Label
 var pause_button: Button
 var menu_overlay: Panel
 var pause_overlay: Panel
@@ -49,6 +51,8 @@ func _connect_global_signals():
 		Global.pause_changed.connect(_on_pause_changed)
 	if not Global.game_started.is_connected(_on_game_started):
 		Global.game_started.connect(_on_game_started)
+	if not Global.combo_changed.is_connected(_on_combo_changed):
+		Global.combo_changed.connect(_on_combo_changed)
 
 func _build_hud():
 	score_label = _make_label("SCORE: 0", 18)
@@ -73,6 +77,24 @@ func _build_hud():
 	pause_button.position = Vector2(12, 170)
 	pause_button.pressed.connect(_on_pause_pressed)
 	middle_panel.add_child(pause_button)
+
+	# 连击：放在左侧 HUD 区，避免和敌人头顶的单词堆在一起
+	combo_label = _make_label("", 20)
+	combo_label.add_theme_color_override("font_color", Color(1.0, 0.86, 0.3))
+	combo_label.position = Vector2(12, 208)
+	middle_panel.add_child(combo_label)
+
+	# 底部玩法提示：把「打对单词才是主力」这件事说出来
+	hint_label = _make_label("敲敌人头上的英文单词就能秒了它（炮火打不死）", 13)
+	hint_label.add_theme_color_override("font_color", Color(0.72, 0.85, 1.0, 0.85))
+	hint_label.anchor_top = 1.0
+	hint_label.anchor_bottom = 1.0
+	hint_label.offset_top = -30.0
+	hint_label.offset_bottom = -6.0
+	hint_label.offset_left = 12.0
+	hint_label.offset_right = -12.0
+	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	middle_panel.add_child(hint_label)
 
 func _make_label(text: String, font_size: int) -> Label:
 	var label = Label.new()
@@ -107,7 +129,7 @@ func _build_menu_overlay():
 	how_to.fit_content = true
 	how_to.scroll_active = false
 	how_to.custom_minimum_size = Vector2(580, 170)
-	how_to.text = "[center]Left column: type SKILL words for buffs.\nMiddle column: survive the battlefield.\nRight column: type WEAPON words to change guns for 10 seconds.\nType A-Z, Backspace edits, Esc pauses.\nStop enemies before they reach the base.[/center]"
+	how_to.text = "[center][color=#5cff9d]敲敌人头上的英文单词，单词打对就秒了它。[/color]\n[color=#9a9a9a]炮火只能把敌人打残，打不死。[/color]\n\nLeft column: type SKILL words for buffs.\nRight column: type WEAPON words to change guns for 10 seconds.\nType A–Z, Backspace edits, Esc pauses.\nStop enemies before they reach the base.[/center]"
 	box.add_child(how_to)
 	var start_button = _make_button("START RUN")
 	start_button.pressed.connect(_on_start_pressed)
@@ -176,6 +198,12 @@ func _show_main_menu():
 	_on_score_updated(Global.score)
 	_on_weapon_changed(Global.current_weapon)
 	_on_input_updated("", false)
+	_on_combo_changed(Global.word_combo)
+
+func _on_combo_changed(combo: int) -> void:
+	if combo_label == null:
+		return
+	combo_label.text = "连击 x%d" % combo if combo >= 2 else ""
 
 func _on_start_pressed():
 	menu_overlay.hide()
@@ -207,6 +235,7 @@ func _on_game_started():
 	_on_score_updated(Global.score)
 	_on_weapon_changed(Global.current_weapon)
 	_on_input_updated("", false)
+	_on_combo_changed(0)
 
 func _on_pause_changed(is_paused: bool):
 	pause_overlay.visible = is_paused
@@ -254,6 +283,8 @@ func _on_game_over():
 	get_tree().paused = true
 	var label = game_over_panel.get_node("Label")
 	label.text = "GAME OVER\nScore: %d\nTime: %s" % [Global.score, _format_time(Global.elapsed_time)]
+	if Global.best_combo >= 2:
+		label.text += "\n最高连击: x%d" % Global.best_combo
 	_show_word_book()
 	WordBank.save_progress()
 

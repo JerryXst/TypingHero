@@ -20,6 +20,8 @@ var word_tier: int = 1
 var word_recorded: bool = false
 var _typed_prefix: String = ""
 var _wobble_time: float = 0.0
+## 炮火限流用：上一次被炮弹命中的时刻（毫秒）
+var _last_artillery_ms: int = 0
 
 func _ready():
 	add_to_group("enemies")
@@ -66,15 +68,21 @@ func _refresh_word_label() -> void:
 
 
 ## 玩家把这个敌人身上的单词完整打对：记正确、给反馈、消灭。
+## 这是「主要输出」：不管敌人剩多少血，打对整词直接消灭，并累积连击。
 func typed_kill() -> void:
 	if is_dying:
 		return
 	record_word(true)
+	var combo_bonus := Global.register_word_hit()
+	var combo := Global.word_combo
 	if word_cn != "":
 		show_floating_text(word_cn, Color(0.45, 1.0, 0.6))
 	else:
 		show_floating_text("+" + str(score_value), Color(0.45, 1.0, 0.6))
+	if combo >= 2:
+		show_floating_text("连击 x%d" % combo, Color(1.0, 0.86, 0.3), -30.0)
 	die()
+	Global.add_score(combo_bonus)
 
 
 func record_word(correct: bool) -> void:
@@ -129,6 +137,7 @@ func _process(delta):
 	if position.y > panel_bottom + 40:
 		record_word(false)
 		Global.take_base_damage(damage_to_base)
+		Global.break_combo()
 		queue_free()
 
 func freeze(duration: float):
@@ -150,13 +159,21 @@ func _on_freeze_timeout():
 func apply_knockback(force: Vector2):
 	knockback_velocity = force
 
-func take_damage(amount: int):
+func take_damage(amount: int, artillery: bool = true):
 	if is_dying:
 		return
 	if dodge_chance > 0.0 and randf() < dodge_chance:
 		show_floating_text("MISS", Color.YELLOW)
 		return
-	hp -= amount
+	var applied := amount
+	if artillery:
+		# 炮火只能把敌人打残：限流（高射速武器不能多点叠加）+ 大面积折扣
+		var now := Time.get_ticks_msec()
+		if now - _last_artillery_ms < int(Global.GameConfig.ARTILLERY_MIN_INTERVAL * 1000.0):
+			return
+		_last_artillery_ms = now
+		applied = maxi(1, int(round(float(amount) * Global.GameConfig.ARTILLERY_DAMAGE_SCALE)))
+	hp -= applied
 	_update_hp_label()
 	_flash_damage()
 	if hp <= 0:
@@ -190,12 +207,12 @@ func _flash_damage():
 	tween.tween_property(self, "modulate", Color(10, 10, 10), 0.05)
 	tween.tween_property(self, "modulate", return_color, 0.05)
 
-func show_floating_text(text: String, color: Color = Color.WHITE):
+func show_floating_text(text: String, color: Color = Color.WHITE, offset_y: float = 0.0):
 	var label = Label.new()
 	label.text = text
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_font_size_override("font_size", 16)
-	label.position = Vector2(-20, -60)
+	label.position = Vector2(-20, -60 + offset_y)
 	add_child(label)
 	var tween = create_tween()
 	tween.tween_property(label, "position:y", label.position.y - 30, 0.5)

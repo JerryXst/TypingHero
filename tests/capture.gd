@@ -1,10 +1,11 @@
 extends SceneTree
 
-# 临时截图脚本：跑一段真实游戏，等敌人走下来后射一发激光，存 PNG 人工检查
+# 临时截图脚本：跑一段真实游戏，连续打对两只单词制造连击，存 PNG 人工检查
 var game = null
 var ticks := 0
 var G = null
-var phase := "spawn"
+var phase := "wait"
+var killed := 0
 
 
 func _process(_delta: float) -> bool:
@@ -23,35 +24,37 @@ func _process(_delta: float) -> bool:
 		return false
 
 	match phase:
-		"spawn":
-			# 等敌人走到画面中段，单词标签才看得清
-			var low = null
+		"wait":
+			if ticks < 260:
+				return false
+			# 抓两只走得比较低的敌人，依次打对，造出 2 连击
+			var victims: Array = []
 			for e in get_nodes_in_group("enemies"):
 				if not is_instance_valid(e) or bool(e.get("is_dying")):
 					continue
-				if float(e.global_position.y) < 150.0:
+				if float(e.global_position.y) < 120.0:
 					continue
-				if low == null or e.global_position.y > low.global_position.y:
-					low = e
-			if low == null:
-				if ticks > 1800:
-					print("SHOT no enemy low enough")
-					quit()
-					return true
+				victims.append(e)
+			if victims.size() < 2:
+				ticks = 240
 				return false
-			var turret = game.get_node("HBoxContainer/MiddlePanel/Turret")
-			print("SHOT target word=", String(low.get("word")), " cn=", String(low.get("word_cn")), " at ", low.global_position)
-			turret.rotation = (low.global_position - turret.global_position).angle() + PI / 2
-			turret.fire_instant(low, G.weapon_stats["LASER"].duplicate(true))
-			phase = "shoot"
+			victims.sort_custom(func(a, b): return a.global_position.y > b.global_position.y)
+			for i in range(2):
+				var e = victims[i]
+				if is_instance_valid(e) and not bool(e.get("is_dying")):
+					print("SHOT 打对 word=", String(e.get("word")), " cn=", String(e.get("word_cn")), " hp=", e.get("hp"))
+					e.typed_kill()
+					killed += 1
+			# 留一只敌人活着，好看到炮火磨血的样子
+			phase = "shot"
 			ticks = 0
-		"shoot":
-			if ticks < 2:
+		"shot":
+			if ticks < 3:
 				return false
 			var img: Image = root.get_texture().get_image()
 			if img != null:
 				img.save_png("res://tests/shot.png")
-				print("SHOT saved size=", img.get_size())
+				print("SHOT saved size=", img.get_size(), " combo=", G.word_combo, " score=", G.score)
 			quit()
 			return true
 	return false
