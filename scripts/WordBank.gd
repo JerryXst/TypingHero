@@ -7,6 +7,9 @@ extends Node
 const BANK_PATH := "res://data/wordbank.json"
 const SAVE_PATH := "user://typing_progress.json"
 
+## 掌握进度变了（打对/打错一个词之后），HUD 据此刷新层级进度
+signal progress_changed
+
 ## Full word list: [{ "w": "APPLE", "cn": "苹果", "s": "...", "tier": 1 }]
 var words: Array[Dictionary] = []
 ## word -> { "ok": int, "miss": int, "seen": int }
@@ -68,12 +71,14 @@ func load_bank() -> void:
 	print_verbose("WordBank: loaded %d words (%s)" % [words.size(), tier_histogram_text()])
 
 
+## 按长度分层。切点按词库实际长度分布定，让每层都有足够的词：
+## 3 个字母 36 个、4 个字母 84 个、5 个字母 45 个、6+ 字母 41 个
 func tier_for_length(length: int) -> int:
-	if length <= 4:
+	if length <= 3:
 		return 1
-	if length <= 6:
+	if length == 4:
 		return 2
-	if length <= 8:
+	if length == 5:
 		return 3
 	return 4
 
@@ -91,15 +96,72 @@ func is_loaded() -> bool:
 
 # ---------------------------------------------------------------- selection
 
+## 掌握一个词的门槛：打对这么多次且没再错
+const MASTERY_OK := 3
+## 一层里掌握这么多个词就开下一层（越往上要求越少，因为词更长）
+const TIER_UNLOCK_REQUIRED := {1: 8, 2: 10, 3: 8}
+## 开局热身：前这么多秒退一层，避免一上来就被长词打懵
+const WARMUP_SECONDS := 20.0
+
+
+## 这个词算不算已经掌握
+func is_mastered(word: String) -> bool:
+	var record: Dictionary = mastery.get(String(word).to_upper(), {})
+	if record.is_empty():
+		return false
+	return int(record.get("ok", 0)) >= MASTERY_OK and int(record.get("miss", 0)) == 0
+
+
+## 这一层里已掌握的词数
+func mastered_in_tier(tier: int) -> int:
+	var count := 0
+	for item in _by_tier.get(tier, []):
+		if is_mastered(item.w):
+			count += 1
+	return count
+
+
+func tier_size(tier: int) -> int:
+	return _by_tier.get(tier, []).size()
+
+
+## 靠「掌握数」推出的最高层级（跨局有效，存在进度文件里）
+func unlocked_tier() -> int:
+	var tier := 1
+	while tier < 4:
+		var need := int(TIER_UNLOCK_REQUIRED.get(tier, 999))
+		if mastered_in_tier(tier) < need:
+			break
+		tier += 1
+	return tier
+
+
+## 当前该考哪一层：掌握决定，开局前几秒退一层热身。
+## 孩子学得快就升得快，没掌握就一直停在低层，不靠熬时间。
+func current_tier(elapsed: float) -> int:
+	var unlocked := unlocked_tier()
+	if elapsed < WARMUP_SECONDS and unlocked > 1:
+		return unlocked - 1
+	return unlocked
+
+
+## HUD 用：当前层级与升级进度 { tier, mastered, need, next_tier }。
+## 已经封顶时 next_tier = 0。
+func tier_progress() -> Dictionary:
+	var tier := unlocked_tier()
+	if tier >= 4:
+		return {"tier": 4, "mastered": mastered_in_tier(4), "need": 0, "next_tier": 0}
+	return {
+		"tier": tier,
+		"mastered": mastered_in_tier(tier),
+		"need": int(TIER_UNLOCK_REQUIRED.get(tier, 8)),
+		"next_tier": tier + 1,
+	}
+
+
 ## Difficulty ramp: which tiers are unlocked at a given run time.
 func max_tier_for_time(elapsed: float) -> int:
-	if elapsed < 25.0:
-		return 1
-	if elapsed < 70.0:
-		return 2
-	if elapsed < 150.0:
-		return 3
-	return 4
+	return current_tier(elapsed)
 
 
 ## Pick the next word to show. Prefers unseen words and words the player has
@@ -117,10 +179,21 @@ func pick_word(max_tier: int, exclude: Array = []) -> Dictionary:
 		for item in _by_tier.get(tier, []):
 			if skip.has(item.w):
 				continue
+			# 已掌握的词少出（只留少量复习），让孩子一直见到新词
+			if is_mastered(item.w):
+				continue
 			candidates.append(item)
-			weights.append(_weight_for(item.w))
+			weights.append(_weight_for(item.w) * _tier_bias(int(item.tier), max_tier))
 	if candidates.is_empty():
-		# Everything at this tier is already on screen; allow reuse.
+		# 这一层已经全算掌握了（或全在屏上）：退回全部可用词，允许复习
+		for tier in range(1, clampi(max_tier, 1, 4) + 1):
+			for item in _by_tier.get(tier, []):
+				if skip.has(item.w):
+					continue
+				candidates.append(item)
+				weights.append(_weight_for(item.w))
+	if candidates.is_empty():
+		# 屏上词太多了，允许重复
 		for tier in range(1, clampi(max_tier, 1, 4) + 1):
 			for item in _by_tier.get(tier, []):
 				candidates.append(item)
@@ -128,6 +201,16 @@ func pick_word(max_tier: int, exclude: Array = []) -> Dictionary:
 	if candidates.is_empty():
 		return {}
 	return candidates[_weighted_index(weights)]
+
+
+## 当前层占主导，往下一层只做复习，避免「升了级但依旧混着出」
+func _tier_bias(tier: int, current: int) -> float:
+	var gap := current - tier
+	if gap <= 0:
+		return 3.0
+	if gap == 1:
+		return 1.1
+	return 0.45
 
 
 func _weight_for(word: String) -> float:
@@ -180,6 +263,7 @@ func record_result(word: String, correct: bool) -> void:
 		run["miss"] = int(run.get("miss", 0)) + 1
 	run_mastery[key] = run
 	_save_dirty = true
+	progress_changed.emit()
 
 
 ## 新一局开始：本局练习记录清零（累计掌握不清）
@@ -200,7 +284,7 @@ func run_word_book(limit: int = 10) -> Array[Dictionary]:
 			"cn": item.cn,
 			"ok": int(run.get("ok", 0)),
 			"miss": int(run.get("miss", 0)),
-			"mastered": int(mastery.get(key, {}).get("ok", 0)) >= 3 and int(mastery.get(key, {}).get("miss", 0)) == 0,
+		"mastered": is_mastered(key),
 		})
 	out.sort_custom(func(a, b):
 		if int(a.miss) != int(b.miss):
@@ -225,7 +309,7 @@ func word_book(limit: int = 12) -> Array[Dictionary]:
 			"s": item.s,
 			"ok": int(record.get("ok", 0)),
 			"miss": int(record.get("miss", 0)),
-			"mastered": int(record.get("ok", 0)) >= 3 and int(record.get("miss", 0)) == 0,
+			"mastered": is_mastered(key),
 		})
 	out.sort_custom(func(a, b):
 		if a.mastered != b.mastered:
@@ -239,10 +323,17 @@ func word_book(limit: int = 12) -> Array[Dictionary]:
 func mastered_count() -> int:
 	var count := 0
 	for key in mastery.keys():
-		var record: Dictionary = mastery[key]
-		if int(record.get("ok", 0)) >= 3 and int(record.get("miss", 0)) == 0:
+		if is_mastered(key):
 			count += 1
 	return count
+
+
+## HUD 一行摘要：「词汇 Lv2 · 已掌握 5/8 → Lv3」
+func tier_summary() -> String:
+	var p := tier_progress()
+	if int(p.next_tier) == 0:
+		return "词汇 Lv4（封顶）· 已掌握 %d" % int(p.mastered)
+	return "词汇 Lv%d · 已掌握 %d/%d → Lv%d" % [p.tier, p.mastered, p.need, p.next_tier]
 
 
 func save_progress() -> void:

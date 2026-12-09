@@ -15,6 +15,9 @@
 # 平衡：炮火打不死、打对单词才秒杀、连击累加
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/balance_test.gd
 
+# 难度曲线：层级靠掌握推进（不靠熬时间）、选词不越层、已掌握的词退场
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/tier_test.gd
+
 # 截图排查用：跑一段真实游戏、射一发激光、存 tests/shot.png
 /Applications/Godot.app/Contents/MacOS/Godot --path . --script res://tests/capture.gd
 ```

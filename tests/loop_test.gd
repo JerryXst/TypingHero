@@ -27,6 +27,9 @@ func _process(_delta: float) -> bool:
 		WB = root.get_node_or_null("/root/WordBank")
 		if G == null or WB == null:
 			return false
+		# 无头跑：先把视口尺寸定下来，否则面板高度为 0，敌人会被误判为漏怪
+		if root.size.x < 100 or root.size.y < 100:
+			root.size = Vector2i(1152, 648)
 		game = load("res://scenes/MainGame.tscn").instantiate()
 		root.add_child(game)
 		G.start_game()
@@ -44,8 +47,18 @@ func _process(_delta: float) -> bool:
 				return false
 			if ticks < 20:
 				return false
+			# 选最靠上（最安全）的那只：打字期间它不会先漏到底部
+			var freshest = null
 			for e in get_nodes_in_group("enemies"):
-				if is_instance_valid(e) and String(e.get("word")) != "" and float(e.global_position.y) > 40.0:
+				if not is_instance_valid(e) or String(e.get("word")) == "":
+					continue
+				if float(e.global_position.y) <= 60.0 or float(e.global_position.y) >= 260.0:
+					continue
+				if freshest == null or e.global_position.y < freshest.global_position.y:
+					freshest = e
+			if freshest != null:
+				var e = freshest
+				if true:
 					target_enemy = e
 					typed_word = String(e.get("word"))
 					score_before = G.score
@@ -53,7 +66,6 @@ func _process(_delta: float) -> bool:
 					mastery_before = int(rec.get("ok", 0)) if not rec.is_empty() else 0
 					print("TEST: target word=", typed_word, " cn=", String(e.get("word_cn")), " label=", String(e.get_node("WordLabel").text))
 					phase = "type"
-					break
 		"type":
 			if typed_index < typed_word.length():
 				var ch := typed_word[typed_index]
@@ -71,12 +83,14 @@ func _process(_delta: float) -> bool:
 			var still_alive = is_instance_valid(target_enemy) and not bool(target_enemy.get("is_dying"))
 			var rec = WB.mastery.get(typed_word, {})
 			var ok_now = int(rec.get("ok", 0)) if not rec.is_empty() else 0
+			var rec2 = WB.mastery.get(typed_word, {})
+			ok_now = int(rec2.get("ok", 0)) if not rec2.is_empty() else 0
 			print("TEST: enemy_alive=", still_alive, " ok_before=", mastery_before, " ok_after=", ok_now, " score=", G.score)
 			if still_alive:
 				failures.append("打对整词后敌人还活着")
 			if ok_now <= mastery_before:
 				failures.append("打对后没记 ok+1")
-			if int(rec.get("miss", 0)) != 0:
+			if int(rec2.get("miss", 0)) != 0:
 				failures.append("打对却记了 miss")
 			phase = "leak"
 			ticks = 0

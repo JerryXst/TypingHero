@@ -14,6 +14,7 @@ var skill_label: Label
 var time_label: Label
 var combo_label: Label
 var hint_label: Label
+var tier_label: Label
 var pause_button: Button
 var menu_overlay: Panel
 var pause_overlay: Panel
@@ -53,52 +54,114 @@ func _connect_global_signals():
 		Global.game_started.connect(_on_game_started)
 	if not Global.combo_changed.is_connected(_on_combo_changed):
 		Global.combo_changed.connect(_on_combo_changed)
+	if not WordBank.progress_changed.is_connected(_refresh_tier_label):
+		WordBank.progress_changed.connect(_refresh_tier_label)
 
 func _build_hud():
-	score_label = _make_label("SCORE: 0", 18)
-	score_label.position = Vector2(12, 58)
+	# HUD 半透明底板：战场上的敌人和单词会飘过左上角，
+	# 没底板的话文字会被盖住看不清。先加，保证画在最底层。
+	var hud_back = ColorRect.new()
+	hud_back.color = Color(0.05, 0.06, 0.08, 0.78)
+	hud_back.position = Vector2(0, 0)
+	hud_back.anchor_left = 0.0
+	hud_back.anchor_right = 1.0
+	hud_back.offset_left = 0.0
+	hud_back.offset_right = 0.0
+	hud_back.offset_top = 0.0
+	hud_back.offset_bottom = 58.0
+	hud_back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud_back.z_index = 19
+	middle_panel.add_child(hud_back)
+
+	# 顶部标题占位已被 HUD 横条接管，隐藏避免和横条打架
+	var title_label = middle_panel.get_node_or_null("Label")
+	if title_label:
+		title_label.visible = false
+	if hp_label:
+		# HP 挤到横条右侧，不再单独占一行压在战场上方
+		hp_label.anchor_left = 1.0
+		hp_label.anchor_right = 1.0
+		hp_label.offset_left = -180.0
+		hp_label.offset_right = -12.0
+		hp_label.offset_top = 4.0
+		hp_label.offset_bottom = 28.0
+		hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		hp_label.z_index = 20
+
+	score_label = _make_label("SCORE: 0", 17)
+	score_label.position = Vector2(12, 6)
 	middle_panel.add_child(score_label)
-	time_label = _make_label("TIME: 00:00", 16)
-	time_label.position = Vector2(12, 84)
+	time_label = _make_label("TIME: 00:00", 17)
+	time_label.position = Vector2(168, 6)
 	middle_panel.add_child(time_label)
-	weapon_label = _make_label("WEAPON: PISTOL", 18)
-	weapon_label.position = Vector2(12, 110)
+	weapon_label = _make_label("WEAPON: PISTOL", 17)
+	weapon_label.position = Vector2(300, 6)
 	middle_panel.add_child(weapon_label)
-	input_label = _make_label("TYPE: ", 24)
-	input_label.position = Vector2(12, 140)
-	middle_panel.add_child(input_label)
+
+	# 第二行：连击 + 词汇层级进度（都是学习反馈）
+	combo_label = _make_label("", 16)
+	combo_label.add_theme_color_override("font_color", Color(1.0, 0.86, 0.3))
+	combo_label.position = Vector2(12, 32)
+	middle_panel.add_child(combo_label)
+
+	tier_label = _make_label("", 15)
+	tier_label.add_theme_color_override("font_color", Color(0.62, 0.92, 0.68))
+	tier_label.position = Vector2(120, 33)
+	middle_panel.add_child(tier_label)
+
 	skill_label = _make_label("ACTIVE: None", 14)
 	skill_label.position = Vector2(12, 32)
 	left_panel.add_child(skill_label)
+
+	# 暂停挤到横条最右，不再占战场空间
 	pause_button = Button.new()
 	pause_button.text = "PAUSE"
 	pause_button.process_mode = Node.PROCESS_MODE_ALWAYS
-	pause_button.custom_minimum_size = Vector2(92, 32)
-	pause_button.position = Vector2(12, 170)
+	pause_button.custom_minimum_size = Vector2(84, 26)
+	pause_button.z_index = 20
+	pause_button.anchor_left = 1.0
+	pause_button.anchor_right = 1.0
+	pause_button.offset_left = -100.0
+	pause_button.offset_right = -12.0
+	pause_button.offset_top = 28.0
+	pause_button.offset_bottom = 54.0
+	pause_button.add_theme_font_size_override("font_size", 14)
 	pause_button.pressed.connect(_on_pause_pressed)
 	middle_panel.add_child(pause_button)
 
-	# 连击：放在左侧 HUD 区，避免和敌人头顶的单词堆在一起
-	combo_label = _make_label("", 20)
-	combo_label.add_theme_color_override("font_color", Color(1.0, 0.86, 0.3))
-	combo_label.position = Vector2(12, 208)
-	middle_panel.add_child(combo_label)
+	# 输入回显：放到底部中央，不挡战场
+	input_label = _make_label("TYPE: ", 22)
+	input_label.anchor_left = 0.5
+	input_label.anchor_right = 0.5
+	input_label.anchor_top = 1.0
+	input_label.anchor_bottom = 1.0
+	input_label.offset_left = -160.0
+	input_label.offset_right = 160.0
+	input_label.offset_top = -118.0
+	input_label.offset_bottom = -86.0
+	input_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	middle_panel.add_child(input_label)
 
-	# 底部玩法提示：把「打对单词才是主力」这件事说出来
-	hint_label = _make_label("敲敌人头上的英文单词就能秒了它（炮火打不死）", 13)
+	# 底部玩法提示：放到左侧面板底下，不挡炮台和战场
+	hint_label = _make_label("敲敌人头上的英文单词\n就能秒了它（炮火打不死）", 12)
 	hint_label.add_theme_color_override("font_color", Color(0.72, 0.85, 1.0, 0.85))
+	hint_label.anchor_left = 0.0
+	hint_label.anchor_right = 1.0
 	hint_label.anchor_top = 1.0
 	hint_label.anchor_bottom = 1.0
-	hint_label.offset_top = -30.0
-	hint_label.offset_bottom = -6.0
-	hint_label.offset_left = 12.0
-	hint_label.offset_right = -12.0
+	hint_label.offset_top = -62.0
+	hint_label.offset_bottom = -8.0
+	hint_label.offset_left = 10.0
+	hint_label.offset_right = -10.0
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	middle_panel.add_child(hint_label)
+	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	left_panel.add_child(hint_label)
 
 func _make_label(text: String, font_size: int) -> Label:
 	var label = Label.new()
 	label.text = text
+	# HUD 始终画在敌人之上，敌人飘过时文字不会被盖
+	label.z_index = 20
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", Color.WHITE)
 	return label
@@ -199,11 +262,19 @@ func _show_main_menu():
 	_on_weapon_changed(Global.current_weapon)
 	_on_input_updated("", false)
 	_on_combo_changed(Global.word_combo)
+	_refresh_tier_label()
 
 func _on_combo_changed(combo: int) -> void:
 	if combo_label == null:
 		return
 	combo_label.text = "连击 x%d" % combo if combo >= 2 else ""
+
+
+## 层级进度刷新：「词汇 Lv2 · 已掌握 5/8 → Lv3」
+func _refresh_tier_label() -> void:
+	if tier_label == null:
+		return
+	tier_label.text = WordBank.tier_summary()
 
 func _on_start_pressed():
 	menu_overlay.hide()
@@ -236,6 +307,7 @@ func _on_game_started():
 	_on_weapon_changed(Global.current_weapon)
 	_on_input_updated("", false)
 	_on_combo_changed(0)
+	_refresh_tier_label()
 
 func _on_pause_changed(is_paused: bool):
 	pause_overlay.visible = is_paused
@@ -306,6 +378,7 @@ func _show_word_book() -> void:
 	var book: Array = WordBank.run_word_book(10)
 	var lines := PackedStringArray()
 	lines.append("本局练习 %d 个单词　累计已掌握 %d / %d" % [WordBank.run_mastery.size(), WordBank.mastered_count(), WordBank.words.size()])
+	lines.append(WordBank.tier_summary())
 	if book.is_empty():
 		lines.append("这一局还没打中单词，再试一次吧")
 	else:

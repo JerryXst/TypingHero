@@ -59,11 +59,11 @@ func _refresh_word_label() -> void:
 	elif _typed_prefix != "":
 		head = "[color=#ff7b7b]%s[/color]" % word
 	var lines := PackedStringArray()
-	lines.append("[center][font_size=20]%s[/font_size][/center]" % head)
+	lines.append("[center][font_size=22]%s[/font_size][/center]" % head)
 	if word_cn != "":
-		lines.append("[center][color=#9fd8ff][font_size=14]%s[/font_size][/color][/center]" % word_cn)
+		lines.append("[center][color=#9fd8ff][font_size=17]%s[/font_size][/color][/center]" % word_cn)
 	if word_example != "":
-		lines.append("[center][color=#9a9a9a][font_size=11]%s[/font_size][/color][/center]" % word_example)
+		lines.append("[center][color=#9a9a9a][font_size=12]%s[/font_size][/color][/center]" % word_example)
 	lbl.text = "\n".join(lines)
 
 
@@ -134,6 +134,9 @@ func _process(delta):
 		rotation = 0.0
 	var panel := get_parent() as Control
 	var panel_bottom: float = panel.size.y if panel else get_viewport_rect().size.y - 50
+	# 面板还没布局（高度为 0）时不能当漏怪：无头运行或首帧会出现这种情况
+	if panel_bottom <= 0.0:
+		return
 	if position.y > panel_bottom + 40:
 		record_word(false)
 		Global.take_base_damage(damage_to_base)
