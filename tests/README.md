@@ -1,0 +1,20 @@
+# 冒烟测试
+
+用 Godot 无头模式跑，不需要开窗口：
+
+```bash
+# 打中敌人单词 -> 敌人消灭 + 记为打对 + 加分
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/loop_test.gd
+
+# 漏怪 -> 结算 -> 本局单词本生成
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/gameover_test.gd
+```
+
+两边最后打印 `TEST: PASS` 就算通过。
+
+注意：`gameover_test` 会走一遍真实结算，因此会往 `user://typing_progress.json`
+写入测试用的掌握记录。跑完想清干净可以删掉这个文件：
+
+```bash
+rm -f "$HOME/Library/Application Support/Godot/app_userdata/TypingHero/typing_progress.json"
+```

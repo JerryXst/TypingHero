@@ -254,6 +254,41 @@ func _on_game_over():
 	get_tree().paused = true
 	var label = game_over_panel.get_node("Label")
 	label.text = "GAME OVER\nScore: %d\nTime: %s" % [Global.score, _format_time(Global.elapsed_time)]
+	_show_word_book()
+	WordBank.save_progress()
+
+## 结算页的单词本：把本局碰到过的词列出来，标出“已掌握”和“还要练”。
+func _show_word_book() -> void:
+	var lbl: Label = game_over_panel.get_node_or_null("WordBookLabel")
+	if lbl == null:
+		lbl = Label.new()
+		lbl.name = "WordBookLabel"
+		game_over_panel.add_child(lbl)
+		lbl.set_anchors_preset(Control.PRESET_CENTER)
+		lbl.offset_left = -300
+		lbl.offset_right = 300
+		lbl.offset_top = 70
+		lbl.offset_bottom = 320
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl.add_theme_font_size_override("font_size", 18)
+	lbl.show()
+	var book: Array = WordBank.run_word_book(10)
+	var lines := PackedStringArray()
+	lines.append("本局练习 %d 个单词　累计已掌握 %d / %d" % [WordBank.run_mastery.size(), WordBank.mastered_count(), WordBank.words.size()])
+	if book.is_empty():
+		lines.append("这一局还没打中单词，再试一次吧")
+	else:
+		lines.append("")
+		for item in book:
+			var mark := ""
+			if int(item.miss) > 0:
+				mark = "打错 %d 次，再练" % int(item.miss)
+			elif bool(item.mastered):
+				mark = "★ 已掌握"
+			else:
+				mark = "打对 %d 次" % int(item.ok)
+			lines.append("%s　%s　　%s" % [item.w, item.cn, mark])
+	lbl.text = "\n".join(lines)
 
 func _update_weapon_timer_bar():
 	var time_left = Global.get_weapon_time_left()

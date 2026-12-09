@@ -27,6 +27,13 @@ func _on_spawn_timer_timeout():
 	var enemy = enemy_scene.instantiate()
 	enemy.setup(_pick_enemy_type())
 	enemy.apply_difficulty(_difficulty_multiplier())
+	# 敌人带单词：按时间升层，屏已有单词不重发
+	var on_screen: Array = []
+	for other in get_tree().get_nodes_in_group("enemies"):
+		if is_instance_valid(other):
+			on_screen.append(other.word)
+	var wd := WordBank.pick_word(WordBank.max_tier_for_time(Global.elapsed_time), on_screen)
+	enemy.set_word_data(wd)
 	var main_game = get_node_or_null("/root/MainGame")
 	if not main_game:
 		return

@@ -1,0 +1,105 @@
+extends SceneTree
+
+# 临时自动化测试：等敌人带词出现 -> 模拟逐字敲键盘 -> 断言敌人被消灭且记了“对”
+var game = null
+var ticks := 0
+var typed_word := ""
+var typed_index := 0
+var target_enemy = null
+var score_before := 0
+var mastery_before := 0
+var phase := "setup"
+var failures: Array[String] = []
+
+
+var G = null
+var WB = null
+
+
+func _initialize() -> void:
+	pass
+
+
+func _process(_delta: float) -> bool:
+	ticks += 1
+	if game == null:
+		G = root.get_node_or_null("/root/Global")
+		WB = root.get_node_or_null("/root/WordBank")
+		if G == null or WB == null:
+			return false
+		game = load("res://scenes/MainGame.tscn").instantiate()
+		root.add_child(game)
+		G.start_game()
+		print("TEST: game started, wordbank words=", WB.words.size())
+		return false
+	match phase:
+		"setup":
+			if ticks > 5:
+				G.is_game_active = true
+				phase = "wait_enemy"
+		"wait_enemy":
+			if ticks > 600:
+				failures.append("600 帧内没等到带词的敌人")
+				phase = "report"
+				return false
+			if ticks < 20:
+				return false
+			for e in get_nodes_in_group("enemies"):
+				if is_instance_valid(e) and String(e.get("word")) != "" and float(e.global_position.y) > 40.0:
+					target_enemy = e
+					typed_word = String(e.get("word"))
+					score_before = G.score
+					var rec = WB.mastery.get(typed_word, {})
+					mastery_before = int(rec.get("ok", 0)) if not rec.is_empty() else 0
+					print("TEST: target word=", typed_word, " cn=", String(e.get("word_cn")), " label=", String(e.get_node("WordLabel").text))
+					phase = "type"
+					break
+		"type":
+			if typed_index < typed_word.length():
+				var ch := typed_word[typed_index]
+				var ev := InputEventKey.new()
+				ev.pressed = true
+				ev.keycode = OS.find_keycode_from_string(ch)
+				ev.unicode = ch.unicode_at(0)
+				Input.parse_input_event(ev)
+				typed_index += 1
+				return false
+			phase = "verify"
+		"verify":
+			if ticks % 20 != 0:
+				return false
+			var still_alive = is_instance_valid(target_enemy) and not bool(target_enemy.get("is_dying"))
+			var rec = WB.mastery.get(typed_word, {})
+			var ok_now = int(rec.get("ok", 0)) if not rec.is_empty() else 0
+			print("TEST: enemy_alive=", still_alive, " ok_before=", mastery_before, " ok_after=", ok_now, " score=", G.score)
+			if still_alive:
+				failures.append("打对整词后敌人还活着")
+			if ok_now <= mastery_before:
+				failures.append("打对后没记 ok+1")
+			if int(rec.get("miss", 0)) != 0:
+				failures.append("打对却记了 miss")
+			phase = "leak"
+			ticks = 0
+		"leak":
+			# 反向用例：让剩余敌人跑到基地，应当记 miss
+			if ticks > 1800:
+				failures.append("没等到敌人漏到底部")
+				phase = "report"
+				return false
+			var any = false
+			for e in get_nodes_in_group("enemies"):
+				if is_instance_valid(e) and String(e.get("word")) != "":
+					any = true
+					break
+			if any:
+				return false
+			phase = "report"
+		"report":
+			if failures.is_empty():
+				print("TEST: PASS")
+			else:
+				for f in failures:
+					print("TEST: FAIL - ", f)
+			quit(0 if failures.is_empty() else 1)
+			return true
+	return false

@@ -11,6 +11,8 @@ const SAVE_PATH := "user://typing_progress.json"
 var words: Array[Dictionary] = []
 ## word -> { "ok": int, "miss": int, "seen": int }
 var mastery: Dictionary = {}
+## 本局练习过的词：word -> { "ok": int, "miss": int }，每局重新开始算
+var run_mastery: Dictionary = {}
 
 var _by_tier: Dictionary = {}   # tier(int) -> Array[Dictionary]
 var _loaded: bool = false
@@ -20,6 +22,7 @@ var _save_dirty: bool = false
 func _ready() -> void:
 	load_bank()
 	load_progress()
+	Global.game_started.connect(start_run)
 
 
 # ---------------------------------------------------------------- loading
@@ -170,7 +173,42 @@ func record_result(word: String, correct: bool) -> void:
 	else:
 		record["miss"] = int(record.get("miss", 0)) + 1
 	mastery[key] = record
+	var run: Dictionary = run_mastery.get(key, {"ok": 0, "miss": 0})
+	if correct:
+		run["ok"] = int(run.get("ok", 0)) + 1
+	else:
+		run["miss"] = int(run.get("miss", 0)) + 1
+	run_mastery[key] = run
 	_save_dirty = true
+
+
+## 新一局开始：本局练习记录清零（累计掌握不清）
+func start_run() -> void:
+	run_mastery.clear()
+
+
+## 本局单词本：这一局碰到过的词，打对的在前、还要练的在后
+func run_word_book(limit: int = 10) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for key in run_mastery.keys():
+		var item := lookup(key)
+		if item.is_empty():
+			continue
+		var run: Dictionary = run_mastery[key]
+		out.append({
+			"w": item.w,
+			"cn": item.cn,
+			"ok": int(run.get("ok", 0)),
+			"miss": int(run.get("miss", 0)),
+			"mastered": int(mastery.get(key, {}).get("ok", 0)) >= 3 and int(mastery.get(key, {}).get("miss", 0)) == 0,
+		})
+	out.sort_custom(func(a, b):
+		if int(a.miss) != int(b.miss):
+			return int(a.miss) > int(b.miss)
+		return int(a.ok) > int(b.ok))
+	if out.size() > limit:
+		out.resize(limit)
+	return out
 
 
 ## Words worth showing in the end-of-run "word book": missed ones first.
@@ -228,6 +266,12 @@ func load_progress() -> void:
 	file.close()
 	if typeof(parsed) == TYPE_DICTIONARY and typeof(parsed.get("mastery")) == TYPE_DICTIONARY:
 		mastery = parsed["mastery"]
+
+
+func _notification(what: int) -> void:
+	# 直接关窗口退出时也把进度写盘
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_PREDELETE:
+		save_progress()
 
 
 func reset_progress() -> void:

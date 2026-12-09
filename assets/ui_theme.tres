@@ -1,0 +1,10 @@
+[gd_resource type="Theme" load_steps=2 format=3]
+
+; 全局主题：默认字体用系统里的中文字体（PingFang / 冬青黑 / 思源黑 …），
+; 这样中文释义和例句才能正常显示，仓库里也不用塞几十兆字体文件。
+[sub_resource type="SystemFont" id="SystemFont_cjk"]
+font_names = PackedStringArray("PingFang SC", "Hiragino Sans GB", "Heiti SC", "Songti SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Arial Unicode MS")
+allow_system_fallback = true
+
+[resource]
+default_font = SubResource("SystemFont_cjk")

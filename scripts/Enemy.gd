@@ -13,9 +13,73 @@ var is_dying: bool = false
 var freeze_timer: Timer
 var knockback_velocity: Vector2 = Vector2.ZERO
 var incoming_damage: int = 0
+var word: String = ""
+var word_cn: String = ""
+var word_example: String = ""
+var word_tier: int = 1
+var word_recorded: bool = false
+var _typed_prefix: String = ""
+var _wobble_time: float = 0.0
 
 func _ready():
 	add_to_group("enemies")
+
+
+func set_word_data(item: Dictionary) -> void:
+	word = String(item.get("w", ""))
+	word_cn = String(item.get("cn", ""))
+	word_example = String(item.get("s", ""))
+	word_tier = int(item.get("tier", 1))
+	word_recorded = false
+	_typed_prefix = ""
+	_refresh_word_label()
+
+
+## 玩家当前输入的字母，前缀对得上就高亮，让小朋友看见自己打到哪了。
+func highlight(typed: String) -> void:
+	if _typed_prefix == typed:
+		return
+	_typed_prefix = typed
+	_refresh_word_label()
+
+
+func _refresh_word_label() -> void:
+	if not has_node("WordLabel"):
+		return
+	var lbl: Label = $WordLabel
+	if word == "":
+		lbl.text = ""
+		return
+	var head: String = word
+	if _typed_prefix != "" and word.begins_with(_typed_prefix):
+		head = "[color=#5cff9d]%s[/color]%s" % [_typed_prefix, word.substr(_typed_prefix.length())]
+	elif _typed_prefix != "":
+		head = "[color=#ff7b7b]%s[/color]" % word
+	var parts := PackedStringArray([head])
+	if word_cn != "":
+		parts.append("[color=#9fd8ff]%s[/color]" % word_cn)
+	if word_example != "":
+		parts.append("[color=#b8b8b8][font_size=11]%s[/font_size][/color]" % word_example)
+	lbl.text = "\n".join(parts)
+
+
+## 玩家把这个敌人身上的单词完整打对：记正确、给反馈、消灭。
+func typed_kill() -> void:
+	if is_dying:
+		return
+	record_word(true)
+	if word_cn != "":
+		show_floating_text(word_cn, Color(0.45, 1.0, 0.6))
+	else:
+		show_floating_text("+" + str(score_value), Color(0.45, 1.0, 0.6))
+	die()
+
+
+func record_word(correct: bool) -> void:
+	if word_recorded or word == "":
+		return
+	word_recorded = true
+	WordBank.record_result(word, correct)
 
 func register_incoming_damage(amount: int):
 	incoming_damage = max(incoming_damage + amount, 0)
@@ -53,10 +117,15 @@ func _process(delta):
 		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, 500 * delta)
 	position.y += speed * delta
 	if type != "TANK":
-		rotation += delta
+		# 小幅摆动而不是持续自转，否则头顶的单词会跟着转过来看不清
+		_wobble_time += delta
+		rotation = sin(_wobble_time * 2.6) * 0.14
+	else:
+		rotation = 0.0
 	var panel := get_parent() as Control
 	var panel_bottom: float = panel.size.y if panel else get_viewport_rect().size.y - 50
 	if position.y > panel_bottom + 40:
+		record_word(false)
 		Global.take_base_damage(damage_to_base)
 		queue_free()
 
