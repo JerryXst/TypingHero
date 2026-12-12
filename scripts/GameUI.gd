@@ -15,6 +15,8 @@ var time_label: Label
 var combo_label: Label
 var hint_label: Label
 var tier_label: Label
+var learn_toast: RichTextLabel
+var learn_toast_tween: Tween
 var pause_button: Button
 var menu_overlay: Panel
 var pause_overlay: Panel
@@ -158,6 +160,49 @@ func _build_hud():
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	left_panel.add_child(hint_label)
+
+	# 打对一个词之后的「学到了」提示：单词 = 中文 · 例句。
+	# 例句原本贴在敌人头上，四行字把战场压成一团，现在只在这里出现。
+	learn_toast = RichTextLabel.new()
+	learn_toast.bbcode_enabled = true
+	learn_toast.fit_content = true
+	learn_toast.scroll_active = false
+	learn_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	learn_toast.z_index = 25
+	learn_toast.modulate.a = 0.0
+	learn_toast.anchor_left = 0.5
+	learn_toast.anchor_right = 0.5
+	learn_toast.anchor_top = 1.0
+	learn_toast.anchor_bottom = 1.0
+	learn_toast.offset_left = -300.0
+	learn_toast.offset_right = 300.0
+	learn_toast.offset_top = -186.0
+	learn_toast.offset_bottom = -120.0
+	learn_toast.add_theme_font_size_override("normal_font_size", 15)
+	learn_toast.add_theme_constant_override("outline_size", 5)
+	learn_toast.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	middle_panel.add_child(learn_toast)
+	if not Global.word_learned.is_connected(_on_word_learned):
+		Global.word_learned.connect(_on_word_learned)
+
+
+## 打对单词后底部的小提示：「APPLE = 苹果 · I eat one apple.」
+func _on_word_learned(word: String, word_cn: String, word_example: String) -> void:
+	if learn_toast == null:
+		return
+	var parts := "[center][color=#5cff9d][font_size=22]%s[/font_size][/color]" % word
+	if word_cn != "":
+		parts += "  [color=#9fd8ff][font_size=19]%s[/font_size][/color]" % word_cn
+	if word_example != "":
+		parts += "\n[color=#a8a8a8][font_size=14]%s[/font_size][/color]" % word_example
+	parts += "[/center]"
+	learn_toast.text = parts
+	learn_toast.modulate.a = 1.0
+	if learn_toast_tween != null and learn_toast_tween.is_valid():
+		learn_toast_tween.kill()
+	learn_toast_tween = create_tween()
+	learn_toast_tween.tween_interval(1.8)
+	learn_toast_tween.tween_property(learn_toast, "modulate:a", 0.0, 0.5)
 
 func _make_label(text: String, font_size: int) -> Label:
 	var label = Label.new()

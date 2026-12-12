@@ -136,8 +136,10 @@ func spawn_visual(data: Dictionary, side: String):
 		return
 	var container = main_game.get_node("HBoxContainer/LeftPanel" if side == "left" else "HBoxContainer/RightPanel")
 	container.add_child(instance)
-	var usable_width = max(container.size.x - 130.0, 40.0)
-	instance.position = Vector2(20 + randf() * usable_width, 32)
+	var usable_width = max(container.size.x - 120.0, 30.0)
+	# 同一列的词会同时往下掉，固定 y=32 会挤成一堆：按已有数量错开三层
+	var slot: int = active_words_left.size() if side == "left" else active_words_right.size()
+	instance.position = Vector2(20 + randf() * usable_width, 32.0 + float(slot % 3) * 46.0)
 	instance.expired.connect(_on_word_expired)
 
 func remove_word_by_id(word_id: int) -> String:

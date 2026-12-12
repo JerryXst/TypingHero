@@ -26,6 +26,12 @@ var _wobble_time: float = 0.0
 ## 炮火限流用：上一次被炮弹命中的时刻（毫秒）
 var _last_artillery_ms: int = 0
 
+# 互相推开的范围（横向 / 纵向），先把敌人分开，单词才看得清
+const SEPARATION_RANGE_X := 96.0
+const SEPARATION_RANGE_Y := 66.0
+## 敌人中心距战场左右边的最小距离（单词标签宽度的一半）
+const FIELD_MARGIN := 100.0
+
 func _ready():
 	add_to_group("enemies")
 
@@ -62,15 +68,20 @@ func _refresh_word_label() -> void:
 		head = "[color=#5cff9d]%s[/color]%s" % [_typed_prefix, word.substr(_typed_prefix.length())]
 	elif _typed_prefix != "":
 		head = "[color=#ff7b7b]%s[/color]" % word
-	# 图词关联：emoji 和英文同时出现，孩子记得更牢
+	# 战场上的标签必须短：emoji + 单词一行、中文一行。
+	# 例句以前也贴在这里，四行文字一多就互相压成一团，改到打对后的底部提示里显示。
+	var word_size: int = 21
+	if word.length() >= 9:
+		word_size = 16
+	elif word.length() >= 7:
+		word_size = 18
 	var lines := PackedStringArray()
 	if word_emoji != "":
-		lines.append("[center][font_size=26]%s[/font_size][/center]" % word_emoji)
-	lines.append("[center][font_size=22]%s[/font_size][/center]" % head)
+		lines.append("[center][font_size=%d]%s %s[/font_size][/center]" % [word_size, word_emoji, head])
+	else:
+		lines.append("[center][font_size=%d]%s[/font_size][/center]" % [word_size, head])
 	if word_cn != "":
-		lines.append("[center][color=#9fd8ff][font_size=17]%s[/font_size][/color][/center]" % word_cn)
-	if word_example != "":
-		lines.append("[center][color=#9a9a9a][font_size=12]%s[/font_size][/color][/center]" % word_example)
+		lines.append("[center][color=#9fd8ff][font_size=16]%s[/font_size][/color][/center]" % word_cn)
 	lbl.text = "\n".join(lines)
 
 
@@ -90,6 +101,8 @@ func typed_kill() -> void:
 		show_floating_text("+" + str(score_value), Color(0.45, 1.0, 0.6))
 	if combo >= 2:
 		show_floating_text("连击 x%d" % combo, Color(1.0, 0.86, 0.3), -30.0)
+	# 例句不上战场，但也不想丢：打对后到底部小提示里复一遍
+	Global.notify_word_learned(word, word_cn, word_example)
 	die()
 	Global.add_score(combo_bonus)
 
@@ -135,23 +148,65 @@ func _process(delta):
 		position += knockback_velocity * delta
 		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, 500 * delta)
 	position.y += speed * delta
+	# 摆动只给精灵，别把整只敌人（含头顶单词）一起转：孩子要正着看单词
+	var spr := get_node_or_null("Sprite2D") as Sprite2D
+	rotation = 0.0
 	if type != "TANK":
-		# 小幅摆动而不是持续自转，否则头顶的单词会跟着转过来看不清
 		_wobble_time += delta
-		rotation = sin(_wobble_time * 2.6) * 0.14
-	else:
-		rotation = 0.0
+		if spr:
+			spr.rotation = sin(_wobble_time * 2.6) * 0.14
+	elif spr:
+		spr.rotation = 0.0
+	_separate(delta)
 	var panel := get_parent() as Control
 	var panel_bottom: float = panel.size.y if panel else get_viewport_rect().size.y - 50
 	# 面板还没布局（高度为 0）时不能当漏怪：无头运行或首帧会出现这种情况
 	if panel_bottom <= 0.0:
 		return
-	if position.y > panel_bottom + 40:
+	if position.y > panel_bottom - 18.0:
 		record_word(false)
 		Global.take_base_damage(damage_to_base)
 		Global.break_combo()
 		GameFeel.on_leak()
 		queue_free()
+
+## 敌人中心距战场左右边的最小距离（单词标签宽度的一半），随战场宽度自适应
+func _field_margin(panel: Control) -> float:
+	return clampf(panel.size.x * 0.14, 60.0, 100.0)
+
+
+## 相邻敌人横向轻推：叠在一起时小朋友根本看不清该敲哪个词。
+## 顺手把 x 夹回战场内：窗口改大改小后老敌人也不会被留在场外。
+func _separate(_delta: float) -> void:
+	var panel := get_parent() as Control
+	if panel == null or panel.size.x <= 0.0:
+		return
+	var range_x: float = clampf(panel.size.x / 6.0, 72.0, SEPARATION_RANGE_X)
+	var push := 0.0
+	for other in get_tree().get_nodes_in_group("enemies"):
+		if other == self or not is_instance_valid(other):
+			continue
+		if bool(other.get("is_dying")):
+			continue
+		var d: Vector2 = (other as Node2D).position - position
+		if absf(d.y) > SEPARATION_RANGE_Y:
+			continue
+		var dist := absf(d.x)
+		if dist >= range_x:
+			continue
+		var dir := 1.0 if d.x >= 0.0 else -1.0
+		# 用开方让「快贴在一起」的那一对分得更急，中远距离不那么猛
+		push -= dir * pow((range_x - dist) / range_x, 0.6)
+	var margin := _field_margin(panel)
+	var left: float = minf(margin, panel.size.x * 0.5)
+	var right: float = maxf(panel.size.x - margin, left)
+	if push != 0.0:
+		# 按帧收敛（每帧最多修正 5px）：不和帧率挂钩，窗口缩小后几帧就能排开
+		var fix: float = clampf(push * SEPARATION_RANGE_X * 0.22, -5.0, 5.0)
+		position.x = clampf(position.x + fix, left, right)
+	else:
+		position.x = clampf(position.x, left, right)
+
 
 func freeze(duration: float):
 	is_frozen = true

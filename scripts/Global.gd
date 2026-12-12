@@ -102,6 +102,8 @@ signal game_started
 signal pause_changed(is_paused)
 signal input_updated(input_text, is_error)
 signal combo_changed(combo)
+## 打对一个单词（学到手了）：用底部小提示把中文和例句再念一遍
+signal word_learned(word, word_cn, word_example)
 
 ## 连续打对单词的连击数（打错或漏怪归零）
 var word_combo: int = 0
@@ -182,6 +184,11 @@ func register_word_hit() -> int:
 	best_combo = max(best_combo, word_combo)
 	combo_changed.emit(word_combo)
 	return mini(word_combo - 1, 9) * 2
+
+
+## 打对一个单词：把「单词 = 中文 · 例句」交给 UI 在底部提示一下
+func notify_word_learned(word: String, word_cn: String, word_example: String) -> void:
+	word_learned.emit(word, word_cn, word_example)
 
 
 ## 漏怪：连击归零（打错字母不清连击，对小孩子不能太严）

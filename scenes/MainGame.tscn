@@ -67,7 +67,8 @@ position = Vector2(100, 50)
 [node name="MiddlePanel" type="Panel" parent="HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 2.0
+size_flags_stretch_ratio = 3.0
+clip_contents = true
 
 [node name="Label" type="Label" parent="HBoxContainer/MiddlePanel"]
 layout_mode = 1

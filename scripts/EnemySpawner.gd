@@ -3,6 +3,11 @@ extends Node
 var enemy_scene = preload("res://scenes/Enemy.tscn")
 var spawn_timer: Timer
 
+# 场上敌人上限：一次性堆太多就变成一墙红色圆点 + 一堆叠在一起的单词，
+# 小朋友反而不知道该敲哪一个。难度越低上限越小。
+const MAX_ALIVE_BASE := 4
+const MAX_ALIVE_CAP := 8
+
 func _ready():
 	spawn_timer = Timer.new()
 	spawn_timer.wait_time = 2.0
@@ -24,6 +29,9 @@ func _on_game_over():
 func _on_spawn_timer_timeout():
 	if not Global.is_game_active:
 		return
+	if _alive_count() >= _max_alive():
+		_trim_crowd()
+		return
 	var enemy = enemy_scene.instantiate()
 	enemy.setup(_pick_enemy_type())
 	enemy.apply_difficulty(_difficulty_multiplier())
@@ -40,15 +48,115 @@ func _on_spawn_timer_timeout():
 	var middle_panel = main_game.get_node("HBoxContainer/MiddlePanel")
 	middle_panel.add_child(enemy)
 	var panel_width = max(middle_panel.size.x, 80.0)
-	# 单词标签宽 250（±125），左右各留边距，否则会压在左上角的 HUD 文字上
-	var min_x: float = 133.0
-	var max_x: float = panel_width - 133.0
+	# 单词标签宽 ±100，左右各留边距，否则会压在左上角的 HUD 文字上
+	var min_x: float = 110.0
+	var max_x: float = panel_width - 110.0
 	if max_x <= min_x:
 		min_x = panel_width * 0.5
 		max_x = min_x
 	# y=104：给顶部标题 + 敌人头顶的 HP 数字留出空间，不让它们叠在一起
-	enemy.position = Vector2(randf_range(min_x, max_x), 104)
+	enemy.position = Vector2(_pick_spawn_x(min_x, max_x), 104)
 	spawn_timer.wait_time = max(0.65, 2.0 - Global.elapsed_time / 160.0)
+
+
+## 挑一个离现有敌人（还没下掉上半场的）最远的落点，
+## 否则同时几只敌人挤在同一列，单词标签互相叠成一团。
+func _pick_spawn_x(min_x: float, max_x: float) -> float:
+	const MIN_GAP := 170.0
+	var occupied: Array = []
+	for other in get_tree().get_nodes_in_group("enemies"):
+		if not is_instance_valid(other):
+			continue
+		var node2d := other as Node2D
+		if node2d == null:
+			continue
+		if node2d.position.y < 300.0:
+			occupied.append(node2d.position.x)
+	if occupied.is_empty() or max_x <= min_x:
+		return randf_range(min_x, max_x)
+	var best_x: float = min_x
+	var best_gap: float = -1.0
+	for i in range(16):
+		var candidate: float = randf_range(min_x, max_x)
+		var nearest: float = INF
+		for cx in occupied:
+			nearest = minf(nearest, absf(candidate - float(cx)))
+		if nearest > best_gap:
+			best_gap = nearest
+			best_x = candidate
+		if nearest >= MIN_GAP:
+			break
+	return best_x
+
+
+## 场上活着的敌人数量（正在爆炸的不算）
+func _alive_count() -> int:
+	var n := 0
+	for other in get_tree().get_nodes_in_group("enemies"):
+		if is_instance_valid(other) and not bool(other.get("is_dying")):
+			n += 1
+	return n
+
+
+func _max_alive() -> int:
+	var tier: int = WordBank.current_tier(Global.elapsed_time)
+	var limit := mini(MAX_ALIVE_BASE + tier, MAX_ALIVE_CAP)
+	# 窗口窄的时候战场放不下那么多目标，否则标签还是会互相压
+	var field: float = _field_width()
+	if field > 0.0:
+		limit = mini(limit, maxi(3, int(field / 130.0)))
+	return limit
+
+
+## 窗口缩小后场上挤不下那么多目标：把最挤的那只悄悄收掉。
+## 不能走漏怪流程，否则窗口一缩就把连击和血量算在孩子头上。
+func _trim_crowd() -> void:
+	if _field_width() <= 0.0:
+		return
+	var excess: int = _alive_count() - _max_alive()
+	var guard := 0
+	while excess > 0 and guard < 20:
+		guard += 1
+		var victim := _most_crowded_enemy()
+		if victim == null:
+			return
+		victim.queue_free()
+		excess -= 1
+
+
+func _most_crowded_enemy() -> Node2D:
+	var alive: Array = []
+	for other in get_tree().get_nodes_in_group("enemies"):
+		if is_instance_valid(other) and not bool(other.get("is_dying")):
+			alive.append(other as Node2D)
+	if alive.size() < 2:
+		return null
+	var worst: Node2D = null
+	var worst_gap: float = INF
+	for i in range(alive.size()):
+		var node := alive[i] as Node2D
+		var nearest: float = INF
+		for j in range(alive.size()):
+			if i == j:
+				continue
+			var other := alive[j] as Node2D
+			if absf(other.position.y - node.position.y) > 80.0:
+				continue
+			nearest = minf(nearest, absf(other.position.x - node.position.x))
+		if nearest < worst_gap:
+			worst_gap = nearest
+			worst = node
+	return worst
+
+
+func _field_width() -> float:
+	var main_game = get_node_or_null("/root/MainGame")
+	if main_game == null:
+		return 0.0
+	var mid = main_game.get_node_or_null("HBoxContainer/MiddlePanel")
+	if mid == null:
+		return 0.0
+	return (mid as Control).size.x
 
 func _pick_enemy_type() -> String:
 	var t = Global.elapsed_time
@@ -60,6 +168,7 @@ func _pick_enemy_type() -> String:
 	if roll > scout_threshold:
 		return "SCOUT"
 	return "STANDARD"
+
 
 func _difficulty_multiplier() -> float:
 	return 1.0 + min(0.75, Global.elapsed_time / 300.0)

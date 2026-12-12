@@ -15,6 +15,9 @@ tests/shot.png
 tests/shot_alive.png
 tests/shot_boom.png
 tests/emoji.png
+tests/vis_big.png
+tests/vis_small.png
+tests/vis_toast.png
 
 # 截图脚本产物的导入文件（png 本身已忽略）
 tests/*.png.import

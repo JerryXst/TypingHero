@@ -24,8 +24,15 @@
 # 打击感：顿帧会恢复、爆炸会生成、音效都加载、震动归零
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/feel_test.gd
 
+# 战场整洁度：标签只有两行、敌人不出场、不挤成一团、敌人数量有上限
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/layout_test.gd
+
 # 截图排查用：跑一段真实游戏、射一发激光、存 tests/shot.png
 /Applications/Godot.app/Contents/MacOS/Godot --path . --script res://tests/capture.gd
+
+# 视觉自检（要开窗口，真渲染）：大窗口 / 缩回默认 / 打对一个词
+# 分别存 tests/vis_big.png、vis_small.png、vis_toast.png
+/Applications/Godot.app/Contents/MacOS/Godot --path . --script res://tests/visual_check.gd
 ```
 
 两边最后打印 `TEST: PASS` 就算通过。
