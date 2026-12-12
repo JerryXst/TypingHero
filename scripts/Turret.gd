@@ -13,6 +13,7 @@ func _ready():
 	Global.weapon_changed.connect(_on_weapon_changed)
 	Global.game_started.connect(_on_game_started)
 	Global.game_over.connect(_on_game_over)
+	Global.typing_target_hit.connect(_on_typing_target_hit)
 
 func _process(delta):
 	if not Global.is_game_active:
@@ -28,6 +29,9 @@ func _process(delta):
 		rotation = lerp_angle(rotation, 0, 5 * delta)
 
 func find_nearest_enemy():
+	var locked = Global.locked_enemy
+	if is_instance_valid(locked) and not bool(locked.get("is_dying")) and locked.position.y >= 0:
+		return locked
 	var nearest_enemy = null
 	var min_dist = INF
 	for enemy in get_tree().get_nodes_in_group("enemies"):
@@ -136,3 +140,30 @@ func _on_game_over():
 	can_fire = false
 	if fire_timer:
 		fire_timer.stop()
+
+## 逐字母点射：玩家每敲对一个字母，炮塔立刻朝锁定目标打出一道亮线并轻推目标
+func _on_typing_target_hit(target) -> void:
+	if not Global.is_game_active or not is_instance_valid(target) or bool(target.get("is_dying")):
+		return
+	var target_dir: Vector2 = target.global_position - global_position
+	if target_dir.length() > 0.01:
+		rotation = target_dir.angle() + PI / 2
+	var muzzle_local: Vector2 = pivot_offset + Vector2(0, -20).rotated(rotation)
+	var global_start: Vector2 = global_position + muzzle_local
+	_draw_typing_tracer(global_start, target.global_position)
+	if target.has_method("on_typing_hit"):
+		target.on_typing_hit()
+
+func _draw_typing_tracer(from_global: Vector2, to_global: Vector2) -> void:
+	var line := Line2D.new()
+	line.width = 3.5
+	line.default_color = Color(1.0, 0.9, 0.35, 0.95)
+	line.z_index = 10
+	line.add_point(from_global)
+	line.add_point(to_global)
+	get_tree().root.add_child(line)
+	line.global_position = Vector2.ZERO
+	var tween := create_tween()
+	tween.tween_property(line, "width", 0.0, 0.09)
+	tween.parallel().tween_property(line, "modulate:a", 0.0, 0.09)
+	tween.tween_callback(line.queue_free)

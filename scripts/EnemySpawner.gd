@@ -26,34 +26,66 @@ func _on_game_started():
 func _on_game_over():
 	spawn_timer.stop()
 
+func _has_alive_boss() -> bool:
+	for other in get_tree().get_nodes_in_group("enemies"):
+		if is_instance_valid(other) and not bool(other.get("is_dying")) and String(other.get("type")) == "BOSS":
+			return true
+	return false
+
+
 func _on_spawn_timer_timeout():
 	if not Global.is_game_active:
 		return
-	if _alive_count() >= _max_alive():
-		_trim_crowd()
-		return
-	var enemy = enemy_scene.instantiate()
-	enemy.setup(_pick_enemy_type())
-	enemy.apply_difficulty(_difficulty_multiplier())
-	# 敌人带单词：按时间升层，屏已有单词不重发
-	var on_screen: Array = []
-	for other in get_tree().get_nodes_in_group("enemies"):
-		if is_instance_valid(other):
-			on_screen.append(other.word)
-	var wd := WordBank.pick_word(WordBank.current_tier(Global.elapsed_time), on_screen)
-	enemy.set_word_data(wd)
 	var main_game = get_node_or_null("/root/MainGame")
 	if not main_game:
 		return
 	var middle_panel = main_game.get_node("HBoxContainer/MiddlePanel")
-	middle_panel.add_child(enemy)
 	var panel_width = max(middle_panel.size.x, 80.0)
-	# 单词标签宽 ±100，左右各留边距，否则会压在左上角的 HUD 文字上
 	var min_x: float = 110.0
 	var max_x: float = panel_width - 110.0
 	if max_x <= min_x:
 		min_x = panel_width * 0.5
 		max_x = min_x
+
+	var on_screen: Array = []
+	for other in get_tree().get_nodes_in_group("enemies"):
+		if is_instance_valid(other):
+			on_screen.append(other.word)
+
+	if Global.wave_boss_active and not _has_alive_boss():
+		Global.wave_boss_active = false
+
+	if not Global.wave_boss_active and Global.wave_kills >= Global.wave_target:
+		Global.wave_boss_active = true
+		var boss = enemy_scene.instantiate()
+		boss.setup("BOSS")
+		boss.apply_difficulty(_difficulty_multiplier())
+		var word_count := mini(2 + int((Global.current_wave - 1) / 2), 4)
+		var boss_words: Array = []
+		var tier := WordBank.current_tier(Global.elapsed_time)
+		for _i in range(word_count):
+			var bwd := WordBank.pick_word(tier, on_screen)
+			boss_words.append(bwd)
+			on_screen.append(String(bwd.get("w", "")))
+		boss.set_boss_words(boss_words)
+		middle_panel.add_child(boss)
+		boss.position = Vector2(panel_width * 0.5, 104)
+		Global.boss_spawned.emit(boss)
+		spawn_timer.wait_time = 2.6
+		return
+
+	if Global.wave_boss_active and _alive_count() >= 3:
+		return
+	if _alive_count() >= _max_alive():
+		_trim_crowd()
+		return
+
+	var enemy = enemy_scene.instantiate()
+	enemy.setup(_pick_enemy_type())
+	enemy.apply_difficulty(_difficulty_multiplier())
+	var wd := WordBank.pick_word(WordBank.current_tier(Global.elapsed_time), on_screen)
+	enemy.set_word_data(wd)
+	middle_panel.add_child(enemy)
 	# y=104：给顶部标题 + 敌人头顶的 HP 数字留出空间，不让它们叠在一起
 	enemy.position = Vector2(_pick_spawn_x(min_x, max_x), 104)
 	spawn_timer.wait_time = max(0.65, 2.0 - Global.elapsed_time / 160.0)
@@ -161,6 +193,12 @@ func _field_width() -> float:
 func _pick_enemy_type() -> String:
 	var t = Global.elapsed_time
 	var roll = randf()
+	if roll < 0.08:
+		return "BOMB"
+	if roll < 0.15:
+		return "FROST"
+	if roll < 0.22:
+		return "HEAL"
 	var tank_threshold = 0.88 - min(0.18, t / 900.0)
 	var scout_threshold = 0.58 - min(0.10, t / 1200.0)
 	if roll > tank_threshold:

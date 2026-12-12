@@ -22,6 +22,22 @@ class GameConfig:
 		"TANK": {
 			"hp": 125, "speed": 30.0, "damage": 10, "dodge_chance": 0.0,
 			"texture": "enemy_tank.svg", "scale": 1.2, "score": 25
+		},
+		"BOSS": {
+			"hp": 300, "speed": 18.0, "damage": 15, "dodge_chance": 0.0,
+			"texture": "enemy_tank.svg", "scale": 1.75, "score": 80
+		},
+		"BOMB": {
+			"hp": 45, "speed": 50.0, "damage": 6, "dodge_chance": 0.0,
+			"texture": "enemy_standard.svg", "scale": 1.05, "score": 20
+		},
+		"FROST": {
+			"hp": 50, "speed": 48.0, "damage": 5, "dodge_chance": 0.0,
+			"texture": "enemy_scout.svg", "scale": 1.0, "score": 20
+		},
+		"HEAL": {
+			"hp": 45, "speed": 52.0, "damage": 4, "dodge_chance": 0.0,
+			"texture": "enemy_standard.svg", "scale": 1.0, "score": 20
 		}
 	}
 
@@ -104,6 +120,17 @@ signal input_updated(input_text, is_error)
 signal combo_changed(combo)
 ## 打对一个单词（学到手了）：用底部小提示把中文和例句再念一遍
 signal word_learned(word, word_cn, word_example)
+## 逐字母打中敌人时触发：让炮台立刻朝锁定目标点射一发
+signal typing_target_hit(enemy)
+signal wave_changed(wave, kills, target)
+signal wave_cleared(wave)
+signal boss_spawned(boss)
+
+var locked_enemy: Node = null
+var current_wave: int = 1
+var wave_kills: int = 0
+var wave_target: int = 6
+var wave_boss_active: bool = false
 
 ## 连续打对单词的连击数（打错或漏怪归零）
 var word_combo: int = 0
@@ -147,12 +174,18 @@ func reset_game_state(emit_updates: bool = true):
 	elapsed_time = 0.0
 	word_combo = 0
 	best_combo = 0
+	locked_enemy = null
+	current_wave = 1
+	wave_kills = 0
+	wave_target = 6
+	wave_boss_active = false
 	is_game_active = false
 	if emit_updates:
 		score_updated.emit(score)
 		hp_changed.emit(current_hp)
 		weapon_changed.emit(current_weapon)
 		input_updated.emit("", false)
+		wave_changed.emit(current_wave, wave_kills, wave_target)
 
 func start_game():
 	reset_game_state(false)
@@ -162,6 +195,7 @@ func start_game():
 	hp_changed.emit(current_hp)
 	weapon_changed.emit(current_weapon)
 	input_updated.emit("", false)
+	wave_changed.emit(current_wave, wave_kills, wave_target)
 	game_started.emit()
 	pause_changed.emit(false)
 
@@ -300,3 +334,18 @@ func get_active_skill_summary() -> String:
 
 func show_skill_feedback(skill_name: String):
 	skill_activated.emit(skill_name)
+
+func register_enemy_killed(is_boss: bool = false) -> void:
+	if not is_game_active:
+		return
+	if is_boss:
+		var cleared_wave := current_wave
+		wave_boss_active = false
+		wave_cleared.emit(cleared_wave)
+		current_wave += 1
+		wave_kills = 0
+		wave_target = mini(6 + (current_wave - 1) * 2, 16)
+		wave_changed.emit(current_wave, wave_kills, wave_target)
+	elif not wave_boss_active:
+		wave_kills = mini(wave_kills + 1, wave_target)
+		wave_changed.emit(current_wave, wave_kills, wave_target)

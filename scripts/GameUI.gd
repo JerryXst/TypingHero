@@ -15,6 +15,9 @@ var time_label: Label
 var combo_label: Label
 var hint_label: Label
 var tier_label: Label
+var wave_label: Label
+var wave_banner: RichTextLabel
+var wave_banner_tween: Tween
 var learn_toast: RichTextLabel
 var learn_toast_tween: Tween
 var pause_button: Button
@@ -60,6 +63,12 @@ func _connect_global_signals():
 		Global.combo_changed.connect(_on_combo_changed)
 	if not WordBank.progress_changed.is_connected(_refresh_tier_label):
 		WordBank.progress_changed.connect(_refresh_tier_label)
+	if not Global.wave_changed.is_connected(_on_wave_changed):
+		Global.wave_changed.connect(_on_wave_changed)
+	if not Global.wave_cleared.is_connected(_on_wave_cleared):
+		Global.wave_cleared.connect(_on_wave_cleared)
+	if not Global.boss_spawned.is_connected(_on_boss_spawned):
+		Global.boss_spawned.connect(_on_boss_spawned)
 
 func _build_hud():
 	# HUD 半透明底板：战场上的敌人和单词会飘过左上角，
@@ -110,8 +119,30 @@ func _build_hud():
 
 	tier_label = _make_label("", 15)
 	tier_label.add_theme_color_override("font_color", Color(0.62, 0.92, 0.68))
-	tier_label.position = Vector2(120, 33)
+	tier_label.position = Vector2(110, 33)
 	middle_panel.add_child(tier_label)
+
+	wave_label = _make_label("WAVE 1 (0/6)", 15)
+	wave_label.add_theme_color_override("font_color", Color(1.0, 0.78, 0.42))
+	wave_label.position = Vector2(345, 33)
+	middle_panel.add_child(wave_label)
+
+	wave_banner = RichTextLabel.new()
+	wave_banner.bbcode_enabled = true
+	wave_banner.fit_content = true
+	wave_banner.scroll_active = false
+	wave_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wave_banner.z_index = 26
+	wave_banner.modulate.a = 0.0
+	wave_banner.anchor_left = 0.5
+	wave_banner.anchor_right = 0.5
+	wave_banner.offset_left = -260.0
+	wave_banner.offset_right = 260.0
+	wave_banner.offset_top = 64.0
+	wave_banner.offset_bottom = 104.0
+	wave_banner.add_theme_constant_override("outline_size", 5)
+	wave_banner.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	middle_panel.add_child(wave_banner)
 
 	skill_label = _make_label("ACTIVE: None", 14)
 	skill_label.position = Vector2(12, 32)
@@ -310,6 +341,7 @@ func _show_main_menu():
 	_on_input_updated("", false)
 	_on_combo_changed(Global.word_combo)
 	_refresh_tier_label()
+	_on_wave_changed(Global.current_wave, Global.wave_kills, Global.wave_target)
 
 func _on_combo_changed(combo: int) -> void:
 	if combo_label == null:
@@ -358,6 +390,7 @@ func _on_game_started():
 	_on_input_updated("", false)
 	_on_combo_changed(0)
 	_refresh_tier_label()
+	_on_wave_changed(Global.current_wave, Global.wave_kills, Global.wave_target)
 
 func _on_pause_changed(is_paused: bool):
 	pause_overlay.visible = is_paused
@@ -479,3 +512,34 @@ func _play_tone(frequency: float, duration: float, amplitude: float):
 		playback.push_frame(Vector2(sample, sample))
 	var cleanup = get_tree().create_timer(duration + 0.1, true, false, true)
 	cleanup.timeout.connect(player.queue_free)
+
+func _on_wave_changed(wave: int, kills: int, target: int) -> void:
+	if wave_label == null:
+		return
+	if Global.wave_boss_active:
+		wave_label.text = "WAVE %d · BOSS" % wave
+	else:
+		wave_label.text = "WAVE %d (%d/%d)" % [wave, kills, target]
+
+
+func _on_boss_spawned(_boss) -> void:
+	_on_wave_changed(Global.current_wave, Global.wave_kills, Global.wave_target)
+	_show_wave_banner("[center][color=#ff6b4a][font_size=22]⚠️ 第 %d 波 BOSS 来袭！连打多词击败它！[/font_size][/color][/center]" % Global.current_wave, 2.4)
+
+
+func _on_wave_cleared(wave: int) -> void:
+	_show_wave_banner("[center][color=#5cff9d][font_size=22]🎉 第 %d 波清空！准备迎接第 %d 波[/font_size][/color][/center]" % [wave, wave + 1], 2.2)
+	if Global.is_game_active:
+		_play_tone(784.0, 0.14, 0.18)
+
+
+func _show_wave_banner(bbcode: String, hold_sec: float = 2.0) -> void:
+	if wave_banner == null:
+		return
+	wave_banner.text = bbcode
+	wave_banner.modulate.a = 1.0
+	if wave_banner_tween != null and wave_banner_tween.is_valid():
+		wave_banner_tween.kill()
+	wave_banner_tween = create_tween()
+	wave_banner_tween.tween_interval(hold_sec)
+	wave_banner_tween.tween_property(wave_banner, "modulate:a", 0.0, 0.5)

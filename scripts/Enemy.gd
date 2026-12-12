@@ -22,6 +22,9 @@ var word_tier: int = 1
 var word_emoji: String = ""
 var word_recorded: bool = false
 var _typed_prefix: String = ""
+var boss_words: Array = []
+var boss_word_index: int = 0
+var is_locked: bool = false
 var _wobble_time: float = 0.0
 ## 炮火限流用：上一次被炮弹命中的时刻（毫秒）
 var _last_artillery_ms: int = 0
@@ -47,7 +50,25 @@ func set_word_data(item: Dictionary) -> void:
 	_refresh_word_label()
 
 
+func set_boss_words(words_list: Array) -> void:
+	boss_words = words_list.duplicate()
+	boss_word_index = 0
+	_apply_current_boss_word()
+
+
+func _apply_current_boss_word() -> void:
+	if boss_word_index >= 0 and boss_word_index < boss_words.size():
+		set_word_data(boss_words[boss_word_index])
+
+
 ## 玩家当前输入的字母，前缀对得上就高亮，让小朋友看见自己打到哪了。
+func set_locked(locked: bool) -> void:
+	if is_locked == locked:
+		return
+	is_locked = locked
+	_refresh_word_label()
+
+
 func highlight(typed: String) -> void:
 	if _typed_prefix == typed:
 		return
@@ -62,12 +83,14 @@ func _refresh_word_label() -> void:
 	if word == "":
 		lbl.text = ""
 		return
-	# 逐字高亮：已打对的部分变绿（读词时眼睛能跟上光标）
+	# 逐字高亮：锁定目标或未锁定状态下匹配前缀变绿；已有别的锁定目标时其余敌人保持正常色
 	var head: String = word
-	if _typed_prefix != "" and word.begins_with(_typed_prefix):
+	var has_other_lock: bool = is_instance_valid(Global.locked_enemy) and Global.locked_enemy != self
+	if _typed_prefix != "" and word.begins_with(_typed_prefix) and not has_other_lock:
 		head = "[color=#5cff9d]%s[/color]%s" % [_typed_prefix, word.substr(_typed_prefix.length())]
-	elif _typed_prefix != "":
+	elif _typed_prefix != "" and not has_other_lock:
 		head = "[color=#ff7b7b]%s[/color]" % word
+	var lock_mark := "[color=#ffd95c]▶[/color] " if is_locked else ""
 	# 战场上的标签必须短：emoji + 单词一行、中文一行。
 	# 例句以前也贴在这里，四行文字一多就互相压成一团，改到打对后的底部提示里显示。
 	var word_size: int = 21
@@ -76,10 +99,19 @@ func _refresh_word_label() -> void:
 	elif word.length() >= 7:
 		word_size = 18
 	var lines := PackedStringArray()
+	if type == "BOSS" and boss_words.size() > 1:
+		lines.append("[center][color=#ffd95c][font_size=14]👑 BOSS %d/%d[/font_size][/color][/center]" % [boss_word_index + 1, boss_words.size()])
+	var special_mark := ""
+	if type == "BOMB":
+		special_mark = "💣 "
+	elif type == "FROST":
+		special_mark = "❄️ "
+	elif type == "HEAL":
+		special_mark = "💚 "
 	if word_emoji != "":
-		lines.append("[center][font_size=%d]%s %s[/font_size][/center]" % [word_size, word_emoji, head])
+		lines.append("[center][font_size=%d]%s%s%s %s[/font_size][/center]" % [word_size, lock_mark, special_mark, word_emoji, head])
 	else:
-		lines.append("[center][font_size=%d]%s[/font_size][/center]" % [word_size, head])
+		lines.append("[center][font_size=%d]%s%s%s[/font_size][/center]" % [word_size, lock_mark, special_mark, head])
 	if word_cn != "":
 		lines.append("[center][color=#9fd8ff][font_size=16]%s[/font_size][/color][/center]" % word_cn)
 	lbl.text = "\n".join(lines)
@@ -103,6 +135,16 @@ func typed_kill() -> void:
 		show_floating_text("连击 x%d" % combo, Color(1.0, 0.86, 0.3), -30.0)
 	# 例句不上战场，但也不想丢：打对后到底部小提示里复一遍
 	Global.notify_word_learned(word, word_cn, word_example)
+	if type == "BOSS" and boss_word_index + 1 < boss_words.size():
+		boss_word_index += 1
+		hp = maxi(1, int(ceil(float(max_hp) * float(boss_words.size() - boss_word_index) / float(boss_words.size()))))
+		_update_hp_label()
+		apply_knockback(Vector2(0.0, -140.0))
+		_flash_damage()
+		_apply_current_boss_word()
+		show_floating_text("BREAK! %d/%d" % [boss_word_index, boss_words.size()], Color(1.0, 0.86, 0.3), -54.0)
+		Global.add_score(combo_bonus + 15)
+		return
 	die()
 	Global.add_score(combo_bonus)
 
@@ -129,6 +171,18 @@ func setup(p_type: String):
 		$Sprite2D.texture = load("res://assets/" + data.texture)
 		$Sprite2D.scale = Vector2(data.scale, data.scale)
 	$CollisionShape2D.scale = Vector2(data.scale, data.scale)
+	if type == "BOSS":
+		base_modulate = Color(1.0, 0.45, 0.25)
+		modulate = base_modulate
+	elif type == "BOMB":
+		base_modulate = Color(1.0, 0.58, 0.22)
+		modulate = base_modulate
+	elif type == "FROST":
+		base_modulate = Color(0.45, 0.88, 1.0)
+		modulate = base_modulate
+	elif type == "HEAL":
+		base_modulate = Color(0.42, 1.0, 0.62)
+		modulate = base_modulate
 	_update_hp_label()
 
 func apply_difficulty(multiplier: float):
@@ -151,7 +205,7 @@ func _process(delta):
 	# 摆动只给精灵，别把整只敌人（含头顶单词）一起转：孩子要正着看单词
 	var spr := get_node_or_null("Sprite2D") as Sprite2D
 	rotation = 0.0
-	if type != "TANK":
+	if type != "TANK" and type != "BOSS":
 		_wobble_time += delta
 		if spr:
 			spr.rotation = sin(_wobble_time * 2.6) * 0.14
@@ -165,6 +219,10 @@ func _process(delta):
 		return
 	if position.y > panel_bottom - 18.0:
 		record_word(false)
+		if type == "BOSS":
+			Global.wave_boss_active = false
+			Global.wave_kills = maxi(0, Global.wave_target - 2)
+			Global.wave_changed.emit(Global.current_wave, Global.wave_kills, Global.wave_target)
 		Global.take_base_damage(damage_to_base)
 		Global.break_combo()
 		GameFeel.on_leak()
@@ -227,6 +285,17 @@ func _on_freeze_timeout():
 func apply_knockback(force: Vector2):
 	knockback_velocity = force
 
+## 逐字母点射命中：轻微向上击退 + 受击闪白 + 扣 1 点血（不抢走整词击杀）
+func on_typing_hit() -> void:
+	if is_dying:
+		return
+	if not is_frozen:
+		apply_knockback(Vector2(0.0, -90.0))
+	if hp > 1:
+		hp -= 1
+		_update_hp_label()
+	_flash_damage()
+
 func take_damage(amount: int, artillery: bool = true):
 	if is_dying:
 		return
@@ -252,8 +321,10 @@ func die():
 		return
 	is_dying = true
 	Global.add_score(score_value)
+	Global.register_enemy_killed(type == "BOSS")
 	# 爆炸：按单词层级换色、按敌人类型缩放（TANK 炸得大）
 	_spawn_explosion()
+	_trigger_special_effect()
 	if Global.has_flame_active():
 		apply_splash_damage()
 	queue_free()
@@ -263,7 +334,7 @@ func die():
 func _spawn_explosion() -> void:
 	var tier := clampi(word_tier, 1, 4)
 	var color: Color = [Color(1.0, 0.55, 0.25), Color(0.35, 0.85, 1.0), Color(0.75, 0.5, 1.0), Color(1.0, 0.86, 0.3)][tier - 1]
-	var big := type == "TANK"
+	var big := type == "TANK" or type == "BOSS"
 	var host := get_tree().current_scene
 	if host == null:
 		# 测试/无头场景下 current_scene 可能为空，退回用父面板，别再退而求其次丢特效
@@ -278,6 +349,42 @@ func _spawn_explosion() -> void:
 	boom.size_scale = (1.15 if big else 0.85) + float(tier - 1) * 0.25
 	boom.debris_count = 8 + tier * 4 + (6 if big else 0)
 	GameFeel.on_explosion(tier, big)
+
+
+
+func _trigger_special_effect() -> void:
+	if type == "BOMB":
+		_trigger_bomb_blast()
+	elif type == "FROST":
+		_trigger_frost_nova()
+	elif type == "HEAL":
+		_trigger_heal_pulse()
+
+
+func _trigger_bomb_blast() -> void:
+	var blast_radius := 190.0
+	var blast_damage := 60
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if enemy == self or not is_instance_valid(enemy) or bool(enemy.get("is_dying")):
+			continue
+		var dist: float = global_position.distance_to(enemy.global_position)
+		if dist <= blast_radius:
+			var dir: Vector2 = (enemy.global_position - global_position).normalized()
+			if dir == Vector2.ZERO:
+				dir = Vector2.UP
+			if enemy.has_method("apply_knockback"):
+				enemy.apply_knockback(dir * 160.0)
+			if enemy.has_method("take_damage"):
+				enemy.take_damage(blast_damage, false)
+	GameFeel.on_explosion(3, true)
+
+
+func _trigger_frost_nova() -> void:
+	Global.freeze_all_enemies(3.5)
+
+
+func _trigger_heal_pulse() -> void:
+	Global.heal_base(10)
 
 func apply_splash_damage():
 	var splash_radius = 100.0
