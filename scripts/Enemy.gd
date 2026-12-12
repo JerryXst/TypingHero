@@ -20,6 +20,9 @@ var word_cn: String = ""
 var word_example: String = ""
 var word_tier: int = 1
 var word_emoji: String = ""
+# 敌人本体的 emoji 标签（用单词的图当身体，每只怪长得都不一样）
+var emoji_body: Label
+var body_scale: float = 1.0
 var word_recorded: bool = false
 var _typed_prefix: String = ""
 var boss_words: Array = []
@@ -42,6 +45,40 @@ const FIELD_MARGIN := 100.0
 
 func _ready():
 	add_to_group("enemies")
+	_build_emoji_body()
+
+
+## 敌人本体直接用单词的 emoji（🐺 / 🍎 / 🚀）。
+## 这是「图词关联」最直接的落地：孩子看到 🐺 去敲 WOLF，比看红色圆点 + 文字记得牢得多，
+## 同时解决了场景里一堆一模一样的红色圆点、看不出区别的问题。
+func _build_emoji_body() -> void:
+	if emoji_body != null:
+		return
+	emoji_body = Label.new()
+	emoji_body.name = "EmojiBody"
+	emoji_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	emoji_body.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	emoji_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	emoji_body.z_index = 1
+	add_child(emoji_body)
+	_update_emoji_body()
+
+
+## emoji 大小跟着敌人尺寸走（SCOUT 小、TANK / BOSS 大），没图的单词就只留图形身体
+func _update_emoji_body() -> void:
+	if emoji_body == null:
+		return
+	if word_emoji == "":
+		emoji_body.text = ""
+		return
+	var font_size: int = clampi(int(round(36.0 * body_scale)), 32, 58)
+	var box: float = float(font_size) + 12.0
+	emoji_body.add_theme_font_size_override("font_size", font_size)
+	emoji_body.offset_left = -box * 0.5
+	emoji_body.offset_top = -box * 0.5
+	emoji_body.offset_right = box * 0.5
+	emoji_body.offset_bottom = box * 0.5
+	emoji_body.text = word_emoji
 
 
 func set_word_data(item: Dictionary) -> void:
@@ -53,6 +90,7 @@ func set_word_data(item: Dictionary) -> void:
 	word_recorded = false
 	_typed_prefix = ""
 	_refresh_word_label()
+	_update_emoji_body()
 
 
 func set_boss_words(words_list: Array) -> void:
@@ -113,10 +151,8 @@ func _refresh_word_label() -> void:
 		special_mark = "❄️ "
 	elif type == "HEAL":
 		special_mark = "💚 "
-	if word_emoji != "":
-		lines.append("[center][font_size=%d]%s%s%s %s[/font_size][/center]" % [word_size, lock_mark, special_mark, word_emoji, head])
-	else:
-		lines.append("[center][font_size=%d]%s%s%s[/font_size][/center]" % [word_size, lock_mark, special_mark, head])
+	# 单词图已经贴在敌人身体上了，标签里不再重复，免得一行两个 emoji 看着笭
+	lines.append("[center][font_size=%d]%s%s%s[/font_size][/center]" % [word_size, lock_mark, special_mark, head])
 	if word_cn != "":
 		lines.append("[center][color=#9fd8ff][font_size=16]%s[/font_size][/color][/center]" % word_cn)
 	lbl.text = "\n".join(lines)
@@ -172,23 +208,39 @@ func setup(p_type: String):
 	damage_to_base = data.damage
 	dodge_chance = data.get("dodge_chance", 0.0)
 	score_value = data.score
+	body_scale = float(data.get("scale", 1.0))
 	if data.has("texture"):
 		$Sprite2D.texture = load("res://assets/" + data.texture)
 		$Sprite2D.scale = Vector2(data.scale, data.scale)
 	$CollisionShape2D.scale = Vector2(data.scale, data.scale)
 	if type == "BOSS":
 		base_modulate = Color(1.0, 0.45, 0.25)
-		modulate = base_modulate
+		_apply_body_tint(base_modulate)
 	elif type == "BOMB":
 		base_modulate = Color(1.0, 0.58, 0.22)
-		modulate = base_modulate
+		_apply_body_tint(base_modulate)
 	elif type == "FROST":
 		base_modulate = Color(0.45, 0.88, 1.0)
-		modulate = base_modulate
+		_apply_body_tint(base_modulate)
 	elif type == "HEAL":
 		base_modulate = Color(0.42, 1.0, 0.62)
-		modulate = base_modulate
+		_apply_body_tint(base_modulate)
 	_update_hp_label()
+	_layout_labels()
+
+
+## 身体变大（TANK / BOSS）时，HP 和单词标签要跟着往外让，否则会被 emoji 压住
+func _layout_labels() -> void:
+	var s: float = maxf(body_scale, 1.0)
+	var grow: float = (s - 1.0) * 40.0
+	if has_node("HPLabel"):
+		var hp_label := $HPLabel as Label
+		hp_label.offset_top = -45.0 - grow
+		hp_label.offset_bottom = -22.0 - grow
+	if has_node("WordLabel"):
+		var word_label := $WordLabel as RichTextLabel
+		word_label.offset_top = 26.0 + grow
+		word_label.offset_bottom = word_label.offset_top + 70.0
 
 func apply_difficulty(multiplier: float):
 	hp = int(ceil(hp * multiplier))
@@ -280,7 +332,7 @@ func _separate(_delta: float) -> void:
 
 func freeze(duration: float):
 	is_frozen = true
-	modulate = Color(0.5, 0.8, 1.0)
+	_apply_body_tint(Color(0.5, 0.8, 1.0))
 	if freeze_timer and is_instance_valid(freeze_timer):
 		freeze_timer.queue_free()
 	freeze_timer = Timer.new()
@@ -292,7 +344,16 @@ func freeze(duration: float):
 
 func _on_freeze_timeout():
 	is_frozen = false
-	modulate = base_modulate
+	_apply_body_tint(base_modulate)
+
+
+## 只给「身体图形」上色，emoji 保持原色。
+## 图是孩子认词的锚点（🐺 = WOLF），染成蓝色/绿色反而会削弱图词关联。
+func _apply_body_tint(color: Color) -> void:
+	var spr := get_node_or_null("Sprite2D") as Sprite2D
+	if spr:
+		spr.modulate = color
+	modulate = Color.WHITE
 
 func apply_knockback(force: Vector2):
 	knockback_velocity = force
@@ -438,10 +499,10 @@ func _update_hp_label():
 		$HPLabel.text = str(max(hp, 0))
 
 func _flash_damage():
-	var return_color = Color(0.5, 0.8, 1.0) if is_frozen else base_modulate
+	# 打中时整只敌人（含 emoji）闪白，然后回到原样；染色只给身体图形
 	var tween = create_tween()
 	tween.tween_property(self, "modulate", Color(10, 10, 10), 0.05)
-	tween.tween_property(self, "modulate", return_color, 0.05)
+	tween.tween_property(self, "modulate", Color.WHITE, 0.05)
 
 func show_floating_text(text: String, color: Color = Color.WHITE, offset_y: float = 0.0):
 	var label = Label.new()

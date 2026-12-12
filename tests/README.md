@@ -31,6 +31,9 @@
 # 战场整洁度：标签只有两行、敌人不出场、不挤成一团、敌人数量有上限
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/layout_test.gd
 
+# 敌人本体 = 单词 emoji：居中、不缺图、不被类型染色、身体贴图无表情
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/body_test.gd
+
 # 截图排查用：跑一段真实游戏、射一发激光、存 tests/shot.png
 /Applications/Godot.app/Contents/MacOS/Godot --path . --script res://tests/capture.gd
 
@@ -57,4 +60,12 @@ rm -f "$HOME/Library/Application Support/Godot/app_userdata/TypingHero/typing_pr
 # 强化三选一卡片 / 选中横幅 / 通关横幅
 # 存 tests/vis_play.png、vis_cards.png、vis_picked.png、vis_lesson.png
 /Applications/Godot.app/Contents/MacOS/Godot --path . --script res://tests/visual_upgrade.gd
+
+# 单词图鉴墙 + 主题挑战局 HUD
+# 存 tests/vis_album.png、vis_theme_run.png
+/Applications/Godot.app/Contents/MacOS/Godot --path . --script res://tests/visual_album.gd
+
+# 敌人长什么样（身体 = 单词 emoji）
+# 存 tests/vis_bodies.png
+/Applications/Godot.app/Contents/MacOS/Godot --path . --script res://tests/visual_bodies.gd
 ```

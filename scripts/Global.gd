@@ -13,31 +13,31 @@ class GameConfig:
 	const ENEMY_TYPES = {
 		"STANDARD": {
 			"hp": 50, "speed": 52.5, "damage": 5, "dodge_chance": 0.0,
-			"texture": "enemy_standard.svg", "scale": 1.0, "score": 10
+			"texture": "enemy_body_standard.svg", "scale": 1.0, "score": 10
 		},
 		"SCOUT": {
 			"hp": 25, "speed": 90.0, "damage": 3, "dodge_chance": 0.2,
-			"texture": "enemy_scout.svg", "scale": 0.8, "score": 15
+			"texture": "enemy_body_scout.svg", "scale": 0.8, "score": 15
 		},
 		"TANK": {
 			"hp": 125, "speed": 30.0, "damage": 10, "dodge_chance": 0.0,
-			"texture": "enemy_tank.svg", "scale": 1.2, "score": 25
+			"texture": "enemy_body_tank.svg", "scale": 1.2, "score": 25
 		},
 		"BOSS": {
 			"hp": 300, "speed": 18.0, "damage": 15, "dodge_chance": 0.0,
-			"texture": "enemy_tank.svg", "scale": 1.75, "score": 80
+			"texture": "enemy_body_tank.svg", "scale": 1.75, "score": 80
 		},
 		"BOMB": {
 			"hp": 45, "speed": 50.0, "damage": 6, "dodge_chance": 0.0,
-			"texture": "enemy_standard.svg", "scale": 1.05, "score": 20
+			"texture": "enemy_body_standard.svg", "scale": 1.05, "score": 20
 		},
 		"FROST": {
 			"hp": 50, "speed": 48.0, "damage": 5, "dodge_chance": 0.0,
-			"texture": "enemy_scout.svg", "scale": 1.0, "score": 20
+			"texture": "enemy_body_scout.svg", "scale": 1.0, "score": 20
 		},
 		"HEAL": {
 			"hp": 45, "speed": 52.0, "damage": 4, "dodge_chance": 0.0,
-			"texture": "enemy_standard.svg", "scale": 1.0, "score": 20
+			"texture": "enemy_body_standard.svg", "scale": 1.0, "score": 20
 		}
 	}
 
