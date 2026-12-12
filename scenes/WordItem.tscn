@@ -24,7 +24,7 @@ stretch_mode = 5
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 bbcode_enabled = true
-text = "[color=white]WORD[/color]"
+text = "[center][color=white]WORD[/color][/center]"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0

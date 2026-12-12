@@ -23,7 +23,7 @@ const SFX_DIR := "res://assets/sfx/"
 var _players: Array[AudioStreamPlayer] = []
 var _next_player := 0
 var _streams: Dictionary = {}
-const PLAYER_POOL := 8
+const PLAYER_POOL := 12
 ## 键音可能吵，做成可关（设置里留 switch 用）
 var key_sound_enabled := true
 var master_volume_db := -8.0
@@ -45,7 +45,11 @@ func _build_pool() -> void:
 
 
 func _load_streams() -> void:
-	var names := ["key", "hit", "miss", "boom", "combo_up", "leak"]
+	var names := [
+		"key", "hit", "miss", "boom", "combo_up", "leak",
+		"wpn_pistol", "wpn_rifle", "wpn_smg", "wpn_shotgun",
+		"wpn_sniper", "wpn_laser", "wpn_rocket", "wpn_grenade",
+	]
 	for n in names:
 		var path: String = SFX_DIR + String(n) + ".wav"
 		if ResourceLoader.exists(path):
@@ -163,6 +167,35 @@ func play_key() -> void:
 	if not key_sound_enabled:
 		return
 	play("key", randf_range(0.96, 1.04), -22.0)
+
+
+const WEAPON_SFX := {
+	"PISTOL": "wpn_pistol",
+	"RIFLE": "wpn_rifle",
+	"SMG": "wpn_smg",
+	"SHOTGUN": "wpn_shotgun",
+	"SNIPER": "wpn_sniper",
+	"LASER": "wpn_laser",
+	"ROCKET": "wpn_rocket",
+	"GRENADE": "wpn_grenade",
+}
+
+
+## 武器开火音效：按当前武器区分音色；高射速武器与逐字母点射适当压低音量避免吵耳
+func play_weapon_fire(weapon_name: String, is_typing_tap: bool = false) -> void:
+	var sfx: String = String(WEAPON_SFX.get(weapon_name, "wpn_pistol"))
+	if is_typing_tap:
+		play(sfx, randf_range(1.06, 1.16), -14.0)
+		return
+	var vol := -12.0
+	match weapon_name:
+		"SMG", "LASER":
+			vol = -16.0
+		"RIFLE":
+			vol = -14.0
+		"SHOTGUN", "SNIPER", "ROCKET", "GRENADE":
+			vol = -9.5
+	play(sfx, randf_range(0.95, 1.05), vol)
 
 
 func do_hitstop(duration: float = HITSTOP_TIME) -> void:

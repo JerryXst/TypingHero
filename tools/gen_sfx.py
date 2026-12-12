@@ -118,6 +118,126 @@ def gen_leak():
     return out
 
 
+def gen_wpn_pistol():
+    """手枪：清脆短促的击发声。"""
+    n = int(SR * 0.08)
+    out = []
+    lp = 0.0
+    for i in range(n):
+        t = i / SR
+        noise = random.random() * 2 - 1
+        lp += (noise - lp) * 0.35
+        punch = math.sin(2 * math.pi * (420 * math.exp(-t * 28)) * t)
+        e = math.exp(-t * 42) * (1 - math.exp(-t * 1200))
+        out.append((punch * 0.65 + lp * 0.45) * e)
+    return out
+
+
+def gen_wpn_rifle():
+    """步枪：干脆有力的连发枪声。"""
+    n = int(SR * 0.095)
+    out = []
+    lp = 0.0
+    for i in range(n):
+        t = i / SR
+        noise = random.random() * 2 - 1
+        lp += (noise - lp) * 0.45
+        crack = math.sin(2 * math.pi * (560 * math.exp(-t * 24)) * t)
+        e = math.exp(-t * 36) * (1 - math.exp(-t * 1500))
+        out.append((crack * 0.5 + lp * 0.6) * e)
+    return out
+
+
+def gen_wpn_smg():
+    """冲锋枪：极短促轻快的高射速点射。"""
+    n = int(SR * 0.055)
+    out = []
+    lp = 0.0
+    for i in range(n):
+        t = i / SR
+        noise = random.random() * 2 - 1
+        lp += (noise - lp) * 0.5
+        pop = math.sin(2 * math.pi * (680 * math.exp(-t * 40)) * t)
+        e = math.exp(-t * 60) * (1 - math.exp(-t * 1600))
+        out.append((pop * 0.55 + lp * 0.45) * e)
+    return out
+
+
+def gen_wpn_shotgun():
+    """霰弹枪：厚重宽广的散射爆响。"""
+    n = int(SR * 0.16)
+    out = []
+    lp = 0.0
+    for i in range(n):
+        t = i / SR
+        noise = random.random() * 2 - 1
+        lp += (noise - lp) * 0.28
+        thump = math.sin(2 * math.pi * (180 * math.exp(-t * 14)) * t)
+        e = math.exp(-t * 20) * (1 - math.exp(-t * 1200))
+        out.append((thump * 0.6 + lp * 0.75) * e)
+    return out
+
+
+def gen_wpn_sniper():
+    """狙击枪：高能锐利破空声 + 回响尾音。"""
+    n = int(SR * 0.22)
+    out = []
+    lp = 0.0
+    for i in range(n):
+        t = i / SR
+        noise = random.random() * 2 - 1
+        lp += (noise - lp) * 0.55
+        crack = math.sin(2 * math.pi * (950 * math.exp(-t * 18)) * t)
+        body = math.sin(2 * math.pi * (160 * math.exp(-t * 8)) * t)
+        e_fast = math.exp(-t * 24) * (1 - math.exp(-t * 2000))
+        e_tail = math.exp(-t * 11)
+        out.append(crack * 0.55 * e_fast + lp * 0.45 * e_tail + body * 0.4 * e_tail)
+    return out
+
+
+def gen_wpn_laser():
+    """激光：科幻感高频扫频脉冲。"""
+    n = int(SR * 0.11)
+    out = []
+    phase = 0.0
+    for i in range(n):
+        t = i / SR
+        f = 1650.0 * math.exp(-t * 14.0) + 280.0
+        phase += 2 * math.pi * f / SR
+        s = math.sin(phase) * 0.65 + math.sin(phase * 2.0) * 0.2
+        e = math.exp(-t * 26) * (1 - math.exp(-t * 1400))
+        out.append(s * e)
+    return out
+
+
+def gen_wpn_rocket():
+    """火箭筒：推进喷射呼啸 + 低频点火。"""
+    n = int(SR * 0.20)
+    out = []
+    lp = 0.0
+    for i in range(n):
+        t = i / SR
+        noise = random.random() * 2 - 1
+        lp += (noise - lp) * 0.22
+        whoosh = math.sin(2 * math.pi * (120 + 180 * math.exp(-t * 10)) * t)
+        e = math.exp(-t * 12) * (1 - math.exp(-t * 180))
+        out.append((lp * 0.75 + whoosh * 0.4) * e)
+    return out
+
+
+def gen_wpn_grenade():
+    """榴弹炮：低沉空洞的发射筒闷响。"""
+    n = int(SR * 0.13)
+    out = []
+    for i in range(n):
+        t = i / SR
+        f = 240.0 * math.exp(-t * 12.0) + 65.0
+        thump = math.sin(2 * math.pi * f * t) * 0.8 + math.sin(2 * math.pi * f * 1.5 * t) * 0.2
+        e = math.exp(-t * 22) * (1 - math.exp(-t * 600))
+        out.append(thump * e)
+    return out
+
+
 if __name__ == "__main__":
     random.seed(7)  # 固定种子，重跑结果一致
     print("生成音效 ->", OUT)
@@ -128,6 +248,14 @@ if __name__ == "__main__":
         ("boom", gen_boom),
         ("combo_up", gen_combo_up),
         ("leak", gen_leak),
+        ("wpn_pistol", gen_wpn_pistol),
+        ("wpn_rifle", gen_wpn_rifle),
+        ("wpn_smg", gen_wpn_smg),
+        ("wpn_shotgun", gen_wpn_shotgun),
+        ("wpn_sniper", gen_wpn_sniper),
+        ("wpn_laser", gen_wpn_laser),
+        ("wpn_rocket", gen_wpn_rocket),
+        ("wpn_grenade", gen_wpn_grenade),
     ]:
         write_wav(name, fn())
     print("完成")

@@ -60,6 +60,7 @@ func fire(target):
 		fire_instant(target, weapon_data)
 	else:
 		fire_projectile(target, weapon_data)
+	GameFeel.play_weapon_fire(Global.current_weapon, false)
 	var final_fire_rate = max(0.1, stats.fire_rate * Global.get_fire_rate_multiplier())
 	fire_timer.wait_time = 1.0 / final_fire_rate
 	fire_timer.start()
@@ -151,6 +152,7 @@ func _on_typing_target_hit(target) -> void:
 	var muzzle_local: Vector2 = pivot_offset + Vector2(0, -20).rotated(rotation)
 	var global_start: Vector2 = global_position + muzzle_local
 	_draw_typing_tracer(global_start, target.global_position)
+	GameFeel.play_weapon_fire(Global.current_weapon, true)
 	if target.has_method("on_typing_hit"):
 		target.on_typing_hit()
 

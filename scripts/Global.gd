@@ -325,6 +325,11 @@ func get_fire_rate_multiplier() -> float:
 func has_flame_active() -> bool:
 	return has_skill("FLAME")
 
+func can_one_shot_tank() -> bool:
+	if current_weapon in ["SNIPER", "ROCKET", "GRENADE"]:
+		return true
+	return has_skill("POWER") or has_skill("FLAME")
+
 func get_active_skill_summary() -> String:
 	var active := PackedStringArray()
 	for skill_name in active_skills.keys():

@@ -37,7 +37,7 @@ func _apply_setup_data(data: Dictionary):
 
 func update_labels():
 	if label_en:
-		label_en.text = "[color=white]%s[/color]" % text
+		label_en.text = "[center][color=white]%s[/color][/center]" % text
 	if label_cn:
 		label_cn.text = translation_text
 
@@ -53,6 +53,6 @@ func highlight(input_text: String):
 	if label_en and input_text.length() > 0 and text.begins_with(input_text):
 		var matched = text.substr(0, input_text.length())
 		var remaining = text.substr(input_text.length())
-		label_en.text = "[color=red]%s[/color][color=white]%s[/color]" % [matched, remaining]
+		label_en.text = "[center][color=red]%s[/color][color=white]%s[/color][/center]" % [matched, remaining]
 	elif label_en:
-		label_en.text = "[color=white]%s[/color]" % text
+		label_en.text = "[center][color=white]%s[/color][/center]" % text
