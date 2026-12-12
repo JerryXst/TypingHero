@@ -21,6 +21,18 @@ const MASTERY_STREAK := 3
 ## 上一关的词做复习时占的权重（远低于当前关）
 const REVIEW_WEIGHT := 0.45
 
+## 主题：图鉴墙按主题分节；主题挑战局也只出这个主题的词。
+## key 与 data/wordbank.json 里每个词的 "t" 字段对应（tools/tag_themes.py 生成）。
+const THEMES := [
+	{"key": "animal", "cn": "动物", "icon": "🐾"},
+	{"key": "food", "cn": "食物", "icon": "🍎"},
+	{"key": "nature", "cn": "自然与时间", "icon": "🌳"},
+	{"key": "home", "cn": "家居与交通", "icon": "🏠"},
+	{"key": "people", "cn": "人物与身体", "icon": "🧍"},
+	{"key": "life", "cn": "动作与常用词", "icon": "⚡"},
+]
+const DEFAULT_THEME := "life"
+
 ## 掌握进度或关卡变了，HUD 据此刷新
 signal progress_changed
 ## 通关一关：cleared_index 是刚打完的，next_index 是接下来要打的
@@ -36,16 +48,30 @@ var run_mastery: Dictionary = {}
 var lessons: Array[Dictionary] = []
 ## 当前在第几关（1 起）
 var current_lesson_index: int = 1
+## 主题挑战局正在用的主题（空 = 主线关卡）
+var run_theme: String = ""
+## 每个主题挑战的最高分：theme -> score
+var theme_best: Dictionary = {}
 
 var _by_tier: Dictionary = {}   # tier(int) -> Array[Dictionary]
+var _by_theme: Dictionary = {}  # theme(String) -> Array[Dictionary]
 var _loaded: bool = false
 var _save_dirty: bool = false
 
 
 func _ready() -> void:
 	load_bank()
+	if is_test_mode():
+		# 无头测试共用一份存档会互相污染（上一轮留下的 miss 会让下一轮断言失败），
+		# 每次跑测试都从干净存档开始。
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SAVE_PATH))
 	load_progress()
 	Global.game_started.connect(start_run)
+
+
+## 无头 / --script 跑测试时不碰玩家的真实存档
+func is_test_mode() -> bool:
+	return DisplayServer.get_name() == "headless" or OS.get_cmdline_args().has("--script")
 
 
 # ---------------------------------------------------------------- loading
@@ -53,6 +79,7 @@ func _ready() -> void:
 func load_bank() -> void:
 	words.clear()
 	_by_tier = {1: [], 2: [], 3: [], 4: []}
+	_by_theme = {}
 	if not FileAccess.file_exists(BANK_PATH):
 		push_warning("WordBank: missing %s" % BANK_PATH)
 		_loaded = true
@@ -78,15 +105,22 @@ func load_bank() -> void:
 		if not w.is_valid_identifier():   # A-Z only, no digits or symbols
 			continue
 		var tier := tier_for_length(w.length())
+		var theme := String(entry.get("t", DEFAULT_THEME))
+		if not has_theme(theme):
+			theme = DEFAULT_THEME
 		var item := {
 			"w": w,
 			"cn": String(entry.get("cn", "")),
 			"s": String(entry.get("s", "")),
 			"e": String(entry.get("e", "")),
+			"t": theme,
 			"tier": tier,
 		}
 		words.append(item)
 		_by_tier[tier].append(item)
+		if not _by_theme.has(theme):
+			_by_theme[theme] = []
+		_by_theme[theme].append(item)
 
 	rebuild_lessons()
 	_loaded = true
@@ -261,6 +295,9 @@ func pick_word(_max_tier: int = 4, exclude: Array = []) -> Dictionary:
 	for w in exclude:
 		skip[String(w).to_upper()] = true
 
+	if run_theme != "":
+		return _pick_theme_word(skip)
+
 	var pool: Array[Dictionary] = []
 	var weights := PackedFloat32Array()
 
@@ -354,6 +391,8 @@ func record_result(word: String, correct: bool) -> void:
 
 ## 一关里 6 个词全掌握了就通关，自动进下一关（可能连跳几关）
 func _advance_if_cleared() -> void:
+	if run_theme != "":
+		return   # 主题挑战只是练手，不推进主线关卡
 	var guard := 0
 	while guard <= lessons.size():
 		guard += 1
@@ -435,12 +474,135 @@ func mastered_count() -> int:
 	return count
 
 
+# ---------------------------------------------------------------- themes
+
+func has_theme(key: String) -> bool:
+	for t in THEMES:
+		if String(t.key) == key:
+			return true
+	return false
+
+
+func theme_info(key: String) -> Dictionary:
+	for t in THEMES:
+		if String(t.key) == key:
+			return t
+	return {"key": DEFAULT_THEME, "cn": "常用词", "icon": "⚡"}
+
+
+func theme_label(key: String) -> String:
+	var info := theme_info(key)
+	return "%s %s" % [String(info.icon), String(info.cn)]
+
+
+func words_in_theme(key: String) -> Array:
+	return _by_theme.get(key, [])
+
+
+## 图鉴 / 主题卡片用：{ total, seen, mastered, best }
+func theme_progress(key: String) -> Dictionary:
+	var pool: Array = words_in_theme(key)
+	var seen := 0
+	var mastered := 0
+	for item in pool:
+		var word := String(item.w)
+		var record: Dictionary = mastery.get(word, {})
+		if not record.is_empty() and int(record.get("seen", 0)) > 0:
+			seen += 1
+		if is_mastered(word):
+			mastered += 1
+	return {"total": pool.size(), "seen": seen, "mastered": mastered, "best": theme_best_score(key)}
+
+
+## 图鉴墙内容：[{ key, cn, icon, total, seen, mastered, best, words: [{w, cn, e, state}] }]
+## state：locked 没见过 / learning 练过但还没掌握 / mastered 已掌握
+func album_sections() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for t in THEMES:
+		var key := String(t.key)
+		var tiles: Array[Dictionary] = []
+		for item in words_in_theme(key):
+			var word := String(item.w)
+			var record: Dictionary = mastery.get(word, {})
+			var state := "locked"
+			if is_mastered(word):
+				state = "mastered"
+			elif not record.is_empty() and int(record.get("seen", 0)) > 0:
+				state = "learning"
+			tiles.append({
+				"w": word,
+				"cn": String(item.cn),
+				"e": String(item.get("e", "")),
+				"state": state,
+			})
+		var progress := theme_progress(key)
+		out.append({
+			"key": key,
+			"cn": String(t.cn),
+			"icon": String(t.icon),
+			"total": int(progress.total),
+			"seen": int(progress.seen),
+			"mastered": int(progress.mastered),
+			"best": int(progress.best),
+			"words": tiles,
+		})
+	return out
+
+
+## 主题挑战局：只出这个主题的词。传空 = 回主线。
+func set_run_theme(key: String) -> void:
+	var cleaned := String(key).strip_edges()
+	if cleaned != "" and not has_theme(cleaned):
+		cleaned = ""
+	var was_theme_run := run_theme != ""
+	run_theme = cleaned
+	if was_theme_run and run_theme == "":
+		# 回主线：复习局里可能已经把某一关的词都打满了，补推进一下，别卡在满关不往前走
+		_advance_if_cleared()
+
+
+func is_theme_run() -> bool:
+	return run_theme != ""
+
+
+func _pick_theme_word(skip: Dictionary) -> Dictionary:
+	var pool: Array = []
+	var weights := PackedFloat32Array()
+	var limit_tier := maxi(current_tier(), 2)   # 主题里 3 字母的词可能太少，至少放到 4 字母
+	for item in words_in_theme(run_theme):
+		if skip.has(String(item.w)) or int(item.get("tier", 1)) > limit_tier:
+			continue
+		pool.append(item)
+		weights.append(_weight_for(String(item.w)))
+	if pool.is_empty():
+		for item in words_in_theme(run_theme):
+			if skip.has(String(item.w)):
+				continue
+			pool.append(item)
+			weights.append(1.0)
+	if pool.is_empty():
+		return {}
+	return pool[_weighted_index(weights)]
+
+
+func theme_best_score(key: String) -> int:
+	return int(theme_best.get(key, 0))
+
+
+## 主题挑战局结束：只记录更高的分
+func record_theme_score(key: String, score: int) -> void:
+	if key == "" or score <= theme_best_score(key):
+		return
+	theme_best[key] = score
+	_save_dirty = true
+	progress_changed.emit()
+
+
 # ---------------------------------------------------------------- persistence
 
 ## 无头运行（自动化测试）用独立存档：测试怎么折腾都碰不到真实进度
 func progress_path() -> String:
-	var args := OS.get_cmdline_args()
-	if DisplayServer.get_name() == "headless" or args.has("--script"):
+	if is_test_mode():
 		return TEST_SAVE_PATH
 	return SAVE_PATH
 
@@ -452,9 +614,10 @@ func save_progress() -> void:
 	if file == null:
 		return
 	file.store_string(JSON.stringify({
-		"version": 2,
+		"version": 3,
 		"lesson_index": current_lesson_index,
 		"mastery": mastery,
+		"theme_best": theme_best,
 	}, "\t"))
 	file.close()
 	_save_dirty = false
@@ -480,6 +643,14 @@ func load_progress() -> void:
 			cleaned[String(key).to_upper()] = _normalize_record(raw[key])
 		mastery = cleaned
 	var index := int(parsed.get("lesson_index", 0))
+	var best: Variant = parsed.get("theme_best")
+	if typeof(best) == TYPE_DICTIONARY:
+		var best_clean := {}
+		for key in best.keys():
+			var theme_key := String(key)
+			if has_theme(theme_key):
+				best_clean[theme_key] = int(best[key])
+		theme_best = best_clean
 	if index > 0:
 		current_lesson_index = clampi(index, 1, maxi(lesson_count(), 1))
 	else:
@@ -520,6 +691,8 @@ func _notification(what: int) -> void:
 func reset_progress() -> void:
 	mastery.clear()
 	run_mastery.clear()
+	theme_best.clear()
+	run_theme = ""
 	current_lesson_index = 1
 	_save_dirty = true
 	save_progress()

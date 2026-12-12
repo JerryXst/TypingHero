@@ -26,6 +26,10 @@ var upgrade_cards: Array = []
 var pause_button: Button
 var menu_overlay: Panel
 var pause_overlay: Panel
+var album: Control
+
+const HINT_MAIN := "敲敌人头上的单词秒掉它\n连打对 3 次 = 学会一个词\n一关 6 个词学会就进下一关"
+const HINT_THEME := "敲敌人头上的单词秒掉它\n连打对 3 次 = 学会一个词\n挑战局只出这个主题的词"
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -33,6 +37,7 @@ func _ready():
 	_build_upgrade_overlay()
 	_build_menu_overlay()
 	_build_pause_overlay()
+	_build_album()
 	_connect_global_signals()
 	_configure_game_over_panel()
 	# 震动只晃战场，不晃 HUD（否则单词跟着拘看不清）
@@ -125,21 +130,37 @@ func _build_hud():
 	weapon_label.position = Vector2(300, 6)
 	middle_panel.add_child(weapon_label)
 
-	# 第二行：连击 + 词汇层级进度（都是学习反馈）
+	# 第二行：连击 + 词汇层级进度 + 波次（都是学习反馈）
+	# 用 HBox 自动排布，不再手写坐标：主题挑战局的文案更长，写死的 x 坐标会和波次叠在一起。
+	var hud_row = HBoxContainer.new()
+	hud_row.name = "HudRow"
+	hud_row.anchor_left = 0.0
+	hud_row.anchor_right = 1.0
+	hud_row.offset_left = 12.0
+	hud_row.offset_right = -190.0   # 右边留给 BASE HP
+	hud_row.offset_top = 31.0
+	hud_row.offset_bottom = 54.0
+	hud_row.add_theme_constant_override("separation", 18)
+	hud_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud_row.z_index = 20
+	middle_panel.add_child(hud_row)
+
 	combo_label = _make_label("", 16)
 	combo_label.add_theme_color_override("font_color", Color(1.0, 0.86, 0.3))
-	combo_label.position = Vector2(12, 32)
-	middle_panel.add_child(combo_label)
+	combo_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hud_row.add_child(combo_label)
 
 	tier_label = _make_label("", 15)
 	tier_label.add_theme_color_override("font_color", Color(0.62, 0.92, 0.68))
-	tier_label.position = Vector2(110, 33)
-	middle_panel.add_child(tier_label)
+	tier_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tier_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	tier_label.clip_text = true
+	hud_row.add_child(tier_label)
 
 	wave_label = _make_label("WAVE 1 (0/6)", 15)
 	wave_label.add_theme_color_override("font_color", Color(1.0, 0.78, 0.42))
-	wave_label.position = Vector2(345, 33)
-	middle_panel.add_child(wave_label)
+	wave_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hud_row.add_child(wave_label)
 
 	wave_banner = RichTextLabel.new()
 	wave_banner.bbcode_enabled = true
@@ -200,7 +221,7 @@ func _build_hud():
 	middle_panel.add_child(input_label)
 
 	# 底部玩法提示：放到左侧面板底下，不挡炮台和战场
-	hint_label = _make_label("敲敌人头上的单词秒掉它\n连打对 3 次 = 学会一个词\n一关 6 个词学会就进下一关", 12)
+	hint_label = _make_label(HINT_MAIN, 12)
 	hint_label.add_theme_color_override("font_color", Color(0.72, 0.85, 1.0, 0.85))
 	hint_label.anchor_left = 0.0
 	hint_label.anchor_right = 1.0
@@ -297,6 +318,9 @@ func _build_menu_overlay():
 	var start_button = _make_button("START RUN")
 	start_button.pressed.connect(_on_start_pressed)
 	box.add_child(start_button)
+	var album_button = _make_button("📚 单词图鉴 / 主题挑战")
+	album_button.pressed.connect(_on_album_pressed)
+	box.add_child(album_button)
 	var quit_button = _make_button("QUIT")
 	quit_button.pressed.connect(_on_quit_pressed)
 	box.add_child(quit_button)
@@ -350,10 +374,52 @@ func _configure_game_over_panel():
 	btn.process_mode = Node.PROCESS_MODE_ALWAYS
 	if not btn.pressed.is_connected(_on_restart_pressed):
 		btn.pressed.connect(_on_restart_pressed)
+	var album_btn := Button.new()
+	album_btn.name = "AlbumButton"
+	album_btn.text = "📚 看单词图鉴"
+	album_btn.process_mode = Node.PROCESS_MODE_ALWAYS
+	album_btn.add_theme_font_size_override("font_size", 16)
+	album_btn.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	album_btn.offset_left = -90.0
+	album_btn.offset_top = -200.0
+	album_btn.offset_right = 90.0
+	album_btn.offset_bottom = -162.0
+	album_btn.pressed.connect(_on_album_pressed)
+	game_over_panel.add_child(album_btn)
+
+
+## 图鉴墙：菜单里和结算页都能打开
+func _build_album():
+	album = preload("res://scripts/Album.gd").new()
+	album.name = "Album"
+	add_child(album)
+	album.theme_challenge_requested.connect(_on_theme_challenge_requested)
+
+
+func _on_album_pressed():
+	if album == null:
+		return
+	album.open()
+
+
+## 从图鉴里选一个主题开一局：只出这个主题的词，刷该主题最高分
+func _on_theme_challenge_requested(theme_key: String):
+	if album != null:
+		album.close()
+	menu_overlay.hide()
+	pause_overlay.hide()
+	game_over_panel.hide()
+	if upgrade_overlay != null:
+		upgrade_overlay.hide()
+	GameFeel.reset()
+	Global.start_game(theme_key)
+	_refresh_tier_label()
 
 func _show_main_menu():
 	Global.reset_game_state(false)
 	get_tree().paused = true
+	if album != null:
+		album.close()
 	menu_overlay.show()
 	pause_overlay.hide()
 	game_over_panel.hide()
@@ -375,11 +441,27 @@ func _on_combo_changed(combo: int) -> void:
 	combo_label.text = "连击 x%d" % combo if combo >= 2 else ""
 
 
-## 层级进度刷新：「词汇 Lv2 · 已掌握 5/8 → Lv3」
+## 层级进度刷新：「词汇 Lv2 · 已掌握 5/8 → Lv3」；主题挑战时换成主题名 + 最高分
 func _refresh_tier_label() -> void:
 	if tier_label == null:
 		return
+	_refresh_hint()
+	if Global.run_theme != "":
+		var progress: Dictionary = WordBank.theme_progress(Global.run_theme)
+		tier_label.text = "%s · 图鉴 %d/%d · 最高 %d" % [
+			WordBank.theme_label(Global.run_theme),
+			int(progress.get("seen", 0)), int(progress.get("total", 0)),
+			WordBank.theme_best_score(Global.run_theme),
+		]
+		return
 	tier_label.text = WordBank.tier_summary()
+
+
+## 侧栏底部提示：主题挑战局不会推进主线关卡，规则文案要跟着换
+func _refresh_hint() -> void:
+	if hint_label == null:
+		return
+	hint_label.text = HINT_THEME if Global.run_theme != "" else HINT_MAIN
 
 func _on_start_pressed():
 	menu_overlay.hide()
@@ -468,6 +550,8 @@ func _on_game_over():
 	label.text = "GAME OVER\nScore: %d\nTime: %s" % [Global.score, _format_time(Global.elapsed_time)]
 	if Global.best_combo >= 2:
 		label.text += "\n最高连击: x%d" % Global.best_combo
+	if Global.run_theme != "":
+		label.text += "\n%s 挑战 · 最高分 %d" % [WordBank.theme_label(Global.run_theme), WordBank.theme_best_score(Global.run_theme)]
 	_show_word_book()
 	WordBank.save_progress()
 

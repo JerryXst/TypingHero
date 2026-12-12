@@ -1,1193 +1,1399 @@
 {
- "version": 3,
- "note": "w=单词 cn=中文 e=emoji 配图 s=简单例句。释义已逐条校对；勿插入未校对词条。",
+ "version": 4,
+ "note": "w=单词 cn=中文 e=emoji 配图 s=简单例句 t=主题。释义已逐条校对；勿插入未校对词条。",
  "words": [
   {
    "w": "AGE",
    "cn": "年龄",
    "s": "My age is seven.",
-   "e": "🎂"
+   "e": "🎂",
+   "t": "nature"
   },
   {
    "w": "ANT",
    "cn": "蚂蚁",
    "s": "The ant is small.",
-   "e": "🐜"
+   "e": "🐜",
+   "t": "animal"
   },
   {
    "w": "BAG",
    "cn": "包",
    "s": "Put it in the bag.",
-   "e": "🎒"
+   "e": "🎒",
+   "t": "home"
   },
   {
    "w": "BAT",
    "cn": "蝙蝠",
    "s": "The bat can fly.",
-   "e": "🦇"
+   "e": "🦇",
+   "t": "animal"
   },
   {
    "w": "BED",
    "cn": "床",
    "s": "Go to bed now.",
-   "e": "🛏️"
+   "e": "🛏️",
+   "t": "home"
   },
   {
    "w": "BEE",
    "cn": "蜜蜂",
    "s": "A bee makes honey.",
-   "e": "🐝"
+   "e": "🐝",
+   "t": "animal"
   },
   {
    "w": "BEG",
    "cn": "乞求",
    "s": "Do not beg me.",
-   "e": "🙏"
+   "e": "🙏",
+   "t": "life"
   },
   {
    "w": "BOX",
    "cn": "箱子",
    "s": "Put it in the box.",
-   "e": "📦"
+   "e": "📦",
+   "t": "home"
   },
   {
    "w": "BOY",
    "cn": "男孩",
    "s": "The boy runs fast.",
-   "e": "👦"
+   "e": "👦",
+   "t": "people"
   },
   {
    "w": "BUT",
    "cn": "但是",
-   "s": "I am small but strong."
+   "s": "I am small but strong.",
+   "t": "life"
   },
   {
    "w": "BUY",
    "cn": "买",
    "s": "Buy one apple.",
-   "e": "🛒"
+   "e": "🛒",
+   "t": "life"
   },
   {
    "w": "BYE",
    "cn": "再见",
    "s": "Bye, see you.",
-   "e": "👋"
+   "e": "👋",
+   "t": "life"
   },
   {
    "w": "CAR",
    "cn": "汽车",
    "s": "The car is red.",
-   "e": "🚗"
+   "e": "🚗",
+   "t": "home"
   },
   {
    "w": "CAT",
    "cn": "猫",
    "s": "The cat naps.",
-   "e": "🐱"
+   "e": "🐱",
+   "t": "animal"
   },
   {
    "w": "CRY",
    "cn": "哭",
    "s": "Do not cry now.",
-   "e": "😢"
+   "e": "😢",
+   "t": "life"
   },
   {
    "w": "CUT",
    "cn": "切",
    "s": "Cut the cake.",
-   "e": "✂️"
+   "e": "✂️",
+   "t": "life"
   },
   {
    "w": "DAY",
    "cn": "白天",
    "s": "It is a sunny day.",
-   "e": "☀️"
+   "e": "☀️",
+   "t": "nature"
   },
   {
    "w": "DOG",
    "cn": "狗",
    "s": "The dog can run.",
-   "e": "🐶"
+   "e": "🐶",
+   "t": "animal"
   },
   {
    "w": "EGG",
    "cn": "鸡蛋",
    "s": "I eat one egg.",
-   "e": "🥚"
+   "e": "🥚",
+   "t": "food"
   },
   {
    "w": "EYE",
    "cn": "眼睛",
    "s": "Close your eye.",
-   "e": "👁️"
+   "e": "👁️",
+   "t": "people"
   },
   {
    "w": "FAN",
    "cn": "扇子",
    "s": "The fan is cool.",
-   "e": "🪭"
+   "e": "🪭",
+   "t": "home"
   },
   {
    "w": "FAT",
    "cn": "胖",
-   "s": "The cat is fat."
+   "s": "The cat is fat.",
+   "t": "life"
   },
   {
    "w": "FOX",
    "cn": "狐狸",
    "s": "The fox is quick.",
-   "e": "🦊"
+   "e": "🦊",
+   "t": "animal"
   },
   {
    "w": "GOD",
    "cn": "神",
-   "s": "They pray to God."
+   "s": "They pray to God.",
+   "t": "people"
   },
   {
    "w": "HIT",
    "cn": "打",
    "s": "Hit the ball.",
-   "e": "👊"
+   "e": "👊",
+   "t": "life"
   },
   {
    "w": "ICE",
    "cn": "冰",
    "s": "The ice is cold.",
-   "e": "🧊"
+   "e": "🧊",
+   "t": "nature"
   },
   {
    "w": "PEN",
    "cn": "钢笔",
    "s": "This pen is blue.",
-   "e": "🖊️"
+   "e": "🖊️",
+   "t": "home"
   },
   {
    "w": "PER",
    "cn": "每",
-   "s": "Two per box."
+   "s": "Two per box.",
+   "t": "life"
   },
   {
    "w": "PIG",
    "cn": "猪",
    "s": "The pig is pink.",
-   "e": "🐷"
+   "e": "🐷",
+   "t": "animal"
   },
   {
    "w": "PIN",
    "cn": "别针",
    "s": "Use a pin.",
-   "e": "📌"
+   "e": "📌",
+   "t": "home"
   },
   {
    "w": "SEA",
    "cn": "大海",
    "s": "We ran to the sea.",
-   "e": "🌊"
+   "e": "🌊",
+   "t": "nature"
   },
   {
    "w": "SHE",
    "cn": "她",
    "s": "She is my sis.",
-   "e": "👩"
+   "e": "👩",
+   "t": "life"
   },
   {
    "w": "SIT",
    "cn": "坐",
    "s": "Sit on the mat.",
-   "e": "🪑"
+   "e": "🪑",
+   "t": "life"
   },
   {
    "w": "SKY",
    "cn": "天空",
    "s": "The sky looks gray.",
-   "e": "🌤️"
+   "e": "🌤️",
+   "t": "nature"
   },
   {
    "w": "SUN",
    "cn": "太阳",
    "s": "The sun is hot.",
-   "e": "☀️"
+   "e": "☀️",
+   "t": "nature"
   },
   {
    "w": "YOU",
    "cn": "你",
    "s": "You can do it.",
-   "e": "🫵"
+   "e": "🫵",
+   "t": "life"
   },
   {
    "w": "BABY",
    "cn": "婴儿",
    "s": "The baby sleeps.",
-   "e": "👶"
+   "e": "👶",
+   "t": "people"
   },
   {
    "w": "BALL",
    "cn": "球",
    "s": "Kick the ball.",
-   "e": "⚽"
+   "e": "⚽",
+   "t": "home"
   },
   {
    "w": "BANK",
    "cn": "银行",
-   "s": "The bank is shut."
+   "s": "The bank is shut.",
+   "t": "home"
   },
   {
    "w": "BATH",
    "cn": "洗澡",
    "s": "I take a bath.",
-   "e": "🛁"
+   "e": "🛁",
+   "t": "life"
   },
   {
    "w": "BEAT",
    "cn": "敲打",
    "s": "Beat the drum.",
-   "e": "🥁"
+   "e": "🥁",
+   "t": "life"
   },
   {
    "w": "BELL",
    "cn": "铃",
    "s": "The bell rings.",
-   "e": "🔔"
+   "e": "🔔",
+   "t": "home"
   },
   {
    "w": "BIKE",
    "cn": "自行车",
    "s": "Ride my bike.",
-   "e": "🚲"
+   "e": "🚲",
+   "t": "home"
   },
   {
    "w": "BIRD",
    "cn": "鸟",
    "s": "A bird can sing.",
-   "e": "🐦"
+   "e": "🐦",
+   "t": "animal"
   },
   {
    "w": "BLUE",
    "cn": "蓝色",
    "s": "The sky is blue.",
-   "e": "🔵"
+   "e": "🔵",
+   "t": "nature"
   },
   {
    "w": "BOIL",
    "cn": "煮",
    "s": "Boil the eggs.",
-   "e": "🍲"
+   "e": "🍲",
+   "t": "food"
   },
   {
    "w": "BOOK",
    "cn": "书",
    "s": "Read this book.",
-   "e": "📖"
+   "e": "📖",
+   "t": "home"
   },
   {
    "w": "BOSS",
    "cn": "老板",
-   "s": "The boss is kind."
+   "s": "The boss is kind.",
+   "t": "people"
   },
   {
    "w": "BOTH",
    "cn": "两者都",
-   "s": "Both are mine."
+   "s": "Both are mine.",
+   "t": "life"
   },
   {
    "w": "BOWL",
    "cn": "碗",
    "s": "Fill the bowl.",
-   "e": "🥣"
+   "e": "🥣",
+   "t": "food"
   },
   {
    "w": "BUSH",
    "cn": "灌木",
    "s": "Hide in the bush.",
-   "e": "🌿"
+   "e": "🌿",
+   "t": "nature"
   },
   {
    "w": "BUSY",
    "cn": "忙",
-   "s": "Dad is busy."
+   "s": "Dad is busy.",
+   "t": "life"
   },
   {
    "w": "CAKE",
    "cn": "蛋糕",
    "s": "Cut the cake.",
-   "e": "🍰"
+   "e": "🍰",
+   "t": "food"
   },
   {
    "w": "COLD",
    "cn": "冷",
    "s": "My hands are cold.",
-   "e": "🥶"
+   "e": "🥶",
+   "t": "nature"
   },
   {
    "w": "COME",
    "cn": "来",
-   "s": "Come and play."
+   "s": "Come and play.",
+   "t": "life"
   },
   {
    "w": "COOK",
    "cn": "做饭",
    "s": "Mom will cook.",
-   "e": "🍳"
+   "e": "🍳",
+   "t": "food"
   },
   {
    "w": "DARK",
    "cn": "黑暗",
    "s": "The room is dark.",
-   "e": "🌑"
+   "e": "🌑",
+   "t": "nature"
   },
   {
    "w": "DAWN",
    "cn": "黎明",
    "s": "We wake at dawn.",
-   "e": "🌅"
+   "e": "🌅",
+   "t": "nature"
   },
   {
    "w": "DEAD",
    "cn": "死的",
-   "s": "The plant is dead."
+   "s": "The plant is dead.",
+   "t": "life"
   },
   {
    "w": "DECK",
    "cn": "甲板",
-   "s": "Stand on the deck."
+   "s": "Stand on the deck.",
+   "t": "home"
   },
   {
    "w": "DEER",
    "cn": "鹿",
    "s": "The deer can run.",
-   "e": "🦌"
+   "e": "🦌",
+   "t": "animal"
   },
   {
    "w": "DESK",
    "cn": "书桌",
-   "s": "My book is on the desk."
+   "s": "My book is on the desk.",
+   "t": "home"
   },
   {
    "w": "DOOR",
    "cn": "门",
    "s": "Open the door.",
-   "e": "🚪"
+   "e": "🚪",
+   "t": "home"
   },
   {
    "w": "DRUM",
    "cn": "鼓",
    "s": "Play the drum.",
-   "e": "🥁"
+   "e": "🥁",
+   "t": "home"
   },
   {
    "w": "EACH",
    "cn": "每个",
-   "s": "Each cat is soft."
+   "s": "Each cat is soft.",
+   "t": "life"
   },
   {
    "w": "EDGE",
    "cn": "边缘",
-   "s": "Stand at the edge."
+   "s": "Stand at the edge.",
+   "t": "life"
   },
   {
    "w": "EGGS",
    "cn": "蛋（复数）",
    "s": "Two eggs, please.",
-   "e": "🥚"
+   "e": "🥚",
+   "t": "food"
   },
   {
    "w": "ELSE",
    "cn": "别的",
-   "s": "Ask someone else."
+   "s": "Ask someone else.",
+   "t": "life"
   },
   {
    "w": "EVEN",
    "cn": "甚至",
-   "s": "Even he can swim."
+   "s": "Even he can swim.",
+   "t": "life"
   },
   {
    "w": "FACE",
    "cn": "脸",
    "s": "Wash your face.",
-   "e": "😀"
+   "e": "😀",
+   "t": "people"
   },
   {
    "w": "FAIR",
    "cn": "公平的",
-   "s": "That is not fair."
+   "s": "That is not fair.",
+   "t": "life"
   },
   {
    "w": "FALL",
    "cn": "落下",
    "s": "Leaves fall down.",
-   "e": "🍂"
+   "e": "🍂",
+   "t": "life"
   },
   {
    "w": "FARM",
    "cn": "农场",
    "s": "We live on a farm.",
-   "e": "🚜"
+   "e": "🚜",
+   "t": "nature"
   },
   {
    "w": "FAST",
    "cn": "快",
    "s": "He is very fast.",
-   "e": "🏃"
+   "e": "🏃",
+   "t": "life"
   },
   {
    "w": "FILE",
    "cn": "文件",
    "s": "Open the file.",
-   "e": "📁"
+   "e": "📁",
+   "t": "home"
   },
   {
    "w": "FIRE",
    "cn": "火",
    "s": "The fire is hot.",
-   "e": "🔥"
+   "e": "🔥",
+   "t": "nature"
   },
   {
    "w": "FISH",
    "cn": "鱼",
    "s": "The fish swims.",
-   "e": "🐟"
+   "e": "🐟",
+   "t": "animal"
   },
   {
    "w": "FOOT",
    "cn": "脚",
    "s": "My foot hurts.",
-   "e": "🦶"
+   "e": "🦶",
+   "t": "people"
   },
   {
    "w": "FORK",
    "cn": "叉子",
    "s": "Use a fork.",
-   "e": "🍴"
+   "e": "🍴",
+   "t": "food"
   },
   {
    "w": "HAIR",
    "cn": "头发",
    "s": "Her hair is long.",
-   "e": "💇"
+   "e": "💇",
+   "t": "people"
   },
   {
    "w": "HALF",
    "cn": "一半",
-   "s": "Give me half."
+   "s": "Give me half.",
+   "t": "life"
   },
   {
    "w": "HAND",
    "cn": "手",
    "s": "Her hand is warm.",
-   "e": "✋"
+   "e": "✋",
+   "t": "people"
   },
   {
    "w": "HARD",
    "cn": "难；硬",
-   "s": "This is hard."
+   "s": "This is hard.",
+   "t": "life"
   },
   {
    "w": "HATE",
    "cn": "讨厌",
    "s": "I hate the cold.",
-   "e": "😠"
+   "e": "😠",
+   "t": "life"
   },
   {
    "w": "HAVE",
    "cn": "有",
-   "s": "I have one cat."
+   "s": "I have one cat.",
+   "t": "life"
   },
   {
    "w": "HEAD",
    "cn": "头",
    "s": "Touch your head.",
-   "e": "🙂"
+   "e": "🙂",
+   "t": "people"
   },
   {
    "w": "HERE",
    "cn": "这里",
    "s": "Come here now.",
-   "e": "📍"
+   "e": "📍",
+   "t": "life"
   },
   {
    "w": "HERO",
    "cn": "英雄",
    "s": "You are my hero.",
-   "e": "🦸"
+   "e": "🦸",
+   "t": "life"
   },
   {
    "w": "HIDE",
    "cn": "躲藏",
    "s": "Go and hide.",
-   "e": "🙈"
+   "e": "🙈",
+   "t": "life"
   },
   {
    "w": "HIGH",
    "cn": "高",
-   "s": "The wall is high."
+   "s": "The wall is high.",
+   "t": "life"
   },
   {
    "w": "HOUR",
    "cn": "小时",
    "s": "Wait one hour.",
-   "e": "⏰"
+   "e": "⏰",
+   "t": "nature"
   },
   {
    "w": "HURT",
    "cn": "受伤",
    "s": "My leg hurts.",
-   "e": "🤕"
+   "e": "🤕",
+   "t": "life"
   },
   {
    "w": "LINE",
    "cn": "线",
    "s": "Draw a line.",
-   "e": "➖"
+   "e": "➖",
+   "t": "life"
   },
   {
    "w": "MEAN",
    "cn": "意思是",
-   "s": "What does it mean?"
+   "s": "What does it mean?",
+   "t": "life"
   },
   {
    "w": "MOON",
    "cn": "月亮",
    "s": "The moon is out.",
-   "e": "🌙"
+   "e": "🌙",
+   "t": "nature"
   },
   {
    "w": "NOON",
    "cn": "中午",
    "s": "We eat at noon.",
-   "e": "🕛"
+   "e": "🕛",
+   "t": "nature"
   },
   {
    "w": "PAGE",
    "cn": "页",
    "s": "Turn the page.",
-   "e": "📄"
+   "e": "📄",
+   "t": "home"
   },
   {
    "w": "POND",
    "cn": "池塘",
-   "s": "Ducks live in the pond."
+   "s": "Ducks live in the pond.",
+   "t": "nature"
   },
   {
    "w": "RAIN",
    "cn": "雨",
    "s": "The rain is cold.",
-   "e": "🌧️"
+   "e": "🌧️",
+   "t": "nature"
   },
   {
    "w": "ROCK",
    "cn": "石头",
    "s": "The rock is hard.",
-   "e": "🪨"
+   "e": "🪨",
+   "t": "nature"
   },
   {
    "w": "ROOF",
    "cn": "屋顶",
    "s": "The roof is red.",
-   "e": "🏠"
+   "e": "🏠",
+   "t": "home"
   },
   {
    "w": "SEED",
    "cn": "种子",
    "s": "Plant the seed.",
-   "e": "🌱"
+   "e": "🌱",
+   "t": "nature"
   },
   {
    "w": "SIDE",
    "cn": "边",
-   "s": "Sit by my side."
+   "s": "Sit by my side.",
+   "t": "life"
   },
   {
    "w": "SNOW",
    "cn": "雪",
    "s": "The snow is white.",
-   "e": "❄️"
+   "e": "❄️",
+   "t": "nature"
   },
   {
    "w": "SONG",
    "cn": "歌曲",
    "s": "Sing a song.",
-   "e": "🎵"
+   "e": "🎵",
+   "t": "home"
   },
   {
    "w": "STAR",
    "cn": "星星",
    "s": "One star is bright.",
-   "e": "⭐"
+   "e": "⭐",
+   "t": "nature"
   },
   {
    "w": "SUCH",
    "cn": "这样的",
-   "s": "Such a big dog."
+   "s": "Such a big dog.",
+   "t": "life"
   },
   {
    "w": "TANK",
    "cn": "坦克",
-   "s": "The tank is full."
+   "s": "The tank is full.",
+   "t": "home"
   },
   {
    "w": "THAN",
    "cn": "比",
-   "s": "Bigger than me."
+   "s": "Bigger than me.",
+   "t": "life"
   },
   {
    "w": "THEY",
    "cn": "他们",
    "s": "They can swim.",
-   "e": "👥"
+   "e": "👥",
+   "t": "life"
   },
   {
    "w": "THIN",
    "cn": "瘦；薄",
-   "s": "The ice is thin."
+   "s": "The ice is thin.",
+   "t": "life"
   },
   {
    "w": "THUS",
    "cn": "因此",
-   "s": "It rained, thus we stayed."
+   "s": "It rained, thus we stayed.",
+   "t": "life"
   },
   {
    "w": "TREE",
    "cn": "树",
    "s": "The tree is tall.",
-   "e": "🌳"
+   "e": "🌳",
+   "t": "nature"
   },
   {
    "w": "WALL",
    "cn": "墙",
    "s": "The wall is white.",
-   "e": "🧱"
+   "e": "🧱",
+   "t": "home"
   },
   {
    "w": "WEEK",
    "cn": "星期",
    "s": "See you next week.",
-   "e": "📅"
+   "e": "📅",
+   "t": "nature"
   },
   {
    "w": "WHEN",
    "cn": "什么时候",
-   "s": "When do we eat?"
+   "s": "When do we eat?",
+   "t": "life"
   },
   {
    "w": "WOLF",
    "cn": "狼",
    "s": "The wolf is gray.",
-   "e": "🐺"
+   "e": "🐺",
+   "t": "animal"
   },
   {
    "w": "WOOD",
    "cn": "木头",
    "s": "This box is wood.",
-   "e": "🪵"
+   "e": "🪵",
+   "t": "nature"
   },
   {
    "w": "WORD",
    "cn": "单词",
    "s": "Learn one word.",
-   "e": "🔤"
+   "e": "🔤",
+   "t": "life"
   },
   {
    "w": "YEAR",
    "cn": "年",
    "s": "A year has twelve months.",
-   "e": "📅"
+   "e": "📅",
+   "t": "nature"
   },
   {
    "w": "AMONG",
    "cn": "在…之中",
-   "s": "Sit among friends."
+   "s": "Sit among friends.",
+   "t": "life"
   },
   {
    "w": "APPLE",
    "cn": "苹果",
    "s": "A red apple.",
-   "e": "🍎"
+   "e": "🍎",
+   "t": "food"
   },
   {
    "w": "BRAIN",
    "cn": "大脑",
    "s": "Use your brain.",
-   "e": "🧠"
+   "e": "🧠",
+   "t": "people"
   },
   {
    "w": "BRICK",
    "cn": "砖",
    "s": "One red brick.",
-   "e": "🧱"
+   "e": "🧱",
+   "t": "home"
   },
   {
    "w": "BRING",
    "cn": "带来",
    "s": "Bring your book.",
-   "e": "🎁"
+   "e": "🎁",
+   "t": "life"
   },
   {
    "w": "CHAIR",
    "cn": "椅子",
    "s": "Sit on the chair.",
-   "e": "🪑"
+   "e": "🪑",
+   "t": "home"
   },
   {
    "w": "CLOUD",
    "cn": "云",
    "s": "One white cloud.",
-   "e": "☁️"
+   "e": "☁️",
+   "t": "nature"
   },
   {
    "w": "DANCE",
    "cn": "跳舞",
    "s": "Let us dance.",
-   "e": "💃"
+   "e": "💃",
+   "t": "life"
   },
   {
    "w": "DRINK",
    "cn": "喝",
    "s": "Drink some water.",
-   "e": "🥤"
+   "e": "🥤",
+   "t": "food"
   },
   {
    "w": "EVERY",
    "cn": "每个",
-   "s": "Every dog can bark."
+   "s": "Every dog can bark.",
+   "t": "life"
   },
   {
    "w": "FENCE",
    "cn": "栅栏",
-   "s": "The fence is low."
+   "s": "The fence is low.",
+   "t": "home"
   },
   {
    "w": "FIELD",
    "cn": "田野",
    "s": "Run in the field.",
-   "e": "🌾"
+   "e": "🌾",
+   "t": "nature"
   },
   {
    "w": "FLAME",
    "cn": "火焰",
    "s": "The flame is small.",
-   "e": "🔥"
+   "e": "🔥",
+   "t": "nature"
   },
   {
    "w": "FLOOR",
    "cn": "地板",
-   "s": "Sit on the floor."
+   "s": "Sit on the floor.",
+   "t": "home"
   },
   {
    "w": "FRUIT",
    "cn": "水果",
    "s": "Eat some fruit.",
-   "e": "🍇"
+   "e": "🍇",
+   "t": "food"
   },
   {
    "w": "GHOST",
    "cn": "鬼",
    "s": "The ghost says boo.",
-   "e": "👻"
+   "e": "👻",
+   "t": "people"
   },
   {
    "w": "GLASS",
    "cn": "玻璃杯",
    "s": "A glass of milk.",
-   "e": "🥛"
+   "e": "🥛",
+   "t": "food"
   },
   {
    "w": "GOOSE",
    "cn": "鹅",
    "s": "The goose is loud.",
-   "e": "🦢"
+   "e": "🦢",
+   "t": "animal"
   },
   {
    "w": "GRASS",
    "cn": "草",
    "s": "The grass is green.",
-   "e": "🌿"
+   "e": "🌿",
+   "t": "nature"
   },
   {
    "w": "GREEN",
    "cn": "绿色",
    "s": "The leaf is green.",
-   "e": "🟢"
+   "e": "🟢",
+   "t": "nature"
   },
   {
    "w": "HORSE",
    "cn": "马",
    "s": "The horse can run.",
-   "e": "🐴"
+   "e": "🐴",
+   "t": "animal"
   },
   {
    "w": "HOUSE",
    "cn": "房子",
    "s": "My house is small.",
-   "e": "🏠"
+   "e": "🏠",
+   "t": "home"
   },
   {
    "w": "KNIFE",
    "cn": "刀",
    "s": "This knife is sharp.",
-   "e": "🔪"
+   "e": "🔪",
+   "t": "food"
   },
   {
    "w": "MONTH",
    "cn": "月",
    "s": "One month is long.",
-   "e": "📆"
+   "e": "📆",
+   "t": "nature"
   },
   {
    "w": "MOOSE",
    "cn": "驼鹿",
    "s": "A moose is big.",
-   "e": "🫎"
+   "e": "🫎",
+   "t": "animal"
   },
   {
    "w": "MOUSE",
    "cn": "老鼠",
    "s": "The mouse is small.",
-   "e": "🐭"
+   "e": "🐭",
+   "t": "animal"
   },
   {
    "w": "MOUTH",
    "cn": "嘴",
    "s": "Open your mouth.",
-   "e": "👄"
+   "e": "👄",
+   "t": "people"
   },
   {
    "w": "MUSIC",
    "cn": "音乐",
    "s": "I like this music.",
-   "e": "🎶"
+   "e": "🎶",
+   "t": "home"
   },
   {
    "w": "NIGHT",
    "cn": "夜晚",
    "s": "Good night, mom.",
-   "e": "🌙"
+   "e": "🌙",
+   "t": "nature"
   },
   {
    "w": "PAPER",
    "cn": "纸",
    "s": "One sheet of paper.",
-   "e": "📄"
+   "e": "📄",
+   "t": "home"
   },
   {
    "w": "PLANE",
    "cn": "飞机",
    "s": "The plane flies.",
-   "e": "✈️"
+   "e": "✈️",
+   "t": "home"
   },
   {
    "w": "PLATE",
    "cn": "盘子",
    "s": "Put it on the plate.",
-   "e": "🍽️"
+   "e": "🍽️",
+   "t": "food"
   },
   {
    "w": "SHEEP",
    "cn": "绵羊",
    "s": "The sheep is white.",
-   "e": "🐑"
+   "e": "🐑",
+   "t": "animal"
   },
   {
    "w": "SNAKE",
    "cn": "蛇",
    "s": "The snake is long.",
-   "e": "🐍"
+   "e": "🐍",
+   "t": "animal"
   },
   {
    "w": "SPOON",
    "cn": "勺子",
    "s": "Use a spoon.",
-   "e": "🥄"
+   "e": "🥄",
+   "t": "food"
   },
   {
    "w": "STORM",
    "cn": "暴风雨",
    "s": "A big storm comes.",
-   "e": "⛈️"
+   "e": "⛈️",
+   "t": "nature"
   },
   {
    "w": "STORY",
    "cn": "故事",
    "s": "Tell me a story.",
-   "e": "📚"
+   "e": "📚",
+   "t": "life"
   },
   {
    "w": "TABLE",
    "cn": "桌子",
-   "s": "Put it on the table."
+   "s": "Put it on the table.",
+   "t": "home"
   },
   {
    "w": "TEETH",
    "cn": "牙齿（复数）",
    "s": "Brush your teeth.",
-   "e": "🦷"
+   "e": "🦷",
+   "t": "people"
   },
   {
    "w": "THESE",
    "cn": "这些",
-   "s": "These are mine."
+   "s": "These are mine.",
+   "t": "life"
   },
   {
    "w": "THOSE",
    "cn": "那些",
-   "s": "Those are far."
+   "s": "Those are far.",
+   "t": "life"
   },
   {
    "w": "TOOTH",
    "cn": "牙齿",
    "s": "One tooth is loose.",
-   "e": "🦷"
+   "e": "🦷",
+   "t": "people"
   },
   {
    "w": "WATER",
    "cn": "水",
    "s": "Drink water now.",
-   "e": "💧"
+   "e": "💧",
+   "t": "nature"
   },
   {
    "w": "WHALE",
    "cn": "鲸鱼",
    "s": "The whale is huge.",
-   "e": "🐳"
+   "e": "🐳",
+   "t": "animal"
   },
   {
    "w": "WHOLE",
    "cn": "整个",
-   "s": "Eat the whole cake."
+   "s": "Eat the whole cake.",
+   "t": "life"
   },
   {
    "w": "ACTUAL",
    "cn": "实际的",
-   "s": "The actual size."
+   "s": "The actual size.",
+   "t": "life"
   },
   {
    "w": "AROUND",
    "cn": "周围",
-   "s": "Look around you."
+   "s": "Look around you.",
+   "t": "life"
   },
   {
    "w": "AUTUMN",
    "cn": "秋天",
    "s": "Leaves fall in autumn.",
-   "e": "🍁"
+   "e": "🍁",
+   "t": "nature"
   },
   {
    "w": "BEFORE",
    "cn": "之前",
-   "s": "Wash your hands before you eat."
+   "s": "Wash your hands before you eat.",
+   "t": "life"
   },
   {
    "w": "BOTTLE",
    "cn": "瓶子",
    "s": "Fill the bottle.",
-   "e": "🍾"
+   "e": "🍾",
+   "t": "food"
   },
   {
    "w": "BUTTON",
    "cn": "纽扣",
    "s": "Press the button.",
-   "e": "🔘"
+   "e": "🔘",
+   "t": "home"
   },
   {
    "w": "CIRCLE",
    "cn": "圆形",
    "s": "Draw a circle.",
-   "e": "⭕"
+   "e": "⭕",
+   "t": "life"
   },
   {
    "w": "CORNER",
    "cn": "角落",
-   "s": "The cat is in the corner."
+   "s": "The cat is in the corner.",
+   "t": "life"
   },
   {
    "w": "DRAGON",
    "cn": "龙",
    "s": "The dragon can fly.",
-   "e": "🐉"
+   "e": "🐉",
+   "t": "animal"
   },
   {
    "w": "EITHER",
    "cn": "任一",
-   "s": "Take either one."
+   "s": "Take either one.",
+   "t": "life"
   },
   {
    "w": "FIGURE",
    "cn": "数字；图形",
-   "s": "What a nice figure."
+   "s": "What a nice figure.",
+   "t": "life"
   },
   {
    "w": "FINGER",
    "cn": "手指",
    "s": "One finger, one thumb.",
-   "e": "👆"
+   "e": "👆",
+   "t": "people"
   },
   {
    "w": "FOREST",
    "cn": "森林",
    "s": "Walk in the forest.",
-   "e": "🌲"
+   "e": "🌲",
+   "t": "nature"
   },
   {
    "w": "FREEZE",
    "cn": "冻结",
    "s": "Water will freeze.",
-   "e": "🧊"
+   "e": "🧊",
+   "t": "life"
   },
   {
    "w": "HAMMER",
    "cn": "锤子",
    "s": "Use the hammer.",
-   "e": "🔨"
+   "e": "🔨",
+   "t": "home"
   },
   {
    "w": "LETTER",
    "cn": "信；字母",
    "s": "Read the letter.",
-   "e": "✉️"
+   "e": "✉️",
+   "t": "home"
   },
   {
    "w": "MIDDLE",
    "cn": "中间",
-   "s": "Stand in the middle."
+   "s": "Stand in the middle.",
+   "t": "life"
   },
   {
    "w": "MONKEY",
    "cn": "猴子",
    "s": "The monkey climbs.",
-   "e": "🐵"
+   "e": "🐵",
+   "t": "animal"
   },
   {
    "w": "NEPHEW",
    "cn": "侄子",
    "s": "My nephew is six.",
-   "e": "👦"
+   "e": "👦",
+   "t": "people"
   },
   {
    "w": "NUMBER",
    "cn": "数字",
    "s": "Pick a number.",
-   "e": "🔢"
+   "e": "🔢",
+   "t": "life"
   },
   {
    "w": "PEOPLE",
    "cn": "人们",
    "s": "Many people come.",
-   "e": "👥"
+   "e": "👥",
+   "t": "people"
   },
   {
    "w": "POCKET",
    "cn": "口袋",
    "s": "Put it in your pocket.",
-   "e": "👖"
+   "e": "👖",
+   "t": "home"
   },
   {
    "w": "SLEIGH",
    "cn": "雪橇",
    "s": "A sleigh is fast.",
-   "e": "🛷"
+   "e": "🛷",
+   "t": "home"
   },
   {
    "w": "SPRING",
    "cn": "春天",
    "s": "Flowers in spring.",
-   "e": "🌸"
+   "e": "🌸",
+   "t": "nature"
   },
   {
    "w": "SUMMER",
    "cn": "夏天",
    "s": "Summer is hot.",
-   "e": "☀️"
+   "e": "☀️",
+   "t": "nature"
   },
   {
    "w": "THOUGH",
    "cn": "虽然",
-   "s": "Small though it is, it bites."
+   "s": "Small though it is, it bites.",
+   "t": "life"
   },
   {
    "w": "WINDOW",
    "cn": "窗户",
    "s": "Open the window.",
-   "e": "🪟"
+   "e": "🪟",
+   "t": "home"
   },
   {
    "w": "WINTER",
    "cn": "冬天",
    "s": "Winter is cold.",
-   "e": "⛄"
+   "e": "⛄",
+   "t": "nature"
   },
   {
    "w": "BETWEEN",
    "cn": "在…之间",
-   "s": "Sit between two rocks."
+   "s": "Sit between two rocks.",
+   "t": "life"
   },
   {
    "w": "CHICKEN",
    "cn": "鸡",
    "s": "The chicken is loud.",
-   "e": "🐔"
+   "e": "🐔",
+   "t": "animal"
   },
   {
    "w": "FEATHER",
    "cn": "羽毛",
    "s": "One soft feather.",
-   "e": "🪶"
+   "e": "🪶",
+   "t": "animal"
   },
   {
    "w": "HUSBAND",
    "cn": "丈夫",
    "s": "My husband can cook.",
-   "e": "🤵"
+   "e": "🤵",
+   "t": "people"
   },
   {
    "w": "MORNING",
    "cn": "早晨",
    "s": "Good morning, dad.",
-   "e": "🌅"
+   "e": "🌅",
+   "t": "nature"
   },
   {
    "w": "TEACHER",
    "cn": "老师",
    "s": "The teacher is kind.",
-   "e": "👩‍🏫"
+   "e": "👩‍🏫",
+   "t": "people"
   },
   {
    "w": "THROUGH",
    "cn": "穿过",
-   "s": "Go through the door."
+   "s": "Go through the door.",
+   "t": "life"
   },
   {
    "w": "WEEKEND",
    "cn": "周末",
    "s": "See you this weekend.",
-   "e": "🎉"
+   "e": "🎉",
+   "t": "nature"
   },
   {
    "w": "BIRTHDAY",
    "cn": "生日",
    "s": "My birthday is today.",
-   "e": "🎂"
+   "e": "🎂",
+   "t": "nature"
   },
   {
    "w": "DAUGHTER",
    "cn": "女儿",
    "s": "My daughter is five.",
-   "e": "👧"
+   "e": "👧",
+   "t": "people"
   },
   {
    "w": "PRINCESS",
    "cn": "公主",
    "s": "The princess smiles.",
-   "e": "👸"
+   "e": "👸",
+   "t": "people"
   },
   {
    "w": "WHEREVER",
    "cn": "无论哪里",
-   "s": "Wherever you go, call me."
+   "s": "Wherever you go, call me.",
+   "t": "life"
   },
   {
    "w": "BOYFRIEND",
    "cn": "男朋友",
    "s": "My boyfriend is kind.",
-   "e": "👦"
+   "e": "👦",
+   "t": "people"
   }
  ]
 }

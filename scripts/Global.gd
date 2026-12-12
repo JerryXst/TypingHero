@@ -129,6 +129,8 @@ signal boss_spawned(boss)
 signal upgrade_chosen(id)
 
 var locked_enemy: Node = null
+## 主题挑战局的主题（空 = 主线关卡）
+var run_theme: String = ""
 var current_wave: int = 1
 var wave_kills: int = 0
 var wave_target: int = 6
@@ -191,6 +193,9 @@ func reset_game_state(emit_updates: bool = true):
 	wave_boss_active = false
 	upgrades.clear()
 	upgrade_pending = false
+	run_theme = ""
+	if is_instance_valid(WordBank):
+		WordBank.set_run_theme("")
 	is_game_active = false
 	if emit_updates:
 		score_updated.emit(score)
@@ -199,8 +204,13 @@ func reset_game_state(emit_updates: bool = true):
 		input_updated.emit("", false)
 		wave_changed.emit(current_wave, wave_kills, wave_target)
 
-func start_game():
+func start_game(theme: String = ""):
 	reset_game_state(false)
+	run_theme = String(theme).strip_edges()
+	if is_instance_valid(WordBank):
+		WordBank.set_run_theme(run_theme)
+		if run_theme == "":
+			WordBank.save_progress()
 	is_game_active = true
 	get_tree().paused = false
 	score_updated.emit(score)
@@ -254,7 +264,17 @@ func take_base_damage(amount: int):
 	hp_changed.emit(current_hp)
 	if current_hp == 0:
 		is_game_active = false
+		record_theme_best()
 		game_over.emit()
+
+
+## 主题挑战局结束时把最高分存下来（图鉴里显示）
+func record_theme_best() -> void:
+	if run_theme == "" or not is_instance_valid(WordBank):
+		return
+	WordBank.record_theme_score(run_theme, score)
+	if is_instance_valid(WordBank):
+		WordBank.save_progress()
 
 func set_weapon(weapon_name: String):
 	if not weapon_stats.has(weapon_name):
