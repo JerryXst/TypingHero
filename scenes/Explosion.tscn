@@ -1,8 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://explosion123"]
+[gd_scene load_steps=2 format=3 uid="uid://explosion123"]
 
-[ext_resource type="Texture2D" path="res://assets/icon_explosion.svg" id="1_tex"]
-[ext_resource type="Script" path="res://scripts/Explosion.gd" id="2_script"]
+[ext_resource type="Script" path="res://scripts/Explosion.gd" id="1_script"]
 
-[node name="Explosion" type="Sprite2D"]
-texture = ExtResource("1_tex")
-script = ExtResource("2_script")
+[node name="Explosion" type="Node2D"]
+script = ExtResource("1_script")

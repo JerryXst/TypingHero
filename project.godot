@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 
 Global="*res://scripts/Global.gd"
 WordBank="*res://scripts/WordBank.gd"
+GameFeel="*res://scripts/GameFeel.gd"
 
 [gui]
 

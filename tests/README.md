@@ -18,6 +18,12 @@
 # 难度曲线：层级靠掌握推进（不靠熬时间）、选词不越层、已掌握的词退场
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/tier_test.gd
 
+# 词库质量：释义/例句/emoji 覆盖率/重复词
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/wordbank_test.gd
+
+# 打击感：顿帧会恢复、爆炸会生成、音效都加载、震动归零
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/feel_test.gd
+
 # 截图排查用：跑一段真实游戏、射一发激光、存 tests/shot.png
 /Applications/Godot.app/Contents/MacOS/Godot --path . --script res://tests/capture.gd
 ```

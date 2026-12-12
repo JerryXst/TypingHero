@@ -1,5 +1,7 @@
 extends Area2D
 
+const ExplosionScene = preload("res://scenes/Explosion.tscn")
+
 var hp: int = 20
 var max_hp: int = 20
 var speed: float = 30.0
@@ -17,6 +19,7 @@ var word: String = ""
 var word_cn: String = ""
 var word_example: String = ""
 var word_tier: int = 1
+var word_emoji: String = ""
 var word_recorded: bool = false
 var _typed_prefix: String = ""
 var _wobble_time: float = 0.0
@@ -32,6 +35,7 @@ func set_word_data(item: Dictionary) -> void:
 	word_cn = String(item.get("cn", ""))
 	word_example = String(item.get("s", ""))
 	word_tier = int(item.get("tier", 1))
+	word_emoji = String(item.get("e", ""))
 	word_recorded = false
 	_typed_prefix = ""
 	_refresh_word_label()
@@ -58,7 +62,10 @@ func _refresh_word_label() -> void:
 		head = "[color=#5cff9d]%s[/color]%s" % [_typed_prefix, word.substr(_typed_prefix.length())]
 	elif _typed_prefix != "":
 		head = "[color=#ff7b7b]%s[/color]" % word
+	# 图词关联：emoji 和英文同时出现，孩子记得更牢
 	var lines := PackedStringArray()
+	if word_emoji != "":
+		lines.append("[center][font_size=26]%s[/font_size][/center]" % word_emoji)
 	lines.append("[center][font_size=22]%s[/font_size][/center]" % head)
 	if word_cn != "":
 		lines.append("[center][color=#9fd8ff][font_size=17]%s[/font_size][/color][/center]" % word_cn)
@@ -75,6 +82,8 @@ func typed_kill() -> void:
 	record_word(true)
 	var combo_bonus := Global.register_word_hit()
 	var combo := Global.word_combo
+	# 打击感：顿帧 + 震动 + 音高随连击升高的「叮」
+	GameFeel.on_word_hit(combo, 1.15 if type == "TANK" else 1.0)
 	if word_cn != "":
 		show_floating_text(word_cn, Color(0.45, 1.0, 0.6))
 	else:
@@ -141,6 +150,7 @@ func _process(delta):
 		record_word(false)
 		Global.take_base_damage(damage_to_base)
 		Global.break_combo()
+		GameFeel.on_leak()
 		queue_free()
 
 func freeze(duration: float):
@@ -187,9 +197,32 @@ func die():
 		return
 	is_dying = true
 	Global.add_score(score_value)
+	# 爆炸：按单词层级换色、按敌人类型缩放（TANK 炸得大）
+	_spawn_explosion()
 	if Global.has_flame_active():
 		apply_splash_damage()
 	queue_free()
+
+
+## 击杀爆炸。颜色跟单词层级挂钩：孩子能看出「我打掉的是新学的难词」。
+func _spawn_explosion() -> void:
+	var tier := clampi(word_tier, 1, 4)
+	var color: Color = [Color(1.0, 0.55, 0.25), Color(0.35, 0.85, 1.0), Color(0.75, 0.5, 1.0), Color(1.0, 0.86, 0.3)][tier - 1]
+	var big := type == "TANK"
+	var host := get_tree().current_scene
+	if host == null:
+		# 测试/无头场景下 current_scene 可能为空，退回用父面板，别再退而求其次丢特效
+		host = get_parent()
+	if host == null:
+		return
+	var boom := ExplosionScene.instantiate()
+	host.add_child(boom)
+	boom.global_position = global_position
+	# 层级越高、体型越大，炸得越大、碎片越多
+	boom.color = color
+	boom.size_scale = (1.15 if big else 0.85) + float(tier - 1) * 0.25
+	boom.debris_count = 8 + tier * 4 + (6 if big else 0)
+	GameFeel.on_explosion(tier, big)
 
 func apply_splash_damage():
 	var splash_radius = 100.0

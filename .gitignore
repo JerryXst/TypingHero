@@ -12,3 +12,9 @@ export/
 
 # 截图脚本的产物
 tests/shot.png
+tests/shot_alive.png
+tests/shot_boom.png
+tests/emoji.png
+
+# 截图脚本产物的导入文件（png 本身已忽略）
+tests/*.png.import

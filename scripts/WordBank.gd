@@ -62,6 +62,7 @@ func load_bank() -> void:
 			"w": w,
 			"cn": String(entry.get("cn", "")),
 			"s": String(entry.get("s", "")),
+			"e": String(entry.get("e", "")),
 			"tier": tier,
 		}
 		words.append(item)
@@ -282,6 +283,7 @@ func run_word_book(limit: int = 10) -> Array[Dictionary]:
 		out.append({
 			"w": item.w,
 			"cn": item.cn,
+			"e": String(item.get("e", "")),
 			"ok": int(run.get("ok", 0)),
 			"miss": int(run.get("miss", 0)),
 		"mastered": is_mastered(key),
@@ -307,6 +309,7 @@ func word_book(limit: int = 12) -> Array[Dictionary]:
 			"w": item.w,
 			"cn": item.cn,
 			"s": item.s,
+			"e": String(item.get("e", "")),
 			"ok": int(record.get("ok", 0)),
 			"miss": int(record.get("miss", 0)),
 			"mastered": is_mastered(key),

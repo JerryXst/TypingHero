@@ -1,0 +1,197 @@
+extends Node
+
+## 「手感」集中管理：顿帧、屏幕震动、音效。
+## 打击感是打字游戏里最值钱的东西——敲对一个词必须有明确的回报。
+
+# ---------------------------------------------------------------- 顿帧
+## 打对单词时短暂压低时间流速，制造「打中了」的停顿感。
+const HITSTOP_SCALE := 0.05
+const HITSTOP_TIME := 0.055
+var _hitstop_timer := 0.0
+var _hitstop_active := false
+
+# ---------------------------------------------------------------- 震动
+## 用视口的 canvas_transform 做震屏。
+## 不能去改 Control 的 position：MiddlePanel 是 HBoxContainer 的子节点，
+## 布局每帧都会覆写 position，手动改会和布局打架（实测把战场推歪一百多像素）。
+var _shake_strength := 0.0
+var _shake_decay := 0.0
+var _shake_offset := Vector2.ZERO
+
+# ---------------------------------------------------------------- 音效
+const SFX_DIR := "res://assets/sfx/"
+var _players: Array[AudioStreamPlayer] = []
+var _next_player := 0
+var _streams: Dictionary = {}
+const PLAYER_POOL := 8
+## 键音可能吵，做成可关（设置里留 switch 用）
+var key_sound_enabled := true
+var master_volume_db := -8.0
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_build_pool()
+	_load_streams()
+
+
+func _build_pool() -> void:
+	for i in range(PLAYER_POOL):
+		var p := AudioStreamPlayer.new()
+		p.bus = "Master"
+		p.process_mode = Node.PROCESS_MODE_ALWAYS
+		add_child(p)
+		_players.append(p)
+
+
+func _load_streams() -> void:
+	var names := ["key", "hit", "miss", "boom", "combo_up", "leak"]
+	for n in names:
+		var path: String = SFX_DIR + String(n) + ".wav"
+		if ResourceLoader.exists(path):
+			_streams[n] = load(path)
+		else:
+			print("GameFeel: 缺少音效 ", path)
+
+
+func _process(delta: float) -> void:
+	# 顿帧：到点恢复。用真实时间推进，不受 time_scale 影响
+	if _hitstop_active:
+		_hitstop_timer -= delta / maxf(Engine.time_scale, 0.001)
+		if _hitstop_timer <= 0.0:
+			Engine.time_scale = 1.0
+			_hitstop_active = false
+
+	# 震动：衰减到 0
+	if _shake_strength > 0.0:
+		_shake_strength = maxf(_shake_strength - _shake_decay * delta, 0.0)
+		var vp := get_viewport()
+		if vp == null:
+			return
+		if _shake_strength <= 0.01:
+			if _shake_offset != Vector2.ZERO:
+				var ct := vp.canvas_transform
+				ct.origin -= _shake_offset
+				vp.canvas_transform = ct
+				_shake_offset = Vector2.ZERO
+		else:
+			var want := Vector2(
+				randf_range(-_shake_strength, _shake_strength),
+				randf_range(-_shake_strength, _shake_strength)
+			)
+			var ct := vp.canvas_transform
+			ct.origin += want - _shake_offset
+			vp.canvas_transform = ct
+			_shake_offset = want
+
+
+# ---------------------------------------------------------------- 对外接口
+
+## 打对单词：顿帧 + 震动 + 音高随连击升高的「叮」
+## 连击越高，震动和音效越带劲，给孩子「越打越顺」的感觉。
+func on_word_hit(combo: int, strength: float = 1.0) -> void:
+	do_hitstop(HITSTOP_TIME)
+	var combo_boost: float = 0.0
+	if combo >= 10:
+		combo_boost = 2.2
+	elif combo >= 5:
+		combo_boost = 1.3
+	elif combo >= 3:
+		combo_boost = 0.6
+	do_shake((3.0 + combo_boost) * strength)
+	# 连击越高音越高：不用为每级准备素材，直接用 pitch_scale
+	var pitch := 1.0 + minf(float(combo - 1) * 0.06, 0.6)
+	play("hit", pitch, -6.0)
+	if combo >= 3:
+		play("combo_up", 1.0 + minf(float(combo) * 0.05, 0.5), -12.0)
+	if combo >= 10:
+		_flash_screen()
+
+
+## x10 连击：屏幕边缘泛一层暖光，不用贴图，用四个渐变边条叠出来
+func _flash_screen() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 90
+	add_child(layer)
+	var flash := ColorRect.new()
+	flash.color = Color(1.0, 0.85, 0.4, 0.28)
+	flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(flash)
+	var tw := create_tween()
+	tw.set_ignore_time_scale(true)
+	tw.tween_property(flash, "color:a", 0.0, 0.28)
+	tw.tween_callback(layer.queue_free)
+
+
+## 炮火命中：很轻的反馈，不能和「打对单词」抢
+func on_bullet_hit() -> void:
+	do_shake(1.0)
+
+
+## 打错字母：温和的低音，不惩罚
+func on_typo() -> void:
+	play("miss", 1.0, -16.0)
+
+
+## 敌人在单词层级越高，炸得越大越亮
+func on_explosion(tier: int, big: bool = false) -> void:
+	var s := 1.0 + float(clampi(tier - 1, 0, 3)) * 0.28 + (0.6 if big else 0.0)
+	do_shake(3.5 * s)
+	play("boom", 1.0 - float(clampi(tier - 1, 0, 3)) * 0.08, -8.0)
+
+
+## 漏怪：低沉警报
+func on_leak() -> void:
+	do_shake(5.0)
+	play("leak", 1.0, -10.0)
+
+
+func play(sfx: String, pitch: float = 1.0, volume_db: float = 0.0) -> void:
+	if not _streams.has(sfx):
+		return
+	var p := _players[_next_player]
+	_next_player = (_next_player + 1) % _players.size()
+	p.stream = _streams[sfx]
+	p.pitch_scale = clampf(pitch, 0.5, 2.0)
+	p.volume_db = volume_db + master_volume_db
+	p.play()
+
+
+## 打字键音：音量压得很低，只是「咔」的一下
+func play_key() -> void:
+	if not key_sound_enabled:
+		return
+	play("key", randf_range(0.96, 1.04), -22.0)
+
+
+func do_hitstop(duration: float = HITSTOP_TIME) -> void:
+	if not Global.is_game_active:
+		return
+	Engine.time_scale = HITSTOP_SCALE
+	_hitstop_timer = duration
+	_hitstop_active = true
+
+
+func set_shake_target(_target: Control) -> void:
+	# 保留接口：现在震动走 viewport，不再需要指定节点
+	pass
+
+
+func do_shake(strength: float, decay: float = 26.0) -> void:
+	_shake_strength = maxf(_shake_strength, strength)
+	_shake_decay = decay
+
+
+## 回到菜单/重开时清干净，避免 time_scale 卡在 0.05、画面永久偏移
+func reset() -> void:
+	Engine.time_scale = 1.0
+	_hitstop_active = false
+	_hitstop_timer = 0.0
+	_shake_strength = 0.0
+	var vp := get_viewport()
+	if vp != null and _shake_offset != Vector2.ZERO:
+		var ct := vp.canvas_transform
+		ct.origin -= _shake_offset
+		vp.canvas_transform = ct
+	_shake_offset = Vector2.ZERO

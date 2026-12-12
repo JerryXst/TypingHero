@@ -1,1036 +1,1193 @@
 {
-  "version": 3,
-  "note": "Kids A1-B1 vocabulary. w=word cn=Chinese meaning s=example sentence. Loaded by WordBank.gd; difficulty tier derived from word length at runtime.",
-  "words": [
-    {
-      "w": "AGE",
-      "cn": "年龄",
-      "s": "Her age is six."
-    },
-    {
-      "w": "ANT",
-      "cn": "蚂蚁",
-      "s": "The ant is tiny."
-    },
-    {
-      "w": "BAG",
-      "cn": "袋；背包",
-      "s": "Put it in the bag."
-    },
-    {
-      "w": "BAT",
-      "cn": "蝙蝠；棒",
-      "s": "The bat flew home."
-    },
-    {
-      "w": "BED",
-      "cn": "床",
-      "s": "Climb into bed."
-    },
-    {
-      "w": "BEE",
-      "cn": "年",
-      "s": "The bee felt cold."
-    },
-    {
-      "w": "BEG",
-      "cn": "问求",
-      "s": "Do not beg me."
-    },
-    {
-      "w": "BOX",
-      "cn": "箱子",
-      "s": "Put it in the box."
-    },
-    {
-      "w": "BOY",
-      "cn": "男孩",
-      "s": "The boy can run."
-    },
-    {
-      "w": "BUT",
-      "cn": "但",
-      "s": "Thin but fat is odd."
-    },
-    {
-      "w": "BUY",
-      "cn": "买",
-      "s": "Buy two apples."
-    },
-    {
-      "w": "BYE",
-      "cn": "见",
-      "s": ""
-    },
-    {
-      "w": "CAR",
-      "cn": "汽车",
-      "s": "Wash the car."
-    },
-    {
-      "w": "CAT",
-      "cn": "猫",
-      "s": "The cat sat down."
-    },
-    {
-      "w": "CRY",
-      "cn": "哭",
-      "s": "Do not cry now."
-    },
-    {
-      "w": "CUT",
-      "cn": "切",
-      "s": "Cut the cake."
-    },
-    {
-      "w": "DAY",
-      "cn": "天",
-      "s": "I rest all day."
-    },
-    {
-      "w": "DOG",
-      "cn": "狗",
-      "s": "The dog can run."
-    },
-    {
-      "w": "EGG",
-      "cn": "蛋",
-      "s": "Crack one egg."
-    },
-    {
-      "w": "EYE",
-      "cn": "眼睛",
-      "s": "Keep your eye open."
-    },
-    {
-      "w": "FAN",
-      "cn": "扇；冷",
-      "s": "Cool off with a fan."
-    },
-    {
-      "w": "FAT",
-      "cn": "胖",
-      "s": "The cat is fat."
-    },
-    {
-      "w": "FOX",
-      "cn": "狐",
-      "s": "The fox is sly."
-    },
-    {
-      "w": "GOD",
-      "cn": "神；天",
-      "s": "The dog slept."
-    },
-    {
-      "w": "HIT",
-      "cn": "击",
-      "s": "Do not hit him."
-    },
-    {
-      "w": "ICE",
-      "cn": "冰",
-      "s": "This ice is cold."
-    },
-    {
-      "w": "PEN",
-      "cn": "地；用",
-      "s": "Write with a pen."
-    },
-    {
-      "w": "PER",
-      "cn": "每",
-      "s": "Pay per cake, not per deer."
-    },
-    {
-      "w": "PIG",
-      "cn": "猪",
-      "s": "The pig rolled mud."
-    },
-    {
-      "w": "PIN",
-      "cn": "针",
-      "s": "Thread the pin."
-    },
-    {
-      "w": "SEA",
-      "cn": "海洋",
-      "s": "We ran to the sea."
-    },
-    {
-      "w": "SHE",
-      "cn": "她",
-      "s": "She can cook well."
-    },
-    {
-      "w": "SIT",
-      "cn": "坐",
-      "s": "Sit in that chair now."
-    },
-    {
-      "w": "SKY",
-      "cn": "天空",
-      "s": "The sky looks gray."
-    },
-    {
-      "w": "SUN",
-      "cn": "太阳；周日",
-      "s": "The sun feels hot."
-    },
-    {
-      "w": "YOU",
-      "cn": "你",
-      "s": "You can try too."
-    },
-    {
-      "w": "BABY",
-      "cn": "婴儿",
-      "s": "The baby slept."
-    },
-    {
-      "w": "BALL",
-      "cn": "球",
-      "s": "Kick the ball."
-    },
-    {
-      "w": "BANK",
-      "cn": "银行；岸",
-      "s": "The bank is near."
-    },
-    {
-      "w": "BATH",
-      "cn": "管；浴",
-      "s": "Bathe the baby dog."
-    },
-    {
-      "w": "BEAT",
-      "cn": "甲；打",
-      "s": "The drum will beat."
-    },
-    {
-      "w": "BELL",
-      "cn": "铃；铃声",
-      "s": "The bell rang once."
-    },
-    {
-      "w": "BIKE",
-      "cn": "自行车",
-      "s": "Ride the pink bike."
-    },
-    {
-      "w": "BIRD",
-      "cn": "鸟",
-      "s": "The bird can sing."
-    },
-    {
-      "w": "BLUE",
-      "cn": "蓝",
-      "s": "Paint it sky blue."
-    },
-    {
-      "w": "BOIL",
-      "cn": "煮",
-      "s": "Do not boil it."
-    },
-    {
-      "w": "BOOK",
-      "cn": "书",
-      "s": "This book is old."
-    },
-    {
-      "w": "BOSS",
-      "cn": "上司",
-      "s": "The boss felt sad."
-    },
-    {
-      "w": "BOTH",
-      "cn": "都",
-      "s": "Eat cake or else eat cake."
-    },
-    {
-      "w": "BOWL",
-      "cn": "碗",
-      "s": "Spill the bowl."
-    },
-    {
-      "w": "BUSH",
-      "cn": "布",
-      "s": "Hide behind the bush."
-    },
-    {
-      "w": "BUSY",
-      "cn": "忙",
-      "s": "The bee is busy."
-    },
-    {
-      "w": "CAKE",
-      "cn": "蛋糕",
-      "s": "Share one cake."
-    },
-    {
-      "w": "COLD",
-      "cn": "冷",
-      "s": "The ice feels cold."
-    },
-    {
-      "w": "COME",
-      "cn": "来",
-      "s": "Come and help me."
-    },
-    {
-      "w": "COOK",
-      "cn": "煮",
-      "s": "Cook with mom."
-    },
-    {
-      "w": "DARK",
-      "cn": "暗",
-      "s": "It gets dark soon."
-    },
-    {
-      "w": "DAWN",
-      "cn": "破晓",
-      "s": "We slept till dawn."
-    },
-    {
-      "w": "DEAD",
-      "cn": "死",
-      "s": "The battery is dead."
-    },
-    {
-      "w": "DECK",
-      "cn": "牌；甲板",
-      "s": "Shuffle the whole deck."
-    },
-    {
-      "w": "DEER",
-      "cn": "鹿",
-      "s": "The deer can ran."
-    },
-    {
-      "w": "DESK",
-      "cn": "台",
-      "s": "Sit down at your desk."
-    },
-    {
-      "w": "DOOR",
-      "cn": "门",
-      "s": "Open the door."
-    },
-    {
-      "w": "DRUM",
-      "cn": "鼓",
-      "s": "The drum is loud."
-    },
-    {
-      "w": "EACH",
-      "cn": "每",
-      "s": "Cut each cake once."
-    },
-    {
-      "w": "EDGE",
-      "cn": "边缘",
-      "s": "Stand on the edge."
-    },
-    {
-      "w": "EGGS",
-      "cn": "蛋",
-      "s": "Crack two eggs."
-    },
-    {
-      "w": "ELSE",
-      "cn": "别",
-      "s": "Play with me or else."
-    },
-    {
-      "w": "EVEN",
-      "cn": "双",
-      "s": "Cut it, even if thin."
-    },
-    {
-      "w": "FACE",
-      "cn": "面；脸",
-      "s": "Wash your face."
-    },
-    {
-      "w": "FAIR",
-      "cn": "公；逛",
-      "s": "The rules feel fair."
-    },
-    {
-      "w": "FALL",
-      "cn": "下；季",
-      "s": "The leaves will fall."
-    },
-    {
-      "w": "FARM",
-      "cn": "农；场",
-      "s": "Work on the farm."
-    },
-    {
-      "w": "FAST",
-      "cn": "快",
-      "s": "Run fast, rest long."
-    },
-    {
-      "w": "FILE",
-      "cn": "锉；文档",
-      "s": "Save one file."
-    },
-    {
-      "w": "FIRE",
-      "cn": "火；点燃",
-      "s": "The fire crackled."
-    },
-    {
-      "w": "FISH",
-      "cn": "鱼",
-      "s": "The fish can swim."
-    },
-    {
-      "w": "FOOT",
-      "cn": "脚；步",
-      "s": "He walked on one foot."
-    },
-    {
-      "w": "FORK",
-      "cn": "叉；饭",
-      "s": "Eat with a fork."
-    },
-    {
-      "w": "HAIR",
-      "cn": "头发",
-      "s": "Her hair is long."
-    },
-    {
-      "w": "HALF",
-      "cn": "半",
-      "s": "Cut that cake in half."
-    },
-    {
-      "w": "HAND",
-      "cn": "手",
-      "s": "Wash your hands."
-    },
-    {
-      "w": "HARD",
-      "cn": "难",
-      "s": "This puzzle is hard."
-    },
-    {
-      "w": "HATE",
-      "cn": "爱",
-      "s": "Some kids hate rain."
-    },
-    {
-      "w": "HAVE",
-      "cn": "吃；有",
-      "s": "Do you have a pen?"
-    },
-    {
-      "w": "HEAD",
-      "cn": "头；头脑",
-      "s": "His head is big."
-    },
-    {
-      "w": "HERE",
-      "cn": "这里",
-      "s": "Stand right here now."
-    },
-    {
-      "w": "HERO",
-      "cn": "英雄",
-      "s": "The boy ran."
-    },
-    {
-      "w": "HIDE",
-      "cn": "藏",
-      "s": "Go and hide it."
-    },
-    {
-      "w": "HIGH",
-      "cn": "高",
-      "s": "The kite is high."
-    },
-    {
-      "w": "HOUR",
-      "cn": "小时",
-      "s": "Wait one hour."
-    },
-    {
-      "w": "HURT",
-      "cn": "伤疼",
-      "s": "Do not let it hurt."
-    },
-    {
-      "w": "LINE",
-      "cn": "线",
-      "s": "Draw a thin line."
-    },
-    {
-      "w": "MEAN",
-      "cn": "中；平",
-      "s": "What does thin mean?"
-    },
-    {
-      "w": "MOON",
-      "cn": "月亮；月",
-      "s": "The moon looks big."
-    },
-    {
-      "w": "NOON",
-      "cn": "中午",
-      "s": "Eat at high noon."
-    },
-    {
-      "w": "PAGE",
-      "cn": "页",
-      "s": "Tear one page."
-    },
-    {
-      "w": "POND",
-      "cn": "池",
-      "s": "Jump over the pond."
-    },
-    {
-      "w": "RAIN",
-      "cn": "雨",
-      "s": "The rain is cold."
-    },
-    {
-      "w": "ROCK",
-      "cn": "岩；摇",
-      "s": "The rock did rock."
-    },
-    {
-      "w": "ROOF",
-      "cn": "屋顶",
-      "s": "Paint the roof red."
-    },
-    {
-      "w": "SEED",
-      "cn": "种子",
-      "s": "Plant one seed."
-    },
-    {
-      "w": "SIDE",
-      "cn": "边",
-      "s": "Turn to the side."
-    },
-    {
-      "w": "SNOW",
-      "cn": "雪",
-      "s": "Snow falls down fast."
-    },
-    {
-      "w": "SONG",
-      "cn": "歌曲",
-      "s": "Sing a song."
-    },
-    {
-      "w": "STAR",
-      "cn": "星星",
-      "s": "The star is bright."
-    },
-    {
-      "w": "SUCH",
-      "cn": "这（adj）",
-      "s": "A storm is such cold."
-    },
-    {
-      "w": "TANK",
-      "cn": "车；池",
-      "s": "The tank is full."
-    },
-    {
-      "w": "THAN",
-      "cn": "与",
-      "s": "Run faster than him."
-    },
-    {
-      "w": "THEY",
-      "cn": "他们",
-      "s": "They came late."
-    },
-    {
-      "w": "THIN",
-      "cn": "薄",
-      "s": "The wall is thin."
-    },
-    {
-      "w": "THUS",
-      "cn": "故",
-      "s": "Thin, so thin."
-    },
-    {
-      "w": "TREE",
-      "cn": "树",
-      "s": "Climb that tall tree."
-    },
-    {
-      "w": "WALL",
-      "cn": "墙",
-      "s": "Paint the wall red."
-    },
-    {
-      "w": "WEEK",
-      "cn": "周",
-      "s": "Rest this week."
-    },
-    {
-      "w": "WHEN",
-      "cn": "时",
-      "s": "Call me when you run."
-    },
-    {
-      "w": "WOLF",
-      "cn": "狼",
-      "s": "The wolf can run."
-    },
-    {
-      "w": "WOOD",
-      "cn": "木",
-      "s": "Wood makes good wood."
-    },
-    {
-      "w": "WORD",
-      "cn": "单词",
-      "s": "Learn one word."
-    },
-    {
-      "w": "YEAR",
-      "cn": "年",
-      "s": "A new year came."
-    },
-    {
-      "w": "AMONG",
-      "cn": "间",
-      "s": "Hide among the rock."
-    },
-    {
-      "w": "APPLE",
-      "cn": "苹果",
-      "s": "I ate an apple at noon."
-    },
-    {
-      "w": "BRAIN",
-      "cn": "脑",
-      "s": "Use your brain."
-    },
-    {
-      "w": "BRICK",
-      "cn": "砖",
-      "s": "One brick fell."
-    },
-    {
-      "w": "BRING",
-      "cn": "带来",
-      "s": "Bring me a pen."
-    },
-    {
-      "w": "CHAIR",
-      "cn": "椅子",
-      "s": "Sit on the chair."
-    },
-    {
-      "w": "CLOUD",
-      "cn": "云",
-      "s": "A cloud floats up."
-    },
-    {
-      "w": "DANCE",
-      "cn": "舞",
-      "s": "Come and dance."
-    },
-    {
-      "w": "DRINK",
-      "cn": "喝",
-      "s": "Drink some milk."
-    },
-    {
-      "w": "EVERY",
-      "cn": "每",
-      "s": "Eat every cake now."
-    },
-    {
-      "w": "FENCE",
-      "cn": "围栏；档",
-      "s": "Climb that fence."
-    },
-    {
-      "w": "FIELD",
-      "cn": "地；区",
-      "s": "Milk from the field."
-    },
-    {
-      "w": "FLAME",
-      "cn": "火焰",
-      "s": "The flame is hot."
-    },
-    {
-      "w": "FLOOR",
-      "cn": "地板",
-      "s": "Sweep the floor."
-    },
-    {
-      "w": "FRUIT",
-      "cn": "果",
-      "s": "Pick the fruit."
-    },
-    {
-      "w": "GHOST",
-      "cn": "鬼",
-      "s": "A ghost came by."
-    },
-    {
-      "w": "GLASS",
-      "cn": "玻璃",
-      "s": "Clean the glass."
-    },
-    {
-      "w": "GOOSE",
-      "cn": "鹅",
-      "s": "The goose ran off."
-    },
-    {
-      "w": "GRASS",
-      "cn": "草",
-      "s": "The grass feels soft."
-    },
-    {
-      "w": "GREEN",
-      "cn": "绿",
-      "s": "Paint it green."
-    },
-    {
-      "w": "HORSE",
-      "cn": "马",
-      "s": "The horse ran far."
-    },
-    {
-      "w": "HOUSE",
-      "cn": "房子",
-      "s": "Her house is tiny."
-    },
-    {
-      "w": "KNIFE",
-      "cn": "刀",
-      "s": "Cut with a knife."
-    },
-    {
-      "w": "MONTH",
-      "cn": "月",
-      "s": "Next month will pass."
-    },
-    {
-      "w": "MOOSE",
-      "cn": "驼；麊",
-      "s": "The moose felt cold."
-    },
-    {
-      "w": "MOUSE",
-      "cn": "鼠标；老鼠",
-      "s": "The mouse is small."
-    },
-    {
-      "w": "MOUTH",
-      "cn": "嘴",
-      "s": "Close your mouth."
-    },
-    {
-      "w": "MUSIC",
-      "cn": "音乐",
-      "s": "I like this music."
-    },
-    {
-      "w": "NIGHT",
-      "cn": "夜晚",
-      "s": "Sleep at night."
-    },
-    {
-      "w": "PAPER",
-      "cn": "纸",
-      "s": "Cut the paper."
-    },
-    {
-      "w": "PLANE",
-      "cn": "飞机",
-      "s": "The plane flew high."
-    },
-    {
-      "w": "PLATE",
-      "cn": "盘子",
-      "s": "Lick the plate."
-    },
-    {
-      "w": "SHEEP",
-      "cn": "绵",
-      "s": "The sheep lay down."
-    },
-    {
-      "w": "SNAKE",
-      "cn": "蛇",
-      "s": "The snake slid away."
-    },
-    {
-      "w": "SPOON",
-      "cn": "勺",
-      "s": "Stir with a spoon."
-    },
-    {
-      "w": "STORM",
-      "cn": "暴；期",
-      "s": "A big storm came."
-    },
-    {
-      "w": "STORY",
-      "cn": "故事",
-      "s": "This story is old."
-    },
-    {
-      "w": "TABLE",
-      "cn": "桌子",
-      "s": "Stand by the table."
-    },
-    {
-      "w": "TEETH",
-      "cn": "牙齿",
-      "s": "He lost two teeth."
-    },
-    {
-      "w": "THESE",
-      "cn": "这些",
-      "s": "Take these two pens."
-    },
-    {
-      "w": "THOSE",
-      "cn": "那些",
-      "s": "Pass me those spoons."
-    },
-    {
-      "w": "TOOTH",
-      "cn": "牙",
-      "s": "The shark lost teeth."
-    },
-    {
-      "w": "WATER",
-      "cn": "水",
-      "s": "The water is cold."
-    },
-    {
-      "w": "WHALE",
-      "cn": "鲸",
-      "s": "The whale is huge."
-    },
-    {
-      "w": "WHOLE",
-      "cn": "里",
-      "s": "Eat the whole cake."
-    },
-    {
-      "w": "ACTUAL",
-      "cn": "不",
-      "s": "That rock is actual thin."
-    },
-    {
-      "w": "AROUND",
-      "cn": "围",
-      "s": "Walk around the pond."
-    },
-    {
-      "w": "AUTUMN",
-      "cn": "秋天",
-      "s": "In autumn leaves fall."
-    },
-    {
-      "w": "BEFORE",
-      "cn": "前",
-      "s": "Sleep before that dawn."
-    },
-    {
-      "w": "BOTTLE",
-      "cn": "瓶",
-      "s": "Open that bottle."
-    },
-    {
-      "w": "BUTTON",
-      "cn": "按钮",
-      "s": "Press the button."
-    },
-    {
-      "w": "CIRCLE",
-      "cn": "圈",
-      "s": "Draw a round circle."
-    },
-    {
-      "w": "CORNER",
-      "cn": "角落",
-      "s": "Sit in the corner."
-    },
-    {
-      "w": "DRAGON",
-      "cn": "龙",
-      "s": "The dragon slept."
-    },
-    {
-      "w": "EITHER",
-      "cn": "（任）",
-      "s": "Take either thin pen."
-    },
-    {
-      "w": "FIGURE",
-      "cn": "数；图形",
-      "s": "Check the figure."
-    },
-    {
-      "w": "FINGER",
-      "cn": "指；指纹",
-      "s": "Count on your finger."
-    },
-    {
-      "w": "FOREST",
-      "cn": "森林",
-      "s": "The forest grew tall."
-    },
-    {
-      "w": "FREEZE",
-      "cn": "冻结",
-      "s": "The pond did freeze."
-    },
-    {
-      "w": "HAMMER",
-      "cn": "锤",
-      "s": "Hit with a hammer."
-    },
-    {
-      "w": "LETTER",
-      "cn": "信；字母",
-      "s": "Write a short letter."
-    },
-    {
-      "w": "MIDDLE",
-      "cn": "中间",
-      "s": "Stand in the middle."
-    },
-    {
-      "w": "MONKEY",
-      "cn": "猴",
-      "s": "The monkey ate it."
-    },
-    {
-      "w": "NEPHEW",
-      "cn": "侄",
-      "s": "My nephew is six."
-    },
-    {
-      "w": "NUMBER",
-      "cn": "数字",
-      "s": "Pick a big number."
-    },
-    {
-      "w": "PEOPLE",
-      "cn": "人",
-      "s": "Two people came."
-    },
-    {
-      "w": "POCKET",
-      "cn": "口袋",
-      "s": "It fell into my pocket."
-    },
-    {
-      "w": "SLEIGH",
-      "cn": "雪",
-      "s": "Pull the sleigh now."
-    },
-    {
-      "w": "SPRING",
-      "cn": "春；弹簧",
-      "s": "In the spring we ran."
-    },
-    {
-      "w": "SUMMER",
-      "cn": "夏天",
-      "s": "Summer feels hot."
-    },
-    {
-      "w": "THOUGH",
-      "cn": "不；虽",
-      "s": "Thin, though, is odd."
-    },
-    {
-      "w": "WINDOW",
-      "cn": "窗户",
-      "s": "Clean the window."
-    },
-    {
-      "w": "WINTER",
-      "cn": "冬天",
-      "s": "Winter feels cold."
-    },
-    {
-      "w": "BETWEEN",
-      "cn": "中",
-      "s": "Sit between two rocks."
-    },
-    {
-      "w": "CHICKEN",
-      "cn": "鸡肉；鸡",
-      "s": "The chicken ran."
-    },
-    {
-      "w": "FEATHER",
-      "cn": "羽毛",
-      "s": "A light feather."
-    },
-    {
-      "w": "HUSBAND",
-      "cn": "丈夫",
-      "s": "Her husband came."
-    },
-    {
-      "w": "MORNING",
-      "cn": "早晨",
-      "s": "Work in the morning."
-    },
-    {
-      "w": "TEACHER",
-      "cn": "老师",
-      "s": "My teacher came."
-    },
-    {
-      "w": "THROUGH",
-      "cn": "过；通",
-      "s": "Run a ball through."
-    },
-    {
-      "w": "WEEKEND",
-      "cn": "周末",
-      "s": "Rest on the weekend."
-    },
-    {
-      "w": "BIRTHDAY",
-      "cn": "生日",
-      "s": "It is my birthday."
-    },
-    {
-      "w": "DAUGHTER",
-      "cn": "女儿",
-      "s": "His daughter is six."
-    },
-    {
-      "w": "PRINCESS",
-      "cn": "仙女",
-      "s": "The girl sang."
-    },
-    {
-      "w": "WHEREVER",
-      "cn": "哪",
-      "s": "Sleep wherever you ran."
-    },
-    {
-      "w": "BOYFRIEND",
-      "cn": "男友",
-      "s": "Her boyfriend is six."
-    }
-  ]
+ "version": 3,
+ "note": "w=单词 cn=中文 e=emoji 配图 s=简单例句。释义已逐条校对；勿插入未校对词条。",
+ "words": [
+  {
+   "w": "AGE",
+   "cn": "年龄",
+   "s": "My age is seven.",
+   "e": "🎂"
+  },
+  {
+   "w": "ANT",
+   "cn": "蚂蚁",
+   "s": "The ant is small.",
+   "e": "🐜"
+  },
+  {
+   "w": "BAG",
+   "cn": "包",
+   "s": "Put it in the bag.",
+   "e": "🎒"
+  },
+  {
+   "w": "BAT",
+   "cn": "蝙蝠",
+   "s": "The bat can fly.",
+   "e": "🦇"
+  },
+  {
+   "w": "BED",
+   "cn": "床",
+   "s": "Go to bed now.",
+   "e": "🛏️"
+  },
+  {
+   "w": "BEE",
+   "cn": "蜜蜂",
+   "s": "A bee makes honey.",
+   "e": "🐝"
+  },
+  {
+   "w": "BEG",
+   "cn": "乞求",
+   "s": "Do not beg me.",
+   "e": "🙏"
+  },
+  {
+   "w": "BOX",
+   "cn": "箱子",
+   "s": "Put it in the box.",
+   "e": "📦"
+  },
+  {
+   "w": "BOY",
+   "cn": "男孩",
+   "s": "The boy runs fast.",
+   "e": "👦"
+  },
+  {
+   "w": "BUT",
+   "cn": "但是",
+   "s": "I am small but strong."
+  },
+  {
+   "w": "BUY",
+   "cn": "买",
+   "s": "Buy one apple.",
+   "e": "🛒"
+  },
+  {
+   "w": "BYE",
+   "cn": "再见",
+   "s": "Bye, see you.",
+   "e": "👋"
+  },
+  {
+   "w": "CAR",
+   "cn": "汽车",
+   "s": "The car is red.",
+   "e": "🚗"
+  },
+  {
+   "w": "CAT",
+   "cn": "猫",
+   "s": "The cat naps.",
+   "e": "🐱"
+  },
+  {
+   "w": "CRY",
+   "cn": "哭",
+   "s": "Do not cry now.",
+   "e": "😢"
+  },
+  {
+   "w": "CUT",
+   "cn": "切",
+   "s": "Cut the cake.",
+   "e": "✂️"
+  },
+  {
+   "w": "DAY",
+   "cn": "白天",
+   "s": "It is a sunny day.",
+   "e": "☀️"
+  },
+  {
+   "w": "DOG",
+   "cn": "狗",
+   "s": "The dog can run.",
+   "e": "🐶"
+  },
+  {
+   "w": "EGG",
+   "cn": "鸡蛋",
+   "s": "I eat one egg.",
+   "e": "🥚"
+  },
+  {
+   "w": "EYE",
+   "cn": "眼睛",
+   "s": "Close your eye.",
+   "e": "👁️"
+  },
+  {
+   "w": "FAN",
+   "cn": "扇子",
+   "s": "The fan is cool.",
+   "e": "🪭"
+  },
+  {
+   "w": "FAT",
+   "cn": "胖",
+   "s": "The cat is fat."
+  },
+  {
+   "w": "FOX",
+   "cn": "狐狸",
+   "s": "The fox is quick.",
+   "e": "🦊"
+  },
+  {
+   "w": "GOD",
+   "cn": "神",
+   "s": "They pray to God."
+  },
+  {
+   "w": "HIT",
+   "cn": "打",
+   "s": "Hit the ball.",
+   "e": "👊"
+  },
+  {
+   "w": "ICE",
+   "cn": "冰",
+   "s": "The ice is cold.",
+   "e": "🧊"
+  },
+  {
+   "w": "PEN",
+   "cn": "钢笔",
+   "s": "This pen is blue.",
+   "e": "🖊️"
+  },
+  {
+   "w": "PER",
+   "cn": "每",
+   "s": "Two per box."
+  },
+  {
+   "w": "PIG",
+   "cn": "猪",
+   "s": "The pig is pink.",
+   "e": "🐷"
+  },
+  {
+   "w": "PIN",
+   "cn": "别针",
+   "s": "Use a pin.",
+   "e": "📌"
+  },
+  {
+   "w": "SEA",
+   "cn": "大海",
+   "s": "We ran to the sea.",
+   "e": "🌊"
+  },
+  {
+   "w": "SHE",
+   "cn": "她",
+   "s": "She is my sis.",
+   "e": "👩"
+  },
+  {
+   "w": "SIT",
+   "cn": "坐",
+   "s": "Sit on the mat.",
+   "e": "🪑"
+  },
+  {
+   "w": "SKY",
+   "cn": "天空",
+   "s": "The sky looks gray.",
+   "e": "🌤️"
+  },
+  {
+   "w": "SUN",
+   "cn": "太阳",
+   "s": "The sun is hot.",
+   "e": "☀️"
+  },
+  {
+   "w": "YOU",
+   "cn": "你",
+   "s": "You can do it.",
+   "e": "🫵"
+  },
+  {
+   "w": "BABY",
+   "cn": "婴儿",
+   "s": "The baby sleeps.",
+   "e": "👶"
+  },
+  {
+   "w": "BALL",
+   "cn": "球",
+   "s": "Kick the ball.",
+   "e": "⚽"
+  },
+  {
+   "w": "BANK",
+   "cn": "银行",
+   "s": "The bank is shut."
+  },
+  {
+   "w": "BATH",
+   "cn": "洗澡",
+   "s": "I take a bath.",
+   "e": "🛁"
+  },
+  {
+   "w": "BEAT",
+   "cn": "敲打",
+   "s": "Beat the drum.",
+   "e": "🥁"
+  },
+  {
+   "w": "BELL",
+   "cn": "铃",
+   "s": "The bell rings.",
+   "e": "🔔"
+  },
+  {
+   "w": "BIKE",
+   "cn": "自行车",
+   "s": "Ride my bike.",
+   "e": "🚲"
+  },
+  {
+   "w": "BIRD",
+   "cn": "鸟",
+   "s": "A bird can sing.",
+   "e": "🐦"
+  },
+  {
+   "w": "BLUE",
+   "cn": "蓝色",
+   "s": "The sky is blue.",
+   "e": "🔵"
+  },
+  {
+   "w": "BOIL",
+   "cn": "煮",
+   "s": "Boil the eggs.",
+   "e": "🍲"
+  },
+  {
+   "w": "BOOK",
+   "cn": "书",
+   "s": "Read this book.",
+   "e": "📖"
+  },
+  {
+   "w": "BOSS",
+   "cn": "老板",
+   "s": "The boss is kind."
+  },
+  {
+   "w": "BOTH",
+   "cn": "两者都",
+   "s": "Both are mine."
+  },
+  {
+   "w": "BOWL",
+   "cn": "碗",
+   "s": "Fill the bowl.",
+   "e": "🥣"
+  },
+  {
+   "w": "BUSH",
+   "cn": "灌木",
+   "s": "Hide in the bush.",
+   "e": "🌿"
+  },
+  {
+   "w": "BUSY",
+   "cn": "忙",
+   "s": "Dad is busy."
+  },
+  {
+   "w": "CAKE",
+   "cn": "蛋糕",
+   "s": "Cut the cake.",
+   "e": "🍰"
+  },
+  {
+   "w": "COLD",
+   "cn": "冷",
+   "s": "My hands are cold.",
+   "e": "🥶"
+  },
+  {
+   "w": "COME",
+   "cn": "来",
+   "s": "Come and play."
+  },
+  {
+   "w": "COOK",
+   "cn": "做饭",
+   "s": "Mom will cook.",
+   "e": "🍳"
+  },
+  {
+   "w": "DARK",
+   "cn": "黑暗",
+   "s": "The room is dark.",
+   "e": "🌑"
+  },
+  {
+   "w": "DAWN",
+   "cn": "黎明",
+   "s": "We wake at dawn.",
+   "e": "🌅"
+  },
+  {
+   "w": "DEAD",
+   "cn": "死的",
+   "s": "The plant is dead."
+  },
+  {
+   "w": "DECK",
+   "cn": "甲板",
+   "s": "Stand on the deck."
+  },
+  {
+   "w": "DEER",
+   "cn": "鹿",
+   "s": "The deer can run.",
+   "e": "🦌"
+  },
+  {
+   "w": "DESK",
+   "cn": "书桌",
+   "s": "My book is on the desk."
+  },
+  {
+   "w": "DOOR",
+   "cn": "门",
+   "s": "Open the door.",
+   "e": "🚪"
+  },
+  {
+   "w": "DRUM",
+   "cn": "鼓",
+   "s": "Play the drum.",
+   "e": "🥁"
+  },
+  {
+   "w": "EACH",
+   "cn": "每个",
+   "s": "Each cat is soft."
+  },
+  {
+   "w": "EDGE",
+   "cn": "边缘",
+   "s": "Stand at the edge."
+  },
+  {
+   "w": "EGGS",
+   "cn": "蛋（复数）",
+   "s": "Two eggs, please.",
+   "e": "🥚"
+  },
+  {
+   "w": "ELSE",
+   "cn": "别的",
+   "s": "Ask someone else."
+  },
+  {
+   "w": "EVEN",
+   "cn": "甚至",
+   "s": "Even he can swim."
+  },
+  {
+   "w": "FACE",
+   "cn": "脸",
+   "s": "Wash your face.",
+   "e": "😀"
+  },
+  {
+   "w": "FAIR",
+   "cn": "公平的",
+   "s": "That is not fair."
+  },
+  {
+   "w": "FALL",
+   "cn": "落下",
+   "s": "Leaves fall down.",
+   "e": "🍂"
+  },
+  {
+   "w": "FARM",
+   "cn": "农场",
+   "s": "We live on a farm.",
+   "e": "🚜"
+  },
+  {
+   "w": "FAST",
+   "cn": "快",
+   "s": "He is very fast.",
+   "e": "🏃"
+  },
+  {
+   "w": "FILE",
+   "cn": "文件",
+   "s": "Open the file.",
+   "e": "📁"
+  },
+  {
+   "w": "FIRE",
+   "cn": "火",
+   "s": "The fire is hot.",
+   "e": "🔥"
+  },
+  {
+   "w": "FISH",
+   "cn": "鱼",
+   "s": "The fish swims.",
+   "e": "🐟"
+  },
+  {
+   "w": "FOOT",
+   "cn": "脚",
+   "s": "My foot hurts.",
+   "e": "🦶"
+  },
+  {
+   "w": "FORK",
+   "cn": "叉子",
+   "s": "Use a fork.",
+   "e": "🍴"
+  },
+  {
+   "w": "HAIR",
+   "cn": "头发",
+   "s": "Her hair is long.",
+   "e": "💇"
+  },
+  {
+   "w": "HALF",
+   "cn": "一半",
+   "s": "Give me half."
+  },
+  {
+   "w": "HAND",
+   "cn": "手",
+   "s": "Her hand is warm.",
+   "e": "✋"
+  },
+  {
+   "w": "HARD",
+   "cn": "难；硬",
+   "s": "This is hard."
+  },
+  {
+   "w": "HATE",
+   "cn": "讨厌",
+   "s": "I hate the cold.",
+   "e": "😠"
+  },
+  {
+   "w": "HAVE",
+   "cn": "有",
+   "s": "I have one cat."
+  },
+  {
+   "w": "HEAD",
+   "cn": "头",
+   "s": "Touch your head.",
+   "e": "🙂"
+  },
+  {
+   "w": "HERE",
+   "cn": "这里",
+   "s": "Come here now.",
+   "e": "📍"
+  },
+  {
+   "w": "HERO",
+   "cn": "英雄",
+   "s": "You are my hero.",
+   "e": "🦸"
+  },
+  {
+   "w": "HIDE",
+   "cn": "躲藏",
+   "s": "Go and hide.",
+   "e": "🙈"
+  },
+  {
+   "w": "HIGH",
+   "cn": "高",
+   "s": "The wall is high."
+  },
+  {
+   "w": "HOUR",
+   "cn": "小时",
+   "s": "Wait one hour.",
+   "e": "⏰"
+  },
+  {
+   "w": "HURT",
+   "cn": "受伤",
+   "s": "My leg hurts.",
+   "e": "🤕"
+  },
+  {
+   "w": "LINE",
+   "cn": "线",
+   "s": "Draw a line.",
+   "e": "➖"
+  },
+  {
+   "w": "MEAN",
+   "cn": "意思是",
+   "s": "What does it mean?"
+  },
+  {
+   "w": "MOON",
+   "cn": "月亮",
+   "s": "The moon is out.",
+   "e": "🌙"
+  },
+  {
+   "w": "NOON",
+   "cn": "中午",
+   "s": "We eat at noon.",
+   "e": "🕛"
+  },
+  {
+   "w": "PAGE",
+   "cn": "页",
+   "s": "Turn the page.",
+   "e": "📄"
+  },
+  {
+   "w": "POND",
+   "cn": "池塘",
+   "s": "Ducks live in the pond."
+  },
+  {
+   "w": "RAIN",
+   "cn": "雨",
+   "s": "The rain is cold.",
+   "e": "🌧️"
+  },
+  {
+   "w": "ROCK",
+   "cn": "石头",
+   "s": "The rock is hard.",
+   "e": "🪨"
+  },
+  {
+   "w": "ROOF",
+   "cn": "屋顶",
+   "s": "The roof is red.",
+   "e": "🏠"
+  },
+  {
+   "w": "SEED",
+   "cn": "种子",
+   "s": "Plant the seed.",
+   "e": "🌱"
+  },
+  {
+   "w": "SIDE",
+   "cn": "边",
+   "s": "Sit by my side."
+  },
+  {
+   "w": "SNOW",
+   "cn": "雪",
+   "s": "The snow is white.",
+   "e": "❄️"
+  },
+  {
+   "w": "SONG",
+   "cn": "歌曲",
+   "s": "Sing a song.",
+   "e": "🎵"
+  },
+  {
+   "w": "STAR",
+   "cn": "星星",
+   "s": "One star is bright.",
+   "e": "⭐"
+  },
+  {
+   "w": "SUCH",
+   "cn": "这样的",
+   "s": "Such a big dog."
+  },
+  {
+   "w": "TANK",
+   "cn": "坦克",
+   "s": "The tank is full."
+  },
+  {
+   "w": "THAN",
+   "cn": "比",
+   "s": "Bigger than me."
+  },
+  {
+   "w": "THEY",
+   "cn": "他们",
+   "s": "They can swim.",
+   "e": "👥"
+  },
+  {
+   "w": "THIN",
+   "cn": "瘦；薄",
+   "s": "The ice is thin."
+  },
+  {
+   "w": "THUS",
+   "cn": "因此",
+   "s": "It rained, thus we stayed."
+  },
+  {
+   "w": "TREE",
+   "cn": "树",
+   "s": "The tree is tall.",
+   "e": "🌳"
+  },
+  {
+   "w": "WALL",
+   "cn": "墙",
+   "s": "The wall is white.",
+   "e": "🧱"
+  },
+  {
+   "w": "WEEK",
+   "cn": "星期",
+   "s": "See you next week.",
+   "e": "📅"
+  },
+  {
+   "w": "WHEN",
+   "cn": "什么时候",
+   "s": "When do we eat?"
+  },
+  {
+   "w": "WOLF",
+   "cn": "狼",
+   "s": "The wolf is gray.",
+   "e": "🐺"
+  },
+  {
+   "w": "WOOD",
+   "cn": "木头",
+   "s": "This box is wood.",
+   "e": "🪵"
+  },
+  {
+   "w": "WORD",
+   "cn": "单词",
+   "s": "Learn one word.",
+   "e": "🔤"
+  },
+  {
+   "w": "YEAR",
+   "cn": "年",
+   "s": "A year has twelve months.",
+   "e": "📅"
+  },
+  {
+   "w": "AMONG",
+   "cn": "在…之中",
+   "s": "Sit among friends."
+  },
+  {
+   "w": "APPLE",
+   "cn": "苹果",
+   "s": "A red apple.",
+   "e": "🍎"
+  },
+  {
+   "w": "BRAIN",
+   "cn": "大脑",
+   "s": "Use your brain.",
+   "e": "🧠"
+  },
+  {
+   "w": "BRICK",
+   "cn": "砖",
+   "s": "One red brick.",
+   "e": "🧱"
+  },
+  {
+   "w": "BRING",
+   "cn": "带来",
+   "s": "Bring your book.",
+   "e": "🎁"
+  },
+  {
+   "w": "CHAIR",
+   "cn": "椅子",
+   "s": "Sit on the chair.",
+   "e": "🪑"
+  },
+  {
+   "w": "CLOUD",
+   "cn": "云",
+   "s": "One white cloud.",
+   "e": "☁️"
+  },
+  {
+   "w": "DANCE",
+   "cn": "跳舞",
+   "s": "Let us dance.",
+   "e": "💃"
+  },
+  {
+   "w": "DRINK",
+   "cn": "喝",
+   "s": "Drink some water.",
+   "e": "🥤"
+  },
+  {
+   "w": "EVERY",
+   "cn": "每个",
+   "s": "Every dog can bark."
+  },
+  {
+   "w": "FENCE",
+   "cn": "栅栏",
+   "s": "The fence is low."
+  },
+  {
+   "w": "FIELD",
+   "cn": "田野",
+   "s": "Run in the field.",
+   "e": "🌾"
+  },
+  {
+   "w": "FLAME",
+   "cn": "火焰",
+   "s": "The flame is small.",
+   "e": "🔥"
+  },
+  {
+   "w": "FLOOR",
+   "cn": "地板",
+   "s": "Sit on the floor."
+  },
+  {
+   "w": "FRUIT",
+   "cn": "水果",
+   "s": "Eat some fruit.",
+   "e": "🍇"
+  },
+  {
+   "w": "GHOST",
+   "cn": "鬼",
+   "s": "The ghost says boo.",
+   "e": "👻"
+  },
+  {
+   "w": "GLASS",
+   "cn": "玻璃杯",
+   "s": "A glass of milk.",
+   "e": "🥛"
+  },
+  {
+   "w": "GOOSE",
+   "cn": "鹅",
+   "s": "The goose is loud.",
+   "e": "🦢"
+  },
+  {
+   "w": "GRASS",
+   "cn": "草",
+   "s": "The grass is green.",
+   "e": "🌿"
+  },
+  {
+   "w": "GREEN",
+   "cn": "绿色",
+   "s": "The leaf is green.",
+   "e": "🟢"
+  },
+  {
+   "w": "HORSE",
+   "cn": "马",
+   "s": "The horse can run.",
+   "e": "🐴"
+  },
+  {
+   "w": "HOUSE",
+   "cn": "房子",
+   "s": "My house is small.",
+   "e": "🏠"
+  },
+  {
+   "w": "KNIFE",
+   "cn": "刀",
+   "s": "This knife is sharp.",
+   "e": "🔪"
+  },
+  {
+   "w": "MONTH",
+   "cn": "月",
+   "s": "One month is long.",
+   "e": "📆"
+  },
+  {
+   "w": "MOOSE",
+   "cn": "驼鹿",
+   "s": "A moose is big.",
+   "e": "🫎"
+  },
+  {
+   "w": "MOUSE",
+   "cn": "老鼠",
+   "s": "The mouse is small.",
+   "e": "🐭"
+  },
+  {
+   "w": "MOUTH",
+   "cn": "嘴",
+   "s": "Open your mouth.",
+   "e": "👄"
+  },
+  {
+   "w": "MUSIC",
+   "cn": "音乐",
+   "s": "I like this music.",
+   "e": "🎶"
+  },
+  {
+   "w": "NIGHT",
+   "cn": "夜晚",
+   "s": "Good night, mom.",
+   "e": "🌙"
+  },
+  {
+   "w": "PAPER",
+   "cn": "纸",
+   "s": "One sheet of paper.",
+   "e": "📄"
+  },
+  {
+   "w": "PLANE",
+   "cn": "飞机",
+   "s": "The plane flies.",
+   "e": "✈️"
+  },
+  {
+   "w": "PLATE",
+   "cn": "盘子",
+   "s": "Put it on the plate.",
+   "e": "🍽️"
+  },
+  {
+   "w": "SHEEP",
+   "cn": "绵羊",
+   "s": "The sheep is white.",
+   "e": "🐑"
+  },
+  {
+   "w": "SNAKE",
+   "cn": "蛇",
+   "s": "The snake is long.",
+   "e": "🐍"
+  },
+  {
+   "w": "SPOON",
+   "cn": "勺子",
+   "s": "Use a spoon.",
+   "e": "🥄"
+  },
+  {
+   "w": "STORM",
+   "cn": "暴风雨",
+   "s": "A big storm comes.",
+   "e": "⛈️"
+  },
+  {
+   "w": "STORY",
+   "cn": "故事",
+   "s": "Tell me a story.",
+   "e": "📚"
+  },
+  {
+   "w": "TABLE",
+   "cn": "桌子",
+   "s": "Put it on the table."
+  },
+  {
+   "w": "TEETH",
+   "cn": "牙齿（复数）",
+   "s": "Brush your teeth.",
+   "e": "🦷"
+  },
+  {
+   "w": "THESE",
+   "cn": "这些",
+   "s": "These are mine."
+  },
+  {
+   "w": "THOSE",
+   "cn": "那些",
+   "s": "Those are far."
+  },
+  {
+   "w": "TOOTH",
+   "cn": "牙齿",
+   "s": "One tooth is loose.",
+   "e": "🦷"
+  },
+  {
+   "w": "WATER",
+   "cn": "水",
+   "s": "Drink water now.",
+   "e": "💧"
+  },
+  {
+   "w": "WHALE",
+   "cn": "鲸鱼",
+   "s": "The whale is huge.",
+   "e": "🐳"
+  },
+  {
+   "w": "WHOLE",
+   "cn": "整个",
+   "s": "Eat the whole cake."
+  },
+  {
+   "w": "ACTUAL",
+   "cn": "实际的",
+   "s": "The actual size."
+  },
+  {
+   "w": "AROUND",
+   "cn": "周围",
+   "s": "Look around you."
+  },
+  {
+   "w": "AUTUMN",
+   "cn": "秋天",
+   "s": "Leaves fall in autumn.",
+   "e": "🍁"
+  },
+  {
+   "w": "BEFORE",
+   "cn": "之前",
+   "s": "Wash your hands before you eat."
+  },
+  {
+   "w": "BOTTLE",
+   "cn": "瓶子",
+   "s": "Fill the bottle.",
+   "e": "🍾"
+  },
+  {
+   "w": "BUTTON",
+   "cn": "纽扣",
+   "s": "Press the button.",
+   "e": "🔘"
+  },
+  {
+   "w": "CIRCLE",
+   "cn": "圆形",
+   "s": "Draw a circle.",
+   "e": "⭕"
+  },
+  {
+   "w": "CORNER",
+   "cn": "角落",
+   "s": "The cat is in the corner."
+  },
+  {
+   "w": "DRAGON",
+   "cn": "龙",
+   "s": "The dragon can fly.",
+   "e": "🐉"
+  },
+  {
+   "w": "EITHER",
+   "cn": "任一",
+   "s": "Take either one."
+  },
+  {
+   "w": "FIGURE",
+   "cn": "数字；图形",
+   "s": "What a nice figure."
+  },
+  {
+   "w": "FINGER",
+   "cn": "手指",
+   "s": "One finger, one thumb.",
+   "e": "👆"
+  },
+  {
+   "w": "FOREST",
+   "cn": "森林",
+   "s": "Walk in the forest.",
+   "e": "🌲"
+  },
+  {
+   "w": "FREEZE",
+   "cn": "冻结",
+   "s": "Water will freeze.",
+   "e": "🧊"
+  },
+  {
+   "w": "HAMMER",
+   "cn": "锤子",
+   "s": "Use the hammer.",
+   "e": "🔨"
+  },
+  {
+   "w": "LETTER",
+   "cn": "信；字母",
+   "s": "Read the letter.",
+   "e": "✉️"
+  },
+  {
+   "w": "MIDDLE",
+   "cn": "中间",
+   "s": "Stand in the middle."
+  },
+  {
+   "w": "MONKEY",
+   "cn": "猴子",
+   "s": "The monkey climbs.",
+   "e": "🐵"
+  },
+  {
+   "w": "NEPHEW",
+   "cn": "侄子",
+   "s": "My nephew is six.",
+   "e": "👦"
+  },
+  {
+   "w": "NUMBER",
+   "cn": "数字",
+   "s": "Pick a number.",
+   "e": "🔢"
+  },
+  {
+   "w": "PEOPLE",
+   "cn": "人们",
+   "s": "Many people come.",
+   "e": "👥"
+  },
+  {
+   "w": "POCKET",
+   "cn": "口袋",
+   "s": "Put it in your pocket.",
+   "e": "👖"
+  },
+  {
+   "w": "SLEIGH",
+   "cn": "雪橇",
+   "s": "A sleigh is fast.",
+   "e": "🛷"
+  },
+  {
+   "w": "SPRING",
+   "cn": "春天",
+   "s": "Flowers in spring.",
+   "e": "🌸"
+  },
+  {
+   "w": "SUMMER",
+   "cn": "夏天",
+   "s": "Summer is hot.",
+   "e": "☀️"
+  },
+  {
+   "w": "THOUGH",
+   "cn": "虽然",
+   "s": "Small though it is, it bites."
+  },
+  {
+   "w": "WINDOW",
+   "cn": "窗户",
+   "s": "Open the window.",
+   "e": "🪟"
+  },
+  {
+   "w": "WINTER",
+   "cn": "冬天",
+   "s": "Winter is cold.",
+   "e": "⛄"
+  },
+  {
+   "w": "BETWEEN",
+   "cn": "在…之间",
+   "s": "Sit between two rocks."
+  },
+  {
+   "w": "CHICKEN",
+   "cn": "鸡",
+   "s": "The chicken is loud.",
+   "e": "🐔"
+  },
+  {
+   "w": "FEATHER",
+   "cn": "羽毛",
+   "s": "One soft feather.",
+   "e": "🪶"
+  },
+  {
+   "w": "HUSBAND",
+   "cn": "丈夫",
+   "s": "My husband can cook.",
+   "e": "🤵"
+  },
+  {
+   "w": "MORNING",
+   "cn": "早晨",
+   "s": "Good morning, dad.",
+   "e": "🌅"
+  },
+  {
+   "w": "TEACHER",
+   "cn": "老师",
+   "s": "The teacher is kind.",
+   "e": "👩‍🏫"
+  },
+  {
+   "w": "THROUGH",
+   "cn": "穿过",
+   "s": "Go through the door."
+  },
+  {
+   "w": "WEEKEND",
+   "cn": "周末",
+   "s": "See you this weekend.",
+   "e": "🎉"
+  },
+  {
+   "w": "BIRTHDAY",
+   "cn": "生日",
+   "s": "My birthday is today.",
+   "e": "🎂"
+  },
+  {
+   "w": "DAUGHTER",
+   "cn": "女儿",
+   "s": "My daughter is five.",
+   "e": "👧"
+  },
+  {
+   "w": "PRINCESS",
+   "cn": "公主",
+   "s": "The princess smiles.",
+   "e": "👸"
+  },
+  {
+   "w": "WHEREVER",
+   "cn": "无论哪里",
+   "s": "Wherever you go, call me."
+  },
+  {
+   "w": "BOYFRIEND",
+   "cn": "男朋友",
+   "s": "My boyfriend is kind.",
+   "e": "👦"
+  }
+ ]
 }

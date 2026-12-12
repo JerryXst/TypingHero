@@ -1,11 +1,15 @@
 extends SceneTree
 
-# 临时截图脚本：等某只敌人刚出生（靠近顶部），截图确认单词完整可见 + HUD 进度
+# 截图脚本：先截「敌人头顶带 emoji 的单词」，再打对它并截爆炸
 var game = null
 var ticks := 0
 var G = null
 var WB = null
+var GF = null
+var phase := "wait"
 var snapshot: Dictionary = {}
+var target = null
+var saved := false
 
 
 func _process(_delta: float) -> bool:
@@ -13,13 +17,11 @@ func _process(_delta: float) -> bool:
 	if game == null:
 		G = root.get_node_or_null("/root/Global")
 		WB = root.get_node_or_null("/root/WordBank")
+		GF = root.get_node_or_null("/root/GameFeel")
 		if G == null or WB == null:
 			return false
 		snapshot = WB.mastery.duplicate(true)
 		WB.mastery = {}
-		var words: Array = WB._by_tier.get(1, [])
-		for i in range(mini(5, words.size())):
-			WB.mastery[String(words[i].w).to_upper()] = {"ok": 3, "miss": 0, "seen": 3}
 		game = load("res://scenes/MainGame.tscn").instantiate()
 		root.add_child(game)
 		G.start_game()
@@ -29,35 +31,61 @@ func _process(_delta: float) -> bool:
 			overlay.hide()
 		return false
 
-	if ticks > 1800:
-		print("SHOT timeout")
-		WB.mastery = snapshot
-		WB._save_dirty = false
-		quit()
-		return true
+	match phase:
+		"wait":
+			if ticks > 5400:
+				print("SHOT 超时")
+				_finish()
+				return true
+			if ticks < 200:
+				return false
+			var best = null
+			for e in get_nodes_in_group("enemies"):
+				if not is_instance_valid(e) or bool(e.get("is_dying")):
+					continue
+				var y: float = e.global_position.y
+				if y < 170.0 or y > 430.0:
+					continue
+				if String(e.get("word_emoji")) == "":
+					continue
+				if best == null or String(e.get("word")).length() > String(best.get("word")).length():
+					best = e
+			if best == null:
+				return false
+			target = best
+			print("SHOT 目标 word=", String(target.get("word")), " cn=", String(target.get("word_cn")), " emoji=", String(target.get("word_emoji")))
+			var img: Image = root.get_texture().get_image()
+			if img != null:
+				img.save_png("res://tests/shot_alive.png")
+				print("SHOT 存了存活帧")
+			phase = "kill"
+			ticks = 0
+		"kill":
+			if ticks < 2:
+				return false
+			if GF:
+				GF.on_word_hit(1, 1.0)
+			if is_instance_valid(target):
+				target.typed_kill()
+			phase = "shot"
+			ticks = 0
+		"shot":
+			if ticks < 6:
+				return false
+			if saved:
+				return true
+			saved = true
+			var img2: Image = root.get_texture().get_image()
+			if img2 != null:
+				img2.save_png("res://tests/shot_boom.png")
+				print("SHOT 存了爆炸帧")
+			_finish()
+			return true
+	return false
 
-	# 抓「刚出生」的那一只，确认顶部不会被裁
-	var fresh = null
-	for e in get_nodes_in_group("enemies"):
-		if not is_instance_valid(e) or bool(e.get("is_dying")):
-			continue
-		var y: float = e.global_position.y
-		if y > 100.0 and y < 140.0:
-			fresh = e
-			break
-	if fresh == null:
-		return false
-	var lbl = fresh.get_node_or_null("WordLabel")
-	print("SHOT enemy y=", fresh.global_position.y, " word=", String(fresh.get("word")))
-	if lbl != null:
-		print("SHOT label 全局顶部=", lbl.global_position.y, " 高=", lbl.size.y, " 面板顶部=0")
-		if lbl.global_position.y < 0.0:
-			print("SHOT WARNING 单词被顶部裁掉 ", -lbl.global_position.y, " px")
-	var img: Image = root.get_texture().get_image()
-	if img != null:
-		img.save_png("res://tests/shot.png")
-		print("SHOT saved tier=", WB.tier_summary())
+
+func _finish() -> void:
 	WB.mastery = snapshot
 	WB._save_dirty = false
+	Engine.time_scale = 1.0
 	quit()
-	return true

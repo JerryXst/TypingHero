@@ -16,6 +16,7 @@ func _unhandled_input(event):
 		var key_string = OS.get_keycode_string(event.keycode).to_upper()
 		if key_string.length() == 1 and key_string >= "A" and key_string <= "Z":
 			current_input += key_string
+			GameFeel.play_key()
 			check_input()
 			update_highlights()
 		elif event.keycode == KEY_BACKSPACE:
@@ -95,6 +96,7 @@ func check_input():
 
 	# 3) 一个都对不上：算打错，清空
 	current_input = ""
+	GameFeel.on_typo()
 	Global.input_updated.emit(current_input, true)
 	char_typed.emit(current_input, false)
 	update_highlights()

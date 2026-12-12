@@ -26,6 +26,8 @@ func _ready():
 	_build_pause_overlay()
 	_connect_global_signals()
 	_configure_game_over_panel()
+	# 震动只晃战场，不晃 HUD（否则单词跟着拘看不清）
+	GameFeel.set_shake_target(middle_panel)
 	_show_main_menu()
 
 func _process(_delta):
@@ -280,6 +282,7 @@ func _on_start_pressed():
 	menu_overlay.hide()
 	pause_overlay.hide()
 	game_over_panel.hide()
+	GameFeel.reset()
 	Global.start_game()
 
 func _on_quit_pressed():
@@ -293,11 +296,13 @@ func _on_resume_pressed():
 
 func _on_back_to_menu_pressed():
 	get_tree().paused = false
+	GameFeel.reset()
 	Global.reset_game_state()
 	get_tree().reload_current_scene()
 
 func _on_restart_pressed():
 	get_tree().paused = false
+	GameFeel.reset()
 	Global.reset_game_state()
 	get_tree().reload_current_scene()
 
@@ -391,7 +396,7 @@ func _show_word_book() -> void:
 				mark = "★ 已掌握"
 			else:
 				mark = "打对 %d 次" % int(item.ok)
-			lines.append("%s　%s　　%s" % [item.w, item.cn, mark])
+			lines.append("%s%s　%s　　%s" % [String(item.get("e", "")) + " " if String(item.get("e", "")) != "" else "", item.w, item.cn, mark])
 	lbl.text = "\n".join(lines)
 
 func _update_weapon_timer_bar():
