@@ -28,3 +28,7 @@ tests/*.gd.uid
 
 # 截图脚本产物的导入文件（png 本身已忽略）
 tests/*.png.import
+
+tests/vis_boss_start.png
+tests/vis_boss_break.png
+tests/vis_boss_win.png

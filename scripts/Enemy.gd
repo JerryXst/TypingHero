@@ -27,6 +27,8 @@ var word_recorded: bool = false
 var _typed_prefix: String = ""
 var boss_words: Array = []
 var boss_word_index: int = 0
+## 全屏 BOSS 战里的大 BOSS（每 5 波一次）：体型更大、词更多、有倒计时
+var mega_boss: bool = false
 var is_locked: bool = false
 var _wobble_time: float = 0.0
 ## 炮火限流用：上一次被炮弹命中的时刻（毫秒）
@@ -99,6 +101,44 @@ func set_boss_words(words_list: Array) -> void:
 	_apply_current_boss_word()
 
 
+## 全屏 BOSS 战的大 BOSS：体型、配色、速度都和普通波末 BOSS 不同，
+## 它是这一场的主角，所以不能只靠一个 hp 数字区分。
+func set_boss_challenge(words_list: Array) -> void:
+	mega_boss = true
+	set_boss_words(words_list)
+	body_scale = maxf(body_scale, 1.9)
+	# 走得很慢：倒计时才是压力来源，不能让它自己走进基地
+	speed *= 0.35
+	var spr := get_node_or_null("Sprite2D") as Sprite2D
+	if spr:
+		spr.scale *= 1.35
+	var col := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if col:
+		col.scale *= 1.35
+	base_modulate = Color(1.0, 0.32, 0.55)
+	_apply_body_tint(base_modulate)
+	_layout_labels()
+	# 大 BOSS 的身体比普通怪大一圈，单词再往下让 20px，不被 emoji 压住
+	if has_node("WordLabel"):
+		var word_label := $WordLabel as RichTextLabel
+		word_label.offset_top += 20.0
+		word_label.offset_bottom += 20.0
+	_update_emoji_body()
+	_refresh_word_label()
+
+
+## 限时到了：BOSS 退场（不算击杀，不给分）
+func retreat() -> void:
+	if is_dying:
+		return
+	is_dying = true
+	show_floating_text("ESCAPED", Color(1.0, 0.55, 0.45))
+	var tw := create_tween()
+	tw.set_ignore_time_scale(true)
+	tw.tween_property(self, "modulate:a", 0.0, 0.35)
+	tw.tween_callback(queue_free)
+
+
 func _apply_current_boss_word() -> void:
 	if boss_word_index >= 0 and boss_word_index < boss_words.size():
 		set_word_data(boss_words[boss_word_index])
@@ -143,7 +183,9 @@ func _refresh_word_label() -> void:
 		word_size = 18
 	var lines := PackedStringArray()
 	if type == "BOSS" and boss_words.size() > 1:
-		lines.append("[center][color=#ffd95c][font_size=14]👑 BOSS %d/%d[/font_size][/color][/center]" % [boss_word_index + 1, boss_words.size()])
+		var crown := "大 BOSS" if mega_boss else "BOSS"
+		var crown_color := "#ff5c8a" if mega_boss else "#ffd95c"
+		lines.append("[center][color=%s][font_size=14]👑 %s %d/%d[/font_size][/color][/center]" % [crown_color, crown, boss_word_index + 1, boss_words.size()])
 	var special_mark := ""
 	if type == "BOMB":
 		special_mark = "💣 "
@@ -183,8 +225,13 @@ func typed_kill() -> void:
 		apply_knockback(Vector2(0.0, -140.0))
 		_flash_damage()
 		_apply_current_boss_word()
-		show_floating_text("BREAK! %d/%d" % [boss_word_index, boss_words.size()], Color(1.0, 0.86, 0.3), -54.0)
+		show_floating_text("BREAK! %d/%d" % [boss_word_index, boss_words.size()], Color(1.0, 0.86, 0.3), -20.0)
 		Global.add_score(combo_bonus + 15)
+		if Global.boss_battle_active:
+			# BOSS 战里每破一个词都推一圈冲击波：孩子在数「还剩几个」
+			Global.notify_boss_word_broken(boss_words.size() - boss_word_index, boss_words.size())
+			_spawn_shockwave(420.0, 0.5)
+			GameFeel.do_shake(7.0)
 		return
 	die()
 	Global.add_score(combo_bonus)
@@ -283,6 +330,16 @@ func _process(delta):
 		return
 	if position.y > panel_bottom - 18.0:
 		record_word(false)
+		if type == "BOSS" and Global.boss_battle_active:
+			# BOSS 战失败：结束这场 BOSS 战并推进波次，不让孩子卡在同一波
+			Global.end_boss_battle(false)
+			Global.break_combo()
+			Global.take_base_damage(damage_to_base)
+			GameFeel.on_leak()
+			if Global.is_game_active:
+				Global.advance_wave()
+			queue_free()
+			return
 		if type == "BOSS":
 			Global.wave_boss_active = false
 			Global.wave_kills = maxi(0, Global.wave_target - 2)
@@ -426,6 +483,28 @@ func _spawn_explosion() -> void:
 	boom.size_scale = (1.15 if big else 0.85) + float(tier - 1) * 0.25
 	boom.debris_count = 8 + tier * 4 + (6 if big else 0)
 	GameFeel.on_explosion(tier, big)
+	if mega_boss:
+		# BOSS 被击破：整屏推一圈冲击波
+		_spawn_shockwave(_screen_radius(), 0.85)
+		GameFeel.on_boss_defeated()
+
+
+## 全屏 / 局部冲击波：挂在根节点下，不会被战场裁掉
+func _spawn_shockwave(max_radius: float, life: float = 0.75) -> void:
+	var host := get_tree().current_scene
+	if host == null:
+		host = get_parent()
+	if host == null:
+		return
+	var sw = load("res://scripts/Shockwave.gd").new()
+	host.add_child(sw)
+	sw.setup(global_position, base_modulate.lightened(0.25), max_radius, life)
+
+
+## 盖过整个屏幕需要的半径（对角线）
+func _screen_radius() -> float:
+	var rect := get_viewport_rect().size
+	return rect.length() * 0.75
 
 
 

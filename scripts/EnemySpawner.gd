@@ -57,21 +57,47 @@ func _on_spawn_timer_timeout():
 
 	if not Global.wave_boss_active and Global.wave_kills >= Global.wave_target:
 		Global.wave_boss_active = true
+		# 每 BOSS_BATTLE_EVERY 波：波末不是普通 BOSS，而是一场全屏 BOSS 战
+		var boss_battle: bool = Global.is_boss_battle_wave()
 		var boss = enemy_scene.instantiate()
 		boss.setup("BOSS")
 		boss.apply_difficulty(_difficulty_multiplier())
 		var word_count := mini(2 + int((Global.current_wave - 1) / 2), 4)
+		if boss_battle:
+			# 全屏 BOSS 战：一次要连续打掉 5 个词，词越长越有“打不动”的错觉
+			word_count = 5
 		var boss_words: Array = []
 		var tier := WordBank.current_tier(Global.elapsed_time)
 		for _i in range(word_count):
 			var bwd := WordBank.pick_word(tier, on_screen)
 			boss_words.append(bwd)
 			on_screen.append(String(bwd.get("w", "")))
-		boss.set_boss_words(boss_words)
 		middle_panel.add_child(boss)
+		if boss_battle:
+			boss.set_boss_challenge(boss_words)
+			boss.position = Vector2(panel_width * 0.5, 300)
+			Global.start_boss_battle(boss)
+			spawn_timer.wait_time = 3.2
+			return
+		boss.set_boss_words(boss_words)
 		boss.position = Vector2(panel_width * 0.5, 104)
 		Global.boss_spawned.emit(boss)
 		spawn_timer.wait_time = 2.6
+		return
+
+	if Global.boss_battle_active:
+		# BOSS 战里只放零星的骚扰小怪：主战场留给大 BOSS，
+		# 否则孩子一边读长词一边被小怪压到底线，挫败感太强。
+		if _minion_count() >= 1:
+			return
+		var minion = enemy_scene.instantiate()
+		minion.setup("SCOUT" if randf() < 0.5 else "STANDARD")
+		minion.apply_difficulty(_difficulty_multiplier())
+		var mwd := WordBank.pick_word(WordBank.current_tier(Global.elapsed_time), on_screen)
+		minion.set_word_data(mwd)
+		middle_panel.add_child(minion)
+		minion.position = Vector2(_pick_spawn_x(min_x, max_x), 104)
+		spawn_timer.wait_time = 3.2
 		return
 
 	if Global.wave_boss_active and _alive_count() >= 3:
@@ -126,6 +152,17 @@ func _alive_count() -> int:
 	var n := 0
 	for other in get_tree().get_nodes_in_group("enemies"):
 		if is_instance_valid(other) and not bool(other.get("is_dying")):
+			n += 1
+	return n
+
+
+## BOSS 之外的小怪数量（BOSS 战里用来限制骚扰小怪）
+func _minion_count() -> int:
+	var n := 0
+	for other in get_tree().get_nodes_in_group("enemies"):
+		if not is_instance_valid(other) or bool(other.get("is_dying")):
+			continue
+		if String(other.get("type")) != "BOSS":
 			n += 1
 	return n
 

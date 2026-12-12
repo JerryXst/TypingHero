@@ -28,11 +28,48 @@ const PLAYER_POOL := 12
 var key_sound_enabled := true
 var master_volume_db := -8.0
 
+# ---------------------------------------------------------------- 背景音乐
+## 两首程序合成的循环（tools/gen_bgm.py）：平时一首、BOSS 战一首。
+## 之前只有音效完全没有音乐，BOSS 战也就没有「换了个场地」的感觉。
+const BGM_DIR := "res://assets/bgm/"
+const BGM_TRACKS := ["main", "boss"]
+const BGM_VOLUME_DB := -15.0
+const BGM_MUTE_DB := -60.0
+var _bgm_players: Dictionary = {}
+## 当前在放的曲子（"" / "main" / "boss"）
+var current_bgm: String = ""
+var bgm_enabled := true
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_pool()
 	_load_streams()
+	_build_bgm()
+
+
+## 背景音乐播放器：一首一个 player，切换时交叉淡入淡出，不用手动停上一首
+func _build_bgm() -> void:
+	for name in BGM_TRACKS:
+		var track := String(name)
+		var path: String = BGM_DIR + "bgm_" + track + ".wav"
+		if not ResourceLoader.exists(path):
+			print("GameFeel: 缺少背景音乐 ", path)
+			continue
+		var stream = load(path)
+		# wav 默认循环是关的：这里显式打开，否则放完一遍就静音了
+		if stream is AudioStreamWAV:
+			stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			stream.loop_begin = 0
+			stream.loop_end = int(stream.data.size() / 2) - 1
+		var p := AudioStreamPlayer.new()
+		p.name = "Bgm_" + track
+		p.stream = stream
+		p.bus = "Master"
+		p.volume_db = BGM_MUTE_DB
+		p.process_mode = Node.PROCESS_MODE_ALWAYS
+		add_child(p)
+		_bgm_players[track] = p
 
 
 func _build_pool() -> void:
@@ -151,6 +188,46 @@ func on_leak() -> void:
 	play("leak", 1.0, -10.0)
 
 
+## 切背景音乐："main" 平时、"boss" BOSS 战。传 "" 等于全部淡出。
+func play_bgm(track: String, fade: float = 0.6) -> void:
+	if not bgm_enabled:
+		current_bgm = track
+		return
+	if track == current_bgm:
+		return
+	current_bgm = track
+	for name in _bgm_players.keys():
+		var key := String(name)
+		var p: AudioStreamPlayer = _bgm_players[key]
+		if key == track:
+			if not p.playing:
+				p.volume_db = BGM_MUTE_DB
+				p.play()
+			_fade_bgm(p, BGM_VOLUME_DB, fade)
+		else:
+			if p.playing:
+				_fade_bgm(p, BGM_MUTE_DB, fade, true)
+
+
+func stop_bgm(fade: float = 0.5) -> void:
+	play_bgm("", fade)
+
+
+func _fade_bgm(player: AudioStreamPlayer, to_db: float, fade: float, stop_after: bool = false) -> void:
+	var tw := create_tween()
+	tw.set_ignore_time_scale(true)
+	tw.tween_property(player, "volume_db", to_db, maxf(fade, 0.01))
+	if stop_after:
+		tw.tween_callback(player.stop)
+
+
+func is_bgm_playing(track: String) -> bool:
+	var p = _bgm_players.get(track)
+	if p == null or not (p as AudioStreamPlayer).playing:
+		return false
+	return current_bgm == track
+
+
 func play(sfx: String, pitch: float = 1.0, volume_db: float = 0.0) -> void:
 	if not _streams.has(sfx):
 		return
@@ -196,6 +273,20 @@ func play_weapon_fire(weapon_name: String, is_typing_tap: bool = false) -> void:
 		"SHOTGUN", "SNIPER", "ROCKET", "GRENADE":
 			vol = -9.5
 	play(sfx, randf_range(0.95, 1.05), vol)
+
+
+## BOSS 战开场：低频轰鸣 + 一次震动，配合专属 BGM 切换
+func on_boss_battle_start() -> void:
+	do_shake(9.0)
+	play("boom", 0.72, -5.0)
+	play("combo_up", 0.7, -10.0)
+
+
+## BOSS 被击破：最重的一次反馈
+func on_boss_defeated() -> void:
+	do_shake(14.0, 18.0)
+	play("boom", 0.6, -3.0)
+	play("hit", 0.8, -6.0)
 
 
 func do_hitstop(duration: float = HITSTOP_TIME) -> void:

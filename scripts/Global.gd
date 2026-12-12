@@ -125,6 +125,11 @@ signal typing_target_hit(enemy)
 signal wave_changed(wave, kills, target)
 signal wave_cleared(wave)
 signal boss_spawned(boss)
+## 每 5 波一次的全屏 BOSS 战
+signal boss_battle_started(boss, seconds)
+signal boss_battle_timer_changed(time_left, time_limit)
+signal boss_battle_word_broken(remaining, total)
+signal boss_battle_ended(victory, bonus)
 ## 选了一个局内强化（方案 B：波间敲词三选一）
 signal upgrade_chosen(id)
 
@@ -135,6 +140,19 @@ var current_wave: int = 1
 var wave_kills: int = 0
 var wave_target: int = 6
 var wave_boss_active: bool = false
+
+# ---------------------------------------------------------------- BOSS 战（每 5 波）
+## 每几波出一场全屏 BOSS 战：清完小怪的波末换成「打掉大 BOSS 身上的 N 个单词」
+const BOSS_BATTLE_EVERY := 5
+## 限时：超时 BOSS 逃走，基地掉血、不给奖励（逼着孩子一口气读词，而不是拖着磨）
+const BOSS_BATTLE_TIME_BASE := 60.0
+const BOSS_BATTLE_TIME_MIN := 40.0
+const BOSS_TIMEOUT_DAMAGE := 25
+const BOSS_DEFEAT_BONUS := 120
+var boss_battle_active: bool = false
+var boss_battle_boss: Node = null
+var boss_time_left: float = 0.0
+var boss_time_limit: float = 0.0
 
 ## 连击阈值：到这个连击数，「连击斩杀」强化才生效
 const QUICK_KILL_COMBO := 5
@@ -159,8 +177,14 @@ func _ready():
 	add_child(weapon_timer)
 
 func _process(delta):
-	if is_game_active and not get_tree().paused:
-		elapsed_time += delta
+	if not is_game_active or get_tree().paused:
+		return
+	elapsed_time += delta
+	if boss_battle_active:
+		boss_time_left = maxf(boss_time_left - delta, 0.0)
+		boss_battle_timer_changed.emit(boss_time_left, boss_time_limit)
+		if boss_time_left <= 0.0:
+			boss_battle_timeout()
 
 func _default_skill_state() -> Dictionary:
 	return {
@@ -191,6 +215,10 @@ func reset_game_state(emit_updates: bool = true):
 	wave_kills = 0
 	wave_target = 6
 	wave_boss_active = false
+	boss_battle_active = false
+	boss_battle_boss = null
+	boss_time_left = 0.0
+	boss_time_limit = 0.0
 	upgrades.clear()
 	upgrade_pending = false
 	run_theme = ""
@@ -395,13 +423,76 @@ func register_enemy_killed(is_boss: bool = false) -> void:
 	if not is_game_active:
 		return
 	if is_boss:
-		var cleared_wave := current_wave
-		wave_boss_active = false
-		wave_cleared.emit(cleared_wave)
-		current_wave += 1
-		wave_kills = 0
-		wave_target = mini(6 + (current_wave - 1) * 2, 16)
-		wave_changed.emit(current_wave, wave_kills, wave_target)
+		# BOSS 战里的大 BOSS 打掉了：先结算奖励，再推进波次
+		if boss_battle_active:
+			var bonus: int = BOSS_DEFEAT_BONUS + current_wave * 10
+			boss_battle_active = false
+			boss_battle_boss = null
+			boss_time_left = 0.0
+			add_score(bonus)
+			boss_battle_ended.emit(true, bonus)
+		advance_wave()
 	elif not wave_boss_active:
 		wave_kills = mini(wave_kills + 1, wave_target)
 		wave_changed.emit(current_wave, wave_kills, wave_target)
+
+
+## 这一波是不是 BOSS 战（每 BOSS_BATTLE_EVERY 波一次）
+func is_boss_battle_wave(wave: int = -1) -> bool:
+	var w: int = current_wave if wave < 0 else wave
+	return w > 0 and w % BOSS_BATTLE_EVERY == 0
+
+
+## 波次推进（打完 BOSS / BOSS 逃走都走这里）
+func advance_wave() -> void:
+	var cleared_wave := current_wave
+	wave_boss_active = false
+	wave_cleared.emit(cleared_wave)
+	current_wave += 1
+	wave_kills = 0
+	wave_target = mini(6 + (current_wave - 1) * 2, 16)
+	wave_changed.emit(current_wave, wave_kills, wave_target)
+
+
+## 全屏 BOSS 战开始：限时、专属音乐、顶部血条倒计时都由 UI 接信号处理
+func start_boss_battle(boss: Node) -> void:
+	if boss_battle_active or not is_game_active:
+		return
+	var stage: int = maxi(1, current_wave / BOSS_BATTLE_EVERY)
+	boss_time_limit = maxf(BOSS_BATTLE_TIME_MIN, BOSS_BATTLE_TIME_BASE - float(stage - 1) * 6.0)
+	boss_time_left = boss_time_limit
+	boss_battle_active = true
+	boss_battle_boss = boss
+	wave_boss_active = true
+	boss_battle_started.emit(boss, boss_time_limit)
+	boss_battle_timer_changed.emit(boss_time_left, boss_time_limit)
+
+
+## BOSS 身上又掉了一个词：UI 上「还剩 N 个词」要跟着变
+func notify_boss_word_broken(remaining: int, total: int) -> void:
+	boss_battle_word_broken.emit(remaining, total)
+
+
+## 限时到了：BOSS 逃走，基地掉血，不给奖励，但波次照常推进（不能卡住）
+func boss_battle_timeout() -> void:
+	if not boss_battle_active:
+		return
+	var boss: Node = boss_battle_boss
+	end_boss_battle(false)
+	if is_instance_valid(boss) and boss.has_method("retreat"):
+		boss.retreat()
+	break_combo()
+	take_base_damage(BOSS_TIMEOUT_DAMAGE)
+	if is_game_active:
+		advance_wave()
+
+
+## 结束 BOSS 战状态（胜利结算走 register_enemy_killed，失败走这里）
+func end_boss_battle(victory: bool, bonus: int = 0) -> void:
+	if not boss_battle_active:
+		return
+	boss_battle_active = false
+	boss_battle_boss = null
+	boss_time_left = 0.0
+	wave_boss_active = false
+	boss_battle_ended.emit(victory, bonus)

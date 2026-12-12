@@ -34,6 +34,10 @@
 # 敌人本体 = 单词 emoji：居中、不缺图、不被类型染色、身体贴图无表情
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/body_test.gd
 
+# 每 5 波的全屏 BOSS 战：大 BOSS 要打 5 个词 + 倒计时 + 专属 BGM + 全屏冲击波
+# 也包括「限时到 → BOSS 逃走、基地掉血、波次照常推进」和「普通波次不受影响」
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/boss_battle_test.gd
+
 # 截图排查用：跑一段真实游戏、射一发激光、存 tests/shot.png
 /Applications/Godot.app/Contents/MacOS/Godot --path . --script res://tests/capture.gd
 
@@ -68,4 +72,21 @@ rm -f "$HOME/Library/Application Support/Godot/app_userdata/TypingHero/typing_pr
 # 敌人长什么样（身体 = 单词 emoji）
 # 存 tests/vis_bodies.png
 /Applications/Godot.app/Contents/MacOS/Godot --path . --script res://tests/visual_bodies.gd
+
+# 全屏 BOSS 战三帧：出场 / 破一个词 / 击破（全屏冲击波）
+# 存 tests/vis_boss_start.png、vis_boss_break.png、vis_boss_win.png
+/Applications/Godot.app/Contents/MacOS/Godot --path . --script res://tests/visual_boss.gd
+```
+
+## 程序合成的音频
+
+音效和背景音乐都是脚本算出来的，没有第三方素材、没有版权问题：
+
+```bash
+python3 tools/gen_sfx.py   # assets/sfx/*.wav（键音/打对/打错/爆炸/漏怪/各武器）
+python3 tools/gen_bgm.py   # assets/bgm/*.wav（平时一首 + BOSS 战一首，整数小节无缝循环）
+```
+
+改完参数重新跑一遍，再用 Godot 编辑器开一次让新 wav 被导入（`Godot --headless --editor --quit`）。
+
 ```

@@ -27,6 +27,14 @@ var pause_button: Button
 var menu_overlay: Panel
 var pause_overlay: Panel
 var album: Control
+# BOSS 战顶部条：只剩几个词 + 倒计时
+var boss_panel: Panel
+var boss_title: Label
+var boss_words_label: Label
+var boss_time_label: Label
+var boss_bar: ProgressBar
+## BOSS 战刚结束时不要把「BOS 击破」横幅被「第 N 波清空」盖掉
+var _skip_next_wave_banner := false
 
 const HINT_MAIN := "敲敌人头上的单词秒掉它\n连打对 3 次 = 学会一个词\n一关 6 个词学会就进下一关"
 const HINT_THEME := "敲敌人头上的单词秒掉它\n连打对 3 次 = 学会一个词\n挑战局只出这个主题的词"
@@ -34,6 +42,7 @@ const HINT_THEME := "敲敌人头上的单词秒掉它\n连打对 3 次 = 学会
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_hud()
+	_build_boss_panel()
 	_build_upgrade_overlay()
 	_build_menu_overlay()
 	_build_pause_overlay()
@@ -78,6 +87,14 @@ func _connect_global_signals():
 		Global.wave_cleared.connect(_on_wave_cleared)
 	if not Global.boss_spawned.is_connected(_on_boss_spawned):
 		Global.boss_spawned.connect(_on_boss_spawned)
+	if not Global.boss_battle_started.is_connected(_on_boss_battle_started):
+		Global.boss_battle_started.connect(_on_boss_battle_started)
+	if not Global.boss_battle_timer_changed.is_connected(_on_boss_timer_changed):
+		Global.boss_battle_timer_changed.connect(_on_boss_timer_changed)
+	if not Global.boss_battle_word_broken.is_connected(_on_boss_word_broken):
+		Global.boss_battle_word_broken.connect(_on_boss_word_broken)
+	if not Global.boss_battle_ended.is_connected(_on_boss_battle_ended):
+		Global.boss_battle_ended.connect(_on_boss_battle_ended)
 	if not WordBank.lesson_cleared.is_connected(_on_lesson_cleared):
 		WordBank.lesson_cleared.connect(_on_lesson_cleared)
 	if not UpgradeSystem.offer_started.is_connected(_on_upgrade_offer):
@@ -418,6 +435,9 @@ func _on_theme_challenge_requested(theme_key: String):
 func _show_main_menu():
 	Global.reset_game_state(false)
 	get_tree().paused = true
+	if boss_panel != null:
+		boss_panel.hide()
+	GameFeel.stop_bgm(0.4)
 	if album != null:
 		album.close()
 	menu_overlay.show()
@@ -493,6 +513,9 @@ func _on_restart_pressed():
 	get_tree().reload_current_scene()
 
 func _on_game_started():
+	if boss_panel != null:
+		boss_panel.hide()
+	GameFeel.play_bgm("main", 0.9)
 	_on_hp_updated(Global.current_hp)
 	_on_score_updated(Global.score)
 	_on_weapon_changed(Global.current_weapon)
@@ -544,6 +567,9 @@ func _on_skill_changed(_skill_name):
 func _on_game_over():
 	pause_overlay.hide()
 	game_over_panel.show()
+	if boss_panel != null:
+		boss_panel.hide()
+	GameFeel.stop_bgm(0.8)
 	_play_tone(110.0, 0.35, 0.18)
 	get_tree().paused = true
 	var label = game_over_panel.get_node("Label")
@@ -639,15 +665,144 @@ func _on_boss_spawned(_boss) -> void:
 	_show_wave_banner("[center][color=#ff6b4a][font_size=22]⚠️ 第 %d 波 BOSS 来袭！连打多词击败它！[/font_size][/color][/center]" % Global.current_wave, 2.4)
 
 
+# ---------------------------------------------------------------- 全屏 BOSS 战（每 5 波）
+
+## 顶部 BOSS 条：BOSS 名字 + 还剩几个词 + 限时倒计时。
+## 做成单独一条而不是塞进 HUD 横条：BOSS 战期间它的信息比分数重要。
+func _build_boss_panel() -> void:
+	boss_panel = Panel.new()
+	boss_panel.name = "BossBattlePanel"
+	boss_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	boss_panel.z_index = 24
+	boss_panel.anchor_left = 0.5
+	boss_panel.anchor_right = 0.5
+	boss_panel.offset_left = -232.0
+	boss_panel.offset_right = 232.0
+	boss_panel.offset_top = 62.0
+	boss_panel.offset_bottom = 126.0
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.16, 0.03, 0.07, 0.90)
+	style.border_color = Color(1.0, 0.36, 0.55, 0.85)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(8)
+	boss_panel.add_theme_stylebox_override("panel", style)
+	boss_panel.hide()
+	middle_panel.add_child(boss_panel)
+
+	boss_title = _make_label("👑 BOSS 战", 17)
+	boss_title.add_theme_color_override("font_color", Color(1.0, 0.62, 0.72))
+	boss_title.position = Vector2(14, 4)
+	boss_panel.add_child(boss_title)
+
+	boss_time_label = _make_label("1:00", 17)
+	boss_time_label.name = "BossTimeLabel"
+	boss_time_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	boss_time_label.anchor_left = 1.0
+	boss_time_label.anchor_right = 1.0
+	boss_time_label.offset_left = -110.0
+	boss_time_label.offset_right = -14.0
+	boss_time_label.offset_top = 4.0
+	boss_time_label.offset_bottom = 28.0
+	boss_panel.add_child(boss_time_label)
+
+	boss_words_label = _make_label("还剩 5 个单词", 14)
+	boss_words_label.name = "BossWordsLabel"
+	boss_words_label.add_theme_color_override("font_color", Color(1.0, 0.88, 0.55))
+	boss_words_label.position = Vector2(14, 26)
+	boss_panel.add_child(boss_words_label)
+
+	boss_bar = ProgressBar.new()
+	boss_bar.name = "BossTimeBar"
+	boss_bar.show_percentage = false
+	boss_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	boss_bar.min_value = 0.0
+	boss_bar.max_value = 60.0
+	boss_bar.value = 60.0
+	boss_bar.anchor_left = 0.0
+	boss_bar.anchor_right = 1.0
+	boss_bar.offset_left = 14.0
+	boss_bar.offset_right = -14.0
+	boss_bar.offset_top = 48.0
+	boss_bar.offset_bottom = 60.0
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(0.0, 0.0, 0.0, 0.55)
+	bg.set_corner_radius_all(4)
+	boss_bar.add_theme_stylebox_override("background", bg)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color(1.0, 0.32, 0.45, 0.95)
+	fill.set_corner_radius_all(4)
+	boss_bar.add_theme_stylebox_override("fill", fill)
+	boss_panel.add_child(boss_bar)
+
+
+func _on_boss_battle_started(boss, seconds: float) -> void:
+	if boss_panel == null:
+		return
+	boss_panel.show()
+	var total_words: int = 5
+	if is_instance_valid(boss) and boss.get("boss_words") != null:
+		total_words = maxi((boss.boss_words as Array).size(), 1)
+	boss_words_label.text = "还剩 %d 个单词" % total_words
+	_update_boss_timer(seconds, seconds)
+	GameFeel.play_bgm("boss", 0.45)
+	GameFeel.on_boss_battle_start()
+	_show_wave_banner(
+		"[center][color=#ff5c8a][font_size=26]👑 大 BOSS 来袭！[/font_size][/color]\n[color=#ffd95c][font_size=16]连打它身上的 %d 个单词，限时 %d 秒[/font_size][/color][/center]" % [total_words, int(seconds)],
+		3.0,
+		150.0
+	)
+
+
+func _on_boss_timer_changed(time_left: float, time_limit: float) -> void:
+	_update_boss_timer(time_left, time_limit)
+
+
+func _update_boss_timer(time_left: float, time_limit: float) -> void:
+	if boss_bar == null:
+		return
+	boss_bar.max_value = maxf(time_limit, 0.01)
+	boss_bar.value = clampf(time_left, 0.0, time_limit)
+	var secs := int(ceil(time_left))
+	boss_time_label.text = "⏱ %d:%02d" % [secs / 60, secs % 60]
+	# 最后 10 秒变红：不用额外提示，颜色就是压力
+	boss_time_label.modulate = Color(1.0, 0.35, 0.35) if secs <= 10 else Color.WHITE
+
+
+func _on_boss_word_broken(remaining: int, total: int) -> void:
+	if boss_words_label == null:
+		return
+	boss_words_label.text = "还剩 %d / %d 个单词" % [remaining, total]
+
+
+func _on_boss_battle_ended(victory: bool, bonus: int) -> void:
+	if boss_panel != null:
+		boss_panel.hide()
+	GameFeel.play_bgm("main", 0.8)
+	# 紧接着会推波次、弹「第 N 波清空」，孩子更需要看到的是 BOSS 结算
+	_skip_next_wave_banner = true
+	if victory:
+		_show_wave_banner("[center][color=#ffd95c][font_size=26]👑 BOSS 击破！+%d 分[/font_size][/color][/center]" % bonus, 2.6)
+	else:
+		# 失败横幅不弹到 BOSS 条上（此时 BOSS 条刚隐藏，但横幅位置保持一致更好读）
+		_show_wave_banner("[center][color=#ff9d5c][font_size=22]BOSS 跑了…基地 -%d HP[/font_size][/color][/center]" % Global.BOSS_TIMEOUT_DAMAGE, 2.4)
+
+
 func _on_wave_cleared(wave: int) -> void:
-	_show_wave_banner("[center][color=#5cff9d][font_size=22]🎉 第 %d 波清空！准备迎接第 %d 波[/font_size][/color][/center]" % [wave, wave + 1], 2.2)
+	if _skip_next_wave_banner:
+		# BOSS 战刚结束：保留「BOSS 击破 / 逃跑」那条，不被清空横幅盖掉
+		_skip_next_wave_banner = false
+	else:
+		_show_wave_banner("[center][color=#5cff9d][font_size=22]🎉 第 %d 波清空！准备迎接第 %d 波[/font_size][/color][/center]" % [wave, wave + 1], 2.2)
 	if Global.is_game_active:
 		_play_tone(784.0, 0.14, 0.18)
 
 
-func _show_wave_banner(bbcode: String, hold_sec: float = 2.0) -> void:
+func _show_wave_banner(bbcode: String, hold_sec: float = 2.0, top: float = 64.0) -> void:
 	if wave_banner == null:
 		return
+	# BOSS 战的横幅要绕开顶部 BOSS 条，否则大字直接压在倒计时上
+	wave_banner.offset_top = top
+	wave_banner.offset_bottom = top + 40.0
 	wave_banner.text = bbcode
 	wave_banner.modulate.a = 1.0
 	if wave_banner_tween != null and wave_banner_tween.is_valid():
