@@ -18,6 +18,13 @@ tests/emoji.png
 tests/vis_big.png
 tests/vis_small.png
 tests/vis_toast.png
+tests/vis_play.png
+tests/vis_cards.png
+tests/vis_picked.png
+tests/vis_lesson.png
+
+# 测试脚本的 .uid（Godot 自动生成，不提交）
+tests/*.gd.uid
 
 # 截图脚本产物的导入文件（png 本身已忽略）
 tests/*.png.import

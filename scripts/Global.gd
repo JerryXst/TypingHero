@@ -125,12 +125,22 @@ signal typing_target_hit(enemy)
 signal wave_changed(wave, kills, target)
 signal wave_cleared(wave)
 signal boss_spawned(boss)
+## 选了一个局内强化（方案 B：波间敲词三选一）
+signal upgrade_chosen(id)
 
 var locked_enemy: Node = null
 var current_wave: int = 1
 var wave_kills: int = 0
 var wave_target: int = 6
 var wave_boss_active: bool = false
+
+## 连击阈值：到这个连击数，「连击斩杀」强化才生效
+const QUICK_KILL_COMBO := 5
+
+## 局内强化（方案 B）：id -> 已选层数
+var upgrades: Dictionary = {}
+## 正在弹「敲词三选一」：游戏暂停，但键盘输入还要能用
+var upgrade_pending: bool = false
 
 ## 连续打对单词的连击数（打错或漏怪归零）
 var word_combo: int = 0
@@ -179,6 +189,8 @@ func reset_game_state(emit_updates: bool = true):
 	wave_kills = 0
 	wave_target = 6
 	wave_boss_active = false
+	upgrades.clear()
+	upgrade_pending = false
 	is_game_active = false
 	if emit_updates:
 		score_updated.emit(score)
@@ -339,6 +351,25 @@ func get_active_skill_summary() -> String:
 
 func show_skill_feedback(skill_name: String):
 	skill_activated.emit(skill_name)
+
+## 有没有某个局内强化
+func has_upgrade(id: String) -> bool:
+	return int(upgrades.get(id, 0)) > 0
+
+
+func add_upgrade(id: String) -> void:
+	upgrades[id] = int(upgrades.get(id, 0)) + 1
+	upgrade_chosen.emit(id)
+
+
+## 「连击斩杀」：连击够高时，4 字母以上的词少敲最后一个字母也算打对
+func quick_kill_ready(word_length: int) -> bool:
+	if not has_upgrade("FAST"):
+		return false
+	if word_combo < QUICK_KILL_COMBO:
+		return false
+	return word_length >= 4
+
 
 func register_enemy_killed(is_boss: bool = false) -> void:
 	if not is_game_active:

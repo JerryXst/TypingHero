@@ -5,13 +5,24 @@ signal char_typed(char, is_correct)
 
 var current_input: String = ""
 
+
+func _ready() -> void:
+	# 「敲词三选一」是在暂停状态下选卡的：暂停时也必须能收到键盘
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
 func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
+			# 弹强化卡时 ESC 不能把游戏从暂停里放出来
+			if Global.upgrade_pending:
+				return
 			if Global.is_game_active:
 				Global.set_paused(not get_tree().paused)
 			return
-		if not Global.is_game_active or get_tree().paused:
+		if not Global.is_game_active:
+			return
+		if get_tree().paused and not Global.upgrade_pending:
 			return
 		var key_string = OS.get_keycode_string(event.keycode).to_upper()
 		if key_string.length() == 1 and key_string >= "A" and key_string <= "Z":
@@ -64,6 +75,10 @@ func update_highlights():
 				enemy.highlight(current_input)
 
 func check_input():
+	# 弹强化卡时：键盘只用来选卡，不去碰场上的敌人
+	if Global.upgrade_pending:
+		_handle_upgrade_input()
+		return
 	if current_input == "":
 		_set_locked_enemy(null)
 		return
@@ -72,7 +87,7 @@ func check_input():
 	var locked = _get_valid_locked_enemy()
 	if locked != null:
 		var locked_word := String(locked.get("word"))
-		if locked_word == current_input:
+		if locked_word == current_input or _quick_kill_match(locked_word, current_input):
 			Global.typing_target_hit.emit(locked)
 			current_input = ""
 			_set_locked_enemy(null)
@@ -159,6 +174,44 @@ func check_input():
 	Global.input_updated.emit(current_input, true)
 	char_typed.emit(current_input, false)
 	update_highlights()
+
+## 「敲词三选一」的输入处理：把卡片上的短词敲出来即选中
+func _handle_upgrade_input() -> void:
+	var sys = get_node_or_null("/root/UpgradeSystem")
+	if sys == null or not sys.offering:
+		Global.input_updated.emit("", false)
+		return
+	if current_input == "":
+		Global.input_updated.emit("", false)
+		return
+	for id in sys.offers:
+		if String(id) == current_input:
+			var picked := String(id)
+			current_input = ""
+			Global.input_updated.emit("", false)
+			if sys.choose(picked):
+				GameFeel.on_word_hit(1, 1.0)
+			return
+	for id in sys.offers:
+		if String(id).begins_with(current_input):
+			Global.input_updated.emit(current_input, false)
+			return
+	# 敲错不算惩罚（对小朋友），只清掉重敲
+	current_input = ""
+	GameFeel.on_typo()
+	Global.input_updated.emit("", true)
+
+
+## 「连击斩杀」：连击够高时，长单词少敲最后一个字母也算打对
+func _quick_kill_match(word: String, input: String) -> bool:
+	if input == "" or word == "":
+		return false
+	if not Global.quick_kill_ready(word.length()):
+		return false
+	if input.length() != word.length() - 1:
+		return false
+	return word.begins_with(input)
+
 
 ## 同时多只敌人的词都一样时，先打最靠近基地的那只
 func _most_urgent_enemy(enemies: Array):

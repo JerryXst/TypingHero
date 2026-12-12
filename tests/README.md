@@ -15,8 +15,12 @@
 # 平衡：炮火打不死、打对单词才秒杀、连击累加
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/balance_test.gd
 
-# 难度曲线：层级靠掌握推进（不靠熬时间）、选词不越层、已掌握的词退场
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/tier_test.gd
+# 关卡推进：每关 6 词、连对 3 次算掌握、6 个学会就进下一关
+# 漏过的词还能救回来；3 字母关打完进 4 字母，再打完进 5 字母
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/lesson_test.gd
+
+# 方案 B 强化：清波弹 3 张卡、敲词选卡、敲错不算、六种强化真的有效
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/upgrade_test.gd
 
 # 词库质量：释义/例句/emoji 覆盖率/重复词
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/wordbank_test.gd
@@ -37,9 +41,20 @@
 
 两边最后打印 `TEST: PASS` 就算通过。
 
-注意：`gameover_test` 会走一遍真实结算，因此会往 `user://typing_progress.json`
-写入测试用的掌握记录。跑完想清干净可以删掉这个文件：
+## 测试不会碰真实存档
+
+无头运行、或者用 `--script` 跑测试时，`WordBank` 会自动改用
+`user://typing_progress_test.json`，所以小朋友的真实进度不会被测试数据冲掉。
+真实存档是 `user://typing_progress.json`；想清干净可以删掉它：
 
 ```bash
 rm -f "$HOME/Library/Application Support/Godot/app_userdata/TypingHero/typing_progress.json"
+```
+
+## 视觉自检（要开窗口，真渲染）
+
+```bash
+# 强化三选一卡片 / 选中横幅 / 通关横幅
+# 存 tests/vis_play.png、vis_cards.png、vis_picked.png、vis_lesson.png
+/Applications/Godot.app/Contents/MacOS/Godot --path . --script res://tests/visual_upgrade.gd
 ```

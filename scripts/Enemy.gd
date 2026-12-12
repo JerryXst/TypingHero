@@ -28,6 +28,11 @@ var is_locked: bool = false
 var _wobble_time: float = 0.0
 ## 炮火限流用：上一次被炮弹命中的时刻（毫秒）
 var _last_artillery_ms: int = 0
+## 出生后过了多久（「寒冰力场」强化只压前几秒）
+var _age: float = 0.0
+
+## 寒冰力场：刚刷出来的敌人慢这么久
+const ICE_SLOW_SECONDS := 2.5
 
 # 互相推开的范围（横向 / 纵向），先把敌人分开，单词才看得清
 const SEPARATION_RANGE_X := 96.0
@@ -201,7 +206,14 @@ func _process(delta):
 	if knockback_velocity.length() > 0:
 		position += knockback_velocity * delta
 		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, 500 * delta)
-	position.y += speed * delta
+	# 局内强化：缓速力场全场 -15%，寒冰力场只管刚出生的一小段
+	_age += delta
+	var step := speed
+	if Global.has_upgrade("TIME"):
+		step *= 0.85
+	if Global.has_upgrade("ICE") and _age < ICE_SLOW_SECONDS:
+		step *= 0.5
+	position.y += step * delta
 	# 摆动只给精灵，别把整只敌人（含头顶单词）一起转：孩子要正着看单词
 	var spr := get_node_or_null("Sprite2D") as Sprite2D
 	rotation = 0.0
@@ -291,8 +303,10 @@ func on_typing_hit() -> void:
 		return
 	if not is_frozen:
 		apply_knockback(Vector2(0.0, -90.0))
-	if hp > 1:
-		hp -= 1
+	# 局内强化「双倍点射」：每敲一个字母的伤害翻倍
+	var chip := 2 if Global.has_upgrade("POWER") else 1
+	if hp > chip:
+		hp -= chip
 		_update_hp_label()
 	_flash_damage()
 
@@ -325,6 +339,8 @@ func die():
 	# 爆炸：按单词层级换色、按敌人类型缩放（TANK 炸得大）
 	_spawn_explosion()
 	_trigger_special_effect()
+	if Global.has_upgrade("ZAP"):
+		_zap_nearest()
 	if Global.has_flame_active():
 		apply_splash_damage()
 	queue_free()
@@ -350,6 +366,28 @@ func _spawn_explosion() -> void:
 	boom.debris_count = 8 + tier * 4 + (6 if big else 0)
 	GameFeel.on_explosion(tier, big)
 
+
+
+## 局内强化「连锁电弧」：打掉这只时，给最近的另一只来一下
+func _zap_nearest() -> void:
+	var best: Node2D = null
+	var best_dist: float = INF
+	for other in get_tree().get_nodes_in_group("enemies"):
+		if other == self or not is_instance_valid(other):
+			continue
+		if other.is_queued_for_deletion() or bool(other.get("is_dying")):
+			continue
+		var node := other as Node2D
+		if node == null:
+			continue
+		var dist: float = global_position.distance_to(node.global_position)
+		if dist < best_dist:
+			best_dist = dist
+			best = node
+	if best == null or not best.has_method("take_damage"):
+		return
+	var max_h: float = float(best.get("max_hp"))
+	best.take_damage(maxi(1, int(round(max_h * 0.25))), false)
 
 
 func _trigger_special_effect() -> void:

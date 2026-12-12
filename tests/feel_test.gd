@@ -35,6 +35,10 @@ func _process(_delta: float) -> bool:
 		game = load("res://scenes/MainGame.tscn").instantiate()
 		root.add_child(game)
 		G.start_game()
+		# 这个测试不测强化卡：关掉，免得清空波次时把整个测试暂停住
+		var _us = root.get_node_or_null("/root/UpgradeSystem")
+		if _us != null:
+			_us.enabled = false
 		G.is_game_active = true
 		var overlay = game.get_node_or_null("MenuOverlay")
 		if overlay:
