@@ -1,12 +1,12 @@
-[gd_scene load_steps=10 format=3 uid="uid://maingame123"]
+[gd_scene format=3 uid="uid://maingame123"]
 
-[ext_resource type="Script" path="res://scripts/WordManager.gd" id="1_wm"]
-[ext_resource type="Script" path="res://scripts/TypingEngine.gd" id="2_te"]
-[ext_resource type="Script" path="res://scripts/Turret.gd" id="3_turret"]
-[ext_resource type="Script" path="res://scripts/EnemySpawner.gd" id="4_es"]
-[ext_resource type="Script" path="res://scripts/GameUI.gd" id="5_ui"]
-[ext_resource type="Texture2D" path="res://assets/icon_turret.svg" id="6_turret_tex"]
-[ext_resource type="Script" path="res://scripts/SkillVisuals.gd" id="7_sv"]
+[ext_resource type="Script" uid="uid://f8qegxxqwv2c" path="res://scripts/WordManager.gd" id="1_wm"]
+[ext_resource type="Script" uid="uid://catlc3l1t648n" path="res://scripts/TypingEngine.gd" id="2_te"]
+[ext_resource type="Script" uid="uid://behi4rrdtsdth" path="res://scripts/Turret.gd" id="3_turret"]
+[ext_resource type="Script" uid="uid://nrqeidlgp60c" path="res://scripts/EnemySpawner.gd" id="4_es"]
+[ext_resource type="Script" uid="uid://bw4mtsteyyfgb" path="res://scripts/GameUI.gd" id="5_ui"]
+[ext_resource type="Texture2D" uid="uid://2pasng8s406b" path="res://assets/icon_turret.svg" id="6_turret_tex"]
+[ext_resource type="Script" uid="uid://uya2gudp2m2m" path="res://scripts/SkillVisuals.gd" id="7_sv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_left"]
 bg_color = Color(0.1, 0.1, 0.1, 1)
@@ -18,7 +18,7 @@ bg_color = Color(0.1, 0.1, 0.1, 1)
 border_width_left = 2
 border_color = Color(0.4, 0.4, 0.4, 1)
 
-[node name="MainGame" type="Control"]
+[node name="MainGame" type="Control" unique_id=1239893041]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,17 +27,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("5_ui")
 
-[node name="WordManager" type="Node" parent="."]
+[node name="WordManager" type="Node" parent="." unique_id=1614506752]
 script = ExtResource("1_wm")
 
-[node name="TypingEngine" type="Node" parent="."]
+[node name="TypingEngine" type="Node" parent="." unique_id=1162778861]
 script = ExtResource("2_te")
 
-[node name="EnemySpawner" type="Node" parent="."]
+[node name="EnemySpawner" type="Node" parent="." unique_id=503066146]
 script = ExtResource("4_es")
 
-
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2089124490]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -46,13 +45,12 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
 
-[node name="LeftPanel" type="Panel" parent="HBoxContainer"]
+[node name="LeftPanel" type="Panel" parent="HBoxContainer" unique_id=1634746005]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 1.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_left")
 
-[node name="Label" type="Label" parent="HBoxContainer/LeftPanel"]
+[node name="Label" type="Label" parent="HBoxContainer/LeftPanel" unique_id=336519103]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -62,16 +60,16 @@ grow_horizontal = 2
 text = "SKILLS"
 horizontal_alignment = 1
 
-[node name="SpawnPoint" type="Marker2D" parent="HBoxContainer/LeftPanel"]
+[node name="SpawnPoint" type="Marker2D" parent="HBoxContainer/LeftPanel" unique_id=1563428141]
 position = Vector2(100, 50)
 
-[node name="MiddlePanel" type="Panel" parent="HBoxContainer"]
+[node name="MiddlePanel" type="Panel" parent="HBoxContainer" unique_id=1044343330]
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 3.0
-clip_contents = true
 
-[node name="Label" type="Label" parent="HBoxContainer/MiddlePanel"]
+[node name="Label" type="Label" parent="HBoxContainer/MiddlePanel" unique_id=774750866]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -80,7 +78,7 @@ grow_horizontal = 2
 text = "BATTLEFIELD"
 horizontal_alignment = 1
 
-[node name="HPLabel" type="Label" parent="HBoxContainer/MiddlePanel"]
+[node name="HPLabel" type="Label" parent="HBoxContainer/MiddlePanel" unique_id=1749405662]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -90,7 +88,7 @@ grow_horizontal = 2
 text = "BASE HP: 100"
 horizontal_alignment = 1
 
-[node name="Turret" type="TextureRect" parent="HBoxContainer/MiddlePanel"]
+[node name="Turret" type="TextureRect" parent="HBoxContainer/MiddlePanel" unique_id=141375782]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -100,7 +98,6 @@ anchor_bottom = 1.0
 offset_left = -32.0
 offset_top = -64.0
 offset_right = 32.0
-offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 0
 pivot_offset = Vector2(32, 22)
@@ -108,7 +105,7 @@ texture = ExtResource("6_turret_tex")
 expand_mode = 1
 script = ExtResource("3_turret")
 
-[node name="WeaponTimerBar" type="ProgressBar" parent="HBoxContainer/MiddlePanel"]
+[node name="WeaponTimerBar" type="ProgressBar" parent="HBoxContainer/MiddlePanel" unique_id=832809019]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -122,16 +119,14 @@ offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 0
 max_value = 10.0
-value = 0.0
 show_percentage = false
 
-[node name="RightPanel" type="Panel" parent="HBoxContainer"]
+[node name="RightPanel" type="Panel" parent="HBoxContainer" unique_id=1986411851]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 1.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_right")
 
-[node name="Label" type="Label" parent="HBoxContainer/RightPanel"]
+[node name="Label" type="Label" parent="HBoxContainer/RightPanel" unique_id=1632331161]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -141,10 +136,10 @@ grow_horizontal = 2
 text = "WEAPONS"
 horizontal_alignment = 1
 
-[node name="SpawnPoint" type="Marker2D" parent="HBoxContainer/RightPanel"]
+[node name="SpawnPoint" type="Marker2D" parent="HBoxContainer/RightPanel" unique_id=1047558883]
 position = Vector2(100, 50)
 
-[node name="SkillVisuals" type="Control" parent="."]
+[node name="SkillVisuals" type="Control" parent="." unique_id=1162837878]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -154,7 +149,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("7_sv")
 
-[node name="ShieldOverlay" type="ColorRect" parent="SkillVisuals"]
+[node name="ShieldOverlay" type="ColorRect" parent="SkillVisuals" unique_id=1078799818]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -165,7 +160,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0.8, 1, 0.3)
 
-[node name="PowerOverlay" type="ColorRect" parent="SkillVisuals"]
+[node name="PowerOverlay" type="ColorRect" parent="SkillVisuals" unique_id=1062432009]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -176,13 +171,12 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 0, 0, 0.2)
 
-[node name="HealParticles" type="CPUParticles2D" parent="SkillVisuals"]
+[node name="HealParticles" type="CPUParticles2D" parent="SkillVisuals" unique_id=1598192485]
 position = Vector2(512, 550)
 emitting = false
 amount = 20
 one_shot = true
 explosiveness = 0.6
-texture = null
 emission_shape = 3
 emission_rect_extents = Vector2(200, 1)
 direction = Vector2(0, -1)
@@ -194,12 +188,11 @@ scale_amount_min = 4.0
 scale_amount_max = 8.0
 color = Color(0, 1, 0, 1)
 
-[node name="SpeedParticles" type="CPUParticles2D" parent="SkillVisuals"]
+[node name="SpeedParticles" type="CPUParticles2D" parent="SkillVisuals" unique_id=718159976]
 position = Vector2(512, 300)
 emitting = false
 amount = 50
 lifetime = 0.5
-texture = null
 emission_shape = 3
 emission_rect_extents = Vector2(300, 300)
 direction = Vector2(-1, 0)
@@ -207,11 +200,9 @@ spread = 0.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 400.0
 initial_velocity_max = 800.0
-scale_amount_x = 10.0
-scale_amount_y = 2.0
 color = Color(1, 1, 1, 0.5)
 
-[node name="GameOverPanel" type="Panel" parent="."]
+[node name="GameOverPanel" type="Panel" parent="." unique_id=1902602515]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -220,7 +211,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="GameOverPanel"]
+[node name="Label" type="Label" parent="GameOverPanel" unique_id=1677455437]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -237,7 +228,7 @@ theme_override_font_sizes/font_size = 48
 text = "GAME OVER"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="GameOverPanel"]
+[node name="Button" type="Button" parent="GameOverPanel" unique_id=221245246]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5

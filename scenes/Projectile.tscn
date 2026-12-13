@@ -1,19 +1,17 @@
-[gd_scene load_steps=3 format=3 uid="uid://projectile123"]
+[gd_scene format=3 uid="uid://b11035iclj11"]
 
-[ext_resource type="Script" path="res://scripts/Projectile.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dld32fpaysm3a" path="res://scripts/Projectile.gd" id="1_script"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
-radius = 10.0
 
-[node name="Projectile" type="Area2D"]
+[node name="Projectile" type="Area2D" unique_id=701764019]
 z_index = 10
 script = ExtResource("1_script")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=510073499]
 scale = Vector2(0.5, 0.5)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1879027821]
 shape = SubResource("CircleShape2D_1")
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
-scale = Vector2(1, 1)
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1714482029]
