@@ -10,13 +10,28 @@ class GameConfig:
 	const ARTILLERY_DAMAGE_SCALE := 0.2
 	const ARTILLERY_MIN_INTERVAL := 0.35
 
+	# --- 敌人推进速度（难度总闸） -------------------------------------------------
+	# 目标用户是「键盘都还不熟」的小朋友：他读一个词、再低头找键，一个 4 字母的词
+	# 至少要 4~6 秒。所以必须保证最快的那种敌人从出生到压到底线也有十几秒预算。
+	#
+	# ENEMY_SPEED_SCALE 是所有敌人共用的油门：调难度先改这一个数，不要挨个改类型。
+	const ENEMY_SPEED_SCALE := 0.6
+	# 开局新手专属减速：前 ROOKIE_TIME 秒再额外慢，之后线性回到正常。
+	# 一上来就是全速，孩子第一个词还没敲完就漏怪了。
+	const ROOKIE_TIME := 60.0
+	const ROOKIE_SPEED_SCALE := 0.72
+	# 长词给更多时间：字母越多走得越慢（3 字母原速，8 字母起最多慢 30%）。
+	# 否则 ELEPHANT 和 CAT 一样快，等于长词天生不公平。
+	const LONG_WORD_SLOW_PER_LETTER := 0.06
+	const LONG_WORD_SLOW_CAP := 0.30
+
 	const ENEMY_TYPES = {
 		"STANDARD": {
 			"hp": 50, "speed": 52.5, "damage": 5, "dodge_chance": 0.0,
 			"texture": "enemy_body_standard.svg", "scale": 1.0, "score": 10
 		},
 		"SCOUT": {
-			"hp": 25, "speed": 90.0, "damage": 3, "dodge_chance": 0.2,
+			"hp": 25, "speed": 72.0, "damage": 3, "dodge_chance": 0.2,
 			"texture": "enemy_body_scout.svg", "scale": 0.8, "score": 15
 		},
 		"TANK": {
@@ -153,7 +168,7 @@ const WAVE_TARGET_CAP := 7
 ## hp / speed / spawn 是倍率（spawn 越小刷得越快），extra_kills 加在当前波目标上。
 const WAVE_MODIFIERS := {
 	"NORMAL": {"cn": "常规波", "tip": "按平常的节奏来", "hp": 1.0, "speed": 1.0, "spawn": 1.0, "extra_kills": 0, "color": "#9fb3c8"},
-	"RUSH": {"cn": "急速波", "tip": "敌人跑得快，但很脆", "hp": 0.7, "speed": 1.45, "spawn": 0.75, "extra_kills": 0, "color": "#ffb347"},
+	"RUSH": {"cn": "急速波", "tip": "敌人跑得快，但很脆", "hp": 0.7, "speed": 1.2, "spawn": 0.75, "extra_kills": 0, "color": "#ffb347"},
 	"ARMOR": {"cn": "装甲波", "tip": "血厚，但走得慢", "hp": 1.7, "speed": 0.72, "spawn": 1.15, "extra_kills": 0, "color": "#7fb2ff"},
 	"SWARM": {"cn": "蜂群波", "tip": "怪多，但词短、很脆", "hp": 0.65, "speed": 1.05, "spawn": 0.55, "extra_kills": 3, "color": "#b6ff7a"},
 	"ELITE": {"cn": "精英波", "tip": "少而硬", "hp": 1.35, "speed": 0.9, "spawn": 1.35, "extra_kills": -2, "color": "#ff8ad8"},
@@ -549,6 +564,25 @@ func modifier_def(id: String = "") -> Dictionary:
 ## 波次主题对敌人血量 / 速度、刷怪间隔的倍率
 func modifier_value(key: String, fallback: float = 1.0) -> float:
 	return float(modifier_def().get(key, fallback))
+
+
+## 敌人推进速度的总系数：全局油门 × 开局新手减速。
+## 只改 GameConfig.ENEMY_SPEED_SCALE 就能整体调快/调慢，不用改每个敌人的 speed。
+func enemy_speed_factor() -> float:
+	var factor: float = GameConfig.ENEMY_SPEED_SCALE
+	if elapsed_time < GameConfig.ROOKIE_TIME:
+		var k: float = 1.0 - elapsed_time / GameConfig.ROOKIE_TIME
+		factor *= lerpf(1.0, GameConfig.ROOKIE_SPEED_SCALE, k)
+	return factor
+
+
+## 长词速度折扣：词越长走得越慢，给读词 + 找键留出时间。
+func word_speed_factor(word_length: int) -> float:
+	var extra: int = maxi(0, word_length - 3)
+	return 1.0 - minf(
+		GameConfig.LONG_WORD_SLOW_CAP,
+		extra * GameConfig.LONG_WORD_SLOW_PER_LETTER
+	)
 
 
 func modifier_cn(id: String = "") -> String:

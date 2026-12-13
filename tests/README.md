@@ -4,43 +4,48 @@
 
 ```bash
 # 打中敌人单词 -> 敌人消灭 + 记为打对 + 加分
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/loop_test.gd
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/loop_test.gd
 
 # 漏怪 -> 结算 -> 本局单词本生成
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/gameover_test.gd
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/gameover_test.gd
 
 # 敌人头顶单词标签真的解析了 BBCode + LASER 光束对准目标
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/label_check.gd
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/label_check.gd
 
 # 平衡：炮火打不死、打对单词才秒杀、连击累加
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/balance_test.gd
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/balance_test.gd
 
 # 关卡推进：每关 6 词、连对 3 次算掌握、6 个学会就进下一关
 # 漏过的词还能救回来；3 字母关打完进 4 字母，再打完进 5 字母
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/lesson_test.gd
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/lesson_test.gd
 
 # 方案 B 强化：清波弹 3 张卡、敲词选卡、敲错不算、六种强化真的有效
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/upgrade_test.gd
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/upgrade_test.gd
 
 # 词库质量：释义/例句/emoji 覆盖率/重复词
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/wordbank_test.gd
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/wordbank_test.gd
 
 # 打击感：顿帧会恢复、爆炸会生成、音效都加载、震动归零
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/feel_test.gd
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/feel_test.gd
 
 # 战场整洁度：标签只有两行、敌人不出场、不挤成一团、敌人数量有上限
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/layout_test.gd
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/layout_test.gd
 
 # 敌人本体 = 单词 emoji：居中、不缺图、不被类型染色、身体贴图无表情
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/body_test.gd
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/body_test.gd
 
 # 强化叠层（构筑深度）：8 张卡各 3 层、满级不再出现也不卡暂停、
 # 8 种强化的数值都真的按层数递增（减伤/加分/斩杀阈值/回血/电击/点射/减速/冰冻）
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/upgrade_levels_test.gd
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/upgrade_levels_test.gd
 
 # 波次节奏：波目标 6~7 只、每波换一个主题（急速/装甲/蜂群/精英）、
 # 主题真的改敌人血量速度、BOSS 波不叠主题、波内战绩统计对得上
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/pacing_test.gd
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/pacing_test.gd
+
+# 敌人推进速度预算：最坏情况（后期难度 + 急速波 + 最短词）下每种敌人
+# 从出生到压到底线还有多少秒、每字母分到几秒；长词必须比短词慢；
+# 开局前 60 秒必须比后期慢（新手减速）。改难度先跑这个。
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/speed_test.gd
 
 # 量节奏用的探针（不是断言，是数据）：模拟一个「小朋友水平」的玩家（~28 WPM）
 # 自动玩一局，打印每波用时、平均波时长、几波后掉血、拿到哪些强化。
@@ -49,7 +54,7 @@
 
 # 每 5 波的全屏 BOSS 战：大 BOSS 要打 5 个词 + 倒计时 + 专属 BGM + 全屏冲击波
 # 也包括「限时到 → BOSS 逃走、基地掉血、波次照常推进」和「普通波次不受影响」
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/boss_battle_test.gd
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/boss_battle_test.gd
 
 # 截图排查用：跑一段真实游戏、射一发激光、存 tests/shot.png
 /Applications/Godot.app/Contents/MacOS/Godot --path . --script res://tests/capture.gd

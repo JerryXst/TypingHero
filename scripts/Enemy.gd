@@ -261,12 +261,19 @@ func record_word(correct: bool) -> void:
 func register_incoming_damage(amount: int):
 	incoming_damage = max(incoming_damage + amount, 0)
 
+## 实际下落位移（像素/秒）：类型基础值 × 难度 × 波次主题 × 长词折扣。
+## speed 本身不含长词折扣，折扣在每帧算——这样 BOSS 换词（set_word_data
+## 会被反复调用）不会让速度越乘越慢。
+func fall_step() -> float:
+	return speed * Global.CANVAS_SCALE * Global.word_speed_factor(word.length())
+
+
 func setup(p_type: String):
 	type = p_type
 	var data = Global.GameConfig.ENEMY_TYPES.get(type, Global.GameConfig.ENEMY_TYPES["STANDARD"])
 	hp = data.hp
 	max_hp = hp
-	speed = data.speed
+	speed = data.speed * Global.enemy_speed_factor()
 	damage_to_base = data.damage
 	dodge_chance = data.get("dodge_chance", 0.0)
 	score_value = data.score
@@ -327,7 +334,7 @@ func _process(delta):
 		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, 500 * Global.CANVAS_SCALE * delta)
 	# 局内强化：缓速力场全场减速，寒冰力场只管刚出生的一小段（两者都随层数加强）
 	_age += delta
-	var step := speed * Global.CANVAS_SCALE
+	var step := fall_step()
 	step *= 1.0 - Global.upgrade_value("TIME", [0.15, 0.22, 0.30])
 	if Global.has_upgrade("ICE") and _age < Global.upgrade_value("ICE", [ICE_SLOW_SECONDS, 3.5, 5.0]):
 		step *= 0.5
