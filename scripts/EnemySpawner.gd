@@ -31,8 +31,11 @@ func _process(_delta: float) -> void:
 		return
 	if Global.boss_battle_active or Global.wave_boss_active:
 		return
-	if _alive_count() < _alive_floor() and spawn_timer.time_left > 0.3:
-		spawn_timer.start(0.15)
+	# 只按战场中看得见的敌人补刷：被击退到画面外的节点不能让玩家面对空场干等。
+	if _visible_alive_count() < _alive_floor():
+		# stopped() 也要重启；若计时器恰好快到点则让原来的 timeout 执行。
+		if spawn_timer.is_stopped() or spawn_timer.time_left > 0.3:
+			spawn_timer.start(0.15)
 
 
 func _alive_floor() -> int:
@@ -179,6 +182,26 @@ func _alive_count() -> int:
 	var n := 0
 	for other in get_tree().get_nodes_in_group("enemies"):
 		if is_instance_valid(other) and not bool(other.get("is_dying")):
+			n += 1
+	return n
+
+
+## 可见战场里的存活敌人数量。出生和波次逻辑仍用完整节点计数，补刷看门只关心玩家能否看到目标。
+func _visible_alive_count() -> int:
+	var main_game = get_node_or_null("/root/MainGame")
+	if main_game == null:
+		return 0
+	var panel := main_game.get_node_or_null("HBoxContainer/MiddlePanel") as Control
+	if panel == null or panel.size.y <= 0.0:
+		return 0
+	var n := 0
+	for other in get_tree().get_nodes_in_group("enemies"):
+		if not is_instance_valid(other) or bool(other.get("is_dying")):
+			continue
+		var node := other as Node2D
+		if node == null:
+			continue
+		if node.position.x >= -40.0 and node.position.x <= panel.size.x + 40.0 and node.position.y >= -80.0 and node.position.y <= panel.size.y + 40.0:
 			n += 1
 	return n
 

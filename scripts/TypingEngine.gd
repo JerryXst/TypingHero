@@ -202,9 +202,12 @@ func _handle_upgrade_input() -> void:
 	Global.input_updated.emit("", true)
 
 
-## 「连击斩杀」：连击够高时，长单词少敲最后一个字母也算打对
+## 「连击斩杀」：连击够高时，5 个字母以上的长单词少敲最后一个字母也算打对
 func _quick_kill_match(word: String, input: String) -> bool:
 	if input == "" or word == "":
+		return false
+	# 四字母词本来就很短，再省掉一个字母会显得像输入错误也能击杀。
+	if word.length() < 5:
 		return false
 	if not Global.quick_kill_ready(word.length()):
 		return false

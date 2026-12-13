@@ -484,7 +484,7 @@ func add_upgrade(id: String) -> void:
 	upgrade_chosen.emit(id)
 
 
-## 「连击斩杀」：连击够高时，4 字母以上的词少敲最后一个字母也算打对。
+## 「连击斩杀」：连击够高时，5 字母以上的词少敲最后一个字母也算打对。
 ## 层数越高要求的连击越低（5 / 4 / 3）。
 func quick_kill_ready(word_length: int) -> bool:
 	if not has_upgrade("FAST"):
@@ -492,7 +492,7 @@ func quick_kill_ready(word_length: int) -> bool:
 	var need := int(upgrade_value("FAST", [QUICK_KILL_COMBO, QUICK_KILL_COMBO - 1, QUICK_KILL_COMBO - 2]))
 	if word_combo < need:
 		return false
-	return word_length >= 4
+	return word_length >= 5
 
 
 func register_enemy_killed(is_boss: bool = false) -> void:
