@@ -305,12 +305,11 @@ func _process(delta):
 	if knockback_velocity.length() > 0:
 		position += knockback_velocity * delta
 		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, 500 * delta)
-	# 局内强化：缓速力场全场 -15%，寒冰力场只管刚出生的一小段
+	# 局内强化：缓速力场全场减速，寒冰力场只管刚出生的一小段（两者都随层数加强）
 	_age += delta
 	var step := speed
-	if Global.has_upgrade("TIME"):
-		step *= 0.85
-	if Global.has_upgrade("ICE") and _age < ICE_SLOW_SECONDS:
+	step *= 1.0 - Global.upgrade_value("TIME", [0.15, 0.22, 0.30])
+	if Global.has_upgrade("ICE") and _age < Global.upgrade_value("ICE", [ICE_SLOW_SECONDS, 3.5, 5.0]):
 		step *= 0.5
 	position.y += step * delta
 	# 摆动只给精灵，别把整只敌人（含头顶单词）一起转：孩子要正着看单词
@@ -421,8 +420,8 @@ func on_typing_hit() -> void:
 		return
 	if not is_frozen:
 		apply_knockback(Vector2(0.0, -90.0))
-	# 局内强化「双倍点射」：每敲一个字母的伤害翻倍
-	var chip := 2 if Global.has_upgrade("POWER") else 1
+	# 局内强化「双倍点射」：每敲一个字母的伤害随层数递增（1 → 2 / 3 / 4）
+	var chip := 1 + Global.upgrade_level("POWER")
 	if hp > chip:
 		hp -= chip
 		_update_hp_label()
@@ -527,7 +526,7 @@ func _zap_nearest() -> void:
 	if best == null or not best.has_method("take_damage"):
 		return
 	var max_h: float = float(best.get("max_hp"))
-	best.take_damage(maxi(1, int(round(max_h * 0.25))), false)
+	best.take_damage(maxi(1, int(round(max_h * Global.upgrade_value("ZAP", [0.25, 0.34, 0.5])))), false)
 
 
 func _trigger_special_effect() -> void:

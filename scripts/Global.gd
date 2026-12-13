@@ -258,7 +258,8 @@ func set_paused(paused: bool):
 func add_score(amount: int):
 	if amount <= 0:
 		return
-	score += amount
+	# 「金库」强化：所有得分按层数加成
+	score += maxi(1, int(round(float(amount) * get_score_multiplier())))
 	score_updated.emit(score)
 
 
@@ -288,7 +289,9 @@ func take_base_damage(amount: int):
 	if has_skill("SHIELD"):
 		show_skill_feedback("SHIELD")
 		return
-	current_hp = max(current_hp - amount, 0)
+	# 「铁壁」强化：基地受到的伤害按层数减免（最低也要掉 1 点，不然完全无感）
+	var applied := maxi(1, int(round(float(amount) * get_base_damage_multiplier())))
+	current_hp = max(current_hp - applied, 0)
 	hp_changed.emit(current_hp)
 	if current_hp == 0:
 		is_game_active = false
@@ -402,19 +405,44 @@ func show_skill_feedback(skill_name: String):
 
 ## 有没有某个局内强化
 func has_upgrade(id: String) -> bool:
-	return int(upgrades.get(id, 0)) > 0
+	return upgrade_level(id) > 0
+
+
+## 这个强化叠到第几层（0 = 没拿过，上限见 UpgradeSystem.MAX_LEVEL）
+func upgrade_level(id: String) -> int:
+	return int(upgrades.get(id, 0))
+
+
+## 强化按层数取值：values 是 Lv1..LvN 的数值表；没拿过返回 0
+func upgrade_value(id: String, values: Array) -> float:
+	var lv := upgrade_level(id)
+	if lv <= 0 or values.is_empty():
+		return 0.0
+	return float(values[clampi(lv, 1, values.size()) - 1])
+
+
+## 「金库」：所有得分加成（Lv1 +30% / Lv2 +50% / Lv3 +80%）
+func get_score_multiplier() -> float:
+	return 1.0 + upgrade_value("GOLD", [0.3, 0.5, 0.8])
+
+
+## 「铁壁」：基地受到的伤害减免（Lv1 -15% / Lv2 -30% / Lv3 -45%）
+func get_base_damage_multiplier() -> float:
+	return clampf(1.0 - upgrade_value("WALL", [0.15, 0.30, 0.45]), 0.1, 1.0)
 
 
 func add_upgrade(id: String) -> void:
-	upgrades[id] = int(upgrades.get(id, 0)) + 1
+	upgrades[id] = mini(upgrade_level(id) + 1, 3)
 	upgrade_chosen.emit(id)
 
 
-## 「连击斩杀」：连击够高时，4 字母以上的词少敲最后一个字母也算打对
+## 「连击斩杀」：连击够高时，4 字母以上的词少敲最后一个字母也算打对。
+## 层数越高要求的连击越低（5 / 4 / 3）。
 func quick_kill_ready(word_length: int) -> bool:
 	if not has_upgrade("FAST"):
 		return false
-	if word_combo < QUICK_KILL_COMBO:
+	var need := int(upgrade_value("FAST", [QUICK_KILL_COMBO, QUICK_KILL_COMBO - 1, QUICK_KILL_COMBO - 2]))
+	if word_combo < need:
 		return false
 	return word_length >= 4
 

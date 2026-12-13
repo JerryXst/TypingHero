@@ -34,6 +34,10 @@
 # 敌人本体 = 单词 emoji：居中、不缺图、不被类型染色、身体贴图无表情
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/body_test.gd
 
+# 强化叠层（构筑深度）：8 张卡各 3 层、满级不再出现也不卡暂停、
+# 8 种强化的数值都真的按层数递增（减伤/加分/斩杀阈值/回血/电击/点射/减速/冰冻）
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/upgrade_levels_test.gd
+
 # 每 5 波的全屏 BOSS 战：大 BOSS 要打 5 个词 + 倒计时 + 专属 BGM + 全屏冲击波
 # 也包括「限时到 → BOSS 逃走、基地掉血、波次照常推进」和「普通波次不受影响」
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/boss_battle_test.gd

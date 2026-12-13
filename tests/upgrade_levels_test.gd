@@ -1,0 +1,269 @@
+extends SceneTree
+
+# 强化叠层回归测试（构筑深度）
+#  1) 卡池 8 张；每张都有 3 层文案；一张卡最多叠到 Lv3
+#  2) 满级卡不再出现在候选里，而且不会把游戏暂停住
+#  3) 数值真的按层数生效：WALL 减伤 / GOLD 加分 / FAST 阈值 / SHIELD 回血
+#     / ZAP 电击比例 / POWER 点射伤害 / TIME 减速 / ICE 冰冻时长
+
+var game = null
+var G = null
+var US = null
+var failures: Array[String] = []
+var ticks := 0
+
+
+func _process(_delta: float) -> bool:
+	ticks += 1
+	if game == null:
+		G = root.get_node_or_null("/root/Global")
+		US = root.get_node_or_null("/root/UpgradeSystem")
+		if G == null or US == null:
+			return false
+		if root.size.x < 100 or root.size.y < 100:
+			root.size = Vector2i(1152, 648)
+		game = load("res://scenes/MainGame.tscn").instantiate()
+		root.add_child(game)
+		G.start_game()
+		return false
+	if ticks < 6:
+		return false
+	US.enabled = true
+	_clear_enemies()
+	_test_pool()
+	_test_levels()
+	_test_maxed_offer()
+	paused = false
+	_test_wall_and_gold()
+	_test_fast_threshold()
+	_test_shield_heal()
+	_test_zap_ratio()
+	_test_power_shot()
+	_test_time_slow()
+	_test_ice_duration()
+	_finish()
+	return true
+
+
+func _finish() -> void:
+	if failures.is_empty():
+		print("TEST: PASS")
+	else:
+		for f in failures:
+			print("TEST: FAIL - ", f)
+	quit(0 if failures.is_empty() else 1)
+
+
+func _clear_enemies() -> void:
+	for e in get_nodes_in_group("enemies"):
+		if is_instance_valid(e):
+			e.remove_from_group("enemies")
+			if e.get_parent() != null:
+				e.get_parent().remove_child(e)
+			e.queue_free()
+
+
+func _spawn(enemy_type: String, word: String, pos: Vector2):
+	var middle_panel = game.get_node("HBoxContainer/MiddlePanel")
+	var e = load("res://scenes/Enemy.tscn").instantiate()
+	e.setup(enemy_type)
+	e.set_word_data({"w": word, "cn": "测试", "s": "Test " + word + ".", "tier": 1, "e": "🧪"})
+	middle_panel.add_child(e)
+	e.position = pos
+	return e
+
+
+# ---------------------------------------------------------------- 用例
+
+## 卡池：8 张、每张 3 层、首字母互不相同（否则敲首字母分不清选哪张）
+func _test_pool() -> void:
+	var ids: Array = US.DEFS.keys()
+	if ids.size() != 8:
+		failures.append("卡池应该是 8 张，实际 %d 张" % ids.size())
+	var initials := {}
+	for id in ids:
+		var levels: Array = US.DEFS[id].get("levels", [])
+		if levels.size() != US.MAX_LEVEL:
+			failures.append("%s 的层数文案不是 %d 条（%d）" % [id, US.MAX_LEVEL, levels.size()])
+		for d in levels:
+			if String(d).strip_edges() == "":
+				failures.append("%s 有一层文案是空的" % id)
+		var initial := String(id).substr(0, 1)
+		if initials.has(initial):
+			failures.append("两张卡首字母相同：%s / %s" % [initials[initial], id])
+		initials[initial] = id
+	print("CHECK 卡池 %d 张、每张 %d 层、首字母互不相同" % [ids.size(), US.MAX_LEVEL])
+
+
+## 一张卡最多叠到 Lv3，多拿不会超
+func _test_levels() -> void:
+	G.upgrades.clear()
+	for i in range(6):
+		G.add_upgrade("POWER")
+	if G.upgrade_level("POWER") != US.MAX_LEVEL:
+		failures.append("POWER 叠 6 次应该封顶在 %d，实际 %d" % [US.MAX_LEVEL, G.upgrade_level("POWER")])
+	G.upgrades.clear()
+	G.add_upgrade("ICE")
+	if US.title_for("ICE") != "寒冰力场  Lv2":
+		failures.append("卡面标题不对：%s" % US.title_for("ICE"))
+	if not String(US.desc_for("ICE")).contains("3.5"):
+		failures.append("卡面应该写下一层的数值（3.5 秒），实际：%s" % US.desc_for("ICE"))
+	if not String(US.owned_summary()).contains("Lv1"):
+		failures.append("HUD 的强化摘要没带层数：%s" % US.owned_summary())
+	print("CHECK 强化可叠到 Lv3、卡面写的是「下一层」、摘要带层数")
+
+
+## 满级卡不再出现，也不会把游戏卡在暂停上
+func _test_maxed_offer() -> void:
+	G.upgrades.clear()
+	for id in US.DEFS.keys():
+		for i in range(US.MAX_LEVEL):
+			G.add_upgrade(String(id))
+	US.start_offer()
+	if US.offering:
+		failures.append("全部满级了还在弹卡")
+	if paused:
+		failures.append("全部满级时把游戏暂停住了（会卡死）")
+	G.upgrades.clear()
+	print("CHECK 全部满级 -> 不再弹卡、也不会卡在暂停")
+
+
+func _test_wall_and_gold() -> void:
+	G.upgrades.clear()
+	G.current_hp = 100
+	G.take_base_damage(20)
+	var lv0: int = 100 - G.current_hp
+	G.current_hp = 100
+	G.upgrades["WALL"] = 1
+	G.take_base_damage(20)
+	var lv1: int = 100 - G.current_hp
+	G.current_hp = 100
+	G.upgrades["WALL"] = 3
+	G.take_base_damage(20)
+	var lv3: int = 100 - G.current_hp
+	if lv0 != 20 or lv1 != 17 or lv3 != 11:
+		failures.append("WALL 减伤不对：无强化 %d / Lv1 %d / Lv3 %d（应为 20/17/11）" % [lv0, lv1, lv3])
+
+	G.current_hp = 100
+	G.upgrades.clear()
+	G.score = 0
+	G.add_score(100)
+	var base_score: int = G.score
+	G.score = 0
+	G.upgrades["GOLD"] = 2
+	G.add_score(100)
+	var gold_score: int = G.score
+	if base_score != 100 or gold_score != 150:
+		failures.append("GOLD 加分不对：无强化 %d / Lv2 %d（应为 100/150）" % [base_score, gold_score])
+	G.upgrades.clear()
+	print("CHECK WALL 减伤 %d/%d/%d、GOLD 加分 %d/%d" % [lv0, lv1, lv3, base_score, gold_score])
+
+
+func _test_fast_threshold() -> void:
+	G.upgrades.clear()
+	G.word_combo = 3
+	if G.quick_kill_ready(5):
+		failures.append("没拿 FAST 也会斩杀")
+	G.upgrades["FAST"] = 1
+	if G.quick_kill_ready(5):
+		failures.append("FAST Lv1 在连击 3 就斩杀了（应该要连击 5）")
+	G.word_combo = 5
+	if not G.quick_kill_ready(5):
+		failures.append("FAST Lv1 连击 5 应该能斩杀")
+	G.upgrades["FAST"] = 3
+	G.word_combo = 3
+	if not G.quick_kill_ready(5):
+		failures.append("FAST Lv3 连击 3 应该能斩杀")
+	G.word_combo = 0
+	G.upgrades.clear()
+	print("CHECK FAST 阈值 Lv1=5 / Lv3=3")
+
+
+func _test_shield_heal() -> void:
+	G.upgrades.clear()
+	G.current_hp = 50
+	G.upgrades["SHIELD"] = 2
+	US._on_wave_cleared(1)
+	var healed: int = G.current_hp
+	if healed != 62:
+		failures.append("SHIELD Lv2 每波应该回 12 点（50 -> 62），实际 %d" % healed)
+	US.cancel()
+	paused = false
+	G.current_hp = 100
+	G.upgrades.clear()
+	print("CHECK SHIELD Lv2 每波回血 50 -> %d" % healed)
+
+
+func _test_zap_ratio() -> void:
+	G.upgrades.clear()
+	G.upgrades["ZAP"] = 3
+	var a = _spawn("STANDARD", "BAT", Vector2(200, 100))
+	var b = _spawn("STANDARD", "CAT", Vector2(240, 140))
+	var b_start: int = b.hp
+	var b_max: int = b.max_hp
+	a.typed_kill()
+	var lost: int = b_start - b.hp
+	var expect: int = int(round(float(b_max) * 0.5))
+	if abs(lost - expect) > 2:
+		failures.append("ZAP Lv3 应该电掉一半血（%d），实际掉 %d" % [expect, lost])
+	_clear_enemies()
+	G.upgrades.clear()
+	print("CHECK ZAP Lv3 电掉 %d/%d 血" % [lost, b_max])
+
+
+func _test_power_shot() -> void:
+	G.upgrades.clear()
+	var e = _spawn("TANK", "DOG", Vector2(300, 120))
+	var before: int = e.hp
+	e.on_typing_hit()
+	var chip1: int = before - e.hp
+	G.upgrades["POWER"] = 3
+	var before3: int = e.hp
+	e.on_typing_hit()
+	var chip3: int = before3 - e.hp
+	if chip1 != 1 or chip3 != 4:
+		failures.append("POWER 点射伤害不对：无强化 %d / Lv3 %d（应为 1/4）" % [chip1, chip3])
+	_clear_enemies()
+	G.upgrades.clear()
+	print("CHECK POWER 点射 %d -> %d" % [chip1, chip3])
+
+
+func _test_time_slow() -> void:
+	G.upgrades.clear()
+	var base_e = _spawn("STANDARD", "BAT", Vector2(400, 100))
+	var y0: float = base_e.position.y
+	base_e._process(0.1)
+	var base_delta: float = base_e.position.y - y0
+	G.upgrades["TIME"] = 2
+	var slow_e = _spawn("STANDARD", "BAT", Vector2(500, 100))
+	var sy0: float = slow_e.position.y
+	slow_e._process(0.1)
+	var slow_delta: float = slow_e.position.y - sy0
+	if abs(slow_delta - base_delta * 0.78) > 0.6:
+		failures.append("TIME Lv2 应该减速 22%%（%.2f vs %.2f）" % [slow_delta, base_delta * 0.78])
+	_clear_enemies()
+	G.upgrades.clear()
+	print("CHECK TIME Lv2 每帧位移 %.2f vs 无强化 %.2f" % [slow_delta, base_delta])
+
+
+func _test_ice_duration() -> void:
+	G.upgrades.clear()
+	G.upgrades["ICE"] = 1
+	var e1 = _spawn("STANDARD", "BAT", Vector2(600, 100))
+	e1._age = 4.0          # Lv1 只冻结 2.5 秒，4 秒后应该恢复正常速度
+	var y1: float = e1.position.y
+	e1._process(0.1)
+	var d1: float = e1.position.y - y1
+	G.upgrades["ICE"] = 3   # Lv3 冻结 5 秒，4 秒时还在半速
+	var e3 = _spawn("STANDARD", "BAT", Vector2(700, 100))
+	e3._age = 4.0
+	var y3: float = e3.position.y
+	e3._process(0.1)
+	var d3: float = e3.position.y - y3
+	if d1 <= 0.0 or d3 <= 0.0:
+		failures.append("ICE 测位移异常（d1=%.2f d3=%.2f）" % [d1, d3])
+	elif abs(d3 - d1 * 0.5) > 0.3:
+		failures.append("ICE Lv3 在 4 秒时应该还在半速（%.2f vs %.2f）" % [d3, d1 * 0.5])
+	_clear_enemies()
+	G.upgrades.clear()
+	print("CHECK ICE Lv1 4 秒已解冻 %.2f / Lv3 仍在半速 %.2f" % [d1, d3])

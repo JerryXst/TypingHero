@@ -204,7 +204,7 @@ func _build_hud():
 	upgrade_label = _make_label("", 13)
 	upgrade_label.add_theme_color_override("font_color", Color(1.0, 0.86, 0.45))
 	upgrade_label.position = Vector2(12, 56)
-	upgrade_label.size = Vector2(220, 60)
+	upgrade_label.size = Vector2(232, 70)
 	upgrade_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	left_panel.add_child(upgrade_label)
 
@@ -896,7 +896,7 @@ func _on_upgrade_offer(offers: Array) -> void:
 			word_label.text = id
 			word_label.add_theme_color_override("font_color", Color.from_string(UpgradeSystem.color_for(id), Color.WHITE))
 			var cn_label: Label = card["cn"]
-			cn_label.text = UpgradeSystem.label_for(id)
+			cn_label.text = UpgradeSystem.title_for(id)
 			cn_label.add_theme_color_override("font_color", Color.from_string(UpgradeSystem.color_for(id), Color.WHITE))
 			var desc_label: Label = card["desc"]
 			desc_label.text = UpgradeSystem.desc_for(id)
@@ -912,7 +912,8 @@ func _on_upgrade_ended() -> void:
 
 
 func _on_upgrade_picked(id: String) -> void:
-	_show_wave_banner("[center][color=%s][font_size=20]强化获得：%s[/font_size][/color][/center]" % [UpgradeSystem.color_for(id), UpgradeSystem.label_for(id)], 1.6)
+	var lv := Global.upgrade_level(id)
+	_show_wave_banner("[center][color=%s][font_size=20]强化获得：%s Lv%d[/font_size][/color][/center]" % [UpgradeSystem.color_for(id), UpgradeSystem.label_for(id), lv], 1.6)
 	_play_tone(1046.0, 0.14, 0.18)
 
 

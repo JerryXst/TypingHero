@@ -32,3 +32,8 @@ tests/*.png.import
 tests/vis_boss_start.png
 tests/vis_boss_break.png
 tests/vis_boss_win.png
+
+tests/vis_level_cards.png
+tests/vis_level_banner.png
+tests/vis_album.png
+tests/vis_bodies.png

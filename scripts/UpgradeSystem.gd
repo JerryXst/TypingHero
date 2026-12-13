@@ -5,22 +5,86 @@ extends Node
 ## 每清空一波，暂停并弹出 3 张卡；卡上是**一个短英文词**。
 ## 玩家不用鼠标：直接把那个词敲出来就选中它（和打敌人单词是同一个动作）。
 ##
-##   ZAP    连锁电弧：打掉一只怪时，最近的另一只被电掉 1/4 血
-##   FAST   连击斩杀：连击 5 以上时，长单词少敲最后一个字母也算打对
-##   ICE    寒冰力场：新刷出的敌人前 2.5 秒只走一半速度
-##   POWER  双倍点射：每敲一个字母的炮击伤害翻倍
-##   SHIELD 护盾回复：每清空一波，基地回 8 点血
-##   TIME   缓速力场：所有敌人移动速度 -15%
+## 每张卡可以叠到 MAX_LEVEL 层，一层比一层强。卡面直接写「拿了会变成多少」，
+## 所以打到十几波也一直有东西可拿，不会像之前那样第 6 波之后就再无成长。
+##
+##   ZAP    连锁电弧：打掉一只怪时，最近的另一只被电掉 1/4 → 1/3 → 1/2 血
+##   FAST   连击斩杀：连击 5 → 4 → 3 以上，长单词少敲最后一个字母也算打对
+##   ICE    寒冰力场：新刷出的敌人 2.5 → 3.5 → 5 秒内只走一半速度
+##   POWER  双倍点射：每个字母的炮击伤害 1→2 → 1→3 → 1→4
+##   SHIELD 护盾回复：每清空一波，基地回 8 → 12 → 18 点血
+##   TIME   缓速力场：所有敌人移动速度 -15% → -22% → -30%
+##   GOLD   金库：所有得分 +30% → +50% → +80%
+##   WALL   铁壁：基地受到的伤害 -15% → -30% → -45%
 
 const OFFER_COUNT := 3
+const MAX_LEVEL := 3
 
 const DEFS := {
-	"ZAP": {"cn": "连锁电弧", "desc": "打掉一只怪时，最近的另一只也被电掉 1/4 血", "color": "#ffd95c"},
-	"FAST": {"cn": "连击斩杀", "desc": "连击 5 以上时，长单词少敲最后一个字母也算打对", "color": "#5cff9d"},
-	"ICE": {"cn": "寒冰力场", "desc": "新刷出的敌人前 2.5 秒只走一半速度", "color": "#7fd8ff"},
-	"POWER": {"cn": "双倍点射", "desc": "每敲一个字母的炮击伤害翻倍", "color": "#ff9d5c"},
-	"SHIELD": {"cn": "护盾回复", "desc": "每清空一波，基地回 8 点血", "color": "#b48cff"},
-	"TIME": {"cn": "缓速力场", "desc": "所有敌人移动速度 -15%", "color": "#94e6c0"},
+	"ZAP": {
+		"cn": "连锁电弧", "short": "电弧", "color": "#ffd95c",
+		"levels": [
+			"打掉一只怪时，最近的另一只被电掉 1/4 血",
+			"打掉一只怪时，最近的另一只被电掉 1/3 血",
+			"打掉一只怪时，最近的另一只被电掉一半血",
+		],
+	},
+	"FAST": {
+		"cn": "连击斩杀", "short": "斩杀", "color": "#5cff9d",
+		"levels": [
+			"连击 5 以上时，长单词少敲最后一个字母也算打对",
+			"连击 4 以上就生效",
+			"连击 3 以上就生效",
+		],
+	},
+	"ICE": {
+		"cn": "寒冰力场", "short": "寒冰", "color": "#7fd8ff",
+		"levels": [
+			"新刷出的敌人前 2.5 秒只走一半速度",
+			"新刷出的敌人前 3.5 秒只走一半速度",
+			"新刷出的敌人前 5 秒只走一半速度",
+		],
+	},
+	"POWER": {
+		"cn": "双倍点射", "short": "点射", "color": "#ff9d5c",
+		"levels": [
+			"每敲一个字母，炮击伤害 1 → 2",
+			"每敲一个字母，炮击伤害 1 → 3",
+			"每敲一个字母，炮击伤害 1 → 4",
+		],
+	},
+	"SHIELD": {
+		"cn": "护盾回复", "short": "护盾", "color": "#b48cff",
+		"levels": [
+			"每清空一波，基地回 8 点血",
+			"每清空一波，基地回 12 点血",
+			"每清空一波，基地回 18 点血",
+		],
+	},
+	"TIME": {
+		"cn": "缓速力场", "short": "缓速", "color": "#94e6c0",
+		"levels": [
+			"所有敌人移动速度 -15%",
+			"所有敌人移动速度 -22%",
+			"所有敌人移动速度 -30%",
+		],
+	},
+	"GOLD": {
+		"cn": "金库", "short": "金库", "color": "#ffe066",
+		"levels": [
+			"所有得分 +30%",
+			"所有得分 +50%",
+			"所有得分 +80%",
+		],
+	},
+	"WALL": {
+		"cn": "铁壁", "short": "铁壁", "color": "#8fd3ff",
+		"levels": [
+			"基地受到的伤害 -15%",
+			"基地受到的伤害 -30%",
+			"基地受到的伤害 -45%",
+		],
+	},
 }
 
 ## 测试里关掉，避免「波次清空」把整个测试暂停住
@@ -42,23 +106,41 @@ func _ready() -> void:
 func _on_wave_cleared(_wave: int) -> void:
 	if not enabled or not Global.is_game_active:
 		return
-	# 护盾回复：每清一波回血（先结算，再弹卡）
+	# 护盾回复：每清一波回血（先结算，再弹卡），层数越高回得越多
 	if Global.has_upgrade("SHIELD"):
-		Global.heal_base(8)
+		Global.heal_base(int(Global.upgrade_value("SHIELD", [8, 12, 18])))
 	start_offer()
 
 
-## 抽 3 张「还没拿过」的强化，并保证三张卡的**首字母不同**：
+# ---------------------------------------------------------------- 层级
+
+func level_of(id: String) -> int:
+	return Global.upgrade_level(id)
+
+
+func is_maxed(id: String) -> bool:
+	return level_of(id) >= MAX_LEVEL
+
+
+## 这张卡现在拿会变成第几层（满了就是 MAX_LEVEL）
+func next_level_of(id: String) -> int:
+	return mini(level_of(id) + 1, MAX_LEVEL)
+
+
+# ---------------------------------------------------------------- 抽卡
+
+## 抽 3 张「还没满级」的强化，并保证三张卡的**首字母不同**：
 ## 否则敲第一个字母就分不清选的是哪张。
 func start_offer() -> void:
 	if offering:
 		return
 	var candidates: Array = []
 	for id in DEFS.keys():
-		if int(Global.upgrades.get(id, 0)) > 0:
+		if is_maxed(String(id)):
 			continue
 		candidates.append(String(id))
 	if candidates.is_empty():
+		# 全部满级：这局再没有能拿的东西，直接放行，别把游戏停住
 		return
 	candidates.shuffle()
 	var picked: Array = []
@@ -105,14 +187,31 @@ func cancel() -> void:
 	offer_ended.emit()
 
 
+# ---------------------------------------------------------------- 文案
+
 func label_for(id: String) -> String:
 	var def: Dictionary = DEFS.get(id, {})
 	return String(def.get("cn", id))
 
 
+## 卡面标题：名称 + 「拿了会变成第几层」
+func title_for(id: String) -> String:
+	return "%s  Lv%d" % [label_for(id), next_level_of(id)]
+
+
+## 卡面说明：写的是「选了之后会变成什么样」，而不是当前值
 func desc_for(id: String) -> String:
 	var def: Dictionary = DEFS.get(id, {})
-	return String(def.get("desc", ""))
+	var levels: Array = def.get("levels", [])
+	if levels.is_empty():
+		return ""
+	return String(levels[clampi(next_level_of(id), 1, levels.size()) - 1])
+
+
+## HUD 用的短名（全名太长，会把左侧栏撑到从词中间断行）
+func short_for(id: String) -> String:
+	var def: Dictionary = DEFS.get(id, {})
+	return String(def.get("short", def.get("cn", id)))
 
 
 func color_for(id: String) -> String:
@@ -120,11 +219,11 @@ func color_for(id: String) -> String:
 	return String(def.get("color", "#ffffff"))
 
 
-## 身上已有的强化，HUD 一行显示
+## 身上已有的强化，HUD 一行显示（带层数）
 func owned_summary() -> String:
 	var parts := PackedStringArray()
 	for id in DEFS.keys():
-		var n := int(Global.upgrades.get(id, 0))
+		var n := level_of(String(id))
 		if n > 0:
-			parts.append(label_for(String(id)))
+			parts.append("%sLv%d" % [short_for(String(id)), n])
 	return "无" if parts.is_empty() else "、".join(parts)
