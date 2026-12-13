@@ -9,6 +9,7 @@ var target_enemy = null
 var score_before := 0
 var mastery_before := 0
 var phase := "setup"
+var hp_at_leak := 0
 var failures: Array[String] = []
 
 
@@ -97,21 +98,24 @@ func _process(_delta: float) -> bool:
 			if int(rec2.get("miss", 0)) != 0:
 				failures.append("打对却记了 miss")
 			phase = "leak"
+			hp_at_leak = G.current_hp
 			ticks = 0
 		"leak":
-			# 反向用例：让剩余敌人跑到基地，应当记 miss
+			# 反向用例：让剩余敌人跑到基地，应当扣基地血、记 miss。
+			# 注意不能等「场上没敌人」：清场会自动补刷（节奏设计），永远等不到空场。
 			if ticks > 1800:
 				failures.append("没等到敌人漏到底部")
 				phase = "report"
 				return false
-			var any = false
-			for e in get_nodes_in_group("enemies"):
-				if is_instance_valid(e) and String(e.get("word")) != "":
-					any = true
-					break
-			if any:
-				return false
-			phase = "report"
+			if G.current_hp < hp_at_leak:
+				var any_miss := false
+				for k in WB.mastery.keys():
+					if int(WB.mastery[k].get("miss", 0)) > 0:
+						any_miss = true
+						break
+				if not any_miss:
+					failures.append("漏怪扣了血却没记 miss")
+				phase = "report"
 		"report":
 			if failures.is_empty():
 				print("TEST: PASS")

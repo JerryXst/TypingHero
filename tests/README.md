@@ -38,6 +38,15 @@
 # 8 种强化的数值都真的按层数递增（减伤/加分/斩杀阈值/回血/电击/点射/减速/冰冻）
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/upgrade_levels_test.gd
 
+# 波次节奏：波目标 6~7 只、每波换一个主题（急速/装甲/蜂群/精英）、
+# 主题真的改敌人血量速度、BOSS 波不叠主题、波内战绩统计对得上
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/pacing_test.gd
+
+# 量节奏用的探针（不是断言，是数据）：模拟一个「小朋友水平」的玩家（~28 WPM）
+# 自动玩一局，打印每波用时、平均波时长、几波后掉血、拿到哪些强化。
+# 改完数值先跑这个，看单波是不是真的变短了。
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/autoplay_probe.gd
+
 # 每 5 波的全屏 BOSS 战：大 BOSS 要打 5 个词 + 倒计时 + 专属 BGM + 全屏冲击波
 # 也包括「限时到 → BOSS 逃走、基地掉血、波次照常推进」和「普通波次不受影响」
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/boss_battle_test.gd
@@ -80,6 +89,10 @@ rm -f "$HOME/Library/Application Support/Godot/app_userdata/TypingHero/typing_pr
 # 全屏 BOSS 战三帧：出场 / 破一个词 / 击破（全屏冲击波）
 # 存 tests/vis_boss_start.png、vis_boss_break.png、vis_boss_win.png
 /Applications/Godot.app/Contents/MacOS/Godot --path . --script res://tests/visual_boss.gd
+
+# 波次切换横幅（清空战绩 + 下一波主题）和 HUD 上的波次主题
+# 存 tests/vis_wave_banner.png、vis_wave_hud.png
+/Applications/Godot.app/Contents/MacOS/Godot --path . --script res://tests/visual_wave.gd
 ```
 
 ## 程序合成的音频

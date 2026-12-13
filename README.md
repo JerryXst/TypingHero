@@ -1,76 +1,89 @@
 # TypingHero
 
-TypingHero is a Godot 4.5 2D typing combat MVP. The screen is split into three columns:
+一个用打字打怪的英语单词游戏（Godot 4.5）。给小朋友练**英语单词 + 键盘输入**用。
 
-- Left: type skill words to trigger temporary buffs or instant effects.
-- Center: defend the base while enemies advance down the battlefield.
-- Right: type weapon words to switch weapons for 10 seconds.
+屏幕分三栏：
 
-## Current Version
+- 左栏：敲技能词，触发临时增益（火焰 / 冰冻 / 治疗 / 护盾 / 加速 / 力量）。
+- 中栏：敌人带着单词从顶部往下走，**敲对它头上的英文单词就能秒掉它**；漏到底部基地掉血。
+- 右栏：敲武器词，换 10 秒武器（手枪 / 步枪 / 冲锋枪 / 霰弹 / 狙击 / 激光 / 火箭 / 手雷）。
 
-`0.1.0-web-mvp`
+核心设计：**炮台自己打不死敌人**，只有打对单词才能消灭它。孩子想活下去就必须读词。
 
-This version targets a Web playable build for itch.io-style distribution.
+## 一局的节奏
 
-## How To Play
+一局 4~6 分钟，波次推进：
 
-- Type letters A-Z to build the current input.
-- Press Backspace to edit the current input.
-- Press Esc or the Pause button to pause.
-- Complete a word in the left column to activate a skill.
-- Complete a word in the right column to equip a weapon.
-- Stop enemies before they reach the bottom of the battlefield.
+| 元素 | 设计 |
+|---|---|
+| 单波长度 | 20~35 秒（5~7 只小怪 + 波末 BOSS） |
+| 波次主题 | 每波换一种「性格」，数值和敌人颜色都会变 |
+| 波间强化 | 清完一波弹 3 张卡，**直接把卡上的单词敲出来**就选中（不用鼠标） |
+| BOSS 战 | 每 4 波一场全屏 BOSS 战：限时打掉 5 个词，超时逃走扣血 |
 
-## Skills
+**波次主题**（`Global.WAVE_MODIFIERS`）：
 
-- `FLAME`: increases damage and causes death splash damage while active.
-- `ICE`: freezes all visible enemies for 5 seconds.
-- `HEAL`: instantly restores 20 base HP.
-- `SHIELD`: blocks base damage while active.
-- `SPEED`: doubles fire rate while active.
-- `POWER`: doubles damage while active.
+| 主题 | 效果 |
+|---|---|
+| 常规波 | 基准节奏 |
+| 急速波 | 速度 ×1.45、血量 ×0.7，刷得更快 |
+| 装甲波 | 血量 ×1.7、速度 ×0.72 |
+| 蜂群波 | 目标 +3 只、刷怪 ×0.55、血量 ×0.65、词更短 |
+| 精英波 | 目标 −2 只、全换成血厚的 TANK |
 
-## Weapons
+清屏后会自动补刷（`EnemySpawner._process`），不让孩子干等定时器；
+漏到底部的怪也算「这一只处理完了」，波次照常推进——否则会陷进越漏越多、越多越漏的死亡螺旋。
 
-- `PISTOL`: default balanced weapon.
-- `RIFLE`: high fire rate and stronger bullets.
-- `SMG`: very high fire rate, lower damage.
-- `SHOTGUN`: short-range high knockback shot.
-- `SNIPER`: long-range projectile with decaying penetration.
-- `LASER`: instant beam that hits enemies in a line.
-- `ROCKET`: slow explosive projectile.
-- `GRENADE`: explosive projectile with a larger splash radius.
+## 学单词的部分
 
-## Development
+- 词库 `data/wordbank.json`：206 个词，每个带中文释义、例句、emoji（157 个有）。
+- `WordBank`（autoload）按词长分 4 层（3 / 4 / 5 / 6+ 字母），**按掌握程度解锁下一层**（打对 3 次且没错过才算掌握），进度存本地。
+- 敌人本体就是那个词的 emoji：图 + 英文 + 中文三重关联。
+- 打错不罚（只断连击），漏怪才记错——对小朋友不能越错越罚。
+- 结算页有「本局单词本」和图鉴，可以看到累计掌握了多少。
 
-Open this directory in Godot 4.5:
+## 美术与音频
+
+- 美术全部是程序化 / emoji / 手写 SVG，没有第三方素材。
+- 音效和 BGM 都是脚本算出来的，没有版权问题：
+
+```bash
+python3 tools/gen_sfx.py   # assets/sfx/*.wav
+python3 tools/gen_bgm.py   # assets/bgm/*.wav
+```
+
+改完参数重新跑，再用 Godot 编辑器开一次让新 wav 被导入（`Godot --headless --editor --quit`）。
+
+## 开发
+
+真正的工程目录是 `typehero/`（外层 `TypingHero/` 只是 gitlink 壳，别在那里打开 Godot）：
 
 ```bash
 /Users/jerryxst/code/TypingHero/typehero
 ```
 
-The real project repository is the `typehero` directory. The parent `TypingHero` directory only contains a gitlink wrapper and should not be treated as the Godot project root.
-
-## Export
-
-A Web export preset is included in `export_presets.cfg`. The intended output path is:
+无头跑测试（每个测试自己断言，输出 `TEST: PASS`）：
 
 ```bash
-../build/web/index.html
+for t in tests/*_test.gd; do
+  /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script "res://$t"
+done
 ```
 
-If Godot CLI is installed, export with:
+## 导出
+
+`export_presets.cfg` 里有 Web 预设，输出到 `../build/web/index.html`：
 
 ```bash
 godot --headless --path . --export-release Web ../build/web/index.html
 ```
 
-If the CLI is not installed, use Godot Editor: Project > Export > Web > Export Project.
+没有 CLI 就用编辑器：Project > Export > Web > Export Project。
 
-## Release Checklist
+## 发布前清单
 
-- Start a run and verify enemies, skill words, and weapon words spawn.
-- Verify all six skills activate and deactivate correctly.
-- Verify all eight weapons can damage enemies.
-- Verify Pause, Resume, Game Over, Restart, and Back to Menu.
-- Export Web build and test it in a browser before uploading.
+- 开一局，确认小怪、波末 BOSS、每 4 波的全屏 BOSS 战都正常。
+- 确认六个技能、八把武器都能用。
+- 确认暂停 / 继续 / 死亡结算 / 重开 / 回菜单。
+- 确认波次横幅、强化三选一、单词本能正常显示。
+- 导出 Web 版并在浏览器里试玩。

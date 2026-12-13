@@ -48,6 +48,21 @@ const FIELD_MARGIN := 100.0
 func _ready():
 	add_to_group("enemies")
 	_build_emoji_body()
+	_tint_for_wave_modifier()
+
+
+## 波次主题得看得见：只改数值玩家感觉不到「这一波不一样」，
+## 所以给身体和血量数字淡淡染上主题色（急速=橙、装甲=蓝、蜂群=绿、精英=粉）。
+## 只染 22%：emoji 本身有颜色，染重了整只怪都发脏。
+func _tint_for_wave_modifier() -> void:
+	if type == "BOSS" or mega_boss:
+		return
+	var tint := Color(Global.modifier_color())
+	if emoji_body != null:
+		emoji_body.modulate = Color(1, 1, 1).lerp(tint, 0.22)
+		emoji_body.add_theme_color_override("font_outline_color", tint.darkened(0.35))
+	if has_node("HPLabel"):
+		($HPLabel as Label).add_theme_color_override("font_color", tint.lightened(0.3))
 
 
 ## 敌人本体直接用单词的 emoji（🐺 / 🍎 / 🚀）。
@@ -295,6 +310,11 @@ func apply_difficulty(multiplier: float):
 	speed *= min(1.45, 0.85 + multiplier * 0.15)
 	damage_to_base = int(ceil(damage_to_base * min(1.5, multiplier)))
 	score_value = int(ceil(score_value * multiplier))
+	# 波次主题：急速波更脆更快、装甲波更硬更慢……BOSS 不吃这套（它自己就是硬骨头）
+	if type != "BOSS":
+		hp = maxi(1, int(round(float(hp) * Global.modifier_value("hp", 1.0))))
+		max_hp = hp
+		speed *= Global.modifier_value("speed", 1.0)
 	_update_hp_label()
 
 func _process(delta):
@@ -343,6 +363,9 @@ func _process(delta):
 			Global.wave_boss_active = false
 			Global.wave_kills = maxi(0, Global.wave_target - 2)
 			Global.wave_changed.emit(Global.current_wave, Global.wave_kills, Global.wave_target)
+		# 漏怪也要推进这一波的进度：只扣血不推进，跟不上节奏的孩子会陷进
+		# 「越漏越多、越多越漏」的死亡螺旋，再也追不回来
+		Global.register_leak()
 		Global.take_base_damage(damage_to_base)
 		Global.break_combo()
 		GameFeel.on_leak()

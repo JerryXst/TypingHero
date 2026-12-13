@@ -47,7 +47,7 @@ func _process(_delta: float) -> bool:
 			if ticks < 6:
 				return false
 			_clear_enemies()
-			_start_boss_battle(5)
+			_start_boss_battle(G.BOSS_BATTLE_EVERY)
 			_set_phase("check_start")
 		"check_start":
 			if ticks < 3:
@@ -67,7 +67,7 @@ func _process(_delta: float) -> bool:
 			_check_victory()
 			_clear_enemies()
 			G.current_hp = 100
-			_start_boss_battle(10)
+			_start_boss_battle(G.BOSS_BATTLE_EVERY * 2)
 			G.boss_time_left = 0.05
 			_set_phase("check_timeout")
 		"check_timeout":
@@ -221,8 +221,8 @@ func _break_all_words() -> void:
 func _check_victory() -> void:
 	if G.boss_battle_active:
 		failures.append("打掉大 BOSS 后 boss_battle_active 还是 true")
-	if G.current_wave != 6:
-		failures.append("打掉第 5 波的 BOSS 后应该进入第 6 波，实际=%d" % G.current_wave)
+	if G.current_wave != G.BOSS_BATTLE_EVERY + 1:
+		failures.append("打掉第 %d 波的 BOSS 后应该进入第 %d 波，实际=%d" % [G.BOSS_BATTLE_EVERY, G.BOSS_BATTLE_EVERY + 1, G.current_wave])
 	if G.score - score_before < G.BOSS_DEFEAT_BONUS:
 		failures.append("击破奖励分少于 %d，实际=%d" % [G.BOSS_DEFEAT_BONUS, G.score - score_before])
 	if GF.current_bgm != "main":
@@ -237,8 +237,9 @@ func _check_victory() -> void:
 func _check_timeout() -> void:
 	if G.boss_battle_active:
 		failures.append("限时到了 BOSS 战还没结束")
-	if G.current_wave != 11:
-		failures.append("BOSS 逃走后应该推进到第 11 波（不能卡住），实际=%d" % G.current_wave)
+	var expected_wave: int = G.BOSS_BATTLE_EVERY * 2 + 1
+	if G.current_wave != expected_wave:
+		failures.append("BOSS 逃走后应该推进到第 %d 波（不能卡住），实际=%d" % [expected_wave, G.current_wave])
 	if G.current_hp != 100 - G.BOSS_TIMEOUT_DAMAGE:
 		failures.append("BOSS 逃走应该扣 %d 血，实际血量=%d" % [G.BOSS_TIMEOUT_DAMAGE, G.current_hp])
 	var panel = _boss_panel()

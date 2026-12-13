@@ -17,6 +17,8 @@ var hint_label: Label
 var tier_label: Label
 var wave_label: Label
 var wave_banner: RichTextLabel
+## 横幅底色：不加底板时大字直接压在敌人的 emoji 身体上，根本读不清
+var wave_banner_bg: Panel
 var wave_banner_tween: Tween
 var learn_toast: RichTextLabel
 var learn_toast_tween: Tween
@@ -35,6 +37,8 @@ var boss_time_label: Label
 var boss_bar: ProgressBar
 ## BOSS 战刚结束时不要把「BOS 击破」横幅被「第 N 波清空」盖掉
 var _skip_next_wave_banner := false
+## 上一波清空时的战绩，和「下一波主题」合成一条横幅一起显示（不互相覆盖）
+var _wave_report := ""
 
 const HINT_MAIN := "敲敌人头上的单词秒掉它\n连打对 3 次 = 学会一个词\n一关 6 个词学会就进下一关"
 const HINT_THEME := "敲敌人头上的单词秒掉它\n连打对 3 次 = 学会一个词\n挑战局只出这个主题的词"
@@ -85,6 +89,8 @@ func _connect_global_signals():
 		Global.wave_changed.connect(_on_wave_changed)
 	if not Global.wave_cleared.is_connected(_on_wave_cleared):
 		Global.wave_cleared.connect(_on_wave_cleared)
+	if not Global.wave_modifier_changed.is_connected(_on_wave_modifier_changed):
+		Global.wave_modifier_changed.connect(_on_wave_modifier_changed)
 	if not Global.boss_spawned.is_connected(_on_boss_spawned):
 		Global.boss_spawned.connect(_on_boss_spawned)
 	if not Global.boss_battle_started.is_connected(_on_boss_battle_started):
@@ -186,6 +192,7 @@ func _build_hud():
 	wave_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	wave_banner.z_index = 26
 	wave_banner.modulate.a = 0.0
+	wave_banner.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	wave_banner.anchor_left = 0.5
 	wave_banner.anchor_right = 0.5
 	wave_banner.offset_left = -340.0
@@ -194,6 +201,27 @@ func _build_hud():
 	wave_banner.offset_bottom = 104.0
 	wave_banner.add_theme_constant_override("outline_size", 5)
 	wave_banner.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+
+	wave_banner_bg = Panel.new()
+	wave_banner_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wave_banner_bg.z_index = 25
+	wave_banner_bg.modulate.a = 0.0
+	wave_banner_bg.anchor_left = 0.5
+	wave_banner_bg.anchor_right = 0.5
+	wave_banner_bg.offset_left = -360.0
+	wave_banner_bg.offset_right = 360.0
+	wave_banner_bg.offset_top = 234.0
+	wave_banner_bg.offset_bottom = 338.0
+	var banner_sb := StyleBoxFlat.new()
+	banner_sb.bg_color = Color(0.04, 0.05, 0.08, 0.82)
+	banner_sb.set_corner_radius_all(12)
+	banner_sb.border_width_left = 2
+	banner_sb.border_width_right = 2
+	banner_sb.border_width_top = 2
+	banner_sb.border_width_bottom = 2
+	banner_sb.border_color = Color(1, 1, 1, 0.14)
+	wave_banner_bg.add_theme_stylebox_override("panel", banner_sb)
+	middle_panel.add_child(wave_banner_bg)
 	middle_panel.add_child(wave_banner)
 
 	skill_label = _make_label("ACTIVE: None", 14)
@@ -657,7 +685,7 @@ func _on_wave_changed(wave: int, kills: int, target: int) -> void:
 	if Global.wave_boss_active:
 		wave_label.text = "WAVE %d · BOSS" % wave
 	else:
-		wave_label.text = "WAVE %d (%d/%d)" % [wave, kills, target]
+		wave_label.text = "WAVE %d · %s (%d/%d)" % [wave, Global.modifier_cn(), kills, target]
 
 
 func _on_boss_spawned(_boss) -> void:
@@ -791,25 +819,50 @@ func _on_wave_cleared(wave: int) -> void:
 	if _skip_next_wave_banner:
 		# BOSS 战刚结束：保留「BOSS 击破 / 逃跑」那条，不被清空横幅盖掉
 		_skip_next_wave_banner = false
+		_wave_report = ""
 	else:
-		_show_wave_banner("[center][color=#5cff9d][font_size=22]🎉 第 %d 波清空！准备迎接第 %d 波[/font_size][/color][/center]" % [wave, wave + 1], 2.2)
+		# 不立刻显示：等下一波的主题一起拼成一条横幅，否则两条会互相盖掉
+		_wave_report = "🎉 第 %d 波清空 · 用时 %.0fs · +%d 分 · 最高连击 x%d" % [
+			wave, Global.current_wave_seconds(), Global.current_wave_score(), Global.wave_best_combo]
 	if Global.is_game_active:
 		_play_tone(784.0, 0.14, 0.18)
 
 
-func _show_wave_banner(bbcode: String, hold_sec: float = 2.0, top: float = 64.0) -> void:
+## 新一波开始了：上面那行战绩 + 这一波的「性格」（急速 / 装甲 / 蜂群 / 精英）
+func _on_wave_modifier_changed(id: String, cn: String, tip: String) -> void:
+	_on_wave_changed(Global.current_wave, Global.wave_kills, Global.wave_target)
 	if wave_banner == null:
 		return
-	# BOSS 战的横幅要绕开顶部 BOSS 条，否则大字直接压在倒计时上
+	var lines: Array = []
+	if _wave_report != "":
+		lines.append("[color=#5cff9d][font_size=16]%s[/font_size][/color]" % _wave_report)
+	lines.append("[color=%s][font_size=21]第 %d 波 · %s[/font_size][/color]" % [Global.modifier_color(id), Global.current_wave, cn])
+	if tip != "":
+		lines.append("[color=#cfe3ff][font_size=14]%s[/font_size][/color]" % tip)
+	_show_wave_banner("[center]" + "\n".join(lines) + "[/center]", 2.4)
+	_wave_report = ""
+
+
+func _show_wave_banner(bbcode: String, hold_sec: float = 2.0, top: float = 234.0) -> void:
+	if wave_banner == null:
+		return
+	# 战场竖直中上方：盖不住顶部 HUD，也不压住刚刷出来的第一排敌人；
+	# 带半透明底板，过场时不会被敌人的 emoji 身体吃掉
 	wave_banner.offset_top = top
-	wave_banner.offset_bottom = top + 40.0
+	wave_banner.offset_bottom = top + 104.0
 	wave_banner.text = bbcode
 	wave_banner.modulate.a = 1.0
+	if wave_banner_bg != null:
+		wave_banner_bg.offset_top = top - 6.0
+		wave_banner_bg.offset_bottom = top + 110.0
+		wave_banner_bg.modulate.a = 1.0
 	if wave_banner_tween != null and wave_banner_tween.is_valid():
 		wave_banner_tween.kill()
 	wave_banner_tween = create_tween()
 	wave_banner_tween.tween_interval(hold_sec)
 	wave_banner_tween.tween_property(wave_banner, "modulate:a", 0.0, 0.5)
+	if wave_banner_bg != null:
+		wave_banner_tween.parallel().tween_property(wave_banner_bg, "modulate:a", 0.0, 0.5)
 
 
 # ---------------------------------------------------------------- 方案 B：局内强化

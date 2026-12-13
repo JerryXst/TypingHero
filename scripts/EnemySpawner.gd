@@ -23,6 +23,27 @@ func _on_game_started():
 	spawn_timer.wait_time = 2.0
 	spawn_timer.start()
 
+
+## 场上太干净就提前补刷：一口气清完怪不该让孩子干等定时器。
+## 以前平均每波 65 秒，一半时间是站在原地等下一只怪，就是被这个拖出来的。
+func _process(_delta: float) -> void:
+	if not Global.is_game_active or get_tree().paused:
+		return
+	if Global.boss_battle_active or Global.wave_boss_active:
+		return
+	if _alive_count() < _alive_floor() and spawn_timer.time_left > 0.3:
+		spawn_timer.start(0.15)
+
+
+func _alive_floor() -> int:
+	return clampi(_max_alive() - 2, 2, 5)
+
+
+## 下一只怪的间隔：随时间变快，再乘上波次主题的刷怪倍率
+func _next_interval() -> float:
+	var base: float = maxf(0.65, 2.0 - Global.elapsed_time / 160.0)
+	return maxf(0.4, base * Global.modifier_value("spawn", 1.0))
+
 func _on_game_over():
 	spawn_timer.stop()
 
@@ -36,6 +57,9 @@ func _has_alive_boss() -> bool:
 func _on_spawn_timer_timeout():
 	if not Global.is_game_active:
 		return
+	# 先把下一次的间隔排好（特殊分支会用更慢的值覆盖）；
+	# 补刷走 start(0.15)，下一次 timeout 又会恢复成正常节奏
+	spawn_timer.wait_time = _next_interval()
 	var main_game = get_node_or_null("/root/MainGame")
 	if not main_game:
 		return
@@ -109,12 +133,15 @@ func _on_spawn_timer_timeout():
 	var enemy = enemy_scene.instantiate()
 	enemy.setup(_pick_enemy_type())
 	enemy.apply_difficulty(_difficulty_multiplier())
-	var wd := WordBank.pick_word(WordBank.current_tier(Global.elapsed_time), on_screen)
+	var spawn_tier := WordBank.current_tier(Global.elapsed_time)
+	# 蜂群波用短一点的词：怪一下子变多了，别再让孩子一次读 6 个字母
+	if Global.wave_modifier == "SWARM":
+		spawn_tier = maxi(1, spawn_tier - 1)
+	var wd := WordBank.pick_word(spawn_tier, on_screen)
 	enemy.set_word_data(wd)
 	middle_panel.add_child(enemy)
 	# y=104：给顶部标题 + 敌人头顶的 HP 数字留出空间，不让它们叠在一起
 	enemy.position = Vector2(_pick_spawn_x(min_x, max_x), 104)
-	spawn_timer.wait_time = max(0.65, 2.0 - Global.elapsed_time / 160.0)
 
 
 ## 挑一个离现有敌人（还没下掉上半场的）最远的落点，
@@ -236,6 +263,9 @@ func _pick_enemy_type() -> String:
 		return "FROST"
 	if roll < 0.22:
 		return "HEAL"
+	# 精英波：普通小怪退场，换成皮厚的 TANK（少而硬，读一个词要抵三只）
+	if Global.wave_modifier == "ELITE":
+		return "TANK" if roll < 0.7 else "STANDARD"
 	var tank_threshold = 0.88 - min(0.18, t / 900.0)
 	var scout_threshold = 0.58 - min(0.10, t / 1200.0)
 	if roll > tank_threshold:

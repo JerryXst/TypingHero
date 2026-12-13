@@ -141,12 +141,38 @@ var wave_kills: int = 0
 var wave_target: int = 6
 var wave_boss_active: bool = false
 
-# ---------------------------------------------------------------- BOSS 战（每 5 波）
+# ---------------------------------------------------------------- 波次节奏
+## 一局 4~5 分钟才留得住人。一只怪大约 2~3 秒（读词 + 敲字），
+## 所以每波目标击杀压在 6~11 只：单波 20~30 秒，一局 8~12 波，
+## 强化每波拿一次，成长感也不会被 1 分钟的空等冲淡。
+const WAVE_TARGET_BASE := 5
+const WAVE_TARGET_STEP := 1
+const WAVE_TARGET_CAP := 7
+
+## 波次主题：每波换一个「性格」，20 秒一次的循环就不再是同一种刷怪。
+## hp / speed / spawn 是倍率（spawn 越小刷得越快），extra_kills 加在当前波目标上。
+const WAVE_MODIFIERS := {
+	"NORMAL": {"cn": "常规波", "tip": "按平常的节奏来", "hp": 1.0, "speed": 1.0, "spawn": 1.0, "extra_kills": 0, "color": "#9fb3c8"},
+	"RUSH": {"cn": "急速波", "tip": "敌人跑得快，但很脆", "hp": 0.7, "speed": 1.45, "spawn": 0.75, "extra_kills": 0, "color": "#ffb347"},
+	"ARMOR": {"cn": "装甲波", "tip": "血厚，但走得慢", "hp": 1.7, "speed": 0.72, "spawn": 1.15, "extra_kills": 0, "color": "#7fb2ff"},
+	"SWARM": {"cn": "蜂群波", "tip": "怪多，但词短、很脆", "hp": 0.65, "speed": 1.05, "spawn": 0.55, "extra_kills": 3, "color": "#b6ff7a"},
+	"ELITE": {"cn": "精英波", "tip": "少而硬", "hp": 1.35, "speed": 0.9, "spawn": 1.35, "extra_kills": -2, "color": "#ff8ad8"},
+}
+var wave_modifier: String = "NORMAL"
+## 波内统计：波清空时用来告诉孩子「这一波打了多久、拿了多少分、最高连了几击」
+var wave_time_start: float = 0.0
+var wave_score_start: int = 0
+var wave_best_combo: int = 0
+signal wave_modifier_changed(id, cn, tip)
+
+# ---------------------------------------------------------------- BOSS 战（每 4 波）
 ## 每几波出一场全屏 BOSS 战：清完小怪的波末换成「打掉大 BOSS 身上的 N 个单词」
-const BOSS_BATTLE_EVERY := 5
+## 4 波 ≈ 两分钟一次高潮：太稀会被平淡的小怪波冲淡，太密孩子会累
+const BOSS_BATTLE_EVERY := 4
 ## 限时：超时 BOSS 逃走，基地掉血、不给奖励（逼着孩子一口气读词，而不是拖着磨）
-const BOSS_BATTLE_TIME_BASE := 60.0
-const BOSS_BATTLE_TIME_MIN := 40.0
+## 45s：足够抄完 3~4 个词，但不允许发呆——原来 60s 把一波拉得太长
+const BOSS_BATTLE_TIME_BASE := 45.0
+const BOSS_BATTLE_TIME_MIN := 30.0
 const BOSS_TIMEOUT_DAMAGE := 25
 const BOSS_DEFEAT_BONUS := 120
 var boss_battle_active: bool = false
@@ -213,8 +239,12 @@ func reset_game_state(emit_updates: bool = true):
 	locked_enemy = null
 	current_wave = 1
 	wave_kills = 0
-	wave_target = 6
+	wave_target = WAVE_TARGET_BASE
 	wave_boss_active = false
+	wave_modifier = "NORMAL"
+	wave_time_start = 0.0
+	wave_score_start = 0
+	wave_best_combo = 0
 	boss_battle_active = false
 	boss_battle_boss = null
 	boss_time_left = 0.0
@@ -246,6 +276,7 @@ func start_game(theme: String = ""):
 	weapon_changed.emit(current_weapon)
 	input_updated.emit("", false)
 	wave_changed.emit(current_wave, wave_kills, wave_target)
+	_emit_wave_modifier()
 	game_started.emit()
 	pause_changed.emit(false)
 
@@ -267,6 +298,7 @@ func add_score(amount: int):
 func register_word_hit() -> int:
 	word_combo += 1
 	best_combo = max(best_combo, word_combo)
+	wave_best_combo = max(wave_best_combo, word_combo)
 	combo_changed.emit(word_combo)
 	return mini(word_combo - 1, 9) * 2
 
@@ -465,10 +497,89 @@ func register_enemy_killed(is_boss: bool = false) -> void:
 		wave_changed.emit(current_wave, wave_kills, wave_target)
 
 
+## 漏到底部的怪也算「这一只处理完了」：照样扣基地血、记 miss、断连击，
+## 但波次进度必须往前走。否则越漏越多、越多越漏，孩子会卡在同一波里
+## 看着基地血一点点掉光——这种死亡螺旋是最让人沮丧的手感。
+func register_leak() -> void:
+	if not is_game_active:
+		return
+	if wave_boss_active or boss_battle_active:
+		return
+	wave_kills = mini(wave_kills + 1, wave_target)
+	wave_changed.emit(current_wave, wave_kills, wave_target)
+
+
 ## 这一波是不是 BOSS 战（每 BOSS_BATTLE_EVERY 波一次）
 func is_boss_battle_wave(wave: int = -1) -> bool:
 	var w: int = current_wave if wave < 0 else wave
 	return w > 0 and w % BOSS_BATTLE_EVERY == 0
+
+
+# ---------------------------------------------------------------- 波次节奏
+
+## 第 w 波要打掉多少只小怪才有资格见到波末 BOSS
+func wave_target_for(w: int) -> int:
+	var def: Dictionary = WAVE_MODIFIERS.get(wave_modifier, WAVE_MODIFIERS["NORMAL"])
+	var extra: int = int(def.get("extra_kills", 0))
+	return clampi(WAVE_TARGET_BASE + (w - 1) * WAVE_TARGET_STEP + extra, 3, WAVE_TARGET_CAP)
+
+
+## 抽这一波的主题：第一波永远是常规波（先让孩子学会怎么打），之后随机，
+## 但不连着重复同一种；BOSS 波固定常规（BOSS 自己就是高潮，不用再叠主题）。
+func _roll_wave_modifier() -> void:
+	if current_wave <= 1 or is_boss_battle_wave():
+		wave_modifier = "NORMAL"
+		return
+	var pool: Array = []
+	for id in WAVE_MODIFIERS.keys():
+		if String(id) != wave_modifier:
+			pool.append(id)
+	if pool.is_empty():
+		wave_modifier = "NORMAL"
+		return
+	wave_modifier = String(pool[randi() % pool.size()])
+
+
+func modifier_def(id: String = "") -> Dictionary:
+	var key: String = wave_modifier if id == "" else id
+	return WAVE_MODIFIERS.get(key, WAVE_MODIFIERS["NORMAL"])
+
+
+## 波次主题对敌人血量 / 速度、刷怪间隔的倍率
+func modifier_value(key: String, fallback: float = 1.0) -> float:
+	return float(modifier_def().get(key, fallback))
+
+
+func modifier_cn(id: String = "") -> String:
+	return String(modifier_def(id).get("cn", "常规波"))
+
+
+func modifier_tip(id: String = "") -> String:
+	return String(modifier_def(id).get("tip", ""))
+
+
+func modifier_color(id: String = "") -> String:
+	return String(modifier_def(id).get("color", "#9fb3c8"))
+
+
+func _emit_wave_modifier() -> void:
+	wave_modifier_changed.emit(wave_modifier, modifier_cn(), modifier_tip())
+
+
+func _reset_wave_stats() -> void:
+	wave_time_start = elapsed_time
+	wave_score_start = score
+	wave_best_combo = 0
+
+
+## 本波已经打了多久（秒）
+func current_wave_seconds() -> float:
+	return maxf(0.0, elapsed_time - wave_time_start)
+
+
+## 本波拿了多少分
+func current_wave_score() -> int:
+	return maxi(0, score - wave_score_start)
 
 
 ## 波次推进（打完 BOSS / BOSS 逃走都走这里）
@@ -478,7 +589,10 @@ func advance_wave() -> void:
 	wave_cleared.emit(cleared_wave)
 	current_wave += 1
 	wave_kills = 0
-	wave_target = mini(6 + (current_wave - 1) * 2, 16)
+	_roll_wave_modifier()
+	wave_target = wave_target_for(current_wave)
+	_reset_wave_stats()
+	_emit_wave_modifier()
 	wave_changed.emit(current_wave, wave_kills, wave_target)
 
 
