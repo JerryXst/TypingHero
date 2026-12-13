@@ -107,3 +107,16 @@ python3 tools/gen_bgm.py   # assets/bgm/*.wav（平时一首 + BOSS 战一首，
 改完参数重新跑一遍，再用 Godot 编辑器开一次让新 wav 被导入（`Godot --headless --editor --quit`）。
 
 ```
+
+## 画面缩放验收（1080P 上元素是否够大）
+
+不手动设窗口尺寸，完全交给 `Global._fit_window_to_screen()` 决定，走真实的
+`START RUN` 入口，抓两张真实渲染帧：
+
+```bash
+/Applications/Godot.app/Contents/MacOS/Godot --path . --fixed-fps 60 --script res://tests/visual_scale.gd
+# -> tests/vis_scale_menu.png / tests/vis_scale_play.png
+```
+
+设计分辨率固定 1152x648，真窗口按屏幕可用区放大（上限 2.5 倍），由
+`window/stretch/mode="canvas_items"` 等比缩放，所以布局代码不用跟着改。

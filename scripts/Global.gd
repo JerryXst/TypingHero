@@ -195,6 +195,7 @@ var best_combo: int = 0
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	randomize()
+	_fit_window_to_screen()
 	active_skills = _default_skill_state()
 	weapon_timer = Timer.new()
 	weapon_timer.one_shot = true
@@ -638,3 +639,44 @@ func end_boss_battle(victory: bool, bonus: int = 0) -> void:
 	boss_time_left = 0.0
 	wave_boss_active = false
 	boss_battle_ended.emit(victory, bonus)
+
+# --- 窗口适配 ---------------------------------------------------------------
+# 设计分辨率固定 1152x648（所有布局都按它写），真窗口按屏幕放大，
+# 由 canvas_items 拉伸模式等比缩放：1080P 屏上约 1.7 倍，元素和字号跟着变大，
+# 字体是按最终像素重新光栅化的，不是位图放大，所以不会糊。
+const DESIGN_SIZE := Vector2(1152.0, 648.0)
+
+func _fit_window_to_screen() -> void:
+	# 无头 / 测试环境没有真实窗口，跳过
+	if DisplayServer.get_name() == "headless":
+		return
+	var screen := DisplayServer.window_get_current_screen()
+	# macOS / Retina 上 screen_get_usable_rect 给的是物理像素，而窗口尺寸按逻辑像素算，
+	# 不除缩放系数的话窗口会算出屏幕那么大、底部被裁掉。
+	var usable_px := DisplayServer.screen_get_usable_rect(screen).size
+	var hidpi: float = clampf(DisplayServer.screen_get_scale(screen), 1.0, 4.0)
+	var usable := Vector2(usable_px) / hidpi
+	if usable.x <= 0 or usable.y <= 0:
+		return
+	# 留一点边距，别顶着菜单栏和 Dock
+	var fit: float = minf(
+		usable.x * 0.94 / DESIGN_SIZE.x,
+		usable.y * 0.92 / DESIGN_SIZE.y
+	)
+	fit = clampf(fit, 1.0, 2.5)
+	var target := Vector2i(
+		int(round(DESIGN_SIZE.x * fit)),
+		int(round(DESIGN_SIZE.y * fit))
+	)
+	if DisplayServer.window_get_size() != target:
+		DisplayServer.window_set_size(target)
+	_center_window(target)
+
+func _center_window(win: Vector2i) -> void:
+	var screen := DisplayServer.window_get_current_screen()
+	var usable := DisplayServer.screen_get_usable_rect(screen)
+	var pos := Vector2i(
+		usable.position.x + (usable.size.x - win.x) / 2,
+		usable.position.y + (usable.size.y - win.y) / 2
+	)
+	DisplayServer.window_set_position(pos)

@@ -40,3 +40,7 @@ tests/vis_bodies.png
 
 tests/vis_wave_banner.png
 tests/vis_wave_hud.png
+
+tests/vis_scale_menu.png
+tests/vis_scale_play.png
+tests/crop_*.png

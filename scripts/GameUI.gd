@@ -341,9 +341,9 @@ func _build_menu_overlay():
 	var box = VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_CENTER)
 	box.offset_left = -290
-	box.offset_top = -230
+	box.offset_top = -262
 	box.offset_right = 290
-	box.offset_bottom = 230
+	box.offset_bottom = 190
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 14)
 	menu_overlay.add_child(box)
@@ -473,6 +473,7 @@ func _show_main_menu():
 	game_over_panel.hide()
 	if upgrade_overlay != null:
 		upgrade_overlay.hide()
+	_set_battlefield_chrome_visible(false)
 	_update_upgrade_label()
 	_on_hp_updated(Global.current_hp)
 	_on_score_updated(Global.score)
@@ -515,6 +516,7 @@ func _on_start_pressed():
 	menu_overlay.hide()
 	pause_overlay.hide()
 	game_over_panel.hide()
+	_set_battlefield_chrome_visible(true)
 	GameFeel.reset()
 	_update_upgrade_label()
 	Global.start_game()
@@ -595,6 +597,7 @@ func _on_skill_changed(_skill_name):
 func _on_game_over():
 	pause_overlay.hide()
 	game_over_panel.show()
+	_set_battlefield_chrome_visible(false)
 	if boss_panel != null:
 		boss_panel.hide()
 	GameFeel.stop_bgm(0.8)
@@ -1007,3 +1010,15 @@ func _on_lesson_cleared(cleared_index: int, next_index: int) -> void:
 		return
 	_show_wave_banner("[center][color=#5cff9d][font_size=19]✅ 第 %d 关通关！进入第 %d 关（%s 个字母的单词）[/font_size][/color][/center]" % [cleared_index, next_index, WordBank.tier_letters(int(lesson.tier))], 2.6)
 	_play_tone(988.0, 0.16, 0.2)
+
+## 菜单 / 结算这类全屏面板打开时，把战场底部那几件（输入回显、炮台、武器充能条）
+## 收起来。窗口按屏幕放大 2 倍以后，它们会和菜单按钮叠在一起。
+func _set_battlefield_chrome_visible(on: bool) -> void:
+	if input_label != null:
+		input_label.visible = on
+	var turret := middle_panel.get_node_or_null("Turret")
+	if turret != null:
+		turret.visible = on
+	var bar := middle_panel.get_node_or_null("WeaponTimerBar")
+	if bar != null:
+		bar.visible = on

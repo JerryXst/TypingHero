@@ -23,6 +23,15 @@ WordBank="*res://scripts/WordBank.gd"
 GameFeel="*res://scripts/GameFeel.gd"
 UpgradeSystem="*res://scripts/UpgradeSystem.gd"
 
+[display]
+
+window/size/viewport_width=1152
+window/size/viewport_height=648
+window/size/window_width_override=1920
+window/size/window_height_override=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
 [gui]
 
 theme/custom="res://assets/ui_theme.tres"
