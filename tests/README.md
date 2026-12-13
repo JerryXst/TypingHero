@@ -108,7 +108,7 @@ python3 tools/gen_bgm.py   # assets/bgm/*.wav（平时一首 + BOSS 战一首，
 
 ```
 
-## 画面缩放验收（1080P 上元素是否够大）
+## 画面缩放验收（元素在屏幕上的大小）
 
 不手动设窗口尺寸，完全交给 `Global._fit_window_to_screen()` 决定，走真实的
 `START RUN` 入口，抓两张真实渲染帧：
@@ -118,5 +118,11 @@ python3 tools/gen_bgm.py   # assets/bgm/*.wav（平时一首 + BOSS 战一首，
 # -> tests/vis_scale_menu.png / tests/vis_scale_play.png
 ```
 
-设计分辨率固定 1152x648，真窗口按屏幕可用区放大（上限 2.5 倍），由
-`window/stretch/mode="canvas_items"` 等比缩放，所以布局代码不用跟着改。
+设计尺寸仍是 1152x648（布局都按它写），但**画布空间是它的 `Global.CANVAS_SCALE`（=2）倍**
+（`project.godot` 的 viewport 2304x1296），真窗口按屏幕可用区放大，由
+`window/stretch/mode="canvas_items"` 等比缩放。结果是元素在屏幕上只有设计值的 ~0.9 倍
+（原来 1080P 上是 1.8 倍，相当于整体缩小一半），战场也多出一倍空地。
+想再调大/调小，只改 `project.godot` 的 viewport，别动 `DESIGN_SIZE`（它只用来算窗口像素尺寸）。
+
+⚠️ 世界位移（敌人下落、子弹飞行、溅射半径、侧栏滚动、出生边距）必须乘 `Global.CANVAS_SCALE`，
+屏幕上看到的速度和覆盖范围才跟改画布前一致；漏掉就会整局慢一半。

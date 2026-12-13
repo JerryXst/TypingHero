@@ -237,7 +237,7 @@ func typed_kill() -> void:
 		boss_word_index += 1
 		hp = maxi(1, int(ceil(float(max_hp) * float(boss_words.size() - boss_word_index) / float(boss_words.size()))))
 		_update_hp_label()
-		apply_knockback(Vector2(0.0, -140.0))
+		apply_knockback(Vector2(0.0, -140.0 * Global.CANVAS_SCALE))
 		_flash_damage()
 		_apply_current_boss_word()
 		show_floating_text("BREAK! %d/%d" % [boss_word_index, boss_words.size()], Color(1.0, 0.86, 0.3), -20.0)
@@ -324,10 +324,10 @@ func _process(delta):
 		return
 	if knockback_velocity.length() > 0:
 		position += knockback_velocity * delta
-		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, 500 * delta)
+		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, 500 * Global.CANVAS_SCALE * delta)
 	# 局内强化：缓速力场全场减速，寒冰力场只管刚出生的一小段（两者都随层数加强）
 	_age += delta
-	var step := speed
+	var step := speed * Global.CANVAS_SCALE
 	step *= 1.0 - Global.upgrade_value("TIME", [0.15, 0.22, 0.30])
 	if Global.has_upgrade("ICE") and _age < Global.upgrade_value("ICE", [ICE_SLOW_SECONDS, 3.5, 5.0]):
 		step *= 0.5
@@ -373,7 +373,7 @@ func _process(delta):
 
 ## 敌人中心距战场左右边的最小距离（单词标签宽度的一半），随战场宽度自适应
 func _field_margin(panel: Control) -> float:
-	return clampf(panel.size.x * 0.14, 60.0, 100.0)
+	return clampf(panel.size.x * 0.14, 60.0 * Global.CANVAS_SCALE, 100.0 * Global.CANVAS_SCALE)
 
 
 ## 相邻敌人横向轻推：叠在一起时小朋友根本看不清该敲哪个词。
@@ -382,7 +382,7 @@ func _separate(_delta: float) -> void:
 	var panel := get_parent() as Control
 	if panel == null or panel.size.x <= 0.0:
 		return
-	var range_x: float = clampf(panel.size.x / 6.0, 72.0, SEPARATION_RANGE_X)
+	var range_x: float = clampf(panel.size.x / 6.0, 72.0 * Global.CANVAS_SCALE, SEPARATION_RANGE_X * Global.CANVAS_SCALE)
 	var push := 0.0
 	for other in get_tree().get_nodes_in_group("enemies"):
 		if other == self or not is_instance_valid(other):
@@ -390,7 +390,7 @@ func _separate(_delta: float) -> void:
 		if bool(other.get("is_dying")):
 			continue
 		var d: Vector2 = (other as Node2D).position - position
-		if absf(d.y) > SEPARATION_RANGE_Y:
+		if absf(d.y) > SEPARATION_RANGE_Y * Global.CANVAS_SCALE:
 			continue
 		var dist := absf(d.x)
 		if dist >= range_x:
@@ -403,7 +403,7 @@ func _separate(_delta: float) -> void:
 	var right: float = maxf(panel.size.x - margin, left)
 	if push != 0.0:
 		# 按帧收敛（每帧最多修正 5px）：不和帧率挂钩，窗口缩小后几帧就能排开
-		var fix: float = clampf(push * SEPARATION_RANGE_X * 0.22, -5.0, 5.0)
+		var fix: float = clampf(push * SEPARATION_RANGE_X * Global.CANVAS_SCALE * 0.22, -5.0 * Global.CANVAS_SCALE, 5.0 * Global.CANVAS_SCALE)
 		position.x = clampf(position.x + fix, left, right)
 	else:
 		position.x = clampf(position.x, left, right)
@@ -442,7 +442,7 @@ func on_typing_hit() -> void:
 	if is_dying:
 		return
 	if not is_frozen:
-		apply_knockback(Vector2(0.0, -90.0))
+		apply_knockback(Vector2(0.0, -90.0 * Global.CANVAS_SCALE))
 	# 局内强化「双倍点射」：每敲一个字母的伤害随层数递增（1 → 2 / 3 / 4）
 	var chip := 1 + Global.upgrade_level("POWER")
 	if hp > chip:
@@ -562,7 +562,7 @@ func _trigger_special_effect() -> void:
 
 
 func _trigger_bomb_blast() -> void:
-	var blast_radius := 190.0
+	var blast_radius := 190.0 * Global.CANVAS_SCALE
 	var blast_damage := 60
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if enemy == self or not is_instance_valid(enemy) or bool(enemy.get("is_dying")):
@@ -573,7 +573,7 @@ func _trigger_bomb_blast() -> void:
 			if dir == Vector2.ZERO:
 				dir = Vector2.UP
 			if enemy.has_method("apply_knockback"):
-				enemy.apply_knockback(dir * 160.0)
+				enemy.apply_knockback(dir * 160.0 * Global.CANVAS_SCALE)
 			if enemy.has_method("take_damage"):
 				enemy.take_damage(blast_damage, false)
 	GameFeel.on_explosion(3, true)
@@ -587,7 +587,7 @@ func _trigger_heal_pulse() -> void:
 	Global.heal_base(10)
 
 func apply_splash_damage():
-	var splash_radius = 100.0
+	var splash_radius = 100.0 * Global.CANVAS_SCALE
 	var splash_damage = 10
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if enemy == self or not is_instance_valid(enemy):

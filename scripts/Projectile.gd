@@ -58,7 +58,7 @@ func _process(delta):
 func _predict_target_position() -> Vector2:
 	var aim_pos = target.global_position
 	if target.get("speed") != null:
-		var enemy_speed = target.get("speed")
+		var enemy_speed = float(target.get("speed")) * Global.CANVAS_SCALE
 		if target.get("is_frozen") == true:
 			enemy_speed = 0.0
 		var enemy_velocity = Vector2(0, enemy_speed)

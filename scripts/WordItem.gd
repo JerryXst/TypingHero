@@ -44,7 +44,8 @@ func update_labels():
 func _process(delta):
 	if not Global.is_game_active:
 		return
-	position.y += speed * delta
+	# 画布是设计尺寸的 CANVAS_SCALE 倍，滚动速度跟着换算，屏幕上看起来才不变慢
+	position.y += speed * Global.CANVAS_SCALE * delta
 	if position.y > get_viewport_rect().size.y:
 		expired.emit(word_id)
 		queue_free()

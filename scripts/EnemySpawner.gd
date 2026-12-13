@@ -65,8 +65,8 @@ func _on_spawn_timer_timeout():
 		return
 	var middle_panel = main_game.get_node("HBoxContainer/MiddlePanel")
 	var panel_width = max(middle_panel.size.x, 80.0)
-	var min_x: float = 110.0
-	var max_x: float = panel_width - 110.0
+	var min_x: float = 110.0 * Global.CANVAS_SCALE
+	var max_x: float = panel_width - 110.0 * Global.CANVAS_SCALE
 	if max_x <= min_x:
 		min_x = panel_width * 0.5
 		max_x = min_x
@@ -99,12 +99,12 @@ func _on_spawn_timer_timeout():
 		middle_panel.add_child(boss)
 		if boss_battle:
 			boss.set_boss_challenge(boss_words)
-			boss.position = Vector2(panel_width * 0.5, 300)
+			boss.position = Vector2(panel_width * 0.5, 300.0 * Global.CANVAS_SCALE)
 			Global.start_boss_battle(boss)
 			spawn_timer.wait_time = 3.2
 			return
 		boss.set_boss_words(boss_words)
-		boss.position = Vector2(panel_width * 0.5, 104)
+		boss.position = Vector2(panel_width * 0.5, 104.0 * Global.CANVAS_SCALE)
 		Global.boss_spawned.emit(boss)
 		spawn_timer.wait_time = 2.6
 		return
@@ -120,7 +120,7 @@ func _on_spawn_timer_timeout():
 		var mwd := WordBank.pick_word(WordBank.current_tier(Global.elapsed_time), on_screen)
 		minion.set_word_data(mwd)
 		middle_panel.add_child(minion)
-		minion.position = Vector2(_pick_spawn_x(min_x, max_x), 104)
+		minion.position = Vector2(_pick_spawn_x(min_x, max_x), 104.0 * Global.CANVAS_SCALE)
 		spawn_timer.wait_time = 3.2
 		return
 
@@ -141,7 +141,7 @@ func _on_spawn_timer_timeout():
 	enemy.set_word_data(wd)
 	middle_panel.add_child(enemy)
 	# y=104：给顶部标题 + 敌人头顶的 HP 数字留出空间，不让它们叠在一起
-	enemy.position = Vector2(_pick_spawn_x(min_x, max_x), 104)
+	enemy.position = Vector2(_pick_spawn_x(min_x, max_x), 104.0 * Global.CANVAS_SCALE)
 
 
 ## 挑一个离现有敌人（还没下掉上半场的）最远的落点，
@@ -155,7 +155,7 @@ func _pick_spawn_x(min_x: float, max_x: float) -> float:
 		var node2d := other as Node2D
 		if node2d == null:
 			continue
-		if node2d.position.y < 300.0:
+		if node2d.position.y < 300.0 * Global.CANVAS_SCALE:
 			occupied.append(node2d.position.x)
 	if occupied.is_empty() or max_x <= min_x:
 		return randf_range(min_x, max_x)
@@ -169,7 +169,7 @@ func _pick_spawn_x(min_x: float, max_x: float) -> float:
 		if nearest > best_gap:
 			best_gap = nearest
 			best_x = candidate
-		if nearest >= MIN_GAP:
+		if nearest >= MIN_GAP * Global.CANVAS_SCALE:
 			break
 	return best_x
 
@@ -236,7 +236,7 @@ func _most_crowded_enemy() -> Node2D:
 			if i == j:
 				continue
 			var other := alive[j] as Node2D
-			if absf(other.position.y - node.position.y) > 80.0:
+			if absf(other.position.y - node.position.y) > 80.0 * Global.CANVAS_SCALE:
 				continue
 			nearest = minf(nearest, absf(other.position.x - node.position.x))
 		if nearest < worst_gap:

@@ -25,8 +25,11 @@ UpgradeSystem="*res://scripts/UpgradeSystem.gd"
 
 [display]
 
-window/size/viewport_width=1152
-window/size/viewport_height=648
+; 画布空间是 2304x1296（= 1152x648 的两倍），窗口按 1152x648 的比例算像素尺寸。
+; 也就是说所有按像素写的元素（字号、图标、间距）在屏幕上的实际大小只有设计值的 ~0.77 倍，
+; 相当于原来 1080P 上的元素整体缩小一半（见 Global._fit_window_to_screen）。
+window/size/viewport_width=2304
+window/size/viewport_height=1296
 window/size/window_width_override=1920
 window/size/window_height_override=1080
 window/stretch/mode="canvas_items"

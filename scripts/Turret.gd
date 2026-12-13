@@ -53,9 +53,14 @@ func fire(target):
 	can_fire = false
 	var stats = Global.weapon_stats.get(Global.current_weapon, Global.weapon_stats["PISTOL"])
 	var weapon_data = stats.duplicate(true)
+	# 画布是设计尺寸的 CANVAS_SCALE 倍：长度类字段（子弹速度 / 射程 / 溅射 / 击退）
+	# 统一在这里换成画布像素，下游（Projectile / fire_instant）直接用，不重复换算。
+	for key in ["speed", "range", "splash_radius", "knockback"]:
+		if weapon_data.has(key):
+			weapon_data[key] = float(weapon_data[key]) * Global.CANVAS_SCALE
 	weapon_data["damage"] = int(stats.damage * Global.get_damage_multiplier())
-	# 射程跟着实际距离（+120 缓冲），窗口 resize 后不会打不到目标
-	weapon_data["range"] = max(float(stats.get("range", 450.0)), global_position.distance_to(target.global_position) + 120.0)
+	# 射程跟着实际距离（+120 设计像素缓冲），窗口 resize 后不会打不到目标
+	weapon_data["range"] = max(float(weapon_data.get("range", 450.0 * Global.CANVAS_SCALE)), global_position.distance_to(target.global_position) + 120.0 * Global.CANVAS_SCALE)
 	if stats.get("type") == "INSTANT":
 		fire_instant(target, weapon_data)
 	else:
@@ -95,7 +100,7 @@ func fire_instant(target, data: Dictionary):
 			if not is_instance_valid(enemy):
 				continue
 			var closest_pt: Vector2 = Geometry2D.get_closest_point_to_segment(enemy.global_position, global_start, ray_end)
-			if enemy.global_position.distance_to(closest_pt) < 30.0 and enemy.has_method("take_damage"):
+			if enemy.global_position.distance_to(closest_pt) < 30.0 * Global.CANVAS_SCALE and enemy.has_method("take_damage"):
 				enemy.take_damage(int(data.damage))
 				var d: float = global_start.distance_to(closest_pt)
 				if d > farthest:
