@@ -4,7 +4,7 @@ extends SceneTree
 #  1) 卡池 8 张；每张都有 3 层文案；一张卡最多叠到 Lv3
 #  2) 满级卡不再出现在候选里，而且不会把游戏暂停住
 #  3) 数值真的按层数生效：WALL 减伤 / GOLD 加分 / FAST 阈值 / SHIELD 回血
-#     / ZAP 电击比例 / POWER 点射伤害 / TIME 减速 / ICE 冰冻时长
+#     / ZAP 削血比例 / POWER 点射伤害 / TIME 减速 / ICE 冰冻时长
 
 var game = null
 var G = null
@@ -37,7 +37,8 @@ func _process(_delta: float) -> bool:
 	_test_wall_and_gold()
 	_test_fast_threshold()
 	_test_shield_heal()
-	_test_zap_kills()
+	_test_zap_damages()
+	_test_zap_boss_not_oneshot()
 	_test_zap_no_chain()
 	_test_power_shot()
 	_test_time_slow()
@@ -197,23 +198,50 @@ func _test_shield_heal() -> void:
 
 ## 电弧：以前只是「电掉一部分血」——可这游戏打死敌人全靠打字，血条掉多少孩子根本看不出来，
 ## 强化拿了像没拿。现在改成直接电死，层数决定电死几只。
-func _test_zap_kills() -> void:
+## 电弧：只削血、绝不秒杀（以前是 execute() 直接电死，连 BOSS 都是一发电死）
+func _test_zap_damages() -> void:
 	G.upgrades.clear()
 	G.upgrades["ZAP"] = 3
 	var a = _spawn("STANDARD", "BAT", Vector2(200, 100))
 	var b = _spawn("STANDARD", "CAT", Vector2(240, 140))
 	var c = _spawn("STANDARD", "DOG", Vector2(280, 180))
+	var before := {b: b.hp, c: c.hp}
 	a.typed_kill()
-	# Lv3 = 电死最近的三只，这里只剩两只可电
+	# Lv3 = 电最近的三只，这里只剩两只可电
 	for pair in [b, c]:
-		if not bool(pair.get("is_dying")):
-			failures.append("ZAP Lv3 应该把附近的敌人都电死（%s 还活着）" % String(pair.get("word")))
+		if bool(pair.get("is_dying")) or pair.hp <= 0:
+			failures.append("电弧把 %s 秒杀了（电弧只能扣血，人头必须靠打字）" % String(pair.get("word")))
+			continue
+		var want: int = int(round(float(pair.max_hp) * 0.45))
+		var got: int = int(before[pair]) - pair.hp
+		if got != want:
+			failures.append("电弧 Lv3 应该削掉 45%% 最大血量（%s 掉了 %d，应为 %d）" % [String(pair.get("word")), got, want])
 	_clear_enemies()
 	G.upgrades.clear()
-	print("CHECK ZAP Lv3 电死 2 只")
+	print("CHECK ZAP Lv3 只削血 45%%、不秒杀")
 
 
-## 电弧不能无限连锁：被电死的那只不能再触发电弧，否则一敲就清屏
+## BOSS 更不能被电弧秒：一条电弧只能削掉 18% 最大血量（45% × 0.4）
+func _test_zap_boss_not_oneshot() -> void:
+	G.upgrades.clear()
+	G.upgrades["ZAP"] = 3
+	var a = _spawn("STANDARD", "BAT", Vector2(200, 100))
+	var boss = _spawn("BOSS", "KING", Vector2(240, 140))
+	var hp0: int = boss.hp
+	var max0: int = boss.max_hp
+	a.typed_kill()
+	if bool(boss.get("is_dying")) or boss.hp <= 0:
+		failures.append("电弧把 BOSS 秒杀了")
+	else:
+		var want: int = int(round(float(max0) * 0.45 * 0.4))
+		if hp0 - boss.hp != want:
+			failures.append("BOSS 电弧伤害不对：掉了 %d（应为最大血量的 18%% = %d）" % [hp0 - boss.hp, want])
+	_clear_enemies()
+	G.upgrades.clear()
+	print("CHECK ZAP 对 BOSS 只削 18%%、不秒杀")
+
+
+## 电弧不能无限连锁：被电到的不能再触发电弧，否则一敲就清屏
 func _test_zap_no_chain() -> void:
 	G.upgrades.clear()
 	G.upgrades["ZAP"] = 3
@@ -222,16 +250,24 @@ func _test_zap_no_chain() -> void:
 	var c = _spawn("STANDARD", "DOG", Vector2(260, 160))
 	var d = _spawn("STANDARD", "EGG", Vector2(280, 180))
 	var e = _spawn("STANDARD", "FOX", Vector2(300, 200))
+	var before := {b: b.hp, c: c.hp, d: d.hp, e: e.hp}
 	a.typed_kill()
-	var alive := 0
 	for other in [b, c, d, e]:
-		if not bool(other.get("is_dying")):
-			alive += 1
-	if alive == 0:
-		failures.append("电弧连锁把满屏敌人都清完了（应该有幸存者）")
+		if bool(other.get("is_dying")):
+			failures.append("电弧把 %s 也电死了（只能削血）" % String(other.get("word")))
+	# 最近三只（b/c/d）各掉一次 45%，最远的 e 不该被碰到（也不能被连电两次）
+	var out_ranges := {b: 0.45, c: 0.45, d: 0.45, e: 0.0}
+	var zapped := 0
+	for other in [b, c, d, e]:
+		var lost: int = int(before[other]) - other.hp
+		if lost > 0:
+			zapped += 1
+		var want: int = int(round(float(other.max_hp) * float(out_ranges[other])))
+		if lost != want:
+			failures.append("电弧连锁范围/次数不对：%s 掉了 %d（应为 %d）" % [String(other.get("word")), lost, want])
 	_clear_enemies()
 	G.upgrades.clear()
-	print("CHECK ZAP 连锁不死循环，剩 %d 只" % alive)
+	print("CHECK ZAP 只电最近的 3 只、不连锁（实际电到 %d 只）" % zapped)
 
 
 func _test_power_shot() -> void:

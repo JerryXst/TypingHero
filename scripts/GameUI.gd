@@ -49,7 +49,11 @@ const HINT_THEME := "敲敌人头上的单词秒掉它\n错键不清空进度，
 const HINT_UNIT := "敲敌人头上的单词秒掉它\n错键不清空进度，Backspace 可退格\n连打对即可学会一个词\n自由练习：只出本单元的词"
 
 func _ready():
-	process_mode = Node.PROCESS_MODE_ALWAYS
+	# 暂停必须真的停住整个战场。以前这里写的是 PROCESS_MODE_ALWAYS，
+	# 而敌人、侧栏道具词都是它的子节点 → 一起继承了 ALWAYS，
+	# 结果就是「PAUSED」面板挂着，怪物和道具照样往下掉。
+	# 现在根部跟随暂停，只有暂停时还得能用的节点（暂停面板 / 菜单 / 按钮 / 输入）单独设 ALWAYS。
+	process_mode = Node.PROCESS_MODE_PAUSABLE
 	_build_hud()
 	_build_boss_panel()
 	_build_upgrade_overlay()

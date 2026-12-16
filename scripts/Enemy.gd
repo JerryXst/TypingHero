@@ -35,11 +35,23 @@ var _wobble_time: float = 0.0
 var _last_artillery_ms: int = 0
 ## 出生后过了多久（「寒冰力场」强化只压前几秒）
 var _age: float = 0.0
-## 被电弧咬过：电弧杀死的敌人不能再触发电弧，否则会连锁把满屏敌人一次清完
-var _zapped: bool = false
+## 被电弧咬到的时刻（毫秒）：同一只敌人在 ZAP_CHAIN_GUARD_MS 内只被电一次
+var _last_zap_ms: int = 0
 
 ## 寒冰力场：刚刷出来的敌人慢这么久
 const ICE_SLOW_SECONDS := 2.5
+
+## 逐字母点射的击退：每敲对一个字母把敌人往上顶多少设计像素。
+## 以前直接给速度、并且随「点射」强化和「力量」技能翻倍，POWER 叠满时
+## 每个字母能顶回去 300+ 设计像素 —— 5 个字母的词敲到第三个就飞出屏幕顶部了。
+const TYPING_KNOCKBACK_BASE := 8.0
+## 单次击退的硬上限（设计像素）：不管叠了多少强化，一个字母最多顶回这么远
+const KNOCKBACK_MAX_PX := 26.0
+## 击退的地板线（画布像素）：顶部 HUD 条高 58，再给 HP 数字留出位置。
+## 击退再猛也不会把敌人顶过这条线 —— 单词和 HP 一旦飞出去，孩子就找不到该敲谁了。
+const FIELD_TOP_Y := 118.0
+## 电弧连锁去抖：同一只敌人这么短时间内只被电一次（防止一次爆炸到处连）
+const ZAP_CHAIN_GUARD_MS := 300
 
 # 互相推开的范围（横向 / 纵向），先把敌人分开，单词才看得清
 const SEPARATION_RANGE_X := 96.0
@@ -335,6 +347,12 @@ func _process(delta):
 	if knockback_velocity.length() > 0:
 		position += knockback_velocity * delta
 		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, 500 * Global.CANVAS_SCALE * delta)
+		# 击退不能把敌人顶出战场顶部：单词和 HP 数字一旦飞出去，孩子就找不到该敲谁了
+		var top_limit: float = knockback_top_limit()
+		if position.y < top_limit:
+			position.y = top_limit
+			if knockback_velocity.y < 0.0:
+				knockback_velocity.y = 0.0
 	# 局内强化：缓速力场全场减速，寒冰力场只管刚出生的一小段（两者都随层数加强）
 	_age += delta
 	var step := fall_step()
@@ -447,17 +465,32 @@ func _apply_body_tint(color: Color) -> void:
 func apply_knockback(force: Vector2):
 	knockback_velocity = force
 
+## 敌人最多能被顶到哪儿（画布像素）：顶部 HUD 之下，单词和 HP 数字始终看得见
+func knockback_top_limit() -> float:
+	return FIELD_TOP_Y
+
+## 击退（按位移版）：说「想顶回多少设计像素」就行，不用直接给速度。
+## 减速度和 _process 里的衰减一致（500 画布像素/秒²），所以 v = √(2·a·d)。
+## 好处：叠了多少强化都有一个硬上限（KNOCKBACK_MAX_PX），而且到头就不再推。
+func knock_back_by(design_px: float) -> void:
+	var want: float = clampf(design_px, 0.0, KNOCKBACK_MAX_PX) * Global.CANVAS_SCALE
+	var room: float = maxf(position.y - knockback_top_limit(), 0.0)
+	want = minf(want, room)
+	if want <= 1.0:
+		return
+	apply_knockback(Vector2(0.0, -sqrt(2.0 * 500.0 * Global.CANVAS_SCALE * want)))
+
 ## 逐字母点射命中：轻微向上击退 + 受击闪白 + 扣 1 点血（不抢走整词击杀）
 func on_typing_hit() -> void:
 	if is_dying:
 		return
 	if not is_frozen:
-		# 「点射」强化：每敲一个字母把目标往上顶一段，层数越高顶得越远。
-		# 血条掉多少孩子根本看不出来，被顶回去是看得见的——这才是这个强化真正的效果。
-		var push := 90.0 + Global.upgrade_value("POWER", [70.0, 130.0, 200.0])
+		# 「点射」强化：每敲一个字母把目标往上顶一小段，层数越高顶得越远。
+		# 这里是「位移」不是「速度」，所以不会因为叠强化就把敌人顶出屏幕。
+		var push := TYPING_KNOCKBACK_BASE + Global.upgrade_value("POWER", [5.0, 9.0, 14.0])
 		# 「力量」技能：击退也翻倍（伤害翻倍在这个游戏里看不出来，被顶回去看得见）
 		push *= Global.get_knockback_multiplier()
-		apply_knockback(Vector2(0.0, -push * Global.CANVAS_SCALE))
+		knock_back_by(push)
 	# 局内强化「双倍点射」：每敲一个字母的伤害随层数递增（1 → 2 / 3 / 4）
 	var chip := 1 + Global.upgrade_level("POWER")
 	if hp > chip:
@@ -485,14 +518,28 @@ func take_damage(amount: int, artillery: bool = true):
 	if hp <= 0:
 		die()
 
-## 技能处决（电弧等）：无视闪避直接消灭。
-## 「闪避」是给炮火用的，技能奖励如果被闪掉，孩子会觉得强化时灵时不灵。
-func execute() -> void:
-	if is_dying:
+## 电弧伤害：只扣血、绝不秒杀。
+## 以前这里是 execute() 直接消灭 —— 一条电弧能把满屏敌人（连 BOSS）都一发电死，
+## 拿了这个强化整局就结束了。现在电弧只负责把敌人削薄，人头必须靠自己把词敲完。
+const ZAP_RATIO := [0.25, 0.35, 0.45]
+## BOSS 血比别人厚得多，同样比例就成了「一条电弧破一个词」，所以再打个折
+const ZAP_BOSS_SCALE := 0.4
+
+func take_zap_damage(level: int) -> void:
+	if is_dying or hp <= 0:
 		return
-	hp = 0
+	var ratio: float = float(ZAP_RATIO[clampi(level, 1, 3) - 1])
+	if type == "BOSS":
+		ratio *= ZAP_BOSS_SCALE
+	var dmg: int = int(round(float(max_hp) * ratio))
+	# 永远留 1 点血：电弧只能替你把敌人削薄，打不死（否则和「打字才是输出」的设计相反）
+	dmg = mini(dmg, hp - 1)
+	if dmg <= 0:
+		return
+	hp -= dmg
 	_update_hp_label()
-	die()
+	_flash_damage()
+	show_floating_text("-%d" % dmg, Color(1.0, 0.93, 0.35))
 
 
 func die():
@@ -504,7 +551,7 @@ func die():
 	# 爆炸：按单词层级换色、按敌人类型缩放（TANK 炸得大）
 	_spawn_explosion()
 	_trigger_special_effect()
-	if Global.has_upgrade("ZAP") and not _zapped:
+	if Global.has_upgrade("ZAP"):
 		_zap_nearest()
 	if Global.has_flame_active():
 		apply_splash_damage()
@@ -557,28 +604,33 @@ func _screen_radius() -> float:
 
 ## 局内强化「连锁电弧」：打掉这只时，给最近的另一只来一下
 func _zap_nearest() -> void:
-	# 电弧：打掉这只时，最近的 1 / 2 / 3 只（看层数）直接被电死。
-	# 原来是「电掉 1/4 血」——可这游戏打死敌人全靠打字，血条掉多少孩子根本看不出来，
-	# 强化拿了像没拿。现在直接消灭 + 画一道闪电，拿一次就看得见。
+	# 电弧：打掉这只时，最近的 1 / 2 / 3 只（看层数）各被电一下。
+	# 只扣血、不秒杀（见 take_zap_damage）：电弧是辅助输出，不能替玩家把词打完。
+	var level := Global.upgrade_level("ZAP")
+	if level <= 0:
+		return
 	var count := int(Global.upgrade_value("ZAP", [1, 2, 3]))
 	if count <= 0:
 		return
+	var now := Time.get_ticks_msec()
 	var others: Array = []
 	for other in get_tree().get_nodes_in_group("enemies"):
 		if other == self or not is_instance_valid(other):
 			continue
-		if other.is_queued_for_deletion() or bool(other.get("is_dying")) or bool(other.get("_zapped")):
+		if other.is_queued_for_deletion() or bool(other.get("is_dying")):
 			continue
-		if not other.has_method("take_damage"):
+		# 刚被电过的跳过：一次爆炸连锁死好几只时别在同一个目标上来回电
+		if now - int(other.get("_last_zap_ms")) < ZAP_CHAIN_GUARD_MS:
+			continue
+		if not other.has_method("take_zap_damage"):
 			continue
 		others.append(other)
 	others.sort_custom(func(a, b): return global_position.distance_to(a.global_position) < global_position.distance_to(b.global_position))
 	for i in range(mini(count, others.size())):
 		var victim = others[i]
 		_draw_zap(victim)
-		victim.set("_zapped", true)
-		if victim.has_method("execute"):
-			victim.execute()
+		victim.set("_last_zap_ms", now)
+		victim.take_zap_damage(level)
 
 
 ## 电弧本身也得看得见：从这只敌人到那只敌人拉一条抖动的闪电，0.25 秒后淡出。

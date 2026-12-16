@@ -73,6 +73,18 @@ func _process(_delta: float) -> bool:
 			if ticks >= 8:
 				print("打词后敌人数量=", get_nodes_in_group("enemies").size())
 				_shot("res://tests/vis_toast.png")
+				# 暂停：截图里要看到暂停面板 + 战场定住不动
+				G.set_paused(true)
+				step = 5
+				ticks = 0
+		5:
+			if ticks >= 40:
+				var frozen := 0
+				for e in get_nodes_in_group("enemies"):
+					if is_instance_valid(e):
+						frozen += 1
+				print("暂停 40 帧后敌人数量=", frozen)
+				_shot("res://tests/vis_paused.png")
 				quit()
 	return false
 

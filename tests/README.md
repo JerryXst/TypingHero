@@ -40,7 +40,7 @@
 
 # 自由选目标 + 道具真的生效：场上有 STUDENT 和 SHE 时敲 SHE 只能打掉 SHE；
 # 同前缀的左侧道具词能敲完（以前永远被敌人抢输入）；PEN/PENCIL 这种前缀冲突按空格确认；
-# 电弧真的电死、点射击退、HUD 上写出生效中的效果；弹强化卡会清掉手上的半截输入
+# 电弧只削血、点射击退、HUD 上写出生效中的效果；弹强化卡会清掉手上的半截输入
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/free_typing_test.gd
 
 # 波次节奏：波目标 6~7 只、每波换一个主题（急速/装甲/蜂群/精英）、
@@ -64,9 +64,13 @@
 # 截图排查用：跑一段真实游戏、射一发激光、存 tests/shot.png
 /Applications/Godot.app/Contents/MacOS/Godot --path . --script res://tests/capture.gd
 
-# 视觉自检（要开窗口，真渲染）：大窗口 / 缩回默认 / 打对一个词
-# 分别存 tests/vis_big.png、vis_small.png、vis_toast.png
+# 视觉自检（要开窗口，真渲染）：大窗口 / 缩回默认 / 打对一个词 / 暂停中
+# 分别存 tests/vis_big.png、vis_small.png、vis_toast.png、vis_paused.png
 /Applications/Godot.app/Contents/MacOS/Godot --path . --script res://tests/visual_check.gd
+
+# 暂停真的停住战场（敌人 + 侧栏道具）/ 逐字母击退有上限、不出画面 /
+# 电弧只削血、绝不秒杀（1 血怪与 BOSS 都电不死）
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/pause_knockback_zap_test.gd
 ```
 
 两边最后打印 `TEST: PASS` 就算通过。

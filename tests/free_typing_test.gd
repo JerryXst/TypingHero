@@ -53,7 +53,7 @@ func _run_checks() -> void:
 	_test_side_word_with_enemy_same_prefix()
 	_test_prefix_collision_confirm_short()
 	_test_prefix_collision_type_long()
-	_test_zap_really_kills()
+	_test_zap_damages_only()
 	_test_power_upgrade_pushes_target()
 	_test_skill_hud_shows_effect()
 	_test_upgrade_offer_clears_stale_input()
@@ -207,19 +207,28 @@ func _test_prefix_collision_type_long() -> void:
 	_clear_enemies()
 
 
-## 「连锁电弧」以前只是电掉血（血条掉多少看不出来 = 拿了像没拿），现在必须真的电死
-func _test_zap_really_kills() -> void:
+## 「连锁电弧」：只削血、绝不秒杀
+## 以前是直接电死（连 BOSS 都一发电死），拿了这个强化整局就结束了
+func _test_zap_damages_only() -> void:
 	_clear_enemies()
 	_clear_active_words()
 	upgrades_reset()
 	G.add_upgrade("ZAP")
 	var victim = _spawn_enemy("DOG", 200.0)
 	var target = _spawn_enemy("CAT", 400.0)
+	var max0: int = victim.max_hp
+	var hp0: int = victim.hp
 	_type("CAT")
 	if _alive(target):
 		_fail("主目标 CAT 没被打死")
-	if _alive(victim):
-		_fail("电弧 Lv1 没有把最近的另一只电死（强化仍然无感）")
+	if not _alive(victim):
+		_fail("电弧把旁边的敌人秒杀了（电弧只能削血，人头必须靠打字）")
+		_clear_enemies()
+		return
+	var lost: int = hp0 - victim.hp
+	var want: int = int(round(float(max0) * 0.25))
+	if lost != want:
+		_fail("电弧 Lv1 应该削掉 25%% 最大血量：掉了 %d（应为 %d）" % [lost, want])
 	_clear_enemies()
 
 
