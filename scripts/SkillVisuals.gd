@@ -31,9 +31,9 @@ func _on_skill_activated(skill_name):
 			power_overlay.show()
 			_start_overlay_pulse(power_overlay, 0.0, 0.2)
 		"ICE":
-			_flash(Color(0, 1, 1, 0.3))
+			_flash(Color(0, 1, 1, 0.16))
 		"FLAME":
-			_flash(Color(1, 0.35, 0, 0.25))
+			_flash(Color(1, 0.35, 0, 0.14))
 
 func _on_skill_deactivated(skill_name):
 	match skill_name:

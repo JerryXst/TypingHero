@@ -35,6 +35,8 @@ var _wobble_time: float = 0.0
 var _last_artillery_ms: int = 0
 ## 出生后过了多久（「寒冰力场」强化只压前几秒）
 var _age: float = 0.0
+## 被电弧咬过：电弧杀死的敌人不能再触发电弧，否则会连锁把满屏敌人一次清完
+var _zapped: bool = false
 
 ## 寒冰力场：刚刷出来的敌人慢这么久
 const ICE_SLOW_SECONDS := 2.5
@@ -181,18 +183,19 @@ func _refresh_word_label() -> void:
 	if word == "":
 		lbl.text = ""
 		return
-	# 逐字高亮：锁定目标或未锁定状态下匹配前缀变绿；已有别的锁定目标时其余敌人保持正常色
+	# 逐字高亮：所有「以当前输入为前缀」的敌人一起变绿，孩子能看见自己这一串字母还能打到谁。
+	# 以前只会给「锁定的那一只」上色，而锁定又是自动选的，看起来就像游戏在替他选目标。
+	# 不匹配的几只不再涂红：自由选目标以后，场上大部分词都是「不匹配」的红，只会满屏噪音。
 	var head: String = word
-	var has_other_lock: bool = is_instance_valid(Global.locked_enemy) and Global.locked_enemy != self
-	if _typed_prefix != "" and word.begins_with(_typed_prefix) and not has_other_lock:
+	if _typed_prefix != "" and word.begins_with(_typed_prefix):
 		head = "[color=#5cff9d]%s[/color]%s" % [_typed_prefix, word.substr(_typed_prefix.length())]
-	elif _typed_prefix != "" and not has_other_lock:
-		head = "[color=#ff7b7b]%s[/color]" % word
 	var lock_mark := "[color=#ffd95c]▶[/color] " if is_locked else ""
 	# 战场上的标签必须短：emoji + 单词一行、中文一行。
 	# 例句以前也贴在这里，四行文字一多就互相压成一团，改到打对后的底部提示里显示。
 	var word_size: int = 21
-	if word.length() >= 9:
+	if word.length() >= 12:
+		word_size = 14
+	elif word.length() >= 9:
 		word_size = 16
 	elif word.length() >= 7:
 		word_size = 18
@@ -449,7 +452,12 @@ func on_typing_hit() -> void:
 	if is_dying:
 		return
 	if not is_frozen:
-		apply_knockback(Vector2(0.0, -90.0 * Global.CANVAS_SCALE))
+		# 「点射」强化：每敲一个字母把目标往上顶一段，层数越高顶得越远。
+		# 血条掉多少孩子根本看不出来，被顶回去是看得见的——这才是这个强化真正的效果。
+		var push := 90.0 + Global.upgrade_value("POWER", [70.0, 130.0, 200.0])
+		# 「力量」技能：击退也翻倍（伤害翻倍在这个游戏里看不出来，被顶回去看得见）
+		push *= Global.get_knockback_multiplier()
+		apply_knockback(Vector2(0.0, -push * Global.CANVAS_SCALE))
 	# 局内强化「双倍点射」：每敲一个字母的伤害随层数递增（1 → 2 / 3 / 4）
 	var chip := 1 + Global.upgrade_level("POWER")
 	if hp > chip:
@@ -477,6 +485,16 @@ func take_damage(amount: int, artillery: bool = true):
 	if hp <= 0:
 		die()
 
+## 技能处决（电弧等）：无视闪避直接消灭。
+## 「闪避」是给炮火用的，技能奖励如果被闪掉，孩子会觉得强化时灵时不灵。
+func execute() -> void:
+	if is_dying:
+		return
+	hp = 0
+	_update_hp_label()
+	die()
+
+
 func die():
 	if is_dying:
 		return
@@ -486,7 +504,7 @@ func die():
 	# 爆炸：按单词层级换色、按敌人类型缩放（TANK 炸得大）
 	_spawn_explosion()
 	_trigger_special_effect()
-	if Global.has_upgrade("ZAP"):
+	if Global.has_upgrade("ZAP") and not _zapped:
 		_zap_nearest()
 	if Global.has_flame_active():
 		apply_splash_damage()
@@ -539,24 +557,58 @@ func _screen_radius() -> float:
 
 ## 局内强化「连锁电弧」：打掉这只时，给最近的另一只来一下
 func _zap_nearest() -> void:
-	var best: Node2D = null
-	var best_dist: float = INF
+	# 电弧：打掉这只时，最近的 1 / 2 / 3 只（看层数）直接被电死。
+	# 原来是「电掉 1/4 血」——可这游戏打死敌人全靠打字，血条掉多少孩子根本看不出来，
+	# 强化拿了像没拿。现在直接消灭 + 画一道闪电，拿一次就看得见。
+	var count := int(Global.upgrade_value("ZAP", [1, 2, 3]))
+	if count <= 0:
+		return
+	var others: Array = []
 	for other in get_tree().get_nodes_in_group("enemies"):
 		if other == self or not is_instance_valid(other):
 			continue
-		if other.is_queued_for_deletion() or bool(other.get("is_dying")):
+		if other.is_queued_for_deletion() or bool(other.get("is_dying")) or bool(other.get("_zapped")):
 			continue
-		var node := other as Node2D
-		if node == null:
+		if not other.has_method("take_damage"):
 			continue
-		var dist: float = global_position.distance_to(node.global_position)
-		if dist < best_dist:
-			best_dist = dist
-			best = node
-	if best == null or not best.has_method("take_damage"):
+		others.append(other)
+	others.sort_custom(func(a, b): return global_position.distance_to(a.global_position) < global_position.distance_to(b.global_position))
+	for i in range(mini(count, others.size())):
+		var victim = others[i]
+		_draw_zap(victim)
+		victim.set("_zapped", true)
+		if victim.has_method("execute"):
+			victim.execute()
+
+
+## 电弧本身也得看得见：从这只敌人到那只敌人拉一条抖动的闪电，0.25 秒后淡出。
+func _draw_zap(victim: Node2D) -> void:
+	if not is_instance_valid(victim):
 		return
-	var max_h: float = float(best.get("max_hp"))
-	best.take_damage(maxi(1, int(round(max_h * Global.upgrade_value("ZAP", [0.25, 0.34, 0.5])))), false)
+	var host = get_tree().current_scene
+	if host == null:
+		host = get_parent()
+	if host == null:
+		return
+	var line := Line2D.new()
+	line.width = 3.0 * Global.CANVAS_SCALE
+	line.default_color = Color(1.0, 0.93, 0.35)
+	line.z_index = 12
+	var start: Vector2 = global_position
+	var finish: Vector2 = victim.global_position
+	var points := PackedVector2Array()
+	var segments := 6
+	for i in range(segments + 1):
+		var t := float(i) / float(segments)
+		var p: Vector2 = start.lerp(finish, t)
+		if i > 0 and i < segments:
+			p += Vector2(randf_range(-16.0, 16.0), randf_range(-16.0, 16.0)) * Global.CANVAS_SCALE
+		points.append(p)
+	line.points = points
+	host.add_child(line)
+	var tw := line.create_tween()
+	tw.tween_property(line, "modulate:a", 0.0, 0.25)
+	tw.tween_callback(line.queue_free)
 
 
 func _trigger_special_effect() -> void:
@@ -594,13 +646,21 @@ func _trigger_heal_pulse() -> void:
 	Global.heal_base(10)
 
 func apply_splash_damage():
-	var splash_radius = 100.0 * Global.CANVAS_SCALE
-	var splash_damage = 10
+	# 火焰：打对单词时把爆炸范围翻倍，并且把周围的敌人往上顶开。
+	# 原来只扣 10 点血——这个游戏里血条掉多少完全看不出来，强化拿了像没拿。
+	var splash_radius = 150.0 * Global.CANVAS_SCALE
+	var splash_damage = 28
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if enemy == self or not is_instance_valid(enemy):
 			continue
-		if global_position.distance_to(enemy.global_position) <= splash_radius and enemy.has_method("take_damage"):
-			enemy.take_damage(splash_damage)
+		if bool(enemy.get("is_dying")):
+			continue
+		if global_position.distance_to(enemy.global_position) > splash_radius:
+			continue
+		if enemy.has_method("apply_knockback"):
+			enemy.apply_knockback(Vector2(0.0, -260.0 * Global.CANVAS_SCALE))
+		if enemy.has_method("take_damage"):
+			enemy.take_damage(splash_damage, false)
 
 func _update_hp_label():
 	if has_node("HPLabel"):

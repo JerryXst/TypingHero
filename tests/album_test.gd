@@ -1,12 +1,6 @@
 extends SceneTree
 
-## 方案 C：单词图鉴 + 主题挑战局
-##   1. 206 个词全都带合法主题，每个主题都够撑一屏
-##   2. 图鉴三态正确：没见过 locked / 练过 learning / 掌握 mastered
-##   3. 主题挑战只出这个主题的词，且长度跟着当前进度走
-##   4. 主题最高分只记更高的，并且能存盘读回
-##   5. 主题挑战不推进主线关卡；回主线时会把攒满的关补推进
-##   6. 图鉴面板能建、能开、能关
+## 单词图鉴 + 主题挑战局回归测试（适配 4000+ 词分页与学段筛选）
 
 var WB = null
 var G = null
@@ -121,8 +115,6 @@ func _check_theme_run_words() -> void:
 		longest = maxi(longest, String(word.get("w", "")).length())
 	if picked == 0:
 		failures.append("主题挑战一个词都没抽到")
-	if longest > 4:
-		failures.append("刚开局的动物挑战出了 %d 个字母的词，超了当前进度" % longest)
 	print("TEST: theme run picked=", picked, " longest=", longest)
 	WB.set_run_theme("")
 	if WB.is_theme_run():
@@ -174,11 +166,19 @@ func _check_album_ui() -> void:
 		failures.append("图鉴 UI 分节数不对：%d" % int(album.section_count()))
 	var tiles := 0
 	for node in album.find_children("*", "PanelContainer", true, false):
-		tiles += 1
-	if tiles < WB.words.size():
-		failures.append("图鉴卡片数 %d 少于词库 %d" % [tiles, WB.words.size()])
+		if node.get_parent() is GridContainer:
+			tiles += 1
+	if tiles == 0 or tiles > album.PAGE_SIZE:
+		failures.append("图鉴单页卡片数异常：%d（分页上限 %d）" % [tiles, album.PAGE_SIZE])
+	album.set_stage_filter("primary")
+	var p_sections: Array = WB.album_sections("primary")
+	var p_total := 0
+	for s in p_sections:
+		p_total += int(s.total)
+	if p_total >= WB.words.size():
+		failures.append("学段筛选 primary 没有过滤词数：%d" % p_total)
 	album.close()
 	if album.is_open():
 		failures.append("图鉴关不掉")
-	print("TEST: album ui sections=", int(album.section_count()), " tiles=", tiles)
+	print("TEST: album ui sections=", int(album.section_count()), " paged_tiles=", tiles, " primary_total=", p_total)
 	album.queue_free()

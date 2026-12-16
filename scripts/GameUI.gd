@@ -9,6 +9,8 @@ extends Control
 
 var score_label: Label
 var input_label: Label
+var _input_text := ""
+var _input_hint_expires_ms := 0
 var weapon_label: Label
 var skill_label: Label
 var time_label: Label
@@ -29,6 +31,8 @@ var pause_button: Button
 var menu_overlay: Panel
 var pause_overlay: Panel
 var album: Control
+var vocab_overlay: Control
+var menu_vocab_label: Label
 # BOSS 战顶部条：只剩几个词 + 倒计时
 var boss_panel: Panel
 var boss_title: Label
@@ -40,8 +44,9 @@ var _skip_next_wave_banner := false
 ## 上一波清空时的战绩，和「下一波主题」合成一条横幅一起显示（不互相覆盖）
 var _wave_report := ""
 
-const HINT_MAIN := "敲敌人头上的单词秒掉它\n连打对 3 次 = 学会一个词\n一关 6 个词学会就进下一关"
-const HINT_THEME := "敲敌人头上的单词秒掉它\n连打对 3 次 = 学会一个词\n挑战局只出这个主题的词"
+const HINT_MAIN := "敲敌人头上的单词秒掉它\n错键不清空进度，Backspace 可退格\n连打对即可掌握当前词\n按教学进度自动闯关"
+const HINT_THEME := "敲敌人头上的单词秒掉它\n错键不清空进度，Backspace 可退格\n连打对即可学会一个词\n挑战局只出这个主题的词"
+const HINT_UNIT := "敲敌人头上的单词秒掉它\n错键不清空进度，Backspace 可退格\n连打对即可学会一个词\n自由练习：只出本单元的词"
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -51,6 +56,7 @@ func _ready():
 	_build_menu_overlay()
 	_build_pause_overlay()
 	_build_album()
+	_build_vocab_overlay()
 	_connect_global_signals()
 	_configure_game_over_panel()
 	# 震动只晃战场，不晃 HUD（否则单词跟着拘看不清）
@@ -61,6 +67,9 @@ func _process(_delta):
 	_update_weapon_timer_bar()
 	_update_time_label()
 	_update_skill_label()
+	if _input_hint_expires_ms > 0 and Time.get_ticks_msec() >= _input_hint_expires_ms:
+		_input_hint_expires_ms = 0
+		_render_input_label()
 
 func _connect_global_signals():
 	if not Global.hp_changed.is_connected(_on_hp_updated):
@@ -77,6 +86,8 @@ func _connect_global_signals():
 		Global.weapon_changed.connect(_on_weapon_changed)
 	if not Global.input_updated.is_connected(_on_input_updated):
 		Global.input_updated.connect(_on_input_updated)
+	if not Global.typing_hint_updated.is_connected(_on_typing_hint_updated):
+		Global.typing_hint_updated.connect(_on_typing_hint_updated)
 	if not Global.pause_changed.is_connected(_on_pause_changed):
 		Global.pause_changed.connect(_on_pause_changed)
 	if not Global.game_started.is_connected(_on_game_started):
@@ -224,14 +235,16 @@ func _build_hud():
 	middle_panel.add_child(wave_banner_bg)
 	middle_panel.add_child(wave_banner)
 
-	skill_label = _make_label("ACTIVE: None", 14)
+	skill_label = _make_label("生效中：无", 14)
 	skill_label.position = Vector2(12, 32)
+	skill_label.size = Vector2(216, 44)
+	skill_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	left_panel.add_child(skill_label)
 
 	# 本局拿到的强化（方案 B）
 	upgrade_label = _make_label("", 13)
 	upgrade_label.add_theme_color_override("font_color", Color(1.0, 0.86, 0.45))
-	upgrade_label.position = Vector2(12, 56)
+	upgrade_label.position = Vector2(12, 80)
 	upgrade_label.size = Vector2(232, 70)
 	upgrade_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	left_panel.add_child(upgrade_label)
@@ -258,8 +271,8 @@ func _build_hud():
 	input_label.anchor_right = 0.5
 	input_label.anchor_top = 1.0
 	input_label.anchor_bottom = 1.0
-	input_label.offset_left = -160.0
-	input_label.offset_right = 160.0
+	input_label.offset_left = -260.0
+	input_label.offset_right = 260.0
 	input_label.offset_top = -118.0
 	input_label.offset_bottom = -86.0
 	input_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -305,6 +318,19 @@ func _build_hud():
 		Global.word_learned.connect(_on_word_learned)
 
 
+## 道具生效时底部的小提示（复用「学到了」那条），不遮战场也不打断敲字
+func _show_skill_toast(effect_label: String) -> void:
+	if learn_toast == null:
+		return
+	learn_toast.text = "[center][color=#5cff9d][font_size=20]道具生效：%s[/font_size][/color][/center]" % effect_label
+	learn_toast.modulate.a = 1.0
+	if learn_toast_tween != null and learn_toast_tween.is_valid():
+		learn_toast_tween.kill()
+	learn_toast_tween = create_tween()
+	learn_toast_tween.tween_interval(1.6)
+	learn_toast_tween.tween_property(learn_toast, "modulate:a", 0.0, 0.4)
+
+
 ## 打对单词后底部的小提示：「APPLE = 苹果 · I eat one apple.」
 func _on_word_learned(word: String, word_cn: String, word_example: String) -> void:
 	if learn_toast == null:
@@ -340,12 +366,12 @@ func _build_menu_overlay():
 	add_child(menu_overlay)
 	var box = VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_CENTER)
-	box.offset_left = -290
-	box.offset_top = -262
-	box.offset_right = 290
-	box.offset_bottom = 190
+	box.offset_left = -300
+	box.offset_top = -300
+	box.offset_right = 300
+	box.offset_bottom = 260
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	box.add_theme_constant_override("separation", 14)
+	box.add_theme_constant_override("separation", 12)
 	menu_overlay.add_child(box)
 	var title = _make_label("TYPING HERO", 46)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -357,12 +383,19 @@ func _build_menu_overlay():
 	how_to.bbcode_enabled = true
 	how_to.fit_content = true
 	how_to.scroll_active = false
-	how_to.custom_minimum_size = Vector2(580, 170)
+	how_to.custom_minimum_size = Vector2(580, 160)
 	how_to.text = "[center][color=#5cff9d]敲敌人头上的英文单词，单词打对就秒了它。[/color]\n[color=#9a9a9a]炮火只能把敌人打残，打不死。[/color]\n\nLeft column: type SKILL words for buffs.\nRight column: type WEAPON words to change guns for 10 seconds.\nType A–Z, Backspace edits, Esc pauses.\nStop enemies before they reach the base.[/center]"
 	box.add_child(how_to)
+	menu_vocab_label = _make_label("", 14)
+	menu_vocab_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	menu_vocab_label.add_theme_color_override("font_color", Color(0.68, 0.90, 1.0))
+	box.add_child(menu_vocab_label)
 	var start_button = _make_button("START RUN")
 	start_button.pressed.connect(_on_start_pressed)
 	box.add_child(start_button)
+	var vocab_button = _make_button("📖 词库选择与教学配置")
+	vocab_button.pressed.connect(_on_vocab_pressed)
+	box.add_child(vocab_button)
 	var album_button = _make_button("📚 单词图鉴 / 主题挑战")
 	album_button.pressed.connect(_on_album_pressed)
 	box.add_child(album_button)
@@ -441,6 +474,45 @@ func _build_album():
 	album.theme_challenge_requested.connect(_on_theme_challenge_requested)
 
 
+func _build_vocab_overlay():
+	vocab_overlay = preload("res://scripts/VocabOverlay.gd").new()
+	vocab_overlay.name = "VocabOverlay"
+	add_child(vocab_overlay)
+	vocab_overlay.start_curriculum_requested.connect(_on_vocab_start_requested)
+	vocab_overlay.unit_challenge_requested.connect(_on_unit_challenge_requested)
+
+
+func _on_vocab_pressed():
+	if vocab_overlay == null:
+		return
+	vocab_overlay.open()
+
+
+func _on_vocab_start_requested():
+	menu_overlay.hide()
+	pause_overlay.hide()
+	game_over_panel.hide()
+	_set_battlefield_chrome_visible(true)
+	GameFeel.reset()
+	_update_upgrade_label()
+	Global.start_game()
+
+
+func _on_unit_challenge_requested(book_id: String, unit_id: String):
+	if album != null:
+		album.close()
+	menu_overlay.hide()
+	pause_overlay.hide()
+	game_over_panel.hide()
+	if upgrade_overlay != null:
+		upgrade_overlay.hide()
+	_set_battlefield_chrome_visible(true)
+	GameFeel.reset()
+	_update_upgrade_label()
+	Global.start_game("", "%s::%s" % [book_id, unit_id])
+	_refresh_tier_label()
+
+
 func _on_album_pressed():
 	if album == null:
 		return
@@ -456,6 +528,7 @@ func _on_theme_challenge_requested(theme_key: String):
 	game_over_panel.hide()
 	if upgrade_overlay != null:
 		upgrade_overlay.hide()
+	_set_battlefield_chrome_visible(true)
 	GameFeel.reset()
 	Global.start_game(theme_key)
 	_refresh_tier_label()
@@ -468,6 +541,8 @@ func _show_main_menu():
 	GameFeel.stop_bgm(0.4)
 	if album != null:
 		album.close()
+	if vocab_overlay != null:
+		vocab_overlay.close()
 	menu_overlay.show()
 	pause_overlay.hide()
 	game_over_panel.hide()
@@ -490,8 +565,10 @@ func _on_combo_changed(combo: int) -> void:
 	combo_label.text = "连击 x%d" % combo if combo >= 2 else ""
 
 
-## 层级进度刷新：「词汇 Lv2 · 已掌握 5/8 → Lv3」；主题挑战时换成主题名 + 最高分
+## 层级/教材进度刷新
 func _refresh_tier_label() -> void:
+	if menu_vocab_label != null:
+		menu_vocab_label.text = "当前词库：%s" % WordBank.config_summary()
 	if tier_label == null:
 		return
 	_refresh_hint()
@@ -503,14 +580,25 @@ func _refresh_tier_label() -> void:
 			WordBank.theme_best_score(Global.run_theme),
 		]
 		return
+	if Global.run_unit != "":
+		tier_label.text = "📖 %s · 自由练习 · 最高 %d" % [
+			WordBank.run_unit_label(),
+			WordBank.unit_best_score(Global.run_unit),
+		]
+		return
 	tier_label.text = WordBank.tier_summary()
 
 
-## 侧栏底部提示：主题挑战局不会推进主线关卡，规则文案要跟着换
+## 侧栏底部提示：主题挑战 / 单元自由练习 / 主线关卡分别展示规则文案
 func _refresh_hint() -> void:
 	if hint_label == null:
 		return
-	hint_label.text = HINT_THEME if Global.run_theme != "" else HINT_MAIN
+	if Global.run_theme != "":
+		hint_label.text = HINT_THEME
+	elif Global.run_unit != "":
+		hint_label.text = HINT_UNIT
+	else:
+		hint_label.text = HINT_MAIN
 
 func _on_start_pressed():
 	menu_overlay.hide()
@@ -579,7 +667,9 @@ func _on_hp_updated(new_hp):
 		hp_label.modulate = Color.RED if new_hp < 30 else Color.WHITE
 
 func _on_input_updated(input_text: String, is_error: bool):
-	input_label.text = "TYPE: %s" % input_text
+	_input_text = input_text
+	_input_hint_expires_ms = 0
+	_render_input_label()
 	if is_error:
 		_play_tone(180.0, 0.08, 0.16)
 		input_label.modulate = Color.RED
@@ -588,11 +678,40 @@ func _on_input_updated(input_text: String, is_error: bool):
 	else:
 		input_label.modulate = Color.WHITE
 
-func _on_skill_changed(_skill_name):
+
+## 输入框统一在这里渲染：正常显示已敲的字母；
+## 如果这个词正好等于场上的短词、同时还有以它为前缀的长词（PEN / PENCIL），
+## 就提示可以按空格确认是短词，否则孩子会以为「敲完了却没反应」。
+func _render_input_label() -> void:
+	if input_label == null:
+		return
+	var text := "TYPE: %s" % _input_text
+	if Global.typing_pending_exact and _input_text != "":
+		text += "   [空格]确认"
+	input_label.text = text
+
+
+func _on_typing_hint_updated(expected_letters: Array) -> void:
+	_input_hint_expires_ms = 0
+	if input_label == null or expected_letters.is_empty():
+		return
+	var choices := PackedStringArray()
+	for letter in expected_letters:
+		choices.append(String(letter))
+	input_label.text = "TYPE: %s   NEXT: %s" % [_input_text, " / ".join(choices)]
+	_input_hint_expires_ms = Time.get_ticks_msec() + 1500
+
+func _on_skill_changed(skill_name):
 	_update_skill_label()
 	_on_hp_updated(Global.current_hp)
 	if Global.is_game_active:
 		_play_tone(880.0, 0.06, 0.12)
+	# 技能生效时在屏幕下方报一下「到底拿到了什么」。
+	# 不用中间的大横幅：那会盖住战场上的单词，而且技能是顺手拿的，不值得遮一大块。
+	if skill_name is String and String(skill_name) != "":
+		var label := String(Global.SKILL_LABELS.get(String(skill_name), String(skill_name)))
+		if Global.has_skill(String(skill_name)):
+			_show_skill_toast(label)
 
 func _on_game_over():
 	pause_overlay.hide()
@@ -609,6 +728,8 @@ func _on_game_over():
 		label.text += "\n最高连击: x%d" % Global.best_combo
 	if Global.run_theme != "":
 		label.text += "\n%s 挑战 · 最高分 %d" % [WordBank.theme_label(Global.run_theme), WordBank.theme_best_score(Global.run_theme)]
+	elif Global.run_unit != "":
+		label.text += "\n📖 %s · 最高分 %d" % [WordBank.run_unit_label(), WordBank.unit_best_score(Global.run_unit)]
 	_show_word_book()
 	WordBank.save_progress()
 
@@ -655,7 +776,12 @@ func _update_weapon_timer_bar():
 		weapon_timer_bar.hide()
 
 func _update_skill_label():
-	skill_label.text = "ACTIVE: %s" % Global.get_active_skill_summary()
+	if skill_label == null:
+		return
+	# 以前这里是 "ACTIVE: POWER" 这种内部变量名，没有倒计时，又没有提示——
+	# 孩子敲完一个道具词，屏幕上什么都不变，当然会觉得「道具没有效果」。
+	var lines := Global.get_active_effect_lines()
+	skill_label.text = "生效中：%s" % ("无" if lines.is_empty() else "、".join(lines))
 
 func _update_time_label():
 	time_label.text = "TIME: %s" % _format_time(Global.elapsed_time)
@@ -969,7 +1095,7 @@ func _on_upgrade_ended() -> void:
 
 func _on_upgrade_picked(id: String) -> void:
 	var lv := Global.upgrade_level(id)
-	_show_wave_banner("[center][color=%s][font_size=20]强化获得：%s Lv%d[/font_size][/color][/center]" % [UpgradeSystem.color_for(id), UpgradeSystem.label_for(id), lv], 1.6)
+	_show_wave_banner("[center][color=%s][font_size=20]强化获得：%s Lv%d[/font_size][/color]\n[color=#dcdcdc][font_size=15]%s[/font_size][/color][/center]" % [UpgradeSystem.color_for(id), UpgradeSystem.label_for(id), lv, UpgradeSystem.desc_for(id)], 2.2)
 	_play_tone(1046.0, 0.14, 0.18)
 
 
@@ -1001,14 +1127,15 @@ func _update_upgrade_highlight(input_text: String) -> void:
 			panel.modulate = Color(0.55, 0.55, 0.6)
 
 
-## 通关一关：明确告诉孩子「进了哪一关、下一关几个字母」
+## 通关一关：明确告诉孩子「进了哪一关 / 哪个教材单元」
 func _on_lesson_cleared(cleared_index: int, next_index: int) -> void:
 	_refresh_tier_label()
 	var lesson := WordBank.get_lesson(next_index)
 	if lesson.is_empty():
 		_show_wave_banner("[center][color=#ffd95c][font_size=20]🏆 第 %d 关打完，全部关卡通关了！[/font_size][/color][/center]" % cleared_index, 2.6)
 		return
-	_show_wave_banner("[center][color=#5cff9d][font_size=19]✅ 第 %d 关通关！进入第 %d 关（%s 个字母的单词）[/font_size][/color][/center]" % [cleared_index, next_index, WordBank.tier_letters(int(lesson.tier))], 2.6)
+	var next_hint := WordBank.next_lesson_hint()
+	_show_wave_banner("[center][color=#5cff9d][font_size=19]✅ 第 %d 关通关！下一关：%s[/font_size][/color][/center]" % [cleared_index, next_hint], 2.6)
 	_play_tone(988.0, 0.16, 0.2)
 
 ## 菜单 / 结算这类全屏面板打开时，把战场底部那几件（输入回显、炮台、武器充能条）

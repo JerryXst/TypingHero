@@ -20,10 +20,10 @@ class GameConfig:
 	# 一上来就是全速，孩子第一个词还没敲完就漏怪了。
 	const ROOKIE_TIME := 60.0
 	const ROOKIE_SPEED_SCALE := 0.72
-	# 长词给更多时间：字母越多走得越慢（3 字母原速，8 字母起最多慢 30%）。
-	# 否则 ELEPHANT 和 CAT 一样快，等于长词天生不公平。
+	# 长词给更多时间：字母越多走得越慢（3 字母原速，10+ 字母起最多慢 42%）。
+	# 否则 CONGRATULATION 和 CAT 一样快，等于长词天生不公平。
 	const LONG_WORD_SLOW_PER_LETTER := 0.06
-	const LONG_WORD_SLOW_CAP := 0.30
+	const LONG_WORD_SLOW_CAP := 0.42
 
 	const ENEMY_TYPES = {
 		"STANDARD": {
@@ -132,6 +132,8 @@ signal game_over
 signal game_started
 signal pause_changed(is_paused)
 signal input_updated(input_text, is_error)
+## 错键后的辅助提示：当前有效前缀后可继续输入的字母
+signal typing_hint_updated(expected_letters)
 signal combo_changed(combo)
 ## 打对一个单词（学到手了）：用底部小提示把中文和例句再念一遍
 signal word_learned(word, word_cn, word_example)
@@ -149,8 +151,13 @@ signal boss_battle_ended(victory, bonus)
 signal upgrade_chosen(id)
 
 var locked_enemy: Node = null
+## 输入的字母刚好敲完一个短词，但场上还有以它为前缀的长词（PEN / PENCIL 同一个单元里就有）。
+## 这时先不击杀：继续敲就是长词，按空格/回车确认是短词。
+var typing_pending_exact: bool = false
 ## 主题挑战局的主题（空 = 主线关卡）
 var run_theme: String = ""
+## 单单元自由练习（格式 "book_id::unit_id"，空 = 主线关卡）
+var run_unit: String = ""
 var current_wave: int = 1
 var wave_kills: int = 0
 var wave_target: int = 6
@@ -268,29 +275,41 @@ func reset_game_state(emit_updates: bool = true):
 	upgrades.clear()
 	upgrade_pending = false
 	run_theme = ""
+	run_unit = ""
 	if is_instance_valid(WordBank):
 		WordBank.set_run_theme("")
+		WordBank.set_run_unit("", "")
 	is_game_active = false
 	if emit_updates:
 		score_updated.emit(score)
 		hp_changed.emit(current_hp)
 		weapon_changed.emit(current_weapon)
 		input_updated.emit("", false)
+		typing_hint_updated.emit([])
 		wave_changed.emit(current_wave, wave_kills, wave_target)
 
-func start_game(theme: String = ""):
+func start_game(theme: String = "", unit_key: String = ""):
 	reset_game_state(false)
 	run_theme = String(theme).strip_edges()
+	run_unit = String(unit_key).strip_edges() if run_theme == "" else ""
 	if is_instance_valid(WordBank):
 		WordBank.set_run_theme(run_theme)
-		if run_theme == "":
+		if run_unit != "":
+			var parts := run_unit.split("::")
+			if parts.size() == 2:
+				WordBank.set_run_unit(parts[0], parts[1])
+			else:
+				run_unit = ""
+		if run_theme == "" and run_unit == "":
 			WordBank.save_progress()
 	is_game_active = true
 	get_tree().paused = false
+	typing_pending_exact = false
 	score_updated.emit(score)
 	hp_changed.emit(current_hp)
 	weapon_changed.emit(current_weapon)
 	input_updated.emit("", false)
+	typing_hint_updated.emit([])
 	wave_changed.emit(current_wave, wave_kills, wave_target)
 	_emit_wave_modifier()
 	game_started.emit()
@@ -347,12 +366,15 @@ func take_base_damage(amount: int):
 		game_over.emit()
 
 
-## 主题挑战局结束时把最高分存下来（图鉴里显示）
+## 主题 / 单单元挑战局结束时把最高分存下来
 func record_theme_best() -> void:
-	if run_theme == "" or not is_instance_valid(WordBank):
+	if not is_instance_valid(WordBank):
 		return
-	WordBank.record_theme_score(run_theme, score)
-	if is_instance_valid(WordBank):
+	if run_theme != "":
+		WordBank.record_theme_score(run_theme, score)
+		WordBank.save_progress()
+	elif run_unit != "":
+		WordBank.record_unit_score(run_unit, score)
 		WordBank.save_progress()
 
 func set_weapon(weapon_name: String):
@@ -450,6 +472,38 @@ func get_active_skill_summary() -> String:
 
 func show_skill_feedback(skill_name: String):
 	skill_activated.emit(skill_name)
+
+
+## 左侧道具词的效果短标：HUD 上要写清楚「拿了它到底在干什么」，
+## 否则孩子只看到一个英文单词闪一下，根本不知道发生了什么。
+const SKILL_LABELS := {
+	"POWER": "力量 击退×2",
+	"SPEED": "加速 射速×2",
+	"FLAME": "火焰 爆炸击退",
+	"ICE": "冰冻 定住全场",
+	"SHIELD": "护盾 免伤1次",
+	"HEAL": "治疗",
+}
+
+## HUD「生效中」列表：每个技能带上剩余秒数。
+## 以前这里只有 "ACTIVE: POWER" 这种内部代号，而且没有倒计时，看起来就像什么都没发生。
+func get_active_effect_lines() -> PackedStringArray:
+	var lines := PackedStringArray()
+	for skill_name in active_skills.keys():
+		if not bool(active_skills[skill_name]):
+			continue
+		var label := String(SKILL_LABELS.get(skill_name, skill_name))
+		var timer = skill_timers.get(skill_name)
+		if timer != null and is_instance_valid(timer) and timer.time_left > 0.0:
+			lines.append("%s %.0fs" % [label, ceil(timer.time_left)])
+		else:
+			lines.append(label)
+	return lines
+
+## 「力量」：炮火的击退也翻倍。
+## 伤害翻倍在这个游戏里根本看不出来（打死敌人靠打字，血条无关），被顶回去是看得见的。
+func get_knockback_multiplier() -> float:
+	return 2.0 if has_skill("POWER") else 1.0
 
 ## 有没有某个局内强化
 func has_upgrade(id: String) -> bool:

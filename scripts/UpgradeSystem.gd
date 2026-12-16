@@ -24,9 +24,9 @@ const DEFS := {
 	"ZAP": {
 		"cn": "连锁电弧", "short": "电弧", "color": "#ffd95c",
 		"levels": [
-			"打掉一只怪时，最近的另一只被电掉 1/4 血",
-			"打掉一只怪时，最近的另一只被电掉 1/3 血",
-			"打掉一只怪时，最近的另一只被电掉一半血",
+			"打掉一只怪时，最近的另一只被电弧直接电死",
+			"打掉一只怪时，最近的两只被电弧直接电死",
+			"打掉一只怪时，最近的三只被电弧直接电死",
 		],
 	},
 	"FAST": {
@@ -46,11 +46,11 @@ const DEFS := {
 		],
 	},
 	"POWER": {
-		"cn": "双倍点射", "short": "点射", "color": "#ff9d5c",
+		"cn": "点射击退", "short": "点射", "color": "#ff9d5c",
 		"levels": [
-			"每敲一个字母，炮击伤害 1 → 2",
-			"每敲一个字母，炮击伤害 1 → 3",
-			"每敲一个字母，炮击伤害 1 → 4",
+			"每敲一个字母，把目标往上顶一段（敲长词更从容）",
+			"每敲一个字母，把目标顶得更远",
+			"每敲一个字母，把目标顶得非常远",
 		],
 	},
 	"SHIELD": {
@@ -157,6 +157,11 @@ func start_offer() -> void:
 		return
 	offers = picked
 	offering = true
+	# 弹卡把手里敲到一半的字清掉：不清的话「ZAP」接在一串旧字母后面永远对不上前缀，
+	# 卡就选不了，游戏一直停在暂停状态。
+	var typing_engine = get_node_or_null("/root/MainGame/TypingEngine")
+	if typing_engine != null and typing_engine.has_method("reset_input"):
+		typing_engine.reset_input()
 	Global.upgrade_pending = true
 	get_tree().paused = true
 	offer_started.emit(offers)

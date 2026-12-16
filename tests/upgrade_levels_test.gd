@@ -37,7 +37,8 @@ func _process(_delta: float) -> bool:
 	_test_wall_and_gold()
 	_test_fast_threshold()
 	_test_shield_heal()
-	_test_zap_ratio()
+	_test_zap_kills()
+	_test_zap_no_chain()
 	_test_power_shot()
 	_test_time_slow()
 	_test_ice_duration()
@@ -194,21 +195,43 @@ func _test_shield_heal() -> void:
 	print("CHECK SHIELD Lv2 每波回血 50 -> %d" % healed)
 
 
-func _test_zap_ratio() -> void:
+## 电弧：以前只是「电掉一部分血」——可这游戏打死敌人全靠打字，血条掉多少孩子根本看不出来，
+## 强化拿了像没拿。现在改成直接电死，层数决定电死几只。
+func _test_zap_kills() -> void:
 	G.upgrades.clear()
 	G.upgrades["ZAP"] = 3
 	var a = _spawn("STANDARD", "BAT", Vector2(200, 100))
 	var b = _spawn("STANDARD", "CAT", Vector2(240, 140))
-	var b_start: int = b.hp
-	var b_max: int = b.max_hp
+	var c = _spawn("STANDARD", "DOG", Vector2(280, 180))
 	a.typed_kill()
-	var lost: int = b_start - b.hp
-	var expect: int = int(round(float(b_max) * 0.5))
-	if abs(lost - expect) > 2:
-		failures.append("ZAP Lv3 应该电掉一半血（%d），实际掉 %d" % [expect, lost])
+	# Lv3 = 电死最近的三只，这里只剩两只可电
+	for pair in [b, c]:
+		if not bool(pair.get("is_dying")):
+			failures.append("ZAP Lv3 应该把附近的敌人都电死（%s 还活着）" % String(pair.get("word")))
 	_clear_enemies()
 	G.upgrades.clear()
-	print("CHECK ZAP Lv3 电掉 %d/%d 血" % [lost, b_max])
+	print("CHECK ZAP Lv3 电死 2 只")
+
+
+## 电弧不能无限连锁：被电死的那只不能再触发电弧，否则一敲就清屏
+func _test_zap_no_chain() -> void:
+	G.upgrades.clear()
+	G.upgrades["ZAP"] = 3
+	var a = _spawn("STANDARD", "BAT", Vector2(200, 100))
+	var b = _spawn("STANDARD", "CAT", Vector2(240, 140))
+	var c = _spawn("STANDARD", "DOG", Vector2(260, 160))
+	var d = _spawn("STANDARD", "EGG", Vector2(280, 180))
+	var e = _spawn("STANDARD", "FOX", Vector2(300, 200))
+	a.typed_kill()
+	var alive := 0
+	for other in [b, c, d, e]:
+		if not bool(other.get("is_dying")):
+			alive += 1
+	if alive == 0:
+		failures.append("电弧连锁把满屏敌人都清完了（应该有幸存者）")
+	_clear_enemies()
+	G.upgrades.clear()
+	print("CHECK ZAP 连锁不死循环，剩 %d 只" % alive)
 
 
 func _test_power_shot() -> void:
