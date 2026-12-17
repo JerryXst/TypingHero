@@ -112,7 +112,7 @@ func _type_first_letter() -> void:
 
 func _dump_layout() -> void:
 	var left: Control = game.get_node("HBoxContainer/LeftPanel")
-	var keyboard = game.get_node_or_null("HBoxContainer/LeftPanel/VirtualKeyboard")
+	var keyboard = game.find_child("VirtualKeyboard", true, false)
 	var hint = game.get("hint_label")
 	print("左栏 rect=", left.get_global_rect())
 	if keyboard != null:

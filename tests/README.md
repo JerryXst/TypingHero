@@ -153,6 +153,15 @@ python3 tools/gen_bgm.py   # assets/bgm/*.wav（平时一首 + BOSS 战一首，
 # 敲对白闪 / 敲错红闪且不清空前缀、离开战场清空高亮
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/keyboard_hint_test.gd
 
+# 悬浮键盘拖拽：按住键盘就能拖到屏幕任意处（位移跟手）、拖不出屏幕、
+# 松手存盘（user://ui_layout.cfg）、只点不拖不乱跑、右键回默认位置
+# 注：走 push_input 真跑了一遍命中测试，能拓到 mouse_filter 没配对的问题
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/keyboard_drag_test.gd
+
+# 视觉自检（真渲染，要开窗口）：把键盘拖到战场正中——应该完整压在敌人之上，
+# 不被 MiddlePanel 的 clip 裁掉；看 vis_kb_default.png / vis_kb_dragged.png / vis_kb_reset.png
+/Applications/Godot.app/Contents/MacOS/Godot --path . --fixed-fps 60 --script res://tests/visual_keyboard_drag.gd
+
 # 主题关卡：6 个主题的舞台样式 / 18 张主题敌人造型都能加载、主题局换背景 + 换敌人身体、
 # 主线关卡回落灰底 + 原版身体图、主题切换立刻生效
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/theme_stage_test.gd

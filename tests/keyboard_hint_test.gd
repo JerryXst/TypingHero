@@ -48,7 +48,8 @@ func _process(_delta: float) -> bool:
 			overlay.hide()
 		game._set_battlefield_chrome_visible(true)
 		engine = game.get_node_or_null("TypingEngine")
-		keyboard = game.get_node_or_null("HBoxContainer/LeftPanel/VirtualKeyboard")
+		# 键盘现在挂在全屏悬浮层 KeyboardLayer 里（可拖动），按名字找更稳
+		keyboard = game.find_child("VirtualKeyboard", true, false)
 		print("TEST: booted, engine=", engine != null, " keyboard=", keyboard != null)
 		return false
 
@@ -163,7 +164,7 @@ func _send_key(ch: String) -> void:
 
 func _check_keyboard_shape() -> void:
 	if keyboard == null:
-		failures.append("左栏里没有虚拟键盘节点 VirtualKeyboard")
+		failures.append("场景里没有虚拟键盘节点 VirtualKeyboard")
 		return
 	if keyboard.key_count() != 26:
 		failures.append("虚拟键盘应该有 26 个字母键，实际 %d" % keyboard.key_count())

@@ -9,6 +9,9 @@ extends Control
 ##      同一根手指管的键颜色相同，孩子一眼看到「这几个键归同一根手指」
 ##   3. **home row（ASDFJKL）加粗下边**，F / J 带一个小圆点（就是真键盘上的凸起）
 ## 敲下去的瞬间键会闪一下：白 = 敲对，红 = 敲错，比只看输入框直观。
+##
+## 这块键盘是**悬浮**的：鼠标按住任意位置就能拖到屏幕任意处（拖动时边框会亮起来），
+## 右键点一下回到默认位置（左下角）。拖到哪会记进设置，下次打开还在原处。
 
 const ROWS := ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"]
 const HOME_ROW := "ASDFJKL"
@@ -44,17 +47,34 @@ const IDLE_ALPHA := 0.16
 const IDLE_BORDER_ALPHA := 0.55
 const LIT_ALPHA := 0.94
 
+## 悬浮时的默认尺寸：10 键 x 40 + 9 道间隙 x 4 + 左右各 8 内边距 = 452
+const PREFERRED_SIZE := Vector2(452, 200)
+
+## 松手时把最终位置抛出去（GameUI 收到就存盘）
+signal drag_finished(pos: Vector2)
+
 var _board: Panel
+var _board_style: StyleBoxFlat
 var _title: Label
 var _keys: Dictionary = {}     # "A" -> {panel, style, label, color, flash, home}
 var _expected: Array = []
 var _built := false
+## 悬浮拖动状态
+var _dragging := false
+var _drag_grab := Vector2.ZERO     # 按下时鼠标相对键盘左上角的偏移
+var _home_pos := Vector2(-1, -1)   # 默认落点（右键复位用）
 
 
 func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# 根节点要接管鼠标（内部子控件全是 IGNORE，会穿透回这里），否则拖不动
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	mouse_default_cursor_shape = Control.CURSOR_MOVE
+	tooltip_text = "按住拖动可挪到任意位置　右键回到默认位置"
 	_build()
 	_refresh()
+	var vp := get_viewport()
+	if vp != null and not vp.size_changed.is_connected(_on_viewport_resized):
+		vp.size_changed.connect(_on_viewport_resized)
 
 
 func _build() -> void:
@@ -74,6 +94,7 @@ func _build() -> void:
 	sb.set_corner_radius_all(10)
 	sb.set_border_width_all(2)
 	sb.border_color = Color(0.30, 0.37, 0.47, 0.80)
+	_board_style = sb
 	_board.add_theme_stylebox_override("panel", sb)
 	add_child(_board)
 
@@ -253,6 +274,122 @@ func flash(letter: String, correct: bool) -> void:
 	tw.set_ignore_time_scale(true)
 	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tw.tween_property(rect, "modulate:a", 0.0, 0.18)
+
+
+## ---------------------------------------------------------------- 悬浮拖动
+
+## 默认落点（右键复位回到这里）
+func set_home_position(pos: Vector2) -> void:
+	_home_pos = pos
+
+
+func home_position() -> Vector2:
+	return _home_pos
+
+
+## 直接把键盘摆到某个位置（读档 / 复位用）；越界会被拉回可视区
+func place_at(pos: Vector2) -> void:
+	global_position = _clamp_position(pos)
+
+
+## 右键：回到默认位置（也会抛 drag_finished，让位置存盘）
+func reset_position() -> void:
+	if _home_pos.x >= 0.0 and _home_pos.y >= 0.0:
+		place_at(_home_pos)
+		drag_finished.emit(global_position)
+
+
+func is_dragging() -> bool:
+	return _dragging
+
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		var button := event as InputEventMouseButton
+		if button.button_index == MOUSE_BUTTON_LEFT:
+			if button.pressed:
+				_begin_drag(_to_global(button.position))
+			else:
+				_end_drag()
+			accept_event()
+		elif button.button_index == MOUSE_BUTTON_RIGHT and button.pressed:
+			reset_position()
+			accept_event()
+	elif event is InputEventMouseMotion and _dragging:
+		var motion := event as InputEventMouseMotion
+		_move_to(_to_global(motion.position) - _drag_grab)
+		accept_event()
+
+
+## 事件里的坐标是相对本控件的；键盘自己被拖动后这个相对值每帧都在变，
+## 所以先换算成画布坐标再算，拖起来才不会「越拖越飘」
+func _to_global(local_pos: Vector2) -> Vector2:
+	return get_global_transform() * local_pos
+
+
+func _begin_drag(global_mouse: Vector2) -> void:
+	_dragging = true
+	_drag_grab = global_mouse - global_position
+	_show_drag_look(true)
+
+
+func _end_drag() -> void:
+	if not _dragging:
+		return
+	_dragging = false
+	_show_drag_look(false)
+	global_position = _clamp_position(global_position)
+	drag_finished.emit(global_position)
+
+
+func _move_to(want: Vector2) -> void:
+	var next := _clamp_position(want)
+	if next.is_equal_approx(global_position):
+		return
+	global_position = next
+
+
+## 可停放的范围 = 父容器（悬浮层，铺满整个画面）的矩形
+func _bounds_rect() -> Rect2:
+	var parent := get_parent()
+	if parent is Control:
+		return (parent as Control).get_global_rect()
+	return get_viewport_rect()
+
+
+## 拖不出屏幕：整块键盘都留在可视区里（拖到边上会贴住）
+func _clamp_position(pos: Vector2) -> Vector2:
+	var bounds := _bounds_rect()
+	if bounds.size.x < 1.0 or bounds.size.y < 1.0:
+		return pos
+	var max_pos := bounds.end - size
+	max_pos.x = maxf(max_pos.x, bounds.position.x)
+	max_pos.y = maxf(max_pos.y, bounds.position.y)
+	return Vector2(
+		clampf(pos.x, bounds.position.x, max_pos.x),
+		clampf(pos.y, bounds.position.y, max_pos.y)
+	)
+
+
+## 拖的时候把边框点亮，让人知道「抓住了」
+func _show_drag_look(on: bool) -> void:
+	if _board_style == null:
+		return
+	if on:
+		_board_style.border_color = Color(1.0, 0.84, 0.36, 0.95)
+		_board_style.set_border_width_all(3)
+	else:
+		_board_style.border_color = Color(0.30, 0.37, 0.47, 0.80)
+		_board_style.set_border_width_all(2)
+
+
+## 窗口大小变了：别把键盘留在场外
+func _on_viewport_resized() -> void:
+	call_deferred("_reclamp")
+
+
+func _reclamp() -> void:
+	global_position = _clamp_position(global_position)
 
 
 ## --- 下面几个是给测试用的只读查询 ---

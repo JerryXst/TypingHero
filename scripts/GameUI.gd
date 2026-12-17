@@ -4,6 +4,11 @@ const VirtualKeyboard = preload("res://scripts/VirtualKeyboard.gd")
 const ThemeBackdrop = preload("res://scripts/ThemeBackdrop.gd")
 const ThemeStage = preload("res://scripts/ThemeStage.gd")
 
+## 悬浮键盘拖到哪了：存这里，下次打开还在原处。
+## 测试（无头 / --script）走 /tmp 的副本，不碰真实设置。
+const UI_LAYOUT_PATH := "user://ui_layout.cfg"
+const TEST_UI_LAYOUT_PATH := "/tmp/typinghero_test/ui_layout_test.cfg"
+
 @onready var hp_label = $HBoxContainer/MiddlePanel/HPLabel
 @onready var game_over_panel = $GameOverPanel
 @onready var weapon_timer_bar = $HBoxContainer/MiddlePanel/WeaponTimerBar
@@ -36,8 +41,9 @@ var menu_overlay: Panel
 var pause_overlay: Panel
 var album: Control
 var vocab_overlay: Control
-## 左栏底部的虚拟键盘（指法提示）与战场背景（主题关卡换舞台）
+## 悬浮的虚拟键盘（指法提示）→ 键盘本体，和它所在的铺满全屏的悬浮层
 var keyboard = null
+var keyboard_layer: Control = null
 var theme_backdrop = null
 var menu_vocab_label: Label
 # BOSS 战顶部条：只剩几个词 + 倒计时
@@ -1182,26 +1188,90 @@ func _apply_theme_stage() -> void:
 	_show_wave_banner("[center][color=#%s][font_size=26]%s %s[/font_size][/color]\n[color=#c3d2e4][font_size=15]%s[/font_size][/color][/center]" % [style.accent.to_html(false), style.icon, style.label, style.tip], 2.4)
 
 
-## 左栏底部的虚拟键盘：只做指法提示，不接管输入（输入还是真实键盘）
+## 悬浮虚拟键盘：只做指法提示，不接管输入（输入还是真实键盘）。
+## 以前钉在左栏底部，现在放在一层铺满全屏的悬浮层里：鼠标按住就能拖到屏幕任意位置，
+## 位置会存盘，右键回默认位置。不能留在左栏里：MiddlePanel 开了 clip_contents，
+## 拖到战场上方的键盘会被裁掉 / 盖住。
 func _build_keyboard() -> void:
 	if keyboard != null:
 		return
+	keyboard_layer = Control.new()
+	keyboard_layer.name = "KeyboardLayer"
+	keyboard_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	keyboard_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	keyboard_layer.offset_left = 0.0
+	keyboard_layer.offset_top = 0.0
+	keyboard_layer.offset_right = 0.0
+	keyboard_layer.offset_bottom = 0.0
+	add_child(keyboard_layer)
+	# 压在战场之上、但要在结算 / 暂停 / 菜单这些弹窗之下
+	var above := get_node_or_null("SkillVisuals")
+	if above != null:
+		move_child(keyboard_layer, above.get_index() + 1)
+
 	keyboard = VirtualKeyboard.new()
 	keyboard.name = "VirtualKeyboard"
-	# 贴在左栏底部、规则提示文字上方：战场中间整块留给敌人
-	keyboard.anchor_left = 0.0
-	keyboard.anchor_right = 1.0
-	keyboard.anchor_top = 1.0
-	keyboard.anchor_bottom = 1.0
-	keyboard.offset_left = 12.0
-	keyboard.offset_right = -12.0
-	keyboard.offset_top = -284.0
-	keyboard.offset_bottom = -86.0
+	keyboard.size = VirtualKeyboard.PREFERRED_SIZE
+	keyboard.position = Vector2.ZERO
 	keyboard.visible = false
-	left_panel.add_child(keyboard)
+	# 暂停时也还能拖（这节点只处理鼠标，不会把战场从暂停里放出来）
+	keyboard.process_mode = Node.PROCESS_MODE_ALWAYS
+	keyboard.drag_finished.connect(_on_keyboard_drag_finished)
+	keyboard_layer.add_child(keyboard)
+	# 默认落点要等布局算完才准（否则拿到的是 0 尺寸）
+	call_deferred("_place_keyboard_initial")
 	var engine := get_node_or_null("TypingEngine")
 	if engine != null and engine.has_signal("char_typed") and not engine.char_typed.is_connected(_on_char_typed):
 		engine.char_typed.connect(_on_char_typed)
+
+
+## 默认落点：左下角（以前钉在左栏底部的位置），底下给左栏玩法提示留一条
+func _keyboard_default_pos() -> Vector2:
+	var area := size
+	if keyboard_layer != null and keyboard_layer.size.x > 100.0 and keyboard_layer.size.y > 100.0:
+		area = keyboard_layer.size
+	if area.x < 100.0 or area.y < 100.0:
+		area = get_viewport_rect().size
+	var kb: Vector2 = VirtualKeyboard.PREFERRED_SIZE
+	return Vector2(16.0, maxf(16.0, area.y - kb.y - 96.0))
+
+
+func _place_keyboard_initial() -> void:
+	if keyboard == null:
+		return
+	var home := _keyboard_default_pos()
+	keyboard.set_home_position(home)
+	var saved := _load_keyboard_pos()
+	keyboard.place_at(saved if (saved.x >= 0.0 and saved.y >= 0.0) else home)
+
+
+func _on_keyboard_drag_finished(pos: Vector2) -> void:
+	_save_keyboard_pos(pos)
+
+
+func _ui_layout_path() -> String:
+	if DisplayServer.get_name() == "headless" or OS.get_cmdline_args().has("--script"):
+		return TEST_UI_LAYOUT_PATH
+	return UI_LAYOUT_PATH
+
+
+func _load_keyboard_pos() -> Vector2:
+	var cfg := ConfigFile.new()
+	if cfg.load(_ui_layout_path()) != OK:
+		return Vector2(-1, -1)
+	var saved = cfg.get_value("keyboard", "pos", Vector2(-1, -1))
+	if typeof(saved) != TYPE_VECTOR2:
+		return Vector2(-1, -1)
+	return saved
+
+
+func _save_keyboard_pos(pos: Vector2) -> void:
+	var path := _ui_layout_path()
+	var cfg := ConfigFile.new()
+	cfg.load(path)
+	cfg.set_value("keyboard", "pos", pos)
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	cfg.save(path)
 
 
 func _on_key_hints_changed(letters: Array) -> void:
