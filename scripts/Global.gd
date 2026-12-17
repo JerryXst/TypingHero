@@ -134,6 +134,8 @@ signal pause_changed(is_paused)
 signal input_updated(input_text, is_error)
 ## 错键后的辅助提示：当前有效前缀后可继续输入的字母
 signal typing_hint_updated(expected_letters)
+## 虚拟键盘用：接下来该按哪些键（没输入时 = 场上候选词的首字母）
+signal key_hints_changed(letters)
 signal combo_changed(combo)
 ## 打对一个单词（学到手了）：用底部小提示把中文和例句再念一遍
 signal word_learned(word, word_cn, word_example)

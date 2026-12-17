@@ -148,3 +148,14 @@ python3 tools/gen_bgm.py   # assets/bgm/*.wav（平时一首 + BOSS 战一首，
 
 ⚠️ 世界位移（敌人下落、子弹飞行、溅射半径、侧栏滚动、出生边距）必须乘 `Global.CANVAS_SCALE`，
 屏幕上看到的速度和覆盖范围才跟改画布前一致；漏掉就会整局慢一半。
+
+# 虚拟键盘 + 指法提示：26 键、home row、8 根手指配色、高亮跟着「下一个该按的键」走、
+# 敲对白闪 / 敲错红闪且不清空前缀、离开战场清空高亮
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/keyboard_hint_test.gd
+
+# 主题关卡：6 个主题的舞台样式 / 18 张主题敌人造型都能加载、主题局换背景 + 换敌人身体、
+# 主线关卡回落灰底 + 原版身体图、主题切换立刻生效
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/theme_stage_test.gd
+
+# 视觉自检（真渲染，要开窗口）：主题舞台 + 指法键盘，看 vis_stage_*.png / vis_keyboard_lit.png
+/Applications/Godot.app/Contents/MacOS/Godot --path . --fixed-fps 60 --script res://tests/visual_stage.gd

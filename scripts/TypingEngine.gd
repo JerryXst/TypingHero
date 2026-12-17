@@ -4,6 +4,8 @@ signal word_matched(word_text, word_type)
 signal char_typed(char, is_correct)
 
 var current_input: String = ""
+## 上一次广播给虚拟键盘的「下一个该按哪些键」，用来去重
+var _last_key_hints: Array = []
 
 
 func _ready() -> void:
@@ -12,6 +14,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	_refresh_key_hints()
 	if current_input == "":
 		return
 	# 异步击杀或技能词过期后，不要让输入框留在已经不存在的目标上。
@@ -143,6 +146,34 @@ func _next_expected_letters() -> Array[String]:
 			letters.append(letter)
 	letters.sort()
 	return letters
+
+
+## 虚拟键盘的「下一个该按哪些键」：没输入时给场上所有候选词的首字母，
+## 有输入时给能接得上的下一字母（和错键提示同一套算法）。
+## 游戏没在跑（菜单 / 结算）时返回空 —— 键盘回到待机外观。
+func expected_keys() -> Array[String]:
+	var letters: Array[String] = []
+	if not Global.is_game_active and not Global.upgrade_pending:
+		return letters
+	if current_input != "":
+		return _next_expected_letters()
+	for word in _candidate_words():
+		if word.length() == 0:
+			continue
+		var first := word.substr(0, 1).to_upper()
+		if not letters.has(first):
+			letters.append(first)
+	letters.sort()
+	return letters
+
+
+## 每帧算一次「接下来该亮哪些键」，变了才广播（键盘据此点亮键 + 弹一下）
+func _refresh_key_hints() -> void:
+	var keys := expected_keys()
+	if keys == _last_key_hints:
+		return
+	_last_key_hints = keys
+	Global.key_hints_changed.emit(keys)
 
 
 func _report_typing_error() -> void:

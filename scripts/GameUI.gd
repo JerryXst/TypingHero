@@ -1,5 +1,9 @@
 extends Control
 
+const VirtualKeyboard = preload("res://scripts/VirtualKeyboard.gd")
+const ThemeBackdrop = preload("res://scripts/ThemeBackdrop.gd")
+const ThemeStage = preload("res://scripts/ThemeStage.gd")
+
 @onready var hp_label = $HBoxContainer/MiddlePanel/HPLabel
 @onready var game_over_panel = $GameOverPanel
 @onready var weapon_timer_bar = $HBoxContainer/MiddlePanel/WeaponTimerBar
@@ -32,6 +36,9 @@ var menu_overlay: Panel
 var pause_overlay: Panel
 var album: Control
 var vocab_overlay: Control
+## 左栏底部的虚拟键盘（指法提示）与战场背景（主题关卡换舞台）
+var keyboard = null
+var theme_backdrop = null
 var menu_vocab_label: Label
 # BOSS 战顶部条：只剩几个词 + 倒计时
 var boss_panel: Panel
@@ -54,6 +61,7 @@ func _ready():
 	# 结果就是「PAUSED」面板挂着，怪物和道具照样往下掉。
 	# 现在根部跟随暂停，只有暂停时还得能用的节点（暂停面板 / 菜单 / 按钮 / 输入）单独设 ALWAYS。
 	process_mode = Node.PROCESS_MODE_PAUSABLE
+	_build_theme_backdrop()
 	_build_hud()
 	_build_boss_panel()
 	_build_upgrade_overlay()
@@ -61,6 +69,7 @@ func _ready():
 	_build_pause_overlay()
 	_build_album()
 	_build_vocab_overlay()
+	_build_keyboard()
 	_connect_global_signals()
 	_configure_game_over_panel()
 	# 震动只晃战场，不晃 HUD（否则单词跟着拘看不清）
@@ -118,6 +127,8 @@ func _connect_global_signals():
 		Global.boss_battle_ended.connect(_on_boss_battle_ended)
 	if not WordBank.lesson_cleared.is_connected(_on_lesson_cleared):
 		WordBank.lesson_cleared.connect(_on_lesson_cleared)
+	if not Global.key_hints_changed.is_connected(_on_key_hints_changed):
+		Global.key_hints_changed.connect(_on_key_hints_changed)
 	if not UpgradeSystem.offer_started.is_connected(_on_upgrade_offer):
 		UpgradeSystem.offer_started.connect(_on_upgrade_offer)
 	if not UpgradeSystem.offer_ended.is_connected(_on_upgrade_ended):
@@ -371,9 +382,9 @@ func _build_menu_overlay():
 	var box = VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_CENTER)
 	box.offset_left = -300
-	box.offset_top = -300
+	box.offset_top = -340
 	box.offset_right = 300
-	box.offset_bottom = 260
+	box.offset_bottom = 300
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 12)
 	menu_overlay.add_child(box)
@@ -403,6 +414,7 @@ func _build_menu_overlay():
 	var album_button = _make_button("📚 单词图鉴 / 主题挑战")
 	album_button.pressed.connect(_on_album_pressed)
 	box.add_child(album_button)
+	box.add_child(_build_theme_stage_row())
 	var quit_button = _make_button("QUIT")
 	quit_button.pressed.connect(_on_quit_pressed)
 	box.add_child(quit_button)
@@ -552,6 +564,9 @@ func _show_main_menu():
 	game_over_panel.hide()
 	if upgrade_overlay != null:
 		upgrade_overlay.hide()
+	# 回到菜单 = 回到主线关卡的灰底，不让上一局的主题舞台留在背后
+	if theme_backdrop != null:
+		theme_backdrop.set_stage("")
 	_set_battlefield_chrome_visible(false)
 	_update_upgrade_label()
 	_on_hp_updated(Global.current_hp)
@@ -637,6 +652,7 @@ func _on_restart_pressed():
 func _on_game_started():
 	if boss_panel != null:
 		boss_panel.hide()
+	_apply_theme_stage()
 	GameFeel.play_bgm("main", 0.9)
 	_on_hp_updated(Global.current_hp)
 	_on_score_updated(Global.score)
@@ -1144,9 +1160,90 @@ func _on_lesson_cleared(cleared_index: int, next_index: int) -> void:
 
 ## 菜单 / 结算这类全屏面板打开时，把战场底部那几件（输入回显、炮台、武器充能条）
 ## 收起来。窗口按屏幕放大 2 倍以后，它们会和菜单按钮叠在一起。
+# ---------------------------------------------------------------- 虚拟键盘 / 主题舞台
+
+## 战场背景（主题关卡换舞台）：一定要插到 MiddlePanel 的最前面，否则会盖住敌人和 HUD
+func _build_theme_backdrop() -> void:
+	if theme_backdrop != null:
+		return
+	theme_backdrop = ThemeBackdrop.new()
+	theme_backdrop.name = "ThemeBackdrop"
+	middle_panel.add_child(theme_backdrop)
+	middle_panel.move_child(theme_backdrop, 0)
+
+
+## 开局套上这一局的舞台：主题挑战局换背景 + 敌人造型，主线关卡回到灰底
+func _apply_theme_stage() -> void:
+	if theme_backdrop != null:
+		theme_backdrop.set_stage(Global.run_theme)
+	if not ThemeStage.has_stage(Global.run_theme):
+		return
+	var style: Dictionary = ThemeStage.style_for(Global.run_theme)
+	_show_wave_banner("[center][color=#%s][font_size=26]%s %s[/font_size][/color]\n[color=#c3d2e4][font_size=15]%s[/font_size][/color][/center]" % [style.accent.to_html(false), style.icon, style.label, style.tip], 2.4)
+
+
+## 左栏底部的虚拟键盘：只做指法提示，不接管输入（输入还是真实键盘）
+func _build_keyboard() -> void:
+	if keyboard != null:
+		return
+	keyboard = VirtualKeyboard.new()
+	keyboard.name = "VirtualKeyboard"
+	# 贴在左栏底部、规则提示文字上方：战场中间整块留给敌人
+	keyboard.anchor_left = 0.0
+	keyboard.anchor_right = 1.0
+	keyboard.anchor_top = 1.0
+	keyboard.anchor_bottom = 1.0
+	keyboard.offset_left = 12.0
+	keyboard.offset_right = -12.0
+	keyboard.offset_top = -284.0
+	keyboard.offset_bottom = -86.0
+	keyboard.visible = false
+	left_panel.add_child(keyboard)
+	var engine := get_node_or_null("TypingEngine")
+	if engine != null and engine.has_signal("char_typed") and not engine.char_typed.is_connected(_on_char_typed):
+		engine.char_typed.connect(_on_char_typed)
+
+
+func _on_key_hints_changed(letters: Array) -> void:
+	if keyboard != null:
+		keyboard.set_expected(letters)
+
+
+## 每敲一个键，虚拟键盘上对应的那格闪一下（白 = 对，红 = 错）
+func _on_char_typed(char_text, is_correct) -> void:
+	if keyboard == null:
+		return
+	var text := String(char_text)
+	if text == "":
+		return
+	var ch := text.substr(text.length() - 1, 1) if bool(is_correct) else text.substr(0, 1)
+	keyboard.flash(ch, bool(is_correct))
+
+
+## 菜单里的主题关卡入口：不用翻图鉴，一键直接进某个主题的舞台
+func _build_theme_stage_row() -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 6)
+	for section in WordBank.album_sections("all"):
+		var key := String(section.key)
+		var style: Dictionary = ThemeStage.style_for(key)
+		var button := Button.new()
+		button.text = "%s %s" % [String(section.icon), String(section.cn)]
+		button.process_mode = Node.PROCESS_MODE_ALWAYS
+		button.custom_minimum_size = Vector2(92, 38)
+		button.add_theme_font_size_override("font_size", 14)
+		button.tooltip_text = "主题关卡：%s" % String(style.get("tip", ""))
+		button.pressed.connect(func(): _on_theme_challenge_requested(key))
+		row.add_child(button)
+	return row
+
+
 func _set_battlefield_chrome_visible(on: bool) -> void:
 	if input_label != null:
 		input_label.visible = on
+	if keyboard != null:
+		keyboard.visible = on
 	var turret := middle_panel.get_node_or_null("Turret")
 	if turret != null:
 		turret.visible = on

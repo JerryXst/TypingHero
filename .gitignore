@@ -44,3 +44,8 @@ tests/vis_wave_hud.png
 tests/vis_scale_menu.png
 tests/vis_scale_play.png
 tests/crop_*.png
+
+tests/vis_stage_animal.png
+tests/vis_stage_food.png
+tests/vis_stage_base.png
+tests/vis_keyboard_lit.png

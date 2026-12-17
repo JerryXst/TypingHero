@@ -294,7 +294,7 @@ func setup(p_type: String):
 	score_value = data.score
 	body_scale = float(data.get("scale", 1.0))
 	if data.has("texture"):
-		$Sprite2D.texture = load("res://assets/" + data.texture)
+		$Sprite2D.texture = _load_body_texture(String(data.texture))
 		$Sprite2D.scale = Vector2(data.scale, data.scale)
 	$CollisionShape2D.scale = Vector2(data.scale, data.scale)
 	if type == "BOSS":
@@ -311,6 +311,23 @@ func setup(p_type: String):
 		_apply_body_tint(base_modulate)
 	_update_hp_label()
 	_layout_labels()
+
+
+## 主题关卡的敌人造型：assets/theme_bodies/<theme>_<体型>.svg（tools/gen_theme_bodies.py 生成）。
+## 主题局里身体换成这一关的配色与轮廓（并去掉场景里那层红色染色，颜色才是本来的）；
+## 主线关卡 / 找不到文件时照旧用原来的敌人身体图。
+func _load_body_texture(default_file: String) -> Texture2D:
+	var theme_key := String(Global.run_theme)
+	if theme_key == "":
+		return load("res://assets/" + default_file)
+	var kind := default_file.get_file().get_basename().trim_prefix("enemy_body_")
+	var themed_path := "res://assets/theme_bodies/%s_%s.svg" % [theme_key, kind]
+	if not ResourceLoader.exists(themed_path):
+		return load("res://assets/" + default_file)
+	var spr := get_node_or_null("Sprite2D") as Sprite2D
+	if spr != null:
+		spr.modulate = Color.WHITE
+	return load(themed_path)
 
 
 ## 身体变大（TANK / BOSS）时，HP 和单词标签要跟着往外让，否则会被 emoji 压住
