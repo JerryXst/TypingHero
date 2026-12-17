@@ -101,8 +101,11 @@ func _set_phase(next: String) -> void:
 	phase_start = Time.get_ticks_msec()
 
 
+## 这里必须用「模拟时间」而不是墙钟：无头模式（--fixed-fps 60）里帧跑得比墙钟快几百倍，
+## 用 Time.get_ticks_msec() 量 450ms 实际会模拟掉近两分钟，大 BOSS 直接走到底部漏掉/基地 GameOver。
+## 所以按帧数换算成毫秒（1 帧 = 1000/60 ms）。
 func _elapsed_ms() -> int:
-	return Time.get_ticks_msec() - phase_start
+	return int(round(ticks * 1000.0 / 60.0))
 
 
 func _clear_enemies() -> void:

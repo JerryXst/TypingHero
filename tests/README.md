@@ -16,7 +16,9 @@
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/balance_test.gd
 
 # 关卡推进：每关 6 词、连对 3 次算掌握、6 个学会就进下一关
-# 漏过的词还能救回来；3 字母关打完进 4 字母，再打完进 5 字母
+# 漏过的词还能救回来；词长阶梯模式按「每层 4 关」排：
+# 第 1-4 关 2-3 字母 → 第 5-8 关 4 字母 → 第 9-12 关 5 字母 → 第 13-16 关 6+ 字母，
+# 走完阶梯再回头补各层剩下的词（PEP 大词库里第 1 层有 282 词，不排阶梯要 47 关才见到 4 字母）
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/lesson_test.gd
 
 # 方案 B 强化：清波弹 3 张卡、敲词选卡、敲错不算、六种强化真的有效
@@ -59,6 +61,8 @@
 
 # 每 5 波的全屏 BOSS 战：大 BOSS 要打 5 个词 + 倒计时 + 专属 BGM + 全屏冲击波
 # 也包括「限时到 → BOSS 逃走、基地掉血、波次照常推进」和「普通波次不受影响」
+# 注意：里面的等待按「模拟帧数」算毫秒，不能用 Time.get_ticks_msec()——无头 --fixed-fps 下
+# 帧跑得比墙钟快几百倍，用墙钟量 450ms 会模拟掉近两分钟，大 BOSS 直接走到底部漏掉
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/boss_battle_test.gd
 
 # 截图排查用：跑一段真实游戏、射一发激光、存 tests/shot.png

@@ -22,6 +22,8 @@ const MAX_WORD_LEN := 16
 ## 默认规则值（未修改配置时兜底）
 const LESSON_SIZE := 6
 const MASTERY_STREAK := 3
+## 词长阶梯模式：每个字母层先在主线里放几小关（6 词/关），让孩子尽快见到下一层
+const LADDER_LESSONS_PER_TIER := 4
 const REVIEW_WEIGHT := 0.45
 
 const DEFAULT_CONFIG := {
@@ -368,30 +370,51 @@ func rebuild_lessons() -> void:
 					part += 1
 					i += chunk_size
 	else:
+		# 每个字母层先切成 6 词一小关；再排成「阶梯」：每层先出 LADDER_LESSONS_PER_TIER 小关，
+		# 走完 2-3 → 4 → 5 → 6+ 字母，之后回头补各层剩下的词（复习区）。
+		# 不这么做的话，PEP 大词库里第 1 层就有 282 个词（47 关），孩子要打 47 关 2-3 字母
+		# 才第一次见到 4 字母，根本走不到 5 字母——就是用户报的「4 字母打完没有 5 字母」。
+		var per_tier_chunks: Dictionary = {}
 		for tier in [1, 2, 3, 4]:
 			var pool: Array = _by_tier.get(tier, [])
+			var chunks: Array = []
 			var i := 0
 			while i < pool.size():
 				var chunk: Array[Dictionary] = []
 				for j in range(i, mini(i + chunk_size, pool.size())):
 					chunk.append(pool[j])
-				lessons.append({
-					"index": index,
-					"tier": tier,
-					"mode": "length_tier",
-					"book_id": "",
-					"book_name": "",
-					"book_short": "",
-					"stage": "",
-					"stage_cn": "",
-					"unit_id": "",
-					"unit_name": "",
-					"part": 1,
-					"parts_total": 1,
-					"words": chunk,
-				})
-				index += 1
+				chunks.append(chunk)
 				i += chunk_size
+			per_tier_chunks[tier] = chunks
+
+		var ladder: Array = []
+		for tier in [1, 2, 3, 4]:
+			var chunks: Array = per_tier_chunks.get(tier, [])
+			for k in range(mini(chunks.size(), LADDER_LESSONS_PER_TIER)):
+				ladder.append({"tier": tier, "chunk": chunks[k]})
+		for tier in [1, 2, 3, 4]:
+			var chunks: Array = per_tier_chunks.get(tier, [])
+			for k in range(mini(chunks.size(), LADDER_LESSONS_PER_TIER), chunks.size()):
+				ladder.append({"tier": tier, "chunk": chunks[k]})
+
+		for entry in ladder:
+			var tier := int(entry.tier)
+			lessons.append({
+				"index": index,
+				"tier": tier,
+				"mode": "length_tier",
+				"book_id": "",
+				"book_name": "",
+				"book_short": "",
+				"stage": "",
+				"stage_cn": "",
+				"unit_id": "",
+				"unit_name": "",
+				"part": 1,
+				"parts_total": 1,
+				"words": entry.chunk,
+			})
+			index += 1
 
 	if lessons.is_empty():
 		current_lesson_index = 1
@@ -891,6 +914,10 @@ func record_result(word: String, correct: bool) -> void:
 	_save_dirty = true
 	progress_changed.emit()
 	_advance_if_cleared()
+	# 掌握一个词就落盘：以前只在关窗口时才存，家长用编辑器/终端把游戏停掉（不给
+	# WM_CLOSE 通知）就整局进度白打，孩子会以为「打完第二关再进来又回到第一关」。
+	if is_mastered(key):
+		save_progress()
 
 
 func _advance_if_cleared() -> void:
@@ -912,6 +939,7 @@ func _advance_if_cleared() -> void:
 		_save_current_cursor()
 		_save_dirty = true
 		lesson_cleared.emit(index, current_lesson_index)
+		save_progress()
 
 
 func start_run() -> void:

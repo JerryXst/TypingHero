@@ -133,24 +133,47 @@ func _test_length_tier_escalate() -> void:
 	WB.reset_progress(false)
 	WB.apply_config({"mode": "length_tier", "lesson_size": 6, "mastery_streak": 3})
 	var total_words := 0
-	var last_tier := 0
 	for lesson in WB.lessons:
 		total_words += (lesson.get("words", []) as Array).size()
-		if int(lesson.tier) < last_tier:
-			failures.append("词长阶梯模式关卡没有递增")
-			break
-		last_tier = int(lesson.tier)
 	if total_words != WB.words.size():
 		failures.append("词长模式词数 %d != 词库 %d" % [total_words, WB.words.size()])
+
+	# 阶梯：每层先出 4 小关（4 关 × 6 词 = 24 词），走完 2-3 → 4 → 5 → 6+ 字母；
+	# 之后再把各层剩下的词补上。大词库里第 1 层有 282 词，不这么排要 47 关才见到 4 字母。
+	var per_tier: int = WB.LADDER_LESSONS_PER_TIER
+	var ladder := PackedInt32Array()
+	for i in range(1, per_tier * 4 + 1):
+		ladder.append(int(WB.get_lesson(i).tier))
+	for i in range(1, per_tier * 4 + 1):
+		var expect_tier: int = 1 + (i - 1) / per_tier
+		if ladder[i - 1] != expect_tier:
+			failures.append("阶梯第 %d 关应在 tier %d，实际 %d" % [i, expect_tier, ladder[i - 1]])
+	if WB.lesson_count() < per_tier * 4 + 1:
+		failures.append("词长模式关卡太少：%d" % WB.lesson_count())
+	else:
+		var later_tier: int = int(WB.get_lesson(per_tier * 4 + 1).tier)
+		if later_tier != 1:
+			failures.append("阶梯走完后应回到剩余词（tier 1），实际 tier %d" % later_tier)
 
 	_master_lesson(1)
 	if not WB.lesson_summary().contains("第2关"):
 		failures.append("经典模式 HUD 文案没更新到第 2 关：%s" % WB.lesson_summary())
 
-	while WB.current_tier() == 1 and WB.current_lesson_index < WB.lesson_count():
-		_master_lesson(WB.current_lesson_index)
-	if WB.current_tier() != 2:
-		failures.append("打完 2-3 字母的关没有进入 4 字母层（tier=%d 关=%d）" % [WB.current_tier(), WB.current_lesson_index])
-	if WB.lesson_progress().letters != "4":
-		failures.append("关卡的字母数字提示不对：%s" % str(WB.lesson_progress().letters))
-	print("CHECK 词长阶梯模式 2-3 字母 -> 第 %d 关（%s 字母）" % [WB.current_lesson_index, str(WB.lesson_progress().letters)])
+	# 逐层推进：走完 24 词的 3 字母 → 4 字母（第 5 关），再走完 24 词的 4 字母 → 5 字母（第 9 关），
+	# 再走完 → 6+ 字母（第 13 关）。这是用户报的「4 字母打完没有 5 字母」的直接锁。
+	var expected_tiers := {1: 1, per_tier + 1: 2, per_tier * 2 + 1: 3, per_tier * 3 + 1: 4}
+	for target_lesson in [per_tier + 1, per_tier * 2 + 1, per_tier * 3 + 1]:
+		var guard := 0
+		while WB.current_lesson_index < target_lesson and guard <= WB.lesson_count():
+			_master_lesson(WB.current_lesson_index)
+			guard += 1
+		if WB.current_lesson_index != target_lesson:
+			failures.append("推进到第 %d 关失败，停在 %d" % [target_lesson, WB.current_lesson_index])
+			break
+		var want_tier: int = expected_tiers[target_lesson]
+		if WB.current_tier() != want_tier:
+			failures.append("第 %d 关应在 tier %d，实际 %d" % [target_lesson, want_tier, WB.current_tier()])
+		var want_letters: String = WB.tier_letters(want_tier)
+		if WB.lesson_progress().letters != want_letters:
+			failures.append("第 %d 关字母提示应为 %s，实际 %s" % [target_lesson, want_letters, str(WB.lesson_progress().letters)])
+		print("CHECK 词长阶梯 第 %d 关 -> %s 字母（tier %d）" % [WB.current_lesson_index, str(WB.lesson_progress().letters), WB.current_tier()])
