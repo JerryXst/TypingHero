@@ -73,7 +73,7 @@ func _force_boss_battle() -> void:
 		if is_instance_valid(e):
 			e.remove_from_group("enemies")
 			e.queue_free()
-	G.current_wave = 5
+	G.current_wave = G.BOSS_BATTLE_EVERY
 	G.wave_kills = G.wave_target
 	G.wave_boss_active = false
 	G.wave_changed.emit(G.current_wave, G.wave_kills, G.wave_target)

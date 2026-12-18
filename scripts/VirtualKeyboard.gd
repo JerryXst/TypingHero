@@ -90,7 +90,7 @@ func _build() -> void:
 	_board.offset_right = 0.0
 	_board.offset_bottom = 0.0
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.055, 0.065, 0.085, 0.88)
+	sb.bg_color = Color("081c36f5")
 	sb.set_corner_radius_all(10)
 	sb.set_border_width_all(2)
 	sb.border_color = Color(0.30, 0.37, 0.47, 0.80)
@@ -224,7 +224,10 @@ func _style_key(ch: String, lit: bool) -> void:
 	var label: Label = entry.label
 	var color: Color = entry.color
 	var home: bool = entry.home
-	style.set_border_width_all(2 if lit else 1)
+	style.set_border_width_all(3 if lit else 1)
+	style.border_width_bottom = 6 if lit else 2
+	style.shadow_size = 3 if lit else 0
+	style.shadow_color = Color("42e7ff77")
 	if home:
 		style.border_width_bottom = 5 if lit else 4
 	if lit:

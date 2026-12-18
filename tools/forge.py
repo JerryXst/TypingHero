@@ -1,0 +1,48 @@
+"""Original dockyard sprites. Run from project root with Python 3."""
+from pathlib import Path
+out = Path('assets/dock')
+out.mkdir(exist_ok=True)
+ink, steel, gold, ice = '#06132d', '#43659e', '#ffbc42', '#60f7ff'
+
+def path(d, color, w=4):
+    return f'<path d="{d}" fill="{color}" stroke-width="{w}"/>'
+
+def disk(x,y,r,c,w=4):
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" stroke-width="{w}"/>'
+
+def pair(shape):
+    return shape + '<g transform="translate(120 0) scale(-1 1)">'+shape+'</g>'
+
+def save(name, **layers):
+    body = '\n'.join(f'<g id="{k}">{v}</g>' for k,v in layers.items())
+    (out/(name+'.svg')).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 120 120" stroke="{ink}" stroke-linejoin="round">\n{body}\n</svg>\n')
+
+for name, color, fin, eyes in [
+    ('STANDARD','#ff775c','M34 34L14 17L18 60L5 76L26 84L36 66Z','M38 43L46 47V57H38Z'),
+    ('SCOUT','#8df062','M42 43L3 13L11 46L4 44L25 74Z','M32 43L53 49L51 56L38 53Z'),
+    ('TANK','#ffaf3e','M37 24H13L4 44V83L16 94H34Z M10 46H27V55H10Z','M31 41L54 46V57H39Z'),
+    ('FROST','#64dcff','M40 43L26 5L17 39L4 31L17 73L8 92L40 74Z','M38 50L46 42L54 50L46 58Z'),
+    ('HEAL','#41efa4','M37 43Q0 6 6 44L16 55Q1 65 32 78Z','M34 53Q43 30 54 53L51 56Q43 46 37 56Z'),
+    ('BOMB','#ff5072','M31 33L9 28L17 51L4 65L21 80L40 71Z','M35 42L40 39L52 54L47 58Z M35 54L48 39L53 42L40 58Z')]:
+    shell = {'TANK':'M19 30L34 16H86L101 30V78L85 94H35L19 78Z','SCOUT':'M13 44L60 15L107 44L60 101Z','FROST':'M21 43L60 4L99 43L60 98Z'}.get(name,'M22 51Q22 14 60 14Q98 14 98 51L90 77L60 95L30 77Z')
+    tag = {'HEAL':'M54 9H66V17H74V27H66V35H54V27H46V17H54Z','FROST':'M60 10L68 22L60 34L52 22Z','BOMB':'M62 27L51 15L64 17L71 3L74 17L87 15L77 28Z','TANK':'M37 20H83L70 30H50Z','SCOUT':'M40 24L60 31L80 24L60 14Z','STANDARD':'M55 8H65V27H55Z'}[name]
+    save('Medic' if name == 'HEAL' else name, thrust=pair(path('M25 67L45 69L31 105Z',ice)), wings=pair(path(fin,color,5)+path('M18 45L27 50L24 63Z','white',0)), hull=path(shell,color,5)+path('M27 48Q26 20 60 20L41 28Z','white',0)+path('M32 64L60 74L88 64L80 79L60 91L40 79Z',steel,0), visor=path('M26 40L38 34H82L94 40L89 58L78 65H42L31 58Z',ink)+pair(path(eyes,ice,0)), crest=path(tag,'white' if name=='HEAL' else gold,3), socket=disk(60,86,20,ink)+disk(60,86,16,'#32466a',0))
+
+for name, color, body, detail in [
+ ('PISTOL',gold,'M10 34H79L90 45H105V62H60L46 73L39 98H15L25 61H10Z','M17 42H67L57 53H17Z'),
+ ('RIFLE',ice,'M5 38L29 46L42 31H83V43H115V57H79L74 69H62L67 90H48L43 70H32L24 92H15L19 64L5 70Z','M40 42H77L68 54H31Z'),
+ ('SMG','#b398ff','M9 35H81V41H100V59H78V73H60V96H44V65H32L27 86H11L18 61H9Z','M19 43H30V55H19Z M36 43H47V55H36Z M53 43H64V55H53Z'),
+ ('SHOTGUN','#ff844e','M5 59L30 45H41V29H112V60H86V73H45L37 63L9 86Z','M49 35H107V41H49Z M49 47H107V53H49Z'),
+ ('SNIPER','#92ec6c','M4 44H32L38 36H66V43H115V54H65L55 64L46 92H35L39 63H30L26 80H14L19 61L4 71Z M30 19H68V32H30Z','M36 22H64V28H36Z M23 49H61V55H23Z'),
+ ('LASER','#fa77bf','M8 35H64L83 22L112 29L89 43H67V61H89L112 75L83 82L64 69H42L34 94H15L25 65H8Z','M20 42H51L63 52L51 62H20Z M68 48H116V56H68Z'),
+ ('ROCKET','#ff6646','M6 22L29 35H85L115 51L85 67H55L47 92H27L35 67H29L6 80Z','M38 41H78V61H38Z M87 42L106 51L87 60Z'),
+ ('GRENADE','#b3dc56','M6 43L26 32H68L83 23H111V72H74L63 83H42L33 69L21 93H6L18 59H6Z','M81 35H103V44H81Z M81 51H103V60H81Z'),
+ ('FLAME','#ff7152','M55 108Q7 91 33 37L43 59Q63 43 54 6Q90 26 81 53L95 39Q117 91 71 108Z','M58 100Q39 83 63 58Q65 75 78 79L68 100Z'),
+ ('POWER','#ff9253','M9 47L24 34L32 44V23H49V14H67V22H84V32H103V73L84 91H34L10 67Z','M31 52H79V64H43L53 77H37Z'),
+ ('HEAL','#64f7ae','M41 10H79V40H109V79H79V109H41V79H10V40H41Z','M48 18H58V56H20V47H48Z'),
+ ('ICE','#78dcff','M60 5L74 34L104 29L91 60L104 91L74 86L60 115L46 86L16 91L29 60L16 29L46 34Z','M60 23L76 60L60 97L44 60Z'),
+ ('SHIELD','#659aff','M60 6L105 23L98 76L60 112L22 76L15 23Z','M60 20L90 31L85 68L60 94Z'),
+ ('SPEED',gold,'M52 7H100L68 47H101L26 114L44 68H14Z','M56 16H79L45 57H32Z')]:
+    save(name, shadow=path(body,ink,9), casing=path(body,color,3), inlay=path(detail,'#fff6ca',2), drum=disk(52,57,20,steel)+disk(52,57,10,gold) if name=='GRENADE' else '')
+
+save('hero', wings=pair(path('M51 60L26 25L14 57L3 52L9 92L34 105L60 84Z',steel,5)+path('M20 58L28 38L39 64L30 87Z',gold)+path('M9 62L16 68L24 92L13 85Z',ice,0)), turret=path('M36 76L42 33H78L84 76L60 106Z','#a0e7ff',5)+path('M45 51V8H75V51Z',steel)+path('M53 10H67V54H53Z',ice,2)+path('M38 5H82V18H38Z',gold), reactor=disk(60,72,25,ink)+disk(60,72,19,gold)+disk(60,72,14,ice)+path('M60 59L68 72L60 85L52 72Z','white',0))

@@ -63,6 +63,20 @@ const FIELD_MARGIN := 100.0
 func _ready():
 	add_to_group("enemies")
 	_build_emoji_body()
+	if type != "BOSS":
+		var kind := type if type in ["SCOUT", "TANK", "FROST", "HEAL", "BOMB"] else "STANDARD"
+		var drone := Sprite2D.new()
+		drone.name = "DockyardChassis"
+		drone.texture = load("res://assets/dock/%s.svg" % ("Medic" if kind == "HEAL" else kind))
+		drone.position.y = -20
+		drone.scale = Vector2.ONE * (0.38 if kind == "TANK" else 0.34)
+		add_child(drone)
+		$Sprite2D.scale = Vector2.ONE * 0.48
+		$Sprite2D.z_index = 1
+		$WordLabel.offset_top = 23
+		$HPLabel.position.y = -86
+		$WordLabel.add_theme_constant_override("outline_size", 6)
+		$WordLabel.add_theme_color_override("font_outline_color", Color("041329"))
 	_tint_for_wave_modifier()
 	$WordLabel.z_index = 16
 	$HPLabel.z_index = 15
@@ -112,7 +126,7 @@ func _update_emoji_body() -> void:
 	if word_emoji == "":
 		emoji_body.text = ""
 		return
-	var font_size: int = clampi(int(round(36.0 * body_scale)), 32, 58)
+	var font_size := 24
 	var box: float = float(font_size) + 12.0
 	emoji_body.add_theme_font_size_override("font_size", font_size)
 	emoji_body.offset_left = -box * 0.5
@@ -214,7 +228,7 @@ func _refresh_word_label() -> void:
 	var lock_mark := "[color=#ffd95c]▶[/color] " if is_locked else ""
 	# 战场上的标签必须短：emoji + 单词一行、中文一行。
 	# 例句以前也贴在这里，四行文字一多就互相压成一团，改到打对后的底部提示里显示。
-	var word_size: int = 21
+	var word_size: int = 28
 	if word.length() >= 12:
 		word_size = 14
 	elif word.length() >= 9:
@@ -225,8 +239,9 @@ func _refresh_word_label() -> void:
 	if type == "BOSS" and boss_words.size() > 1:
 		var crown := '天穹龙王' if mega_boss else '巡航翼龙'
 		crown += ' · 露核' if boss_word_index+1 == boss_words.size() else ' · 破甲'
-		var crown_color := "#ff5c8a" if mega_boss else "#ffd95c"
-		lines.append("[center][color=%s][font_size=14]%s %d/%d[/font_size][/color][/center]" % [crown_color, crown, boss_word_index + 1, boss_words.size()])
+		word_size = 38 if word.length() <= 12 else 27
+		var crown_color := "#ffac80" if mega_boss else "#ffd95c"
+		lines.append("[center][color=%s][font_size=22]%s %d/%d[/font_size][/color][/center]" % [crown_color, crown, boss_word_index + 1, boss_words.size()])
 	var special_mark := ""
 	if type == "BOMB":
 		special_mark = "💣 "
@@ -237,7 +252,7 @@ func _refresh_word_label() -> void:
 	# 单词图已经贴在敌人身体上了，标签里不再重复，免得一行两个 emoji 看着笭
 	lines.append("[center][font_size=%d]%s%s%s[/font_size][/center]" % [word_size, lock_mark, special_mark, head])
 	if word_cn != "":
-		lines.append("[center][color=#9fd8ff][font_size=16]%s[/font_size][/color][/center]" % word_cn)
+		lines.append("[center][color=#b4e6ff][font_size=21]%s[/font_size][/color][/center]" % word_cn)
 	lbl.text = "\n".join(lines)
 
 
@@ -409,6 +424,10 @@ func _process(delta):
 	# 摆动只给精灵，别把整只敌人（含头顶单词）一起转：孩子要正着看单词
 	var spr := get_node_or_null("Sprite2D") as Sprite2D
 	rotation = 0.0
+	var rig := get_node_or_null("DockyardChassis") as Sprite2D
+	if rig:
+		rig.position.y = -20 + sin(_wobble_time * 3.0) * 2.5
+		rig.rotation = sin(_wobble_time * 4.0) * (0.15 if type == "SCOUT" else 0.04)
 	if type != "TANK" and type != "BOSS":
 		_wobble_time += delta
 		if spr:

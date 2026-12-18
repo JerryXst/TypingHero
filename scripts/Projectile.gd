@@ -11,6 +11,7 @@ var current_knockback_force: float = 0.0
 var max_range: float = 600.0
 var distance_traveled: float = 0.0
 var hit_list: Array = []
+var shot_model := "PISTOL"
 var has_hit: bool = false
 
 var explosion_scene = preload("res://scenes/Explosion.tscn")
@@ -20,6 +21,7 @@ func _ready():
 	var art := Node2D.new()
 	art.name = 'ProceduralWeaponArt'
 	art.set_script(preload('res://scripts/StarShot.gd'))
+	art.set("weapon", shot_model)
 	add_child(art)
 	if has_node('Sprite2D'): $Sprite2D.visible = false
 	area_entered.connect(_on_area_entered)
@@ -30,6 +32,7 @@ func _exit_tree():
 			target.register_incoming_damage(-int(damage))
 
 func setup(p_target, p_data: Dictionary):
+	shot_model = str(p_data.get("weapon", "PISTOL"))
 	target = p_target
 	damage = float(p_data.damage)
 	speed = p_data.get("speed", 600.0)
@@ -40,7 +43,7 @@ func setup(p_target, p_data: Dictionary):
 	current_knockback_force = p_data.get("knockback", 0.0) * 100.0
 	max_range = p_data.get("range", 600.0)
 	if get_node_or_null('ProceduralWeaponArt'):
-		$ProceduralWeaponArt.weapon = str(p_data.get('weapon', p_data.get('type','pistol')))
+		$ProceduralWeaponArt.weapon = shot_model
 	if p_data.has("texture"):
 		$Sprite2D.texture = load("res://assets/" + p_data.texture)
 		$Sprite2D.scale = Vector2(p_data.get("scale", 0.5), p_data.get("scale", 0.5))

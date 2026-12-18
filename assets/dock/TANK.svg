@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 120 120" stroke="#06132d" stroke-linejoin="round">
+<g id="thrust"><path d="M25 67L45 69L31 105Z" fill="#60f7ff" stroke-width="4"/><g transform="translate(120 0) scale(-1 1)"><path d="M25 67L45 69L31 105Z" fill="#60f7ff" stroke-width="4"/></g></g>
+<g id="wings"><path d="M37 24H13L4 44V83L16 94H34Z M10 46H27V55H10Z" fill="#ffaf3e" stroke-width="5"/><path d="M18 45L27 50L24 63Z" fill="white" stroke-width="0"/><g transform="translate(120 0) scale(-1 1)"><path d="M37 24H13L4 44V83L16 94H34Z M10 46H27V55H10Z" fill="#ffaf3e" stroke-width="5"/><path d="M18 45L27 50L24 63Z" fill="white" stroke-width="0"/></g></g>
+<g id="hull"><path d="M19 30L34 16H86L101 30V78L85 94H35L19 78Z" fill="#ffaf3e" stroke-width="5"/><path d="M27 48Q26 20 60 20L41 28Z" fill="white" stroke-width="0"/><path d="M32 64L60 74L88 64L80 79L60 91L40 79Z" fill="#43659e" stroke-width="0"/></g>
+<g id="visor"><path d="M26 40L38 34H82L94 40L89 58L78 65H42L31 58Z" fill="#06132d" stroke-width="4"/><path d="M31 41L54 46V57H39Z" fill="#60f7ff" stroke-width="0"/><g transform="translate(120 0) scale(-1 1)"><path d="M31 41L54 46V57H39Z" fill="#60f7ff" stroke-width="0"/></g></g>
+<g id="crest"><path d="M37 20H83L70 30H50Z" fill="#ffbc42" stroke-width="3"/></g>
+<g id="socket"><circle cx="60" cy="86" r="20" fill="#06132d" stroke-width="4"/><circle cx="60" cy="86" r="16" fill="#32466a" stroke-width="0"/></g>
+</svg>

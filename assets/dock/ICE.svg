@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 120 120" stroke="#06132d" stroke-linejoin="round">
+<g id="shadow"><path d="M60 5L74 34L104 29L91 60L104 91L74 86L60 115L46 86L16 91L29 60L16 29L46 34Z" fill="#06132d" stroke-width="9"/></g>
+<g id="casing"><path d="M60 5L74 34L104 29L91 60L104 91L74 86L60 115L46 86L16 91L29 60L16 29L46 34Z" fill="#78dcff" stroke-width="3"/></g>
+<g id="inlay"><path d="M60 23L76 60L60 97L44 60Z" fill="#fff6ca" stroke-width="2"/></g>
+<g id="drum"></g>
+</svg>

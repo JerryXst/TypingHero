@@ -80,6 +80,7 @@ func _ready():
 	_build_keyboard()
 	_connect_global_signals()
 	_configure_game_over_panel()
+	_dock_ui()
 	# 震动只晃战场，不晃 HUD（否则单词跟着拘看不清）
 	GameFeel.set_shake_target(middle_panel)
 	_show_main_menu()
@@ -150,7 +151,7 @@ func _build_hud():
 	# HUD 半透明底板：战场上的敌人和单词会飘过左上角，
 	# 没底板的话文字会被盖住看不清。先加，保证画在最底层。
 	var hud_back = ColorRect.new()
-	hud_back.color = Color(0.05, 0.06, 0.08, 0.78)
+	hud_back.color = Color(0.025, 0.075, 0.14, 0.91)
 	hud_back.position = Vector2(0, 0)
 	hud_back.anchor_left = 0.0
 	hud_back.anchor_right = 1.0
@@ -244,10 +245,10 @@ func _build_hud():
 	wave_banner_bg.anchor_right = 0.5
 	wave_banner_bg.offset_left = -360.0
 	wave_banner_bg.offset_right = 360.0
-	wave_banner_bg.offset_top = 142.0
-	wave_banner_bg.offset_bottom = 246.0
+	wave_banner_bg.offset_top = 176.0
+	wave_banner_bg.offset_bottom = 264.0
 	var banner_sb := StyleBoxFlat.new()
-	banner_sb.bg_color = Color(0.04, 0.05, 0.08, 0.82)
+	banner_sb.bg_color = Color(0.025, 0.09, 0.17, 0.91)
 	banner_sb.set_corner_radius_all(12)
 	banner_sb.border_width_left = 2
 	banner_sb.border_width_right = 2
@@ -308,7 +309,7 @@ func _build_hud():
 	hint_label.anchor_right = 1.0
 	hint_label.anchor_top = 1.0
 	hint_label.anchor_bottom = 1.0
-	hint_label.offset_top = -78.0
+	hint_label.offset_top = -94.0
 	hint_label.offset_bottom = -6.0
 	hint_label.offset_left = 10.0
 	hint_label.offset_right = -10.0
@@ -390,13 +391,18 @@ func _build_menu_overlay():
 	var box = VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_CENTER)
 	box.offset_left = -300
-	box.offset_top = -340
+	box.offset_top = -60
 	box.offset_right = 300
-	box.offset_bottom = 300
+	box.offset_bottom = 510
+	box.pivot_offset = Vector2(300,285)
+	box.scale = Vector2.ONE*1.23
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 12)
 	menu_overlay.add_child(box)
-	var title = _make_label("TYPING HERO", 46)
+	var title = _make_label("TYPING HERO", 70)
+	title.add_theme_color_override("font_color", Color("ffcf59"))
+	title.add_theme_constant_override("outline_size",10)
+	title.add_theme_color_override("font_outline_color",Color("052141"))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 	var version = _make_label(Global.VERSION, 14)
@@ -406,8 +412,8 @@ func _build_menu_overlay():
 	how_to.bbcode_enabled = true
 	how_to.fit_content = true
 	how_to.scroll_active = false
-	how_to.custom_minimum_size = Vector2(580, 160)
-	how_to.text = "[center][color=#5cff9d]敲敌人头上的英文单词，单词打对就秒了它。[/color]\n[color=#9a9a9a]炮火只能把敌人打残，打不死。[/color]\n\nLeft column: type SKILL words for buffs.\nRight column: type WEAPON words to change guns for 10 seconds.\nType A–Z, Backspace edits, Esc pauses.\nStop enemies before they reach the base.[/center]"
+	how_to.text = "[center][font_size=24][color=#71efff]星 际 机 甲   /   星 港 保 卫 战[/color][/font_size][/center]"
+	how_to.custom_minimum_size.y = 35
 	box.add_child(how_to)
 	menu_vocab_label = _make_label("", 14)
 	menu_vocab_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -461,7 +467,74 @@ func _make_button(text: String) -> Button:
 	button.text = text
 	button.process_mode = Node.PROCESS_MODE_ALWAYS
 	button.custom_minimum_size = Vector2(220, 42)
+	_skin_button(button)
 	return button
+
+func _skin_button(button: Button):
+	var launch := button.text in ["START RUN", "RESUME"]
+	for state in ["normal","hover","pressed","focus"]:
+		var bg := Color("ffc34b") if launch else Color("12355c")
+		if state == "hover": bg = bg.lightened(0.22)
+		if state == "pressed": bg = bg.darkened(0.2)
+		if state == "focus": bg = Color.TRANSPARENT
+		var style := _shell(bg,Color.WHITE if state == "focus" else Color("498eb4"))
+		style.border_width_bottom = 2 if state == "pressed" else 5
+		button.add_theme_stylebox_override(state,style)
+	for suffix in ["", "_hover", "_pressed", "_focus"]:
+		button.add_theme_color_override("font"+suffix+"_color", Color("092043") if launch else Color.WHITE)
+
+func _shell(bg: Color, edge: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = bg
+	style.border_color = edge
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(8)
+	return style
+
+func _dock_ui():
+	var port := preload("res://scripts/StarPort.gd").new()
+	theme_backdrop.add_child(port)
+	theme_backdrop.move_child(port,1)
+	var skyline := preload("res://scripts/StarPort.gd").new()
+	skyline.menu = true
+	menu_overlay.add_child(skyline)
+	menu_overlay.move_child(skyline,0)
+	var mascot := preload("res://scripts/StarDragon.gd").new()
+	mascot.giant = true
+	mascot.count = 5
+	mascot.scale = Vector2.ONE*2.5
+	mascot.position = Vector2(1152,285)
+	menu_overlay.z_index = 32
+	mascot.age = 1.0
+	menu_overlay.add_child(mascot)
+	for panel in [$HBoxContainer/LeftPanel,$HBoxContainer/RightPanel]:
+		panel.add_theme_stylebox_override("panel",_shell(Color("07142a"),Color("20436c")))
+		panel.get_node("Label").add_theme_font_size_override("font_size",23)
+		panel.get_node("Label").add_theme_color_override("font_color",Color("6aebff"))
+	for panel in [pause_overlay,game_over_panel]:
+		panel.z_index = 220 if panel == pause_overlay else 35
+		panel.add_theme_stylebox_override("panel",_shell(Color("06172cf5"),Color("245477")))
+	for node in game_over_panel.find_children("*","Button",true,false): _skin_button(node)
+	_skin_button(pause_button)
+	input_label.add_theme_stylebox_override("normal",_shell(Color("081a34ed"),Color("338abb")))
+	input_label.add_theme_font_size_override("font_size",26)
+	input_label.offset_top = -150
+	input_label.offset_bottom = -105
+	$HBoxContainer/MiddlePanel/Turret/HeroFrame.offset.y = -20
+	input_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	for tag in [score_label,time_label,weapon_label,combo_label,wave_label,tier_label]: tag.add_theme_font_size_override("font_size",19)
+	weapon_label.position.x = 330
+	for icon in ["PISTOL","SHIELD"]:
+		var badge := TextureRect.new()
+		badge.name = "Module"+icon
+		badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		badge.texture = load("res://assets/dock/%s.svg" % icon)
+		badge.position = Vector2(530 if icon == "PISTOL" else 593,1)
+		badge.size = Vector2(54,54)
+		badge.z_index = 20
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		middle_panel.add_child(badge)
+		if icon == "SHIELD": badge.hide()
 
 func _configure_game_over_panel():
 	game_over_panel.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -590,6 +663,9 @@ func _on_combo_changed(combo: int) -> void:
 	if combo_label == null:
 		return
 	combo_label.text = "连击 x%d" % combo if combo >= 2 else ""
+	if combo >= 2:
+		combo_label.scale = Vector2.ONE * 1.25
+		create_tween().tween_property(combo_label,"scale",Vector2.ONE,0.18)
 
 
 ## 层级/教材进度刷新
@@ -675,6 +751,8 @@ func _on_pause_changed(is_paused: bool):
 	pause_overlay.visible = is_paused
 
 func _on_weapon_changed(new_weapon):
+	var badge = middle_panel.get_node_or_null("ModulePISTOL")
+	if badge: badge.texture = load("res://assets/dock/%s.svg" % new_weapon)
 	weapon_label.text = "WEAPON: %s" % new_weapon
 	weapon_timer_bar.max_value = Global.weapon_duration
 	weapon_timer_bar.value = Global.get_weapon_time_left()
@@ -735,6 +813,13 @@ func _on_typing_hint_updated(expected_letters: Array) -> void:
 	_input_hint_expires_ms = Time.get_ticks_msec() + 1500
 
 func _on_skill_changed(skill_name):
+	var badge = middle_panel.get_node_or_null("ModuleSHIELD")
+	var path := "res://assets/dock/%s.svg" % skill_name
+	if badge and ResourceLoader.exists(path):
+		badge.texture = load(path)
+		badge.show()
+		badge.modulate.a = 1
+		create_tween().tween_property(badge,"modulate:a",0.0,0.45).set_delay(1.1)
 	_update_skill_label()
 	_on_hp_updated(Global.current_hp)
 	if Global.is_game_active:
@@ -1079,6 +1164,12 @@ func _build_upgrade_overlay() -> void:
 		cs.set_border_width_all(2)
 		cs.set_corner_radius_all(8)
 		card.add_theme_stylebox_override("panel", cs)
+		card.pivot_offset = card.size*0.5
+		var stripe := ColorRect.new()
+		stripe.color = Color("4aceec")
+		stripe.position = Vector2(68,8)
+		stripe.size = Vector2(60,4)
+		card.add_child(stripe)
 		upgrade_overlay.add_child(card)
 
 		var word_label := _make_label("", 30)
@@ -1133,6 +1224,8 @@ func _on_upgrade_offer(offers: Array) -> void:
 		if i < offers.size():
 			var id := String(offers[i])
 			var panel: Panel = card["panel"]
+			panel.scale = Vector2.ONE*0.88
+			create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).tween_property(panel,"scale",Vector2.ONE,0.24).set_delay(i*0.06).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 			panel.show()
 			var word_label: Label = card["word"]
 			word_label.text = id

@@ -1,16 +1,13 @@
 extends Control
 
-var text: String = ""
-var translation_text: String = ""
-var word_id: int = -1
-var word_type: String = ""
-var speed: float = 50.0
-
 signal expired(word_id)
-
-@onready var label_en = $VBoxContainer/LabelEN
-@onready var label_cn = $VBoxContainer/LabelCN
-@onready var icon_rect = $VBoxContainer/Icon
+var text := ""
+var translation_text := ""
+var word_id := -1
+var word_type := ""
+var speed := 50.0
+var prefix := ""
+var icon: Texture2D
 
 func setup(data):
 	text = data.text
@@ -18,42 +15,46 @@ func setup(data):
 	word_id = data.get("id", -1)
 	word_type = data.get("type", "")
 	speed = data.get("speed", speed)
-	set_meta("setup_data", data)
-	if is_inside_tree():
-		_apply_setup_data(data)
-		update_labels()
+	var path := "res://assets/dock/%s.svg" % text
+	if ResourceLoader.exists(path): icon = load(path)
+	queue_redraw()
 
 func _ready():
 	add_to_group("word_items")
-	if has_meta("setup_data"):
-		_apply_setup_data(get_meta("setup_data"))
-	update_labels()
-
-func _apply_setup_data(data: Dictionary):
-	if icon_rect and data.has("icon_path") and data.icon_path:
-		icon_rect.texture = load(data.icon_path)
-	if icon_rect and data.has("icon_color"):
-		icon_rect.modulate = data.icon_color
-
-func update_labels():
-	if label_en:
-		label_en.text = "[center][color=white]%s[/color][/center]" % text
-	if label_cn:
-		label_cn.text = translation_text
+	$VBoxContainer.hide()
+	mouse_filter = MOUSE_FILTER_IGNORE
 
 func _process(delta):
-	if not Global.is_game_active:
-		return
-	# 画布是设计尺寸的 CANVAS_SCALE 倍，滚动速度跟着换算，屏幕上看起来才不变慢
+	if not Global.is_game_active: return
 	position.y += speed * Global.CANVAS_SCALE * delta
 	if position.y > get_viewport_rect().size.y:
 		expired.emit(word_id)
 		queue_free()
+	queue_redraw()
 
 func highlight(input_text: String):
-	if label_en and input_text.length() > 0 and text.begins_with(input_text):
-		var matched = text.substr(0, input_text.length())
-		var remaining = text.substr(input_text.length())
-		label_en.text = "[center][color=red]%s[/color][color=white]%s[/color][/center]" % [matched, remaining]
-	elif label_en:
-		label_en.text = "[center][color=white]%s[/color][/center]" % text
+	prefix = input_text if text.begins_with(input_text) else ""
+	queue_redraw()
+
+func _draw():
+	var slot := 0
+	for peer in get_parent().get_children():
+		if peer == self: break
+		if peer.is_in_group("word_items") and not peer.is_queued_for_deletion(): slot += 1
+	var side := get_parent().name == "LeftPanel"
+	var width: float = get_parent().size.x - 64
+	var accent := Color("53ebf0") if side else Color("ffc95b")
+	draw_set_transform(Vector2(32, (160 if side else 90) + slot * 101) - position)
+	draw_rect(Rect2(0,0,width,88), Color("113056"))
+	draw_rect(Rect2(0,0,6,88), accent)
+	if icon: draw_texture_rect(icon,Rect2(13,4,78,78),false)
+	var font := get_theme_default_font()
+	var origin := Vector2(110,38)
+	draw_string(font,origin,text,0,-1,30,Color.WHITE)
+	if prefix != "":
+		draw_rect(Rect2(0,0,width,88),accent,false,3)
+		draw_string(font,origin,prefix,0,-1,30,accent)
+		var x := 110 + font.get_string_size(prefix,0,-1,30).x
+		draw_line(Vector2(x,43),Vector2(x+18,43),Color.GOLD,3)
+	draw_string(font,Vector2(110,69),translation_text,0,-1,21,Color("bcddff"))
+	draw_rect(Rect2(0,85,width*maxf(0,1-position.y/get_viewport_rect().size.y),3),accent)

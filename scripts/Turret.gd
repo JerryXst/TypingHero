@@ -6,6 +6,15 @@ var can_fire: bool = true
 
 func _ready():
 	rotation = 0
+	texture = null
+	var frame := Sprite2D.new()
+	frame.name = "HeroFrame"
+	frame.texture = load("res://assets/dock/hero.svg")
+	frame.centered = true
+	frame.scale = Vector2.ONE * 0.46
+	frame.position = pivot_offset
+	add_child(frame)
+	move_child(frame,0)
 	fire_timer = Timer.new()
 	fire_timer.one_shot = true
 	fire_timer.timeout.connect(_on_fire_timer_timeout)
@@ -61,6 +70,8 @@ func fire(target):
 	weapon_data["damage"] = int(stats.damage * Global.get_damage_multiplier())
 	# 射程跟着实际距离（+120 设计像素缓冲），窗口 resize 后不会打不到目标
 	weapon_data["range"] = max(float(weapon_data.get("range", 450.0 * Global.CANVAS_SCALE)), global_position.distance_to(target.global_position) + 120.0 * Global.CANVAS_SCALE)
+	weapon_data["weapon"] = Global.current_weapon
+	_recoil()
 	if stats.get("type") == "INSTANT":
 		fire_instant(target, weapon_data)
 	else:
@@ -117,8 +128,8 @@ func fire_instant(target, data: Dictionary):
 ## 挂在它底下会把整条线再转一次，方向就偏了。
 func _draw_beam(from_global: Vector2, to_global: Vector2) -> void:
 	var line := Line2D.new()
-	line.width = 5.0
-	line.default_color = Color(0.2, 1.0, 1.0)
+	line.width = 9.0
+	line.default_color = Color("ff80ce")
 	line.z_index = 10
 	line.add_point(from_global)
 	line.add_point(to_global)
@@ -128,6 +139,10 @@ func _draw_beam(from_global: Vector2, to_global: Vector2) -> void:
 	tween.tween_property(line, "width", 0.0, 0.12)
 	tween.tween_property(line, "modulate:a", 0.0, 0.12)
 	tween.tween_callback(line.queue_free)
+
+func _recoil():
+	$HeroFrame.position.y = pivot_offset.y + 6
+	create_tween().tween_property($HeroFrame, "position:y", pivot_offset.y, 0.12)
 
 func _on_fire_timer_timeout():
 	can_fire = true
@@ -156,6 +171,7 @@ func _on_typing_target_hit(target) -> void:
 		rotation = target_dir.angle() + PI / 2
 	var muzzle_local: Vector2 = pivot_offset + Vector2(0, -20).rotated(rotation)
 	var global_start: Vector2 = global_position + muzzle_local
+	_recoil()
 	_draw_typing_tracer(global_start, target.global_position)
 	GameFeel.play_weapon_fire(Global.current_weapon, true)
 	if target.has_method("on_typing_hit"):

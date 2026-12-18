@@ -82,14 +82,12 @@ func _burst_debris() -> void:
 		tw.tween_property(d, "modulate:a", 0.0, dur).set_delay(dur * 0.35)
 
 
-## 小巧的实心圆点（不用贴图，直接用多边形）
+## 碎甲沿不同角度弹出。
 func _make_dot(radius: float, c: Color) -> Polygon2D:
 	var poly := Polygon2D.new()
-	var pts := PackedVector2Array()
-	var seg := 8
-	for i in range(seg):
-		var a := TAU * float(i) / float(seg)
-		pts.append(Vector2(cos(a), sin(a)) * radius)
-	poly.polygon = pts
+	poly.polygon = PackedVector2Array([Vector2(-2,-1),Vector2(2,-0.6),Vector2(0.6,1.5)])
+	poly.scale = Vector2.ONE * radius
+	poly.rotation = randf() * TAU
+	create_tween().tween_property(poly, "rotation", poly.rotation + PI, 0.32)
 	poly.color = c
 	return poly
