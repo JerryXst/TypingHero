@@ -425,7 +425,7 @@ def main() -> int:
         rc = check_data(payload)
         if rc != 0:
             return rc
-        DATA_PATH.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        DATA_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         size_kb = DATA_PATH.stat().st_size / 1024.0
         print(f"[OK] 已写入 {DATA_PATH} ({size_kb:.1f} KB)")
         return 0
