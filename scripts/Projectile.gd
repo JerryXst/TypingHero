@@ -17,6 +17,11 @@ var explosion_scene = preload("res://scenes/Explosion.tscn")
 
 func _ready():
 	$VisibleOnScreenNotifier2D.screen_exited.connect(queue_free)
+	var art := Node2D.new()
+	art.name = 'ProceduralWeaponArt'
+	art.set_script(preload('res://scripts/StarShot.gd'))
+	add_child(art)
+	if has_node('Sprite2D'): $Sprite2D.visible = false
 	area_entered.connect(_on_area_entered)
 
 func _exit_tree():
@@ -34,6 +39,8 @@ func setup(p_target, p_data: Dictionary):
 	decay_rate = p_data.get("decay_rate", 0.0)
 	current_knockback_force = p_data.get("knockback", 0.0) * 100.0
 	max_range = p_data.get("range", 600.0)
+	if get_node_or_null('ProceduralWeaponArt'):
+		$ProceduralWeaponArt.weapon = str(p_data.get('weapon', p_data.get('type','pistol')))
 	if p_data.has("texture"):
 		$Sprite2D.texture = load("res://assets/" + p_data.texture)
 		$Sprite2D.scale = Vector2(p_data.get("scale", 0.5), p_data.get("scale", 0.5))

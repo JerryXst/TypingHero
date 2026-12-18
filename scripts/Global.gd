@@ -247,7 +247,14 @@ func _default_skill_state() -> Dictionary:
 		"POWER": false
 	}
 
+var wave_reward_due := false
+var _waiting_for_pick := false
+
 func reset_game_state(emit_updates: bool = true):
+	_waiting_for_pick = false
+	wave_reward_due = false
+	if upgrade_pending:
+		get_node("/root/UpgradeSystem").cancel()
 	for timer in skill_timers.values():
 		if is_instance_valid(timer):
 			timer.queue_free()
@@ -318,6 +325,8 @@ func start_game(theme: String = "", unit_key: String = ""):
 	pause_changed.emit(false)
 
 func set_paused(paused: bool):
+	if upgrade_pending:
+		return
 	if not is_game_active and paused:
 		return
 	get_tree().paused = paused
@@ -455,7 +464,8 @@ func get_damage_multiplier() -> float:
 	return multiplier
 
 func get_fire_rate_multiplier() -> float:
-	return 2.0 if has_skill("SPEED") else 1.0
+	var pace := 2.0 if has_skill("SPEED") else 1.0
+	return pace * (1.0 + upgrade_value("RUSH", [0.15, 0.25, 0.35]))
 
 func has_flame_active() -> bool:
 	return has_skill("FLAME")
@@ -540,7 +550,7 @@ func add_upgrade(id: String) -> void:
 	upgrade_chosen.emit(id)
 
 
-## 「连击斩杀」：连击够高时，5 字母以上的词少敲最后一个字母也算打对。
+## 「连击斩杀」：完整拼出至少 5 个字母的词，连击达标后可额外消灭一只残血小怪。
 ## 层数越高要求的连击越低（5 / 4 / 3）。
 func quick_kill_ready(word_length: int) -> bool:
 	if not has_upgrade("FAST"):
@@ -551,19 +561,23 @@ func quick_kill_ready(word_length: int) -> bool:
 	return word_length >= 5
 
 
-func register_enemy_killed(is_boss: bool = false) -> void:
-	if not is_game_active:
+func register_enemy_killed(is_boss: bool = false, mastered := true) -> void:
+	if _waiting_for_pick or upgrade_pending or not is_game_active:
 		return
 	if is_boss:
-		# BOSS 战里的大 BOSS 打掉了：先结算奖励，再推进波次
-		if boss_battle_active:
+		# 只有完整拼出首领最后一个词才会触发胜利卡，超时撤退不发奖励。
+		if boss_battle_active and mastered:
 			var bonus: int = BOSS_DEFEAT_BONUS + current_wave * 10
 			boss_battle_active = false
 			boss_battle_boss = null
 			boss_time_left = 0.0
 			add_score(bonus)
 			boss_battle_ended.emit(true, bonus)
-		advance_wave()
+			advance_wave(true)
+		elif boss_battle_active:
+			return
+		else:
+			advance_wave(mastered)
 	elif not wave_boss_active:
 		wave_kills = mini(wave_kills + 1, wave_target)
 		wave_changed.emit(current_wave, wave_kills, wave_target)
@@ -573,7 +587,7 @@ func register_enemy_killed(is_boss: bool = false) -> void:
 ## 但波次进度必须往前走。否则越漏越多、越多越漏，孩子会卡在同一波里
 ## 看着基地血一点点掉光——这种死亡螺旋是最让人沮丧的手感。
 func register_leak() -> void:
-	if not is_game_active:
+	if upgrade_pending or _waiting_for_pick or not is_game_active:
 		return
 	if wave_boss_active or boss_battle_active:
 		return
@@ -674,10 +688,27 @@ func current_wave_score() -> int:
 
 
 ## 波次推进（打完 BOSS / BOSS 逃走都走这里）
-func advance_wave() -> void:
-	var cleared_wave := current_wave
+func advance_wave(victory: bool = false) -> void:
+	if _waiting_for_pick or upgrade_pending:
+		return
 	wave_boss_active = false
-	wave_cleared.emit(cleared_wave)
+	wave_reward_due = victory
+	wave_cleared.emit(current_wave)
+	wave_reward_due = false
+	_waiting_for_pick = upgrade_pending
+	if not _waiting_for_pick:
+		_begin_next_wave()
+
+
+func finish_wave_offer() -> void:
+	if not _waiting_for_pick or upgrade_pending:
+		return
+	_waiting_for_pick = false
+	if is_game_active:
+		_begin_next_wave()
+
+
+func _begin_next_wave() -> void:
 	current_wave += 1
 	wave_kills = 0
 	_roll_wave_modifier()
@@ -717,7 +748,7 @@ func boss_battle_timeout() -> void:
 	break_combo()
 	take_base_damage(BOSS_TIMEOUT_DAMAGE)
 	if is_game_active:
-		advance_wave()
+		advance_wave(false)
 
 
 ## 结束 BOSS 战状态（胜利结算走 register_enemy_killed，失败走这里）

@@ -9,13 +9,14 @@ extends Node
 ## 所以打到十几波也一直有东西可拿，不会像之前那样第 6 波之后就再无成长。
 ##
 ##   ZAP    连锁电弧：打掉一只怪时，最近的 1 → 2 → 3 只各被电弧扣掉 25% / 35% / 45% 最大血量（不秒杀）
-##   FAST   连击斩杀：连击 5 → 4 → 3 以上，5 个字母以上的单词少敲最后一个字母也算打对
+##   FAST   连击斩杀：完整拼出长词且连击达标，额外消灭一只半血以下小怪
 ##   ICE    寒冰力场：新刷出的敌人 2.5 → 3.5 → 5 秒内只走一半速度
 ##   POWER  双倍点射：每个字母的炮击伤害 1→2 → 1→3 → 1→4
-##   SHIELD 护盾回复：每清空一波，基地回 8 → 12 → 18 点血
-##   TIME   缓速力场：所有敌人移动速度 -15% → -22% → -30%
-##   GOLD   金库：所有得分 +30% → +50% → +80%
-##   WALL   铁壁：基地受到的伤害 -15% → -30% → -45%
+##   RUSH   弹幕狂热：射速提高 15% / 25% / 35%
+##   SHIELD 护盾回复：每次打败首领基地回 8 → 12 → 18 点血
+##   TIME   缓速力场：怪兽走慢 15% → -22% → -30%
+##   GOLD   金库：每次多得分 30% → +50% → +80%
+##   WALL   铁壁：基地少受伤 15% → -30% → -45%
 
 const OFFER_COUNT := 3
 const MAX_LEVEL := 3
@@ -24,65 +25,69 @@ const DEFS := {
 	"ZAP": {
 		"cn": "连锁电弧", "short": "电弧", "color": "#ffd95c",
 		"levels": [
-			"打掉一只怪时，最近的另一只被电弧削掉 25% 血",
-			"打掉一只怪时，最近的两只各被削掉 35% 血",
-			"打掉一只怪时，最近的三只各被削掉 45% 血",
+			"打倒怪兽，电到旁边\n1 只怪，扣 25% 血\n至少留 1 点血",
+			"打倒怪兽，电到旁边\n2 只怪，各扣 35% 血\n至少留 1 点血",
+			"打倒怪兽，电到旁边\n3 只怪，各扣 45% 血\n至少留 1 点血",
 		],
+	},
+	"RUSH": {
+		"cn": "弹幕狂热", "short": "弹幕", "color": "#ff99c8",
+		"levels": ["炮台开火快 15%", "炮台开火快 25%", "炮台开火快 35%"],
 	},
 	"FAST": {
 		"cn": "连击斩杀", "short": "斩杀", "color": "#5cff9d",
 		"levels": [
-			"连击 5 以上时，5 个字母以上的单词少敲最后一个字母也算打对",
-			"连击 4 以上就生效（5 个字母以上）",
-			"连击 3 以上就生效（5 个字母以上）",
+			"连击达到 5，拼完长词\n再打掉一只半血小怪\n长词至少 5 个字母",
+			"连击达到 4，拼完长词\n再打掉一只半血小怪\n长词至少 5 个字母",
+			"连击达到 3，拼完长词\n再打掉一只半血小怪\n长词至少 5 个字母",
 		],
 	},
 	"ICE": {
 		"cn": "寒冰力场", "short": "寒冰", "color": "#7fd8ff",
 		"levels": [
-			"新刷出的敌人前 2.5 秒只走一半速度",
-			"新刷出的敌人前 3.5 秒只走一半速度",
-			"新刷出的敌人前 5 秒只走一半速度",
+			"新来的怪兽走慢一半\n持续 2.5 秒",
+			"新来的怪兽走慢一半\n持续 3.5 秒",
+			"新来的怪兽走慢一半\n持续 5 秒",
 		],
 	},
 	"POWER": {
 		"cn": "点射击退", "short": "点射", "color": "#ff9d5c",
 		"levels": [
-			"每敲一个字母，把目标往上顶一小段（敲长词更从容）",
-			"每敲一个字母，把目标顶得远一点",
-			"每敲一个字母，把目标顶得更远（有上限，不会飞出画面）",
+			"敲对字母，轻轻推远\n点射伤害变成 2",
+			"敲对字母，推得更远\n点射伤害变成 3",
+			"敲对字母，推得最远\n点射伤害变成 4",
 		],
 	},
 	"SHIELD": {
 		"cn": "护盾回复", "short": "护盾", "color": "#b48cff",
 		"levels": [
-			"每清空一波，基地回 8 点血",
-			"每清空一波，基地回 12 点血",
-			"每清空一波，基地回 18 点血",
+			"每次打败首领\n基地回 8 点血",
+			"每次打败首领\n基地回 12 点血",
+			"每次打败首领\n基地回 18 点血",
 		],
 	},
 	"TIME": {
 		"cn": "缓速力场", "short": "缓速", "color": "#94e6c0",
 		"levels": [
-			"所有敌人移动速度 -15%",
-			"所有敌人移动速度 -22%",
-			"所有敌人移动速度 -30%",
+			"怪兽走慢 15%",
+			"怪兽走慢 22%",
+			"怪兽走慢 30%",
 		],
 	},
 	"GOLD": {
 		"cn": "金库", "short": "金库", "color": "#ffe066",
 		"levels": [
-			"所有得分 +30%",
-			"所有得分 +50%",
-			"所有得分 +80%",
+			"每次多得分 30%",
+			"每次多得分 50%",
+			"每次多得分 80%",
 		],
 	},
 	"WALL": {
 		"cn": "铁壁", "short": "铁壁", "color": "#8fd3ff",
 		"levels": [
-			"基地受到的伤害 -15%",
-			"基地受到的伤害 -30%",
-			"基地受到的伤害 -45%",
+			"基地少受伤 15%",
+			"基地少受伤 30%",
+			"基地少受伤 45%",
 		],
 	},
 }
@@ -99,8 +104,13 @@ signal upgrade_picked(id: String)
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	if not Global.wave_cleared.is_connected(_on_wave_cleared):
-		Global.wave_cleared.connect(_on_wave_cleared)
+	if not Global.wave_cleared.is_connected(_on_wave_event):
+		Global.wave_cleared.connect(_on_wave_event)
+
+
+func _on_wave_event(wave: int) -> void:
+	if Global.wave_reward_due:
+		_on_wave_cleared(wave)
 
 
 func _on_wave_cleared(_wave: int) -> void:
@@ -139,9 +149,12 @@ func start_offer() -> void:
 		if is_maxed(String(id)):
 			continue
 		candidates.append(String(id))
-	if candidates.is_empty():
-		# 全部满级：这局再没有能拿的东西，直接放行，别把游戏停住
-		return
+	# 末局剩不到三张时，用不同首字母的一次性补给补足。
+	if candidates.size() < OFFER_COUNT:
+		var supplies := SUPPLIES.keys()
+		supplies.shuffle()
+		while candidates.size() < OFFER_COUNT:
+			candidates.append(supplies.pop_back())
 	candidates.shuffle()
 	var picked: Array = []
 	var initials := {}
@@ -153,7 +166,7 @@ func start_offer() -> void:
 		picked.append(id)
 		if picked.size() >= OFFER_COUNT:
 			break
-	if picked.is_empty():
+	if picked.size() != OFFER_COUNT:
 		return
 	offers = picked
 	offering = true
@@ -175,9 +188,19 @@ func choose(id: String) -> bool:
 	offers = []
 	Global.upgrade_pending = false
 	get_tree().paused = false
-	Global.add_upgrade(picked)
-	upgrade_picked.emit(picked)
+	var engine := get_node_or_null("/root/MainGame/TypingEngine")
+	if engine != null and engine.current_input != "":
+		engine.reset_input()
+	match picked:
+		"CURE": Global.heal_base(20)
+		"BONUS": Global.add_score(150)
+		"HEART":
+			Global.heal_base(10)
+			Global.add_score(75)
+		_: Global.add_upgrade(picked)
 	offer_ended.emit()
+	Global.finish_wave_offer()
+	upgrade_picked.emit(picked)
 	return true
 
 
@@ -188,29 +211,46 @@ func cancel() -> void:
 	offering = false
 	offers = []
 	Global.upgrade_pending = false
-	get_tree().paused = false
+	if is_inside_tree():
+		get_tree().paused = false
+		var engine := get_node_or_null("/root/MainGame/TypingEngine")
+		if engine != null:
+			engine.reset_input()
 	offer_ended.emit()
+	Global.finish_wave_offer()
 
 
 # ---------------------------------------------------------------- 文案
 
+const SUPPLIES := {
+	"CURE": ["修理包", "马上给基地回 20 点血"],
+	"BONUS": ["星星袋", "马上加 150 基础分"],
+	"HEART": ["爱心包", "回 10 点血，得 75 基础分"],
+}
+
 func label_for(id: String) -> String:
+	if SUPPLIES.has(id):
+		return SUPPLIES[id][0]
 	var def: Dictionary = DEFS.get(id, {})
 	return String(def.get("cn", id))
 
 
 ## 卡面标题：名称 + 「拿了会变成第几层」
 func title_for(id: String) -> String:
+	if SUPPLIES.has(id):
+		return label_for(id) + " · 一次"
 	return "%s  Lv%d" % [label_for(id), next_level_of(id)]
 
 
 ## 卡面说明：写的是「选了之后会变成什么样」，而不是当前值
-func desc_for(id: String) -> String:
+func desc_for(id: String, acquired := false) -> String:
+	if SUPPLIES.has(id):
+		return SUPPLIES[id][1]
 	var def: Dictionary = DEFS.get(id, {})
 	var levels: Array = def.get("levels", [])
 	if levels.is_empty():
 		return ""
-	return String(levels[clampi(next_level_of(id), 1, levels.size()) - 1])
+	return String(levels[clampi(level_of(id) if acquired else next_level_of(id), 1, levels.size()) - 1])
 
 
 ## HUD 用的短名（全名太长，会把左侧栏撑到从词中间断行）

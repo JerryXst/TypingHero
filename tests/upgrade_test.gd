@@ -64,10 +64,41 @@ func _process(_delta: float) -> bool:
 			_verify_wrong_letter()
 			US.cancel()
 			_test_effects()
+			_test_mastery_and_rush()
 			_finish()
 			return true
 	return false
 
+
+func _test_mastery_and_rush() -> void:
+	G.upgrades.clear()
+	G.upgrades["FAST"] = 3
+	G.word_combo = 3
+	if not G.quick_kill_ready(5) or G.quick_kill_ready(4):
+		failures.append("FAST 必须限长词且在达标连击生效")
+	G.upgrades["RUSH"] = 2
+	if absf(G.get_fire_rate_multiplier() - 1.25) > 0.001:
+		failures.append("弹幕狂热 Lv2 未提升射速 25%")
+	G.upgrades["GOLD"] = 2
+	G.upgrades["WALL"] = 3
+	if absf(G.get_score_multiplier() - 1.5) > 0.001 or absf(G.get_base_damage_multiplier() - 0.55) > 0.001:
+		failures.append("金库或铁壁倍率不符")
+	G.upgrades["SHIELD"] = 1
+	G.current_hp = G.max_hp - 20
+	US.enabled = true
+	G.advance_wave(true)
+	if G.current_hp != G.max_hp - 12:
+		failures.append("胜利后护盾未回复 8 HP")
+	US.cancel()
+	for id in US.DEFS.keys():
+		G.upgrades[id] = US.MAX_LEVEL
+	G.advance_wave(true)
+	if not US.offering or US.offers.size() != 3:
+		failures.append("全满级未补足三张补给卡")
+	US.cancel()
+	G.reset_game_state()
+	if not G.upgrades.is_empty():
+		failures.append("重开后强化构筑未清零")
 
 func _finish() -> void:
 	if failures.is_empty():

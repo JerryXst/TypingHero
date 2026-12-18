@@ -138,9 +138,13 @@ func _test_length_tier_escalate() -> void:
 	if total_words != WB.words.size():
 		failures.append("词长模式词数 %d != 词库 %d" % [total_words, WB.words.size()])
 
-	# 阶梯：每层先出 4 小关（4 关 × 6 词 = 24 词），走完 2-3 → 4 → 5 → 6+ 字母；
+	# 阶梯：每层先出 1 小关，走完 2-3 → 4 → 5 → 6+ 字母；
 	# 之后再把各层剩下的词补上。大词库里第 1 层有 282 词，不这么排要 47 关才见到 4 字母。
-	var per_tier: int = WB.LADDER_LESSONS_PER_TIER
+	var per_tier: int = 1
+	for index in [2, 3]:
+		for item in WB.get_lesson(index).words:
+			if String(item.w).length() != index + 2:
+				failures.append("第 %d 关词长错误: %s" % [index, item.w])
 	var ladder := PackedInt32Array()
 	for i in range(1, per_tier * 4 + 1):
 		ladder.append(int(WB.get_lesson(i).tier))
@@ -159,8 +163,8 @@ func _test_length_tier_escalate() -> void:
 	if not WB.lesson_summary().contains("第2关"):
 		failures.append("经典模式 HUD 文案没更新到第 2 关：%s" % WB.lesson_summary())
 
-	# 逐层推进：走完 24 词的 3 字母 → 4 字母（第 5 关），再走完 24 词的 4 字母 → 5 字母（第 9 关），
-	# 再走完 → 6+ 字母（第 13 关）。这是用户报的「4 字母打完没有 5 字母」的直接锁。
+	# 逐层推进：2-3 字母 → 4 字母（第 2 关）→ 5 字母（第 3 关），
+	# 再走完 → 6+ 字母（第 4 关）。这是用户报的「4 字母打完没有 5 字母」的直接锁。
 	var expected_tiers := {1: 1, per_tier + 1: 2, per_tier * 2 + 1: 3, per_tier * 3 + 1: 4}
 	for target_lesson in [per_tier + 1, per_tier * 2 + 1, per_tier * 3 + 1]:
 		var guard := 0

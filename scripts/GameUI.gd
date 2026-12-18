@@ -36,6 +36,8 @@ var learn_toast_tween: Tween
 var upgrade_label: Label
 var upgrade_overlay: Panel
 var upgrade_cards: Array = []
+var upgrade_hint: Label
+var upgrade_title: Label
 var pause_button: Button
 var menu_overlay: Panel
 var pause_overlay: Panel
@@ -242,8 +244,8 @@ func _build_hud():
 	wave_banner_bg.anchor_right = 0.5
 	wave_banner_bg.offset_left = -360.0
 	wave_banner_bg.offset_right = 360.0
-	wave_banner_bg.offset_top = 234.0
-	wave_banner_bg.offset_bottom = 338.0
+	wave_banner_bg.offset_top = 142.0
+	wave_banner_bg.offset_bottom = 246.0
 	var banner_sb := StyleBoxFlat.new()
 	banner_sb.bg_color = Color(0.04, 0.05, 0.08, 0.82)
 	banner_sb.set_corner_radius_all(12)
@@ -693,6 +695,9 @@ func _on_hp_updated(new_hp):
 		hp_label.modulate = Color.RED if new_hp < 30 else Color.WHITE
 
 func _on_input_updated(input_text: String, is_error: bool):
+	if Global.upgrade_pending and upgrade_overlay.visible:
+		_update_upgrade_highlight(input_text, is_error)
+		return
 	_input_text = input_text
 	_input_hint_expires_ms = 0
 	_render_input_label()
@@ -718,6 +723,8 @@ func _render_input_label() -> void:
 
 
 func _on_typing_hint_updated(expected_letters: Array) -> void:
+	if Global.upgrade_pending:
+		return
 	_input_hint_expires_ms = 0
 	if input_label == null or expected_letters.is_empty():
 		return
@@ -845,7 +852,9 @@ func _on_wave_changed(wave: int, kills: int, target: int) -> void:
 
 func _on_boss_spawned(_boss) -> void:
 	_on_wave_changed(Global.current_wave, Global.wave_kills, Global.wave_target)
-	_show_wave_banner("[center][color=#ff6b4a][font_size=22]⚠️ 第 %d 波 BOSS 来袭！连打多词击败它！[/font_size][/color][/center]" % Global.current_wave, 2.4)
+	wave_label.text = '巡航翼龙  /  连打破甲'
+	wave_banner.modulate.a = 0
+	wave_banner_bg.modulate.a = 0
 
 
 # ---------------------------------------------------------------- 全屏 BOSS 战（每 5 波）
@@ -859,13 +868,13 @@ func _build_boss_panel() -> void:
 	boss_panel.z_index = 24
 	boss_panel.anchor_left = 0.5
 	boss_panel.anchor_right = 0.5
-	boss_panel.offset_left = -232.0
-	boss_panel.offset_right = 232.0
+	boss_panel.offset_left = -184.0
+	boss_panel.offset_right = 184.0
 	boss_panel.offset_top = 62.0
 	boss_panel.offset_bottom = 126.0
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.16, 0.03, 0.07, 0.90)
-	style.border_color = Color(1.0, 0.36, 0.55, 0.85)
+	style.bg_color = Color(0.045, 0.12, 0.23, 0.96)
+	style.border_color = Color(0.22, 0.91, 0.91, 0.95)
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(8)
 	boss_panel.add_theme_stylebox_override("panel", style)
@@ -929,11 +938,9 @@ func _on_boss_battle_started(boss, seconds: float) -> void:
 	_update_boss_timer(seconds, seconds)
 	GameFeel.play_bgm("boss", 0.45)
 	GameFeel.on_boss_battle_start()
-	_show_wave_banner(
-		"[center][color=#ff5c8a][font_size=26]👑 大 BOSS 来袭！[/font_size][/color]\n[color=#ffd95c][font_size=16]连打它身上的 %d 个单词，限时 %d 秒[/font_size][/color][/center]" % [total_words, int(seconds)],
-		3.0,
-		150.0
-	)
+	boss_title.text = 'BOSS  /  天穹龙王 · 连打破甲'
+	wave_banner.modulate.a = 0
+	wave_banner_bg.modulate.a = 0
 
 
 func _on_boss_timer_changed(time_left: float, time_limit: float) -> void:
@@ -1027,31 +1034,38 @@ func _build_upgrade_overlay() -> void:
 	upgrade_overlay = Panel.new()
 	upgrade_overlay.name = "UpgradeOverlay"
 	upgrade_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
-	upgrade_overlay.z_index = 40
+	upgrade_overlay.z_index = 180
 	upgrade_overlay.anchor_left = 0.5
 	upgrade_overlay.anchor_right = 0.5
 	upgrade_overlay.anchor_top = 0.5
 	upgrade_overlay.anchor_bottom = 0.5
 	upgrade_overlay.offset_left = -318.0
 	upgrade_overlay.offset_right = 318.0
-	upgrade_overlay.offset_top = -128.0
-	upgrade_overlay.offset_bottom = 112.0
-	upgrade_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	upgrade_overlay.offset_top = -148.0
+	upgrade_overlay.offset_bottom = 148.0
+	upgrade_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	upgrade_overlay.pivot_offset = Vector2(318, 148)
 	upgrade_overlay.hide()
 
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.04, 0.05, 0.08, 0.95)
-	style.border_color = Color(0.55, 0.75, 1.0, 0.6)
+	style.bg_color = Color("08192f")
+	style.border_color = Color("42dada")
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(10)
 	upgrade_overlay.add_theme_stylebox_override("panel", style)
 	middle_panel.add_child(upgrade_overlay)
 
-	var title := _make_label("清空一波！敲卡片上的英文单词选一个强化", 16)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.position = Vector2(0, 12)
-	title.size = Vector2(636, 24)
-	upgrade_overlay.add_child(title)
+	middle_panel.resized.connect(_fit_upgrade_overlay)
+	upgrade_title = _make_label("", 19)
+	upgrade_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	upgrade_title.position = Vector2(0, 12)
+	upgrade_title.size = Vector2(636, 28)
+	upgrade_overlay.add_child(upgrade_title)
+	upgrade_hint = _make_label("", 16)
+	upgrade_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	upgrade_hint.position = Vector2(0, 253)
+	upgrade_hint.size = Vector2(636, 30)
+	upgrade_overlay.add_child(upgrade_hint)
 
 	upgrade_cards.clear()
 	for i in range(3):
@@ -1072,6 +1086,14 @@ func _build_upgrade_overlay() -> void:
 		word_label.position = Vector2(0, 18)
 		word_label.size = Vector2(196, 40)
 		card.add_child(word_label)
+		word_label.hide()
+		var tiles: Array[Label] = []
+		for j in range(6):
+			var tile := _make_label("", 28)
+			tile.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			tile.size = Vector2(29, 42)
+			card.add_child(tile)
+			tiles.append(tile)
 
 		var cn_label := _make_label("", 18)
 		cn_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1079,7 +1101,7 @@ func _build_upgrade_overlay() -> void:
 		cn_label.size = Vector2(196, 26)
 		card.add_child(cn_label)
 
-		var desc_label := _make_label("", 13)
+		var desc_label := _make_label("", 15)
 		desc_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		desc_label.add_theme_color_override("font_color", Color(0.78, 0.84, 0.92, 0.95))
@@ -1087,12 +1109,24 @@ func _build_upgrade_overlay() -> void:
 		desc_label.size = Vector2(172, 82)
 		card.add_child(desc_label)
 
-		upgrade_cards.append({"panel": card, "word": word_label, "cn": cn_label, "desc": desc_label})
+		upgrade_cards.append({"panel": card, "word": word_label, "cn": cn_label, "desc": desc_label, "tiles": tiles})
+
+
+func _fit_upgrade_overlay() -> void:
+	var fit := minf(1.95, minf((middle_panel.size.x - 20.0) / 636.0, (middle_panel.size.y - 30.0) / 296.0))
+	upgrade_overlay.scale = Vector2.ONE * maxf(0.1, fit)
 
 
 func _on_upgrade_offer(offers: Array) -> void:
 	if upgrade_overlay == null:
 		return
+	_fit_upgrade_overlay()
+	upgrade_title.text = "第 %d 波胜利！  拼出一张卡上的英文，就能带走它" % Global.current_wave
+	if wave_banner_tween != null and wave_banner_tween.is_valid():
+		wave_banner_tween.kill()
+	wave_banner.modulate.a = 0.0
+	if wave_banner_bg != null:
+		wave_banner_bg.modulate.a = 0.0
 	upgrade_overlay.show()
 	for i in range(upgrade_cards.size()):
 		var card: Dictionary = upgrade_cards[i]
@@ -1102,6 +1136,12 @@ func _on_upgrade_offer(offers: Array) -> void:
 			panel.show()
 			var word_label: Label = card["word"]
 			word_label.text = id
+			for j in range(card.tiles.size()):
+				var tile: Label = card.tiles[j]
+				tile.visible = j < id.length()
+				if tile.visible:
+					tile.text = id[j]
+					tile.position = Vector2(98 - 14.5 * id.length() + 29 * j, 15)
 			word_label.add_theme_color_override("font_color", Color.from_string(UpgradeSystem.color_for(id), Color.WHITE))
 			var cn_label: Label = card["cn"]
 			cn_label.text = UpgradeSystem.title_for(id)
@@ -1121,7 +1161,11 @@ func _on_upgrade_ended() -> void:
 
 func _on_upgrade_picked(id: String) -> void:
 	var lv := Global.upgrade_level(id)
-	_show_wave_banner("[center][color=%s][font_size=20]强化获得：%s Lv%d[/font_size][/color]\n[color=#dcdcdc][font_size=15]%s[/font_size][/color][/center]" % [UpgradeSystem.color_for(id), UpgradeSystem.label_for(id), lv, UpgradeSystem.desc_for(id)], 2.2)
+	var name_text: String = UpgradeSystem.label_for(id)
+	if lv > 0:
+		name_text += " Lv%d" % lv
+	var effect: String = UpgradeSystem.desc_for(id, true).replace("\n", " · ")
+	_show_wave_banner("[center][color=%s][font_size=20]获得：%s[/font_size][/color]\n[color=#dcdcdc][font_size=15]%s[/font_size][/color]\n第 %d 波 · %s[/center]" % [UpgradeSystem.color_for(id), name_text, effect, Global.current_wave, Global.modifier_cn()], 2.2)
 	_play_tone(1046.0, 0.14, 0.18)
 
 
@@ -1136,21 +1180,38 @@ func _update_upgrade_label() -> void:
 
 
 ## 已敲的前缀是哪张卡：匹配的那张亮起来，其余压暗，孩子知道自己在选哪个
-func _update_upgrade_highlight(input_text: String) -> void:
+func _update_upgrade_highlight(input_text: String, mistake := false) -> void:
 	if upgrade_overlay == null or not upgrade_overlay.visible:
 		return
+	upgrade_hint.text = "战斗已暂停  ·  黄色是下一键  ·  按退格键可以换卡"
+	upgrade_hint.modulate = Color("ffda83") if mistake else Color("bce4ff")
+	if mistake:
+		upgrade_hint.text = "没关系，进度还在！再试试黄色的字母"
 	for card in upgrade_cards:
 		var panel: Panel = card["panel"]
 		if not panel.visible:
 			continue
 		var word_label: Label = card["word"]
 		var word := word_label.text
-		if input_text == "":
-			panel.modulate = Color.WHITE
-		elif word.begins_with(input_text):
-			panel.modulate = Color(1.25, 1.35, 1.2)
-		else:
-			panel.modulate = Color(0.55, 0.55, 0.6)
+		var matches := word.begins_with(input_text)
+		var focused := matches and not input_text.is_empty()
+		panel.modulate = Color.WHITE if matches else Color(0.59, 0.63, 0.72)
+		var frame := panel.get_theme_stylebox("panel") as StyleBoxFlat
+		frame.border_color = Color("55f5cb") if focused else Color("375473")
+		frame.bg_color = Color("103c48") if focused else Color("102642")
+		for j in range(word.length()):
+			var tile: Label = card.tiles[j]
+			tile.position.y = 15
+			var ink := Color("e4eeff")
+			if matches and j < input_text.length():
+				ink = Color("58ffb4")
+			elif matches and j == input_text.length():
+				ink = Color("ffda60")
+				tile.position.y = 11
+			tile.add_theme_color_override("font_color", ink)
+		if focused and input_text.length() < word.length():
+			var lead := "没关系，接着按" if mistake else "下一键"
+			upgrade_hint.text = "%s  %s    ·    已拼 %d / %d    ·    退格可以改" % [lead, word[input_text.length()], input_text.length(), word.length()]
 
 
 ## 通关一关：明确告诉孩子「进了哪一关 / 哪个教材单元」

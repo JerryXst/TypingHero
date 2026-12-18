@@ -1,8 +1,8 @@
 extends SceneTree
 
 # 强化叠层回归测试（构筑深度）
-#  1) 卡池 8 张；每张都有 3 层文案；一张卡最多叠到 Lv3
-#  2) 满级卡不再出现在候选里，而且不会把游戏暂停住
+#  1) 卡池 9 张；每张都有 3 层文案；一张卡最多叠到 Lv3
+#  2) 满级卡不再出现在候选里；全满后改出 3 张一次性补给，不会把游戏卡在暂停上
 #  3) 数值真的按层数生效：WALL 减伤 / GOLD 加分 / FAST 阈值 / SHIELD 回血
 #     / ZAP 削血比例 / POWER 点射伤害 / TIME 减速 / ICE 冰冻时长
 
@@ -77,11 +77,11 @@ func _spawn(enemy_type: String, word: String, pos: Vector2):
 
 # ---------------------------------------------------------------- 用例
 
-## 卡池：8 张、每张 3 层、首字母互不相同（否则敲首字母分不清选哪张）
+## 卡池：9 张、每张 3 层、首字母互不相同（否则敲首字母分不清选哪张）
 func _test_pool() -> void:
 	var ids: Array = US.DEFS.keys()
-	if ids.size() != 8:
-		failures.append("卡池应该是 8 张，实际 %d 张" % ids.size())
+	if ids.size() != 9:
+		failures.append("卡池应该是 9 张，实际 %d 张" % ids.size())
 	var initials := {}
 	for id in ids:
 		var levels: Array = US.DEFS[id].get("levels", [])
@@ -115,19 +115,39 @@ func _test_levels() -> void:
 	print("CHECK 强化可叠到 Lv3、卡面写的是「下一层」、摘要带层数")
 
 
-## 满级卡不再出现，也不会把游戏卡在暂停上
+## 全部满级后不卡死：改出 3 张不同首字母的一次性补给，敲词选中后恢复游戏
 func _test_maxed_offer() -> void:
 	G.upgrades.clear()
 	for id in US.DEFS.keys():
 		for i in range(US.MAX_LEVEL):
 			G.add_upgrade(String(id))
+	G.current_hp = 50
 	US.start_offer()
-	if US.offering:
-		failures.append("全部满级了还在弹卡")
+	if not US.offering:
+		failures.append("全部满级后没出一次性补给（游戏会没卡可选）")
+	if not paused:
+		failures.append("出补给卡时应暂停等待选择")
+	var picked_offers: Array = US.offers.duplicate()
+	if picked_offers.size() != US.OFFER_COUNT:
+		failures.append("补给卡数量不对：%d（应为 %d）" % [picked_offers.size(), US.OFFER_COUNT])
+	var initials := {}
+	for id in picked_offers:
+		if not US.SUPPLIES.has(id):
+			failures.append("全部满级后出的不是补给卡：%s" % String(id))
+		var ch := String(id).substr(0, 1)
+		if initials.has(ch):
+			failures.append("补给卡首字母重复：%s" % ch)
+		initials[ch] = id
+	var first := String(picked_offers[0]) if not picked_offers.is_empty() else ""
+	if first == "" or not US.choose(first):
+		failures.append("满级后的补给卡选不了：%s" % first)
 	if paused:
-		failures.append("全部满级时把游戏暂停住了（会卡死）")
+		failures.append("选完补给卡后仍然暂停（会卡死）")
+	if US.offering or G.upgrade_pending:
+		failures.append("选完补给卡后仍处于等待选择状态")
 	G.upgrades.clear()
-	print("CHECK 全部满级 -> 不再弹卡、也不会卡在暂停")
+	G.current_hp = 100
+	print("CHECK 全部满级 -> 改出 3 张一次性补给，能选、选完恢复游戏")
 
 
 func _test_wall_and_gold() -> void:

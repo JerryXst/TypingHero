@@ -23,6 +23,7 @@ var word_emoji: String = ""
 # 敌人本体的 emoji 标签（用单词的图当身体，每只怪长得都不一样）
 var emoji_body: Label
 var body_scale: float = 1.0
+var avatar: Node2D
 var word_recorded: bool = false
 var _typed_prefix: String = ""
 var boss_words: Array = []
@@ -63,6 +64,15 @@ func _ready():
 	add_to_group("enemies")
 	_build_emoji_body()
 	_tint_for_wave_modifier()
+	$WordLabel.z_index = 16
+	$HPLabel.z_index = 15
+	emoji_body.z_index = 15
+	if type == 'BOSS':
+		$HPLabel.hide()
+		$Sprite2D.hide()
+		avatar = preload('res://scripts/StarDragon.gd').new()
+		avatar.name = 'StarDragon'
+		add_child(avatar)
 
 
 ## 波次主题得看得见：只改数值玩家感觉不到「这一波不一样」，
@@ -200,7 +210,7 @@ func _refresh_word_label() -> void:
 	# 不匹配的几只不再涂红：自由选目标以后，场上大部分词都是「不匹配」的红，只会满屏噪音。
 	var head: String = word
 	if _typed_prefix != "" and word.begins_with(_typed_prefix):
-		head = "[color=#5cff9d]%s[/color]%s" % [_typed_prefix, word.substr(_typed_prefix.length())]
+		head = "[color=#5cff9d]%s[/color][u][color=#ffda61]%s[/color][/u]%s" % [_typed_prefix, word.substr(_typed_prefix.length(),1),word.substr(_typed_prefix.length()+1)]
 	var lock_mark := "[color=#ffd95c]▶[/color] " if is_locked else ""
 	# 战场上的标签必须短：emoji + 单词一行、中文一行。
 	# 例句以前也贴在这里，四行文字一多就互相压成一团，改到打对后的底部提示里显示。
@@ -213,9 +223,10 @@ func _refresh_word_label() -> void:
 		word_size = 18
 	var lines := PackedStringArray()
 	if type == "BOSS" and boss_words.size() > 1:
-		var crown := "大 BOSS" if mega_boss else "BOSS"
+		var crown := '天穹龙王' if mega_boss else '巡航翼龙'
+		crown += ' · 露核' if boss_word_index+1 == boss_words.size() else ' · 破甲'
 		var crown_color := "#ff5c8a" if mega_boss else "#ffd95c"
-		lines.append("[center][color=%s][font_size=14]👑 %s %d/%d[/font_size][/color][/center]" % [crown_color, crown, boss_word_index + 1, boss_words.size()])
+		lines.append("[center][color=%s][font_size=14]%s %d/%d[/font_size][/color][/center]" % [crown_color, crown, boss_word_index + 1, boss_words.size()])
 	var special_mark := ""
 	if type == "BOMB":
 		special_mark = "💣 "
@@ -248,8 +259,11 @@ func typed_kill() -> void:
 		show_floating_text("连击 x%d" % combo, Color(1.0, 0.86, 0.3), -30.0)
 	# 例句不上战场，但也不想丢：打对后到底部小提示里复一遍
 	Global.notify_word_learned(word, word_cn, word_example)
+	if Global.quick_kill_ready(word.length()):
+		_finish_wounded_enemy()
 	if type == "BOSS" and boss_word_index + 1 < boss_words.size():
 		boss_word_index += 1
+		if avatar: avatar.sync(self)
 		hp = maxi(1, int(ceil(float(max_hp) * float(boss_words.size() - boss_word_index) / float(boss_words.size()))))
 		_update_hp_label()
 		apply_knockback(Vector2(0.0, -140.0 * Global.CANVAS_SCALE))
@@ -265,6 +279,21 @@ func typed_kill() -> void:
 		return
 	die()
 	Global.add_score(combo_bonus)
+
+
+# 只从完整拼写触发一次。辅助目标只走战斗死亡，不记词、不加连击。
+func _finish_wounded_enemy() -> void:
+	var victim = null
+	for other in get_tree().get_nodes_in_group("enemies"):
+		if other == self or other.is_queued_for_deletion() or other.is_dying:
+			continue
+		if other.type == "BOSS" or other.hp * 2 > other.max_hp or other.position.y < 0:
+			continue
+		if victim == null or other.global_position.y > victim.global_position.y:
+			victim = other
+	if victim != null:
+		victim.show_floating_text("连击助攻", Color("5cff9d"))
+		victim.die()
 
 
 func record_word(correct: bool) -> void:
@@ -529,6 +558,9 @@ func take_damage(amount: int, artillery: bool = true):
 			return
 		_last_artillery_ms = now
 		applied = maxi(1, int(round(float(amount) * Global.GameConfig.ARTILLERY_DAMAGE_SCALE)))
+	# 炮火与爆炸不能跳过首领的剩余单词，或抢走正在拼的目标。
+	if type == "BOSS" or Global.locked_enemy == self:
+		applied = mini(applied, maxi(0, hp - 1))
 	hp -= applied
 	_update_hp_label()
 	_flash_damage()
@@ -563,6 +595,7 @@ func die():
 	if is_dying:
 		return
 	is_dying = true
+	if type == 'BOSS' and avatar: avatar.finish()
 	Global.add_score(score_value)
 	Global.register_enemy_killed(type == "BOSS")
 	# 爆炸：按单词层级换色、按敌人类型缩放（TANK 炸得大）
@@ -740,6 +773,7 @@ func _flash_damage():
 	var tween = create_tween()
 	tween.tween_property(self, "modulate", Color(10, 10, 10), 0.05)
 	tween.tween_property(self, "modulate", Color.WHITE, 0.05)
+	if avatar: avatar.kick = 1.0
 
 func show_floating_text(text: String, color: Color = Color.WHITE, offset_y: float = 0.0):
 	var label = Label.new()

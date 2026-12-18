@@ -16,6 +16,15 @@ func _ready():
 	add_child(spawn_timer)
 	Global.game_started.connect(_on_game_started)
 	Global.game_over.connect(_on_game_over)
+	WordBank.lesson_cleared.connect(_on_lesson_cleared)
+	UpgradeSystem.offer_ended.connect(_schedule_refill)
+
+func _on_lesson_cleared(_old: int, _next: int) -> void:
+	_schedule_refill()
+
+func _schedule_refill() -> void:
+	if Global.is_game_active and not Global.boss_battle_active:
+		spawn_timer.start(0.15)
 
 func _on_game_started():
 	for enemy in get_tree().get_nodes_in_group("enemies"):
@@ -58,7 +67,7 @@ func _has_alive_boss() -> bool:
 
 
 func _on_spawn_timer_timeout():
-	if not Global.is_game_active:
+	if not Global.is_game_active or Global.upgrade_pending or get_tree().paused:
 		return
 	# 先把下一次的间隔排好（特殊分支会用更慢的值覆盖）；
 	# 补刷走 start(0.15)，下一次 timeout 又会恢复成正常节奏

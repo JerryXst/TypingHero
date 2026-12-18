@@ -23,7 +23,7 @@ const MAX_WORD_LEN := 16
 const LESSON_SIZE := 6
 const MASTERY_STREAK := 3
 ## 词长阶梯模式：每个字母层先在主线里放几小关（6 词/关），让孩子尽快见到下一层
-const LADDER_LESSONS_PER_TIER := 4
+const LADDER_LESSONS_PER_TIER := 1
 const REVIEW_WEIGHT := 0.45
 
 const DEFAULT_CONFIG := {
@@ -446,9 +446,11 @@ func tier_letters(tier: int) -> String:
 # ---------------------------------------------------------------- configuration & curriculum selection
 
 func _cursor_key() -> String:
+	# 旧阶梯的数字游标指向不同词组，按已有掌握记录定位首个未完成关。
+	var mode := String(config.get("mode", "curriculum"))
 	return "%s::%s::%s" % [
 		String(config.get("source", "builtin")),
-		String(config.get("mode", "curriculum")),
+		"length_tier_v2" if mode == "length_tier" else mode,
 		String(config.get("stage_filter", "all")),
 	]
 
@@ -823,7 +825,8 @@ func pick_word(_max_tier: int = 4, exclude: Array = []) -> Dictionary:
 		weights.append(_weight_for(item.w) * 3.0)
 
 	var rev_w := review_weight_value()
-	if rev_w > 0.0:
+	# 换档后第一批新怪优先展示当前词长，之后恢复配置的复习权重。
+	if rev_w > 0.0 and (config.mode != "length_tier" or lesson_mastered(current_lesson_index) > 0):
 		var prev := get_lesson(current_lesson_index - 1)
 		for item in prev.get("words", []):
 			if skip.has(item.w):
@@ -1642,7 +1645,8 @@ func load_progress() -> void:
 	var index := int(parsed.get("lesson_index", 0))
 	if index > 0:
 		current_lesson_index = index
-		lesson_cursors[_cursor_key()] = index
+		if config.mode != "length_tier" or lesson_cursors.has(_cursor_key()):
+			lesson_cursors[_cursor_key()] = index
 	elif not lessons.is_empty():
 		current_lesson_index = _guess_lesson_from_mastery()
 

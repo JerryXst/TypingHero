@@ -50,3 +50,6 @@ tests/vis_stage_animal.png
 tests/vis_stage_food.png
 tests/vis_stage_base.png
 tests/vis_keyboard_lit.png
+
+# 视觉自检截图产物
+tests/vis_paused.png

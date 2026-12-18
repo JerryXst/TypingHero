@@ -56,6 +56,7 @@ func _run_checks() -> void:
 	_test_zap_damages_only()
 	_test_power_upgrade_pushes_target()
 	_test_skill_hud_shows_effect()
+	_test_full_word_mastery_for_assist_kill()
 	_test_upgrade_offer_clears_stale_input()
 
 
@@ -282,6 +283,25 @@ func _fail(message: String) -> void:
 
 ## 波末弹「三选一」时，手里敲到一半的字母必须被清掉：
 ## 不清的话，卡面词接在旧字母后面永远对不上前缀，卡选不了，游戏就一直卡在暂停。
+func _test_full_word_mastery_for_assist_kill() -> void:
+	_clear_enemies()
+	_clear_active_words()
+	upgrades_reset()
+	G.upgrades["FAST"] = 3
+	G.word_combo = 3
+	var target = _spawn_enemy("PLANE", 200.0)
+	var wounded = _spawn_enemy("BAT", 300.0)
+	wounded.hp = maxi(1, int(ceil(wounded.max_hp * 0.4)))
+	_type("PLAN")
+	if not _alive(wounded):
+		_fail("FAST 在长词前缀阶段就辅助击杀，破坏完整拼写学习")
+	_type("E")
+	if _alive(wounded):
+		_fail("完整拼出长词后未触发半血小怪助攻")
+	if not bool(target.get("is_dying")):
+		_fail("主目标没有因完整拼写被击败")
+	_clear_enemies()
+
 func _test_upgrade_offer_clears_stale_input() -> void:
 	_clear_enemies()
 	_clear_active_words()

@@ -28,6 +28,14 @@ func _process(_delta: float) -> void:
 		check_input()
 
 
+# 在 GUI 和战斗之前消耗整次按键（包括最后一个字母和重复事件）。
+func _input(event: InputEvent) -> void:
+	if Global.upgrade_pending and event is InputEventKey:
+		get_viewport().set_input_as_handled()
+		if not (event.ctrl_pressed or event.meta_pressed or event.alt_pressed):
+			_unhandled_input(event)
+
+
 func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
@@ -51,6 +59,10 @@ func _unhandled_input(event):
 			if current_input != "":
 				check_input(true)
 		elif event.keycode == KEY_BACKSPACE:
+			if Global.upgrade_pending:
+				current_input = current_input.left(maxi(0, current_input.length() - 1))
+				_handle_upgrade_input()
+				return
 			# 退格后重新算一次瞄准/高亮（不再因为「锁定目标没了」把整串输入清空）
 			current_input = current_input.substr(0, max(current_input.length() - 1, 0))
 			Global.typing_pending_exact = false
@@ -79,6 +91,10 @@ func _try_append_key(letter: String) -> void:
 		update_highlights()
 		return
 	current_input = candidate
+	if Global.upgrade_pending:
+		char_typed.emit(letter, true)
+		_handle_upgrade_input()
+		return
 	Global.typing_pending_exact = false
 	Global.typing_hint_updated.emit([])
 	check_input()
@@ -177,7 +193,8 @@ func _refresh_key_hints() -> void:
 
 
 func _report_typing_error() -> void:
-	GameFeel.on_typo()
+	if not Global.upgrade_pending:
+		GameFeel.on_typo()
 	Global.input_updated.emit(current_input, true)
 	Global.typing_hint_updated.emit(_next_expected_letters())
 
@@ -206,6 +223,8 @@ func _set_locked_enemy(enemy) -> void:
 			e.set_locked(e == enemy)
 
 func update_highlights():
+	if Global.upgrade_pending:
+		return
 	var main_game = get_node_or_null("/root/MainGame")
 	if not main_game:
 		return
@@ -273,12 +292,7 @@ func check_input(force_commit: bool = false) -> void:
 		elif side_text.length() > current_input.length():
 			has_longer = true
 
-	# 1) 「连击斩杀」：这一批候选全都只差最后一个字母时，直接收掉
-	if not has_exact:
-		var quick = _quick_kill_target(matched_enemies, has_longer)
-		if quick != null:
-			_kill_enemy(quick)
-			return
+	# 斩杀在整词命中后结算，永不提前提交前缀。
 
 	# 2) 正好敲完一个词
 	if has_exact:
@@ -372,20 +386,6 @@ func _activate_side_word(word: Dictionary) -> void:
 	update_highlights()
 
 
-## 「连击斩杀」的目标：连击够高时，长单词少敲最后一个字母也算打对。
-## 要求这批候选里没有更长的词（has_longer 为 false），否则会把还能继续敲的长词误杀。
-func _quick_kill_target(enemies: Array, has_longer: bool):
-	if has_longer or current_input == "" or enemies.is_empty():
-		return null
-	var best = null
-	for enemy in enemies:
-		if not _quick_kill_match(String(enemy.get("word")), current_input):
-			return null
-		if best == null or enemy.global_position.y > best.global_position.y:
-			best = enemy
-	return best
-
-
 ## 「敲词三选一」的输入处理：把卡片上的短词敲出来即选中
 func _handle_upgrade_input() -> void:
 	var sys = get_node_or_null("/root/UpgradeSystem")
@@ -403,8 +403,7 @@ func _handle_upgrade_input() -> void:
 			current_input = ""
 			Global.input_updated.emit("", false)
 			Global.typing_hint_updated.emit([])
-			if sys.choose(picked):
-				GameFeel.on_word_hit(1, 1.0)
+			sys.choose(picked)
 			return
 	for id in sys.offers:
 		if String(id).begins_with(current_input):
@@ -413,20 +412,6 @@ func _handle_upgrade_input() -> void:
 			return
 	# 正常键盘事件会在加入前校验候选；这里保留兼容调用方的纠错语义。
 	_reject_invalid_suffix()
-
-
-## 「连击斩杀」：连击够高时，5 个字母以上的长单词少敲最后一个字母也算打对
-func _quick_kill_match(word: String, input: String) -> bool:
-	if input == "" or word == "":
-		return false
-	# 四字母词本来就很短，再省掉一个字母会显得像输入错误也能击杀。
-	if word.length() < 5:
-		return false
-	if not Global.quick_kill_ready(word.length()):
-		return false
-	if input.length() != word.length() - 1:
-		return false
-	return word.begins_with(input)
 
 
 ## 同时多只敌人的词都一样时，先打最靠近基地的那只
