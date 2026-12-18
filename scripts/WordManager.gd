@@ -135,10 +135,10 @@ func spawn_visual(data: Dictionary, side: String):
 	if not main_game:
 		return
 	var container = main_game.get_node("HBoxContainer/LeftPanel" if side == "left" else "HBoxContainer/RightPanel")
-	container.add_child(instance)
-	# The card draws in a rail slot; this coordinate only tracks lifetime.
+	# Preserve the original staggered expiry without moving the card off its slot.
 	var slot: int = active_words_left.size() if side == "left" else active_words_right.size()
-	instance.position = Vector2(0, 32.0 + float(slot % 3) * 46.0)
+	instance.travel = 32.0 + float(slot % 3) * 46.0
+	container.add_child(instance)
 	instance.expired.connect(_on_word_expired)
 
 func remove_word_by_id(word_id: int) -> String:

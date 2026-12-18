@@ -77,15 +77,17 @@ func _check_laser() -> void:
 	var pts: PackedVector2Array = beam.points
 	var start_g: Vector2 = beam.global_position + pts[0]
 	var end_g: Vector2 = beam.global_position + pts[1]
-	var muzzle: Vector2 = turret.global_position + turret.pivot_offset + Vector2(0, -20).rotated(turret.rotation)
-	var turret_center: Vector2 = turret.global_position + turret.pivot_offset
+	var frame: Sprite2D = turret.get_node("HeroFrame")
+	# hero.svg is 240 px wide; muzzle top and reactor center are at y=10 and 144.
+	var muzzle := frame.to_global(frame.offset + Vector2(0, -110))
+	var turret_center := frame.to_global(frame.offset + Vector2(0, 24))
 	print("CHECK beam.start=", start_g, " muzzle=", muzzle, " turret_center=", turret_center)
 	print("CHECK beam.end=", end_g, " enemy=", enemy.global_position)
 	# 光束必须从炮塔中心附近（炮口）发出，不能从半屏外飘进来
 	var from_center: float = start_g.distance_to(turret_center)
 	print("CHECK 起点到炮塔中心=", from_center)
-	if from_center > 30.0:
-		failures.append("光束起点离炮塔太远（%.1f px）" % from_center)
+	if absf(from_center - 134.0 * frame.scale.y) > 0.5:
+		failures.append("光束起点到炮塔核心距离异常（%.1f px）" % from_center)
 	if start_g.distance_to(muzzle) > 2.0:
 		failures.append("光束起点不在炮口（偏了 %.1f px）" % start_g.distance_to(muzzle))
 	if end_g.distance_to(enemy.global_position) > 2.0:
@@ -94,6 +96,8 @@ func _check_laser() -> void:
 	var beam_dir: Vector2 = (end_g - start_g).normalized()
 	var want_dir: Vector2 = (enemy.global_position - start_g).normalized()
 	print("CHECK beam.dir=", beam_dir, " want=", want_dir)
+	if beam_dir.dot(turret_center.direction_to(muzzle)) < 0.99999:
+		failures.append("激光偏离炮管中轴")
 	if beam_dir.dot(want_dir) < 0.999:
 		failures.append("光束方向偏了（dot=%.3f）" % beam_dir.dot(want_dir))
 	print("CHECK 偏移距离=", start_g.distance_to(enemy.global_position))

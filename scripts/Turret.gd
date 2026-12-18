@@ -24,17 +24,38 @@ func _ready():
 	Global.game_over.connect(_on_game_over)
 	Global.typing_target_hit.connect(_on_typing_target_hit)
 
+var _live_line: Line2D
+var _kick: Tween
+
+func _pivot_world() -> Vector2:
+	return get_global_transform() * pivot_offset
+
+func _muzzle_world() -> Vector2:
+	# hero.svg: the gold lip begins at (60, 5) in the 120-unit viewBox.
+	var frame: Sprite2D = $HeroFrame
+	var rect := frame.get_rect()
+	return frame.to_global(rect.position + rect.size * Vector2(0.5, 5.0 / 120.0))
+
+func _aim_at(point: Vector2):
+	var local := get_parent().get_global_transform().affine_inverse() as Transform2D
+	var direction := local * point - (position + pivot_offset)
+	if not direction.is_zero_approx():
+		rotation = direction.angle() + PI / 2
+
 func _process(delta):
+	if is_instance_valid(_live_line) and _live_line.width > 0 and not can_fire:
+		return
 	if not Global.is_game_active:
 		rotation = lerp_angle(rotation, 0, 5 * delta)
 		return
 	var target = find_nearest_enemy()
 	if target:
-		var target_dir = target.global_position - global_position
-		rotation = lerp_angle(rotation, target_dir.angle() + PI / 2, 10 * delta)
+		var target_dir = target.global_position - _pivot_world()
+		if not is_instance_valid(_live_line) or _live_line.width <= 0:
+			rotation = lerp_angle(rotation, target_dir.angle() + PI / 2, 10 * delta)
 		if can_fire:
 			fire(target)
-	else:
+	elif not is_instance_valid(_live_line) or _live_line.width <= 0:
 		rotation = lerp_angle(rotation, 0, 5 * delta)
 
 func find_nearest_enemy():
@@ -83,9 +104,14 @@ func fire(target):
 
 func fire_projectile(target, data: Dictionary):
 	var projectile = projectile_scene.instantiate()
-	var barrel_offset = Vector2(0, -20)
-	projectile.global_position = global_position + pivot_offset + barrel_offset.rotated(rotation)
+	_aim_at(target.global_position)
+	projectile.global_position = _muzzle_world()
 	projectile.setup(target, data)
+	# Ballistic shots lead moving targets. Align the barrel before launch.
+	if projectile.type == "AOE" or projectile.penetration_type != "NONE":
+		_aim_at(projectile._predict_target_position())
+		projectile.global_position = _muzzle_world()
+	projectile.rotation = $HeroFrame.global_transform.x.angle() - PI / 2
 	get_tree().root.add_child(projectile)
 	if is_instance_valid(target) and target.has_method("register_incoming_damage"):
 		if data.get("penetration", "NONE") == "NONE" and data.get("type") != "AOE":
@@ -94,10 +120,8 @@ func fire_projectile(target, data: Dictionary):
 func fire_instant(target, data: Dictionary):
 	if not is_instance_valid(target):
 		return
-	# 炮口在炮塔本地坐标 (0,-20)；Control 是绕 pivot_offset 旋转的，
-	# 所以起点必须是 pivot + 偏移旋转后的结果，否则光束起点会偏出去
-	var muzzle_local: Vector2 = pivot_offset + Vector2(0, -20).rotated(rotation)
-	var global_start: Vector2 = global_position + muzzle_local
+	_aim_at(target.global_position)
+	var global_start := _muzzle_world()
 	var to_target: Vector2 = target.global_position - global_start
 	var direction: Vector2 = to_target.normalized() if to_target.length() > 0.01 else Vector2.UP.rotated(rotation)
 	var ray_length: float = float(data.get("range", 800.0))
@@ -135,14 +159,25 @@ func _draw_beam(from_global: Vector2, to_global: Vector2) -> void:
 	line.add_point(to_global)
 	get_tree().root.add_child(line)
 	line.global_position = Vector2.ZERO
-	var tween := create_tween()
+	_live_line = line
+	var tween := line.create_tween()
 	tween.tween_property(line, "width", 0.0, 0.12)
 	tween.tween_property(line, "modulate:a", 0.0, 0.12)
 	tween.tween_callback(line.queue_free)
 
 func _recoil():
-	$HeroFrame.position.y = pivot_offset.y + 6
-	create_tween().tween_property($HeroFrame, "position:y", pivot_offset.y, 0.12)
+	if is_instance_valid(_live_line):
+		_live_line.hide()
+		_live_line = null
+	if _kick: _kick.kill()
+	_kick = create_tween()
+	_kick.tween_method(_set_kick, 0.0, 6.0, 0.035)
+	_kick.tween_method(_set_kick, 6.0, 0.0, 0.085)
+
+func _set_kick(amount: float):
+	$HeroFrame.position.y = pivot_offset.y + amount
+	if is_instance_valid(_live_line):
+		_live_line.set_point_position(0, _muzzle_world())
 
 func _on_fire_timer_timeout():
 	can_fire = true
@@ -166,11 +201,8 @@ func _on_game_over():
 func _on_typing_target_hit(target) -> void:
 	if not Global.is_game_active or not is_instance_valid(target) or bool(target.get("is_dying")):
 		return
-	var target_dir: Vector2 = target.global_position - global_position
-	if target_dir.length() > 0.01:
-		rotation = target_dir.angle() + PI / 2
-	var muzzle_local: Vector2 = pivot_offset + Vector2(0, -20).rotated(rotation)
-	var global_start: Vector2 = global_position + muzzle_local
+	_aim_at(target.global_position)
+	var global_start := _muzzle_world()
 	_recoil()
 	_draw_typing_tracer(global_start, target.global_position)
 	GameFeel.play_weapon_fire(Global.current_weapon, true)
@@ -186,7 +218,8 @@ func _draw_typing_tracer(from_global: Vector2, to_global: Vector2) -> void:
 	line.add_point(to_global)
 	get_tree().root.add_child(line)
 	line.global_position = Vector2.ZERO
-	var tween := create_tween()
+	_live_line = line
+	var tween := line.create_tween()
 	tween.tween_property(line, "width", 0.0, 0.09)
 	tween.parallel().tween_property(line, "modulate:a", 0.0, 0.09)
 	tween.tween_callback(line.queue_free)
