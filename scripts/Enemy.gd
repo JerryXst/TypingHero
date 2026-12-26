@@ -26,6 +26,10 @@ var body_scale: float = 1.0
 var avatar: Node2D
 var word_recorded: bool = false
 var _typed_prefix: String = ""
+## 填空挑战：按原单词确定性挖空；fill_answer 保存被挖空的缺失字母（用于校验/展示）。
+## 可见的保留字母只是提示，玩家仍须按顺序输入完整单词。
+var fill_answer: String = ""
+var fill_hidden: Array[int] = []
 var boss_words: Array = []
 var boss_word_index: int = 0
 ## 全屏 BOSS 战里的大 BOSS（每 5 波一次）：体型更大、词更多、有倒计时
@@ -71,8 +75,8 @@ func _ready():
 		drone.position.y = -20
 		drone.scale = Vector2.ONE * (0.38 if kind == "TANK" else 0.34)
 		add_child(drone)
-		$Sprite2D.scale = Vector2.ONE * 0.48
-		$Sprite2D.z_index = 1
+		$Sprite2D.hide()
+		$Sprite2D.z_index = -1
 		$WordLabel.offset_top = 23
 		$HPLabel.position.y = -86
 		$WordLabel.add_theme_constant_override("outline_size", 6)
@@ -87,6 +91,8 @@ func _ready():
 		avatar = preload('res://scripts/StarDragon.gd').new()
 		avatar.name = 'StarDragon'
 		add_child(avatar)
+	if not Global.fill_blank_changed.is_connected(_on_fill_blank_changed):
+		Global.fill_blank_changed.connect(_on_fill_blank_changed)
 
 
 ## 波次主题得看得见：只改数值玩家感觉不到「这一波不一样」，
@@ -144,8 +150,35 @@ func set_word_data(item: Dictionary) -> void:
 	word_emoji = String(item.get("e", ""))
 	word_recorded = false
 	_typed_prefix = ""
+	_rebuild_fill_pattern()
 	_refresh_word_label()
 	_update_emoji_body()
+
+func _on_fill_blank_changed(_enabled: bool) -> void:
+	_typed_prefix = ""
+	_refresh_word_label()
+
+## 按 40% 比例均匀挖空，但最多挖掉 n-1 个：永远至少保留 1 个可见字母，
+## 两字母词也保留首字母作为提示（不再整词全空）。
+func _rebuild_fill_pattern() -> void:
+	fill_answer = ""
+	fill_hidden.clear()
+	var n := word.length()
+	if n < 2:
+		return
+	var hide_n: int = clampi(int(ceil(float(n) * 0.4)), 1, n - 1)
+	for k in range(hide_n):
+		fill_hidden.append(1 + int(floor((float(k) + 0.5) * float(n - 1) / float(hide_n))))
+	for idx in fill_hidden:
+		fill_answer += word.substr(idx, 1)
+
+func is_fill_mode() -> bool:
+	return Global.fill_blank_mode and word != "" and fill_answer != ""
+
+## 当前这个敌人实际需要玩家输入的串：填空模式显示部分提示字母，
+## 但玩家必须输入完整单词（保留的提示字母也要自己敲）。
+func get_input_word() -> String:
+	return word
 
 
 func set_boss_words(words_list: Array) -> void:
@@ -219,6 +252,9 @@ func _refresh_word_label() -> void:
 	if word == "":
 		lbl.text = ""
 		return
+	if is_fill_mode():
+		_refresh_fill_label(lbl)
+		return
 	# 逐字高亮：所有「以当前输入为前缀」的敌人一起变绿，孩子能看见自己这一串字母还能打到谁。
 	# 以前只会给「锁定的那一只」上色，而锁定又是自动选的，看起来就像游戏在替他选目标。
 	# 不匹配的几只不再涂红：自由选目标以后，场上大部分词都是「不匹配」的红，只会满屏噪音。
@@ -256,6 +292,44 @@ func _refresh_word_label() -> void:
 	lbl.text = "\n".join(lines)
 
 
+func _refresh_fill_label(lbl: RichTextLabel) -> void:
+	var lines := PackedStringArray()
+	if type == "BOSS" and boss_words.size() > 1:
+		var crown := "天穹龙王" if mega_boss else "巡航翼龙"
+		crown += " · 露核" if boss_word_index + 1 == boss_words.size() else " · 破甲"
+		var crown_color := "#ffac80" if mega_boss else "#ffd95c"
+		lines.append("[center][font_size=21][color=%s]%s %d/%d[/color][/font_size][/center]" % [crown_color, crown, boss_word_index + 1, boss_words.size()])
+	if word_cn != "":
+		lines.append("[center][font_size=24][color=#ffe08a]%s[/color][/font_size][/center]" % word_cn)
+	var n := word.length()
+	var typed := _typed_prefix if word.begins_with(_typed_prefix) else ""
+	var typed_len := typed.length()
+	var slots := PackedStringArray()
+	for i in range(n):
+		var ch := word.substr(i, 1)
+		if i < typed_len:
+			# 已敲过的位置（含原本可见的提示字母）一起变绿
+			slots.append("[color=#5cff9d]%s[/color]" % ch)
+		elif i == typed_len:
+			# 下一个该敲的位置：空格显示下划线，可见提示字母也标黄加下划线
+			if fill_hidden.has(i):
+				slots.append("[u][color=#ffda61]_[/color][/u]")
+			else:
+				slots.append("[u][color=#ffda61]%s[/color][/u]" % ch)
+		elif fill_hidden.has(i):
+			slots.append("[color=#a9c7e8]_[/color]")
+		else:
+			slots.append("[color=#f2fbff]%s[/color]" % ch)
+	var slot_pattern := " ".join(slots)
+	var pattern_size := 30 if n <= 6 else (26 if n <= 9 else (22 if n <= 12 else 18))
+	var lock_mark := "[color=#ffd95c]▶[/color] " if is_locked else ""
+	lines.append("[center][font_size=%d]%s%s[/font_size][/center]" % [pattern_size, lock_mark, slot_pattern])
+	lbl.text = "\n".join(lines)
+	# 填空模式里模式串带空格，给长词更宽的居中标签，避免被裁掉。
+	lbl.offset_left = minf(lbl.offset_left, -185.0)
+	lbl.offset_right = maxf(lbl.offset_right, 185.0)
+
+
 ## 玩家把这个敌人身上的单词完整打对：记正确、给反馈、消灭。
 ## 这是「主要输出」：不管敌人剩多少血，打对整词直接消灭，并累积连击。
 func typed_kill() -> void:
@@ -274,6 +348,9 @@ func typed_kill() -> void:
 		show_floating_text("连击 x%d" % combo, Color(1.0, 0.86, 0.3), -30.0)
 	# 例句不上战场，但也不想丢：打对后到底部小提示里复一遍
 	Global.notify_word_learned(word, word_cn, word_example)
+	# 当前装备的武器靠击破敌人攒熟练度；长词（8 字母以上）额外 +1。
+	# 放在学习提示之后触发：若本次刚好升级，武器升级提示不会被“学会单词”盖掉。
+	Global.add_weapon_mastery(1 + (1 if word.length() >= 8 else 0))
 	if Global.quick_kill_ready(word.length()):
 		_finish_wounded_enemy()
 	if type == "BOSS" and boss_word_index + 1 < boss_words.size():
@@ -324,7 +401,7 @@ func register_incoming_damage(amount: int):
 ## speed 本身不含长词折扣，折扣在每帧算——这样 BOSS 换词（set_word_data
 ## 会被反复调用）不会让速度越乘越慢。
 func fall_step() -> float:
-	return speed * Global.CANVAS_SCALE * Global.word_speed_factor(word.length())
+	return speed * Global.CANVAS_SCALE * Global.word_speed_factor(word.length()) * Global.enemy_speed_scale
 
 
 func setup(p_type: String):
@@ -530,6 +607,22 @@ func _apply_body_tint(color: Color) -> void:
 func apply_knockback(force: Vector2):
 	knockback_velocity = force
 
+## 爆炸武器的受控击退：只做有上限的向上小弹起，不施加横向推力。
+## 避免火箭/手雷反复爆炸把怪物推到左右上角并堆成一团；接近顶部时不再上顶。
+const EXPLOSION_KNOCKBACK_MAX_PX := 24.0
+const EXPLOSION_TOP_MARGIN_PX := 56.0
+func apply_explosion_knockback(_center_pos: Vector2, strength: float = 1.0) -> void:
+	if is_dying or type == "BOSS" or is_frozen:
+		return
+	var safe_top: float = knockback_top_limit() + EXPLOSION_TOP_MARGIN_PX * Global.CANVAS_SCALE
+	var room: float = position.y - safe_top
+	var want: float = minf(room, EXPLOSION_KNOCKBACK_MAX_PX * Global.CANVAS_SCALE * clampf(strength, 0.35, 1.0))
+	if want <= 1.0:
+		return
+	var vy: float = -sqrt(2.0 * 500.0 * Global.CANVAS_SCALE * want)
+	# 清掉横向速度；只保留更强的向上击退（不覆盖用户打字造成的上顶）。
+	knockback_velocity = Vector2(0.0, minf(knockback_velocity.y, vy))
+
 ## 敌人最多能被顶到哪儿（画布像素）：顶部 HUD 之下，单词和 HP 数字始终看得见
 func knockback_top_limit() -> float:
 	return FIELD_TOP_Y
@@ -577,9 +670,12 @@ func take_damage(amount: int, artillery: bool = true):
 			return
 		_last_artillery_ms = now
 		applied = maxi(1, int(round(float(amount) * Global.GameConfig.ARTILLERY_DAMAGE_SCALE)))
-	# 炮火与爆炸不能跳过首领的剩余单词，或抢走正在拼的目标。
+		# 炮火永远只能把怪物打残：任何怪物都不能被炮弹/光束打死，必须打对整词。
+		applied = mini(applied, maxi(0, hp - 1))
 	if type == "BOSS" or Global.locked_enemy == self:
 		applied = mini(applied, maxi(0, hp - 1))
+	if applied <= 0:
+		return
 	hp -= applied
 	_update_hp_label()
 	_flash_damage()
@@ -645,7 +741,7 @@ func _spawn_explosion() -> void:
 	boom.color = color
 	boom.size_scale = (1.15 if big else 0.85) + float(tier - 1) * 0.25
 	boom.debris_count = 8 + tier * 4 + (6 if big else 0)
-	GameFeel.on_explosion(tier, big)
+	GameFeel.on_explosion(tier, big, type)
 	if mega_boss:
 		# BOSS 被击破：整屏推一圈冲击波
 		_spawn_shockwave(_screen_radius(), 0.85)
@@ -749,11 +845,10 @@ func _trigger_bomb_blast() -> void:
 			continue
 		var dist: float = global_position.distance_to(enemy.global_position)
 		if dist <= blast_radius:
-			var dir: Vector2 = (enemy.global_position - global_position).normalized()
-			if dir == Vector2.ZERO:
-				dir = Vector2.UP
-			if enemy.has_method("apply_knockback"):
-				enemy.apply_knockback(dir * 160.0 * Global.CANVAS_SCALE)
+			if enemy.has_method("apply_explosion_knockback"):
+				enemy.apply_explosion_knockback(global_position, 0.8)
+			elif enemy.has_method("apply_knockback"):
+				enemy.apply_knockback(Vector2(0.0, -180.0 * Global.CANVAS_SCALE))
 			if enemy.has_method("take_damage"):
 				enemy.take_damage(blast_damage, false)
 	GameFeel.on_explosion(3, true)

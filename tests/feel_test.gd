@@ -32,6 +32,12 @@ func _process(_delta: float) -> bool:
 			return false
 		if root.size.x < 100:
 			root.size = Vector2i(1152, 648)
+		# The test verifies hit stop and shake behavior, independent of the
+		# player's saved reduced-motion or low-quality preferences.
+		GF.reduced_motion = false
+		GF.effect_quality = 2
+		GF._visual.set_reduced_motion(false)
+		GF._visual.set_quality(2)
 		game = load("res://scenes/MainGame.tscn").instantiate()
 		root.add_child(game)
 		G.start_game()

@@ -11,10 +11,24 @@ var _last_key_hints: Array = []
 func _ready() -> void:
 	# 「敲词三选一」是在暂停状态下选卡的：暂停时也必须能收到键盘
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if not Global.fill_blank_changed.is_connected(_on_fill_blank_changed):
+		Global.fill_blank_changed.connect(_on_fill_blank_changed)
+
+func _on_fill_blank_changed(_enabled: bool) -> void:
+	# 切换难度时丢弃半截输入，避免把普通前缀带到填空模式或反过来。
+	if Global.is_game_active:
+		reset_input()
+
+func _enemy_input(enemy) -> String:
+	if enemy != null and enemy.has_method("get_input_word"):
+		return String(enemy.get_input_word())
+	return String(enemy.get("word")) if enemy != null else ""
 
 
 func _process(_delta: float) -> void:
 	_refresh_key_hints()
+	if Global.sentence_mode:
+		return
 	if current_input == "":
 		return
 	# 异步击杀或技能词过期后，不要让输入框留在已经不存在的目标上。
@@ -49,9 +63,11 @@ func _unhandled_input(event):
 			return
 		if get_tree().paused and not Global.upgrade_pending:
 			return
+		if Global.sentence_mode:
+			_handle_sentence_key(event)
+			return
 		var key_string = OS.get_keycode_string(event.keycode).to_upper()
 		if key_string.length() == 1 and key_string >= "A" and key_string <= "Z":
-			GameFeel.play_key()
 			_try_append_key(key_string)
 		elif event.keycode == KEY_SPACE or event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER:
 			# 输入的词刚好等于场上的短词、同时还有以它为前缀的长词时，
@@ -60,11 +76,17 @@ func _unhandled_input(event):
 				check_input(true)
 		elif event.keycode == KEY_BACKSPACE:
 			if Global.upgrade_pending:
+				var had_input := current_input != ""
 				current_input = current_input.left(maxi(0, current_input.length() - 1))
+				if had_input:
+					GameFeel.play_backspace()
 				_handle_upgrade_input()
 				return
 			# 退格后重新算一次瞄准/高亮（不再因为「锁定目标没了」把整串输入清空）
+			var had_input_normal := current_input != ""
 			current_input = current_input.substr(0, max(current_input.length() - 1, 0))
+			if had_input_normal:
+				GameFeel.play_backspace()
 			Global.typing_pending_exact = false
 			if current_input == "":
 				_set_locked_enemy(null)
@@ -76,6 +98,10 @@ func _unhandled_input(event):
 
 func reset_input():
 	current_input = ""
+	if Global.sentence_mode:
+		var dragon = _active_sentence_dragon()
+		if dragon != null:
+			dragon.set_typed_prefix("")
 	Global.typing_pending_exact = false
 	_set_locked_enemy(null)
 	Global.input_updated.emit(current_input, false)
@@ -90,6 +116,7 @@ func _try_append_key(letter: String) -> void:
 		char_typed.emit(letter, false)
 		update_highlights()
 		return
+	GameFeel.play_key()
 	current_input = candidate
 	if Global.upgrade_pending:
 		char_typed.emit(letter, true)
@@ -131,7 +158,7 @@ func _candidate_words() -> Array[String]:
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if not is_instance_valid(enemy) or bool(enemy.get("is_dying")):
 			continue
-		var enemy_word := String(enemy.get("word"))
+		var enemy_word := _enemy_input(enemy)
 		if enemy_word != "":
 			candidates.append(enemy_word)
 	var wm = get_node_or_null("/root/MainGame/WordManager")
@@ -169,6 +196,13 @@ func _next_expected_letters() -> Array[String]:
 ## 游戏没在跑（菜单 / 结算）时返回空 —— 键盘回到待机外观。
 func expected_keys() -> Array[String]:
 	var letters: Array[String] = []
+	if Global.sentence_mode:
+		var dragon = _active_sentence_dragon()
+		if dragon != null and Global.is_game_active:
+			var next_key := String(dragon.expected_alpha_key())
+			if next_key != "":
+				letters.append(next_key)
+		return letters
 	if not Global.is_game_active and not Global.upgrade_pending:
 		return letters
 	if current_input != "":
@@ -223,7 +257,7 @@ func _set_locked_enemy(enemy) -> void:
 			e.set_locked(e == enemy)
 
 func update_highlights():
-	if Global.upgrade_pending:
+	if Global.upgrade_pending or Global.sentence_mode:
 		return
 	var main_game = get_node_or_null("/root/MainGame")
 	if not main_game:
@@ -238,6 +272,88 @@ func update_highlights():
 				enemy.set_locked(enemy == locked)
 			if enemy.has_method("highlight"):
 				enemy.highlight(current_input)
+
+func _active_sentence_dragon():
+	for dragon in get_tree().get_nodes_in_group("sentence_dragons"):
+		if is_instance_valid(dragon) and not bool(dragon.get("solved")) and not dragon.is_queued_for_deletion():
+			return dragon
+	return null
+
+func _sentence_key_char(event: InputEventKey) -> String:
+	# 真实键盘上 ? 是 Shift+/、! 是 Shift+1：keycode 仍是 KEY_SLASH / KEY_1，
+	# 只有 unicode 才是最终字符。优先读 unicode，兼容无 unicode 的合成/测试事件。
+	var unicode := int(event.unicode)
+	if unicode >= 32 and unicode <= 126:
+		var ch := char(unicode)
+		# 有的平台把 unicode 报成未按 Shift 的基础字符，这里按 US 键盘补正
+		if event.shift_pressed:
+			if ch == "/" or ch == "?":
+				return "?"
+			if ch == "1" or ch == "!":
+				return "!"
+		if ch >= "a" and ch <= "z":
+			return ch.to_upper()
+		return ch
+	match event.keycode:
+		KEY_SPACE: return " "
+		KEY_PERIOD: return "."
+		KEY_COMMA: return ","
+		KEY_QUESTION: return "?"
+		KEY_EXCLAM: return "!"
+		KEY_APOSTROPHE: return "'"
+		KEY_MINUS: return "-"
+		KEY_SLASH:
+			return "?" if event.shift_pressed else "/"
+		KEY_1:
+			return "!" if event.shift_pressed else "1"
+	var key := OS.get_keycode_string(event.keycode).to_upper()
+	if key.length() == 1 and key >= "A" and key <= "Z":
+		return key
+	return ""
+
+## 句子机甲模式：逐字符匹配整句（含空格与标点），整句完成后才消除整台机甲。
+func _handle_sentence_key(event: InputEventKey) -> void:
+	if event.keycode == KEY_BACKSPACE:
+		if current_input == "":
+			return
+		GameFeel.play_backspace()
+		current_input = current_input.substr(0, current_input.length() - 1)
+		var back_dragon = _active_sentence_dragon()
+		if back_dragon != null:
+			back_dragon.set_typed_prefix(current_input)
+		Global.typing_pending_exact = false
+		Global.input_updated.emit(current_input, false)
+		Global.typing_hint_updated.emit([])
+		return
+	var ch := _sentence_key_char(event)
+	if ch == "":
+		return
+	var dragon = _active_sentence_dragon()
+	if dragon == null:
+		return
+	var expected := String(dragon.get_next_char())
+	if ch != expected:
+		GameFeel.on_typo()
+		if dragon.has_method("flash_error"):
+			dragon.flash_error()
+		Global.input_updated.emit(current_input, true)
+		Global.typing_hint_updated.emit([])
+		char_typed.emit(ch, false)
+		return
+	GameFeel.play_key()
+	current_input += ch
+	dragon.set_typed_prefix(current_input)
+	char_typed.emit(ch, true)
+	if dragon.has_method("is_sentence_complete") and dragon.is_sentence_complete():
+		dragon.defeat()
+		current_input = ""
+		Global.typing_pending_exact = false
+		Global.input_updated.emit("", false)
+		Global.typing_hint_updated.emit([])
+		return
+	Global.input_updated.emit(current_input, false)
+	Global.typing_hint_updated.emit([])
+
 
 func check_input(force_commit: bool = false) -> void:
 	# 兼容测试和其它调用方直接更新 current_input 的入口；误加的末字母只丢掉这一位。
@@ -261,7 +377,7 @@ func check_input(force_commit: bool = false) -> void:
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if not is_instance_valid(enemy) or bool(enemy.get("is_dying")):
 			continue
-		var enemy_word := String(enemy.get("word"))
+		var enemy_word := _enemy_input(enemy)
 		if enemy_word != "" and enemy_word.begins_with(current_input):
 			matched_enemies.append(enemy)
 
@@ -280,7 +396,7 @@ func check_input(force_commit: bool = false) -> void:
 	var has_exact := false
 	var has_longer := false
 	for enemy in matched_enemies:
-		var word_text := String(enemy.get("word"))
+		var word_text := _enemy_input(enemy)
 		if word_text == current_input:
 			has_exact = true
 		elif word_text.length() > current_input.length():
@@ -340,7 +456,7 @@ func _has_exact_match(prefix: String) -> bool:
 func _most_urgent_exact_enemy(enemies: Array):
 	var hits: Array = []
 	for enemy in enemies:
-		if String(enemy.get("word")) == current_input:
+		if _enemy_input(enemy) == current_input:
 			hits.append(enemy)
 	return _most_urgent_enemy(hits)
 
@@ -380,7 +496,7 @@ func _activate_side_word(word: Dictionary) -> void:
 	Global.typing_hint_updated.emit([])
 	word_matched.emit(word.text, word.type)
 	if word.type == "WEAPON":
-		Global.set_weapon(word.text)
+		Global.acquire_weapon(word.text)
 	elif word.type == "SKILL":
 		Global.activate_skill(word.text)
 	update_highlights()

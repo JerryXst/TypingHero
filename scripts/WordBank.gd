@@ -450,7 +450,7 @@ func _cursor_key() -> String:
 	var mode := String(config.get("mode", "curriculum"))
 	return "%s::%s::%s" % [
 		String(config.get("source", "builtin")),
-		"length_tier_v2" if mode == "length_tier" else mode,
+		"length_tier_v2" if mode == "length_tier" else "curriculum_pep2024",
 		String(config.get("stage_filter", "all")),
 	]
 

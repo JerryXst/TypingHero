@@ -93,9 +93,9 @@ class GameConfig:
 			"splash_radius": 0, "knockback": 0.0
 		},
 		"ROCKET": {
-			"damage": 40, "fire_rate": 0.6, "speed": 450, "range": 800,
+			"damage": 18, "fire_rate": 0.6, "speed": 450, "range": 800,
 			"type": "AOE", "penetration": "NONE",
-			"splash_radius": 120, "knockback": 500.0,
+			"splash_radius": 100, "knockback": 500.0,
 			"texture": "icon_rocket.svg", "scale": 0.9
 		},
 		"GRENADE": {
@@ -115,6 +115,13 @@ var score: int = 0
 var current_hp: int = 100
 var max_hp: int = 100
 var current_weapon: String = "PISTOL"
+## 武器在本局内永久拥有并升级：weapon -> Lv(1..3)；手枪默认拥有。
+const WEAPON_MAX_LEVEL := 3
+const WEAPON_MASTERY_LV1 := 6
+const WEAPON_MASTERY_LV2 := 12
+var weapon_levels: Dictionary = {"PISTOL": 1}
+## 本局各武器的熟练度充能：必须用该武器击破敌人才会增长。
+var weapon_mastery: Dictionary = {}
 var weapon_stats = GameConfig.WEAPON_STATS
 var active_skills: Dictionary = {}
 var skill_timers: Dictionary = {}
@@ -122,9 +129,25 @@ var weapon_timer: Timer = null
 var weapon_duration: float = 10.0
 var elapsed_time: float = 0.0
 var is_game_active: bool = false
+## 玩家在暂停菜单里调节的怪物前进倍率（只影响下沉位移，不写存档）。
+const ENEMY_SPEED_STEPS := [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0]
+var enemy_speed_scale: float = 1.0
+## 填空挑战开关：不写入存档，也不随重开一局复位（会话内保持）。
+var fill_blank_mode: bool = false
+## 句子机甲关卡：一次只出现一台机甲，肩甲承载一整句英语，整句打完才消除。
+const SENTENCE_DRAGONS_PER_RUN := 5
+var sentence_mode: bool = false
+var sentence_victory: bool = false
+var sentence_cleared_count: int = 0
+## 句子关卡使用的教材单元键（book_id::unit_id），对应 data/sentence_dragons.json 的 units
+var sentence_unit_key: String = ""
 
 signal score_updated(new_score)
 signal weapon_changed(new_weapon)
+## 武器解锁或升级（level 为升级后的等级；满级切换不再触发）
+signal weapon_upgraded(weapon_name, level)
+## 武器熟练度变化（用于刷新 HUD 进度）
+signal weapon_mastery_changed(weapon_name, charge, needed)
 signal skill_activated(skill_name)
 signal skill_deactivated(skill_name)
 signal hp_changed(new_hp)
@@ -151,6 +174,9 @@ signal boss_battle_word_broken(remaining, total)
 signal boss_battle_ended(victory, bonus)
 ## 选了一个局内强化（方案 B：波间敲词三选一）
 signal upgrade_chosen(id)
+signal enemy_speed_changed(scale)
+## 难度：填空挑战（敌人显示中文 + 部分挖空的提示字母，但仍须输入完整单词）
+signal fill_blank_changed(enabled)
 
 var locked_enemy: Node = null
 ## 输入的字母刚好敲完一个短词，但场上还有以它为前缀的长词（PEN / PENCIL 同一个单元里就有）。
@@ -265,6 +291,8 @@ func reset_game_state(emit_updates: bool = true):
 	score = 0
 	current_hp = max_hp
 	current_weapon = "PISTOL"
+	weapon_levels = {"PISTOL": 1}
+	weapon_mastery.clear()
 	elapsed_time = 0.0
 	word_combo = 0
 	best_combo = 0
@@ -283,8 +311,13 @@ func reset_game_state(emit_updates: bool = true):
 	boss_time_limit = 0.0
 	upgrades.clear()
 	upgrade_pending = false
+	set_enemy_speed_scale(1.0)
 	run_theme = ""
 	run_unit = ""
+	sentence_mode = false
+	sentence_victory = false
+	sentence_cleared_count = 0
+	sentence_unit_key = ""
 	if is_instance_valid(WordBank):
 		WordBank.set_run_theme("")
 		WordBank.set_run_unit("", "")
@@ -297,10 +330,12 @@ func reset_game_state(emit_updates: bool = true):
 		typing_hint_updated.emit([])
 		wave_changed.emit(current_wave, wave_kills, wave_target)
 
-func start_game(theme: String = "", unit_key: String = ""):
+func start_game(theme: String = "", unit_key: String = "", sentence: bool = false, sentence_unit: String = ""):
 	reset_game_state(false)
-	run_theme = String(theme).strip_edges()
-	run_unit = String(unit_key).strip_edges() if run_theme == "" else ""
+	sentence_mode = sentence
+	sentence_unit_key = String(sentence_unit).strip_edges() if sentence else ""
+	run_theme = "" if sentence else String(theme).strip_edges()
+	run_unit = "" if sentence else (String(unit_key).strip_edges() if run_theme == "" else "")
 	if is_instance_valid(WordBank):
 		WordBank.set_run_theme(run_theme)
 		if run_unit != "":
@@ -323,6 +358,16 @@ func start_game(theme: String = "", unit_key: String = ""):
 	_emit_wave_modifier()
 	game_started.emit()
 	pause_changed.emit(false)
+
+func start_sentence_run(unit_key: String = "") -> void:
+	start_game("", "", true, unit_key)
+
+func finish_sentence_run(victory: bool) -> void:
+	if not sentence_mode or not is_game_active:
+		return
+	sentence_victory = victory
+	is_game_active = false
+	game_over.emit()
 
 func set_paused(paused: bool):
 	if upgrade_pending:
@@ -388,22 +433,241 @@ func record_theme_best() -> void:
 		WordBank.record_unit_score(run_unit, score)
 		WordBank.save_progress()
 
-func set_weapon(weapon_name: String):
+func weapon_level(weapon_name: String) -> int:
+	if weapon_name == "PISTOL":
+		return maxi(1, int(weapon_levels.get("PISTOL", 1)))
+	return int(weapon_levels.get(weapon_name, 0))
+
+func is_weapon_owned(weapon_name: String) -> bool:
+	return weapon_level(weapon_name) > 0
+
+func is_weapon_maxed(weapon_name: String) -> bool:
+	return weapon_level(weapon_name) >= WEAPON_MAX_LEVEL
+
+## 计算某把武器在当前等级下的实际属性（不同武器的升级方向在这里分别定义）。
+func weapon_effective_stats(weapon_name: String) -> Dictionary:
+	var out: Dictionary = weapon_stats.get(weapon_name, {}).duplicate(true)
+	if out.is_empty():
+		return out
+	var lv: int = clampi(weapon_level(weapon_name), 1, WEAPON_MAX_LEVEL)
+	var base_dmg := float(out.get("damage", 0.0))
+	var base_rate := float(out.get("fire_rate", 1.0))
+	var base_range := float(out.get("range", 400.0))
+	var base_splash := float(out.get("splash_radius", 0.0))
+	# 默认形态：单发、无扇面、标准弹体/光束；各武器按等级单独改写。
+	out["shots"] = 1
+	out["fan_step_px"] = 0.0
+	out["projectile_scale"] = 1.0
+	out["explosion_scale"] = 1.0
+	out["beam_width"] = 9.0
+	out["beam_color"] = "#ff80ce"
+	match weapon_name:
+		"PISTOL":
+			if lv >= 2:
+				out["damage"] = base_dmg * 1.5
+				out["penetration"] = "DECAY"
+				out["decay_rate"] = 0.35
+			if lv >= 3:
+				out["damage"] = base_dmg * 2.0
+				out["decay_rate"] = 0.15
+		"RIFLE":
+			if lv >= 2:
+				out["damage"] = base_dmg * 1.2
+				out["fire_rate"] = base_rate * 1.25
+				out["range"] = base_range * 1.2
+			if lv >= 3:
+				out["damage"] = base_dmg * 1.45
+				out["fire_rate"] = base_rate * 1.55
+				out["range"] = base_range * 1.45
+		"SMG":
+			if lv >= 2:
+				out["damage"] = base_dmg * 1.15
+				out["shots"] = 2
+				out["fan_step_px"] = 20.0
+			if lv >= 3:
+				out["damage"] = base_dmg * 1.3
+				out["shots"] = 3
+				out["fan_step_px"] = 14.0
+		"SHOTGUN":
+			if lv >= 2:
+				out["damage"] = base_dmg * 1.1
+				out["shots"] = 3
+				out["fan_step_px"] = 24.0
+				out["range"] = base_range * 1.1
+			if lv >= 3:
+				out["damage"] = base_dmg * 1.25
+				out["shots"] = 5
+				out["fan_step_px"] = 24.0
+				out["range"] = base_range * 1.2
+		"SNIPER":
+			if lv >= 2:
+				out["damage"] = base_dmg * 1.7
+				out["range"] = base_range * 1.2
+				out["penetration"] = "DECAY"
+				out["decay_rate"] = 0.25
+			if lv >= 3:
+				out["damage"] = base_dmg * 2.6
+				out["range"] = base_range * 1.4
+				out["penetration"] = "ALL"
+				out["decay_rate"] = 0.0
+		"LASER":
+			if lv >= 2:
+				out["damage"] = base_dmg * 1.35
+				out["range"] = base_range * 1.1
+				out["beam_width"] = 15.0
+				out["beam_color"] = "#ffb347"
+			if lv >= 3:
+				out["damage"] = base_dmg * 1.8
+				out["range"] = base_range * 1.2
+				out["beam_width"] = 22.0
+				out["beam_color"] = "#7dfcff"
+		"ROCKET":
+			if lv >= 2:
+				out["damage"] = base_dmg * 1.4
+				out["splash_radius"] = base_splash * 1.35
+				out["projectile_scale"] = 1.4
+				out["explosion_scale"] = 1.35
+			if lv >= 3:
+				out["damage"] = base_dmg * 1.9
+				out["splash_radius"] = base_splash * 1.75
+				out["projectile_scale"] = 1.85
+				out["explosion_scale"] = 1.75
+		"GRENADE":
+			if lv >= 2:
+				out["damage"] = base_dmg * 1.45
+				out["splash_radius"] = base_splash * 1.2
+				out["projectile_scale"] = 1.5
+				out["explosion_scale"] = 1.2
+			if lv >= 3:
+				out["damage"] = base_dmg * 2.0
+				out["splash_radius"] = base_splash * 1.5
+				out["projectile_scale"] = 1.95
+				out["explosion_scale"] = 1.5
+	return out
+
+func weapon_damage_multiplier(weapon_name: String) -> float:
+	var base: Dictionary = weapon_stats.get(weapon_name, {})
+	var base_dmg := float(base.get("damage", 0.0))
+	if base_dmg <= 0.0:
+		return 1.0
+	return float(weapon_effective_stats(weapon_name).get("damage", base_dmg)) / base_dmg
+
+## 每把武器升级后的弹道/弹丸数量（手枪、步枪、激光、火箭、手雷保持单发）。
+func weapon_shots(weapon_name: String) -> int:
+	return int(weapon_effective_stats(weapon_name).get("shots", 1))
+
+## 升级方向文字说明（给 HUD 和升级提示用，不同武器效果不同）。
+func weapon_trait_text(weapon_name: String, level: int = -1) -> String:
+	var lv := weapon_level(weapon_name) if level < 0 else clampi(level, 1, WEAPON_MAX_LEVEL)
+	match weapon_name:
+		"PISTOL":
+			if lv >= 3: return "威力翻倍·强穿透"
+			if lv == 2: return "威力+50%·穿透"
+			return "单发"
+		"RIFLE":
+			if lv >= 3: return "射速+55%·射程+45%"
+			if lv == 2: return "射速+25%·射程+20%"
+			return "单发"
+		"SMG":
+			if lv >= 3: return "弹道×3·威力+30%"
+			if lv == 2: return "弹道×2·威力+15%"
+			return "单发"
+		"SHOTGUN":
+			if lv >= 3: return "弹丸×5·重型霰弹"
+			if lv == 2: return "弹丸×3·扇面加宽"
+			return "单发霰弹"
+		"SNIPER":
+			if lv >= 3: return "威力+160%·全穿透"
+			if lv == 2: return "威力+70%·穿透·射程+"
+			return "单发·高伤"
+		"LASER":
+			if lv >= 3: return "光束极粗·青白高能"
+			if lv == 2: return "光束加粗·橙黄高能"
+			return "细光束"
+		"ROCKET":
+			if lv >= 3: return "重型弹体·威力+90%·范围+75%"
+			if lv == 2: return "弹体变大·威力+40%·范围+35%"
+			return "标准火箭弹"
+		"GRENADE":
+			if lv >= 3: return "巨型弹体·威力翻倍·范围+50%"
+			if lv == 2: return "弹体变大·威力+45%·范围+20%"
+			return "标准手雷"
+	return "强化"
+
+## 输入右侧武器词：未拥有则永久解锁 Lv1；已拥有只切换装备，不会升级。
+## 升级必须靠装备该武器击破敌人积累熟练度（见 add_weapon_mastery）。
+func acquire_weapon(weapon_name: String) -> int:
 	if not weapon_stats.has(weapon_name):
-		return
+		return 0
+	var before := weapon_level(weapon_name)
+	var newly_unlocked := before <= 0
+	if newly_unlocked:
+		weapon_levels[weapon_name] = 1
+		weapon_mastery[weapon_name] = 0
 	current_weapon = weapon_name
-	weapon_changed.emit(current_weapon)
-	if weapon_name != "PISTOL":
-		weapon_timer.start(weapon_duration)
-	else:
+	if weapon_timer:
 		weapon_timer.stop()
+	weapon_changed.emit(current_weapon)
+	if newly_unlocked:
+		weapon_upgraded.emit(weapon_name, 1)
+	return weapon_level(weapon_name)
+
+func weapon_mastery_charge(weapon_name: String) -> int:
+	return int(weapon_mastery.get(weapon_name, 0))
+
+## 当前等级升到下一级所需熟练度；未拥有或已满级返回 0。
+func weapon_mastery_needed(weapon_name: String) -> int:
+	var lv := weapon_level(weapon_name)
+	if lv <= 0 or lv >= WEAPON_MAX_LEVEL:
+		return 0
+	return WEAPON_MASTERY_LV1 if lv == 1 else WEAPON_MASTERY_LV2
+
+## 击破敌人时给当前装备的武器充能（长词额外 +1）。
+## 充满后永久升到下一级，并同时提升威力与弹道数。
+func add_weapon_mastery(base_gain: int) -> void:
+	if base_gain <= 0:
+		return
+	var weapon_name := current_weapon
+	var lv := weapon_level(weapon_name)
+	if lv <= 0 or lv >= WEAPON_MAX_LEVEL:
+		return
+	var needed := weapon_mastery_needed(weapon_name)
+	var charge := weapon_mastery_charge(weapon_name) + base_gain
+	var leveled := false
+	while lv < WEAPON_MAX_LEVEL and charge >= needed and needed > 0:
+		charge -= needed
+		lv += 1
+		weapon_levels[weapon_name] = lv
+		leveled = true
+		needed = weapon_mastery_needed(weapon_name)
+	if lv >= WEAPON_MAX_LEVEL:
+		charge = 0
+	weapon_mastery[weapon_name] = charge
+	if leveled:
+		weapon_changed.emit(current_weapon)
+		weapon_upgraded.emit(weapon_name, lv)
+	weapon_mastery_changed.emit(weapon_name, charge, needed)
+
+func weapon_status_text() -> String:
+	var weapon_name := current_weapon
+	var lv := weapon_level(weapon_name)
+	var eff := weapon_effective_stats(weapon_name)
+	var dmg := int(round(float(eff.get("damage", 0))))
+	var trait_text := weapon_trait_text(weapon_name, lv)
+	if lv >= WEAPON_MAX_LEVEL:
+		return "%s Lv%d · 已满级\n威力 %d · %s\n本局永久" % [weapon_name, lv, dmg, trait_text]
+	return "%s Lv%d · 熟练 %d/%d\n威力 %d · %s\n本局永久" % [
+		weapon_name, lv, weapon_mastery_charge(weapon_name), weapon_mastery_needed(weapon_name), dmg, trait_text]
+
+func set_weapon(weapon_name: String):
+	# 兼容旧调用：现在等同于“解锁/切换并永久装备”。
+	acquire_weapon(weapon_name)
 
 func _on_weapon_timer_timeout():
-	set_weapon("PISTOL")
+	# 武器已改为本局永久获得，不再回退手枪。
+	pass
 
 func get_weapon_time_left() -> float:
-	if weapon_timer and not weapon_timer.is_stopped():
-		return weapon_timer.time_left
 	return 0.0
 
 func heal_base(amount: int):
@@ -635,6 +899,26 @@ func modifier_def(id: String = "") -> Dictionary:
 func modifier_value(key: String, fallback: float = 1.0) -> float:
 	return float(modifier_def().get(key, fallback))
 
+
+func set_fill_blank_mode(enabled: bool) -> void:
+	if fill_blank_mode == enabled:
+		return
+	fill_blank_mode = enabled
+	fill_blank_changed.emit(fill_blank_mode)
+
+func set_enemy_speed_scale(value: float) -> void:
+	value = clampf(value, ENEMY_SPEED_STEPS[0], ENEMY_SPEED_STEPS[-1])
+	if is_equal_approx(enemy_speed_scale, value):
+		return
+	enemy_speed_scale = value
+	enemy_speed_changed.emit(enemy_speed_scale)
+
+func step_enemy_speed(direction: int) -> void:
+	var nearest := 0
+	for i in range(ENEMY_SPEED_STEPS.size()):
+		if absf(float(ENEMY_SPEED_STEPS[i]) - enemy_speed_scale) < absf(float(ENEMY_SPEED_STEPS[nearest]) - enemy_speed_scale):
+			nearest = i
+	set_enemy_speed_scale(float(ENEMY_SPEED_STEPS[clampi(nearest + direction, 0, ENEMY_SPEED_STEPS.size() - 1)]))
 
 ## 敌人推进速度的总系数：全局油门 × 开局新手减速。
 ## 只改 GameConfig.ENEMY_SPEED_SCALE 就能整体调快/调慢，不用改每个敌人的 speed。

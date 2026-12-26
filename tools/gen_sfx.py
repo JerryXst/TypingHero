@@ -33,6 +33,21 @@ def write_wav(name, samples):
     print("%-10s %5.0fms %6d bytes" % (name + ".wav", len(samples) / SR * 1000, os.path.getsize(path)))
 
 
+def pitch_variant(samples, ratio, gain, noise_amount=0.0):
+    """以轻微变调与电平差生成同一动作的自然变体。"""
+    count = max(1, int(len(samples) / ratio))
+    result = []
+    for i in range(count):
+        position = i * ratio
+        left = min(int(position), len(samples) - 1)
+        right = min(left + 1, len(samples) - 1)
+        fraction = position - left
+        value = samples[left] * (1.0 - fraction) + samples[right] * fraction
+        value += random.uniform(-noise_amount, noise_amount)
+        result.append(value * gain)
+    return result
+
+
 def gen_key():
     """键音：短促干净，只是一声「咔」，音量在代码里压很低。"""
     n = int(SR * 0.035)
@@ -44,6 +59,24 @@ def gen_key():
         s += (random.random() * 2 - 1) * 0.06
         e = min(1.0, t / 0.001) * (1 - i / n) ** 2
         out.append(s * e * 0.5)
+    return out
+
+
+def gen_backspace():
+    """柔和的机械回弹音，用短促下行共振区别于正常敲键。"""
+    n = int(SR * 0.052)
+    out = []
+    phase_a = 0.0
+    phase_b = 0.0
+    for i in range(n):
+        t = i / SR
+        f_a = 1180.0 - 390.0 * min(1.0, t / 0.032)
+        f_b = 1740.0 - 560.0 * min(1.0, t / 0.026)
+        phase_a += 2 * math.pi * f_a / SR
+        phase_b += 2 * math.pi * f_b / SR
+        envelope = min(1.0, t / 0.0015) * math.exp(-t * 62.0)
+        click = (random.random() * 2.0 - 1.0) * math.exp(-t * 210.0)
+        out.append((math.sin(phase_a) * 0.56 + math.sin(phase_b) * 0.22 + click * 0.18) * envelope)
     return out
 
 
@@ -238,11 +271,55 @@ def gen_wpn_grenade():
     return out
 
 
+def gen_skill(skill_name):
+    """Short, clearly separated activation chime for each battlefield skill."""
+    profiles = {
+        "shield": (520.0, 1.48, 0.22), "heal": (660.0, 1.25, 0.30),
+        "speed": (740.0, 1.72, 0.17), "power": (290.0, 1.92, 0.24),
+        "ice": (880.0, 0.82, 0.32), "flame": (390.0, 1.38, 0.26),
+    }
+    base, ratio, duration = profiles[skill_name]
+    count = int(SR * duration)
+    out = []
+    for i in range(count):
+        t = i / SR
+        envelope = min(1.0, t / 0.008) * math.exp(-t * 5.8)
+        sweep = math.exp(-t * 7.0) * base * 0.30
+        fundamental = math.sin(2 * math.pi * (base + sweep) * t)
+        overtone = math.sin(2 * math.pi * (base * ratio + sweep * 1.4) * t)
+        shimmer = math.sin(2 * math.pi * (base * 2.01) * t) * math.exp(-t * 12.0)
+        out.append((fundamental * 0.52 + overtone * 0.34 + shimmer * 0.14) * envelope)
+    return out
+
+
+def gen_enemy(enemy_name):
+    """Distinct short destruction signature keyed to the enemy chassis size."""
+    profiles = {
+        "scout": (1180.0, 0.11, 0.018), "standard": (760.0, 0.17, 0.035),
+        "tank": (190.0, 0.31, 0.12), "boss": (82.0, 0.68, 0.20),
+    }
+    base, duration, noise_level = profiles[enemy_name]
+    count = int(SR * duration)
+    out = []
+    lowpass = 0.0
+    for i in range(count):
+        t = i / SR
+        envelope = min(1.0, t / 0.003) * math.exp(-t * (14.0 if enemy_name != "boss" else 5.2))
+        sweep = base * math.exp(-t * 8.0)
+        tone = math.sin(2 * math.pi * (base + sweep) * t)
+        overtone = math.sin(2 * math.pi * (base * 2.13 + sweep) * t) * math.exp(-t * 18.0)
+        noise = random.random() * 2.0 - 1.0
+        lowpass += (noise - lowpass) * (0.42 if enemy_name in ("tank", "boss") else 0.78)
+        out.append((tone * 0.48 + overtone * 0.22 + lowpass * noise_level) * envelope)
+    return out
+
+
 if __name__ == "__main__":
     random.seed(7)  # 固定种子，重跑结果一致
     print("生成音效 ->", OUT)
-    for name, fn in [
+    definitions = [
         ("key", gen_key),
+        ("backspace", gen_backspace),
         ("hit", gen_hit),
         ("miss", gen_miss),
         ("boom", gen_boom),
@@ -256,6 +333,22 @@ if __name__ == "__main__":
         ("wpn_laser", gen_wpn_laser),
         ("wpn_rocket", gen_wpn_rocket),
         ("wpn_grenade", gen_wpn_grenade),
-    ]:
-        write_wav(name, fn())
+        ("skill_shield", lambda: gen_skill("shield")),
+        ("skill_heal", lambda: gen_skill("heal")),
+        ("skill_speed", lambda: gen_skill("speed")),
+        ("skill_power", lambda: gen_skill("power")),
+        ("skill_ice", lambda: gen_skill("ice")),
+        ("skill_flame", lambda: gen_skill("flame")),
+        ("enemy_scout", lambda: gen_enemy("scout")),
+        ("enemy_standard", lambda: gen_enemy("standard")),
+        ("enemy_tank", lambda: gen_enemy("tank")),
+        ("enemy_boss", lambda: gen_enemy("boss")),
+    ]
+    for name, fn in definitions:
+        base = fn()
+        write_wav(name, base)
+        for variant in range(1, 5):
+            ratio = (0.94, 0.975, 1.025, 1.06)[variant - 1]
+            gain = (0.92, 1.04, 0.97, 1.08)[variant - 1]
+            write_wav(f"{name}_v{variant}", pitch_variant(base, ratio, gain, 0.006 if name.startswith("wpn_") else 0.002))
     print("完成")

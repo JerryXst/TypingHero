@@ -23,6 +23,8 @@ var _ground_line: ColorRect
 var _decor_layer: Control
 var _decor: Array = []
 var _style: Dictionary = {}
+var _nebula_material: ShaderMaterial
+var _nebula_clock := 0.0
 
 
 func _ready() -> void:
@@ -50,6 +52,9 @@ func _build() -> void:
 	_grad.offset_bottom = 0.0
 	_grad.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_grad.stretch_mode = TextureRect.STRETCH_SCALE
+	_nebula_material = ShaderMaterial.new()
+	_nebula_material.shader = preload("res://assets/shaders/nebula.gdshader")
+	_grad.material = _nebula_material
 	add_child(_grad)
 
 	_decor_layer = Control.new()
@@ -104,6 +109,8 @@ func _apply_style() -> void:
 
 
 func _apply_gradient() -> void:
+	if _nebula_material != null:
+		_nebula_material.set_shader_parameter("nebula_tint", _style.accent)
 	var grad := Gradient.new()
 	grad.offsets = PackedFloat32Array([0.0, 1.0])
 	grad.colors = PackedColorArray([_style.bg_top, _style.bg_bottom])
@@ -152,6 +159,9 @@ func _layout() -> void:
 
 
 func _process(delta: float) -> void:
+	_nebula_clock += delta
+	if _nebula_material != null:
+		_nebula_material.set_shader_parameter("clock", _nebula_clock)
 	if _decor.is_empty() or not Global.is_game_active:
 		return
 	var h: float = maxf(size.y, 1.0)

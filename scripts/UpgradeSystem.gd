@@ -114,7 +114,7 @@ func _on_wave_event(wave: int) -> void:
 
 
 func _on_wave_cleared(_wave: int) -> void:
-	if not enabled or not Global.is_game_active:
+	if not enabled or not Global.is_game_active or Global.sentence_mode:
 		return
 	# 护盾回复：每清一波回血（先结算，再弹卡），层数越高回得越多
 	if Global.has_upgrade("SHIELD"):

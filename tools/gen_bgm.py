@@ -1,198 +1,120 @@
-#!/usr/bin/env python3
-"""程序合成背景音乐，输出到 assets/bgm/。
-
-和音效（tools/gen_sfx.py）一样：不引入任何第三方素材，全部是正弦/噪声/方波
-加包络算出来的，没有版权问题，体积也小，随时可以改参数重生成。
-
-现在有两首循环：
-
-  bgm_main.wav  平时一局的底噪，A 小调五声音阶，慢、轻、不抢注意力
-  bgm_boss.wav  BOSS 战专用，D 小调、快一倍、鼓点更硬
-
-两首都是**整数小节**长度，首尾各做 8ms 淡入淡出，循环时不会有咔哒声。
-
-用法：python3 tools/gen_bgm.py
-"""
-
-import math
-import os
-import random
-import struct
+"""Render original stereo loops. python3 tools/gen_bgm.py (standard library)."""
+from array import array
+from functools import lru_cache
+from math import exp, sin, tau, tanh
+from multiprocessing import Pool
+from pathlib import Path
+from random import Random
 import wave
 
+OUT = Path(__file__).resolve().parents[1] / 'assets/bgm'
 SR = 22050
-OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "bgm")
-random.seed(20240607)
+# tempo, bars, chord roots (MIDI), lead contour in chord degrees
+SCORES = {
+    'menu': (96, 32, [41, 48, 45, 43, 41, 40, 38, 43], [2, 4, 3, 1, 2]),
+    'main': (120, 40, [45, 41, 48, 43, 38, 45, 41, 43], [3, 2, 4, 5, 3]),
+    'boss': (144, 40, [38, 38, 41, 36, 38, 34, 43, 45], [0, 3, 2, 1, 0]),
+    'sentence': (108, 32, [48, 40, 41, 43, 45, 40, 38, 43], [1, 2, 3, 5, 4]),
+    'victory': (128, 8, [48, 43, 45, 41, 38, 43, 48, 48], [0, 1, 2, 4, 6]),
+    'retry': (84, 8, [45, 40, 41, 48, 38, 43, 48, 48], [4, 3, 2, 1, 2]),
+}
 
-
-def write_wav(name, samples, peak_target=0.55):
-    os.makedirs(OUT, exist_ok=True)
-    path = os.path.join(OUT, name + ".wav")
-    peak = max(1e-9, max(abs(s) for s in samples))
-    norm = peak_target / peak
-    # 首尾 8ms 淡入淡出：循环接缝处不咔哒
-    fade = int(SR * 0.008)
-    frames = []
-    for i, s in enumerate(samples):
-        gain = 1.0
-        if i < fade:
-            gain = i / fade
-        elif i > len(samples) - fade:
-            gain = max(0.0, (len(samples) - i) / fade)
-        frames.append(int(max(-1.0, min(1.0, s * norm * gain)) * 32767))
-    with wave.open(path, "w") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(SR)
-        w.writeframes(b"".join(struct.pack("<h", f) for f in frames))
-    print("%-14s %6.2fs %7d bytes" % (name + ".wav", len(samples) / SR, os.path.getsize(path)))
-
-
-def add(buf, start, samples, gain=1.0):
-    """把一段采样叠加进缓冲区（超界的丢掉）"""
-    i = int(start * SR)
-    for k, s in enumerate(samples):
-        j = i + k
-        if 0 <= j < len(buf):
-            buf[j] += s * gain
-
-
-def env(n, attack=0.01, decay=1.0, curve=2.0):
-    """简单包络：短促起音 + 指数衰减"""
-    a = max(1, int(SR * attack))
-    out = []
-    for i in range(n):
-        if i < a:
-            out.append(i / a)
-        else:
-            x = (i - a) / max(1, n - a)
-            out.append(max(0.0, (1.0 - x) ** curve) if decay else 1.0)
-    return out
-
-
-def tone(freq, dur, kind="sine", attack=0.01, curve=2.0, detune=0.0):
-    n = int(SR * dur)
-    e = env(n, attack, 1.0, curve)
-    out = []
-    ph2 = 0.0
-    for i in range(n):
+@lru_cache(maxsize=256)
+def voice(kind, midi, length):
+    rng = Random(142)
+    freq = 440 * 2 ** ((midi - 69) / 12)
+    attack = {'pad': .29, 'lead': .024}.get(kind, .004)
+    out = array('f')
+    for i in range(length):
         t = i / SR
-        w = math.sin(math.tau * freq * t)
-        if detune:
-            w += math.sin(math.tau * (freq * (1.0 + detune)) * t) * 0.6
-        if kind == "triangle":
-            w = 2.0 / math.pi * math.asin(max(-1.0, min(1.0, w)))
-        elif kind == "square":
-            w = 0.6 if w >= 0 else -0.6
-        elif kind == "saw":
-            ph2 = (ph2 + freq / SR) % 1.0
-            w = (ph2 * 2.0 - 1.0) * 0.7
-        out.append(w * e[i])
+        x = i / length
+        p = tau * freq * t
+        if kind == 'kick':
+            v = sin(tau * (50*t + 3.8*(1-exp(-36*t)))) * exp(-9*t)
+        elif kind in ('hat', 'snare'):
+            v = rng.uniform(-1, 1) + (.65*sin(1160*t) if kind == 'snare' else 0)
+        elif kind == 'pad':
+            v = .5*(sin(p) + sin(1.004*p)) + .14*sin(2*p)
+        elif kind == 'bass':
+            v = sin(p + .85*exp(-12*t)*sin(p)) + .27*sin(2*p)
+        else:
+            # FM bell opens on attack, then settles into a mellow sustained note
+            v = sin(p + .75*exp(-10*t)*sin(2*p)) + .28*sin(p*1.003)
+        out.append(v * min(1, t/attack) * (1-x)**(.78 if kind in ('pad','lead') else 2.3))
     return out
 
+def render(track):
+    bpm, bars, roots, motif = SCORES.get(track, SCORES['main'])
+    beat = SR * 60 / bpm
+    n = round(beat * 4 * bars)
+    loop = bars > 8
+    left, right = array('f', [0])*n, array('f', [0])*n
+    def play(at, kind, pitch, beats, gain, pan=0):
+        offset = round((4*bar + at)*beat)
+        for j, sample in enumerate(voice(kind, pitch, round(beats*beat))):
+            k = offset+j
+            if k >= n:
+                if not loop:
+                    break
+                k -= n
+            left[k] += sample*gain*(1-pan)
+            right[k] += sample*gain*(1+pan)
+    for bar in range(bars):
+        section = bar//8
+        root = roots[(bar + [0,4,2,0,0][section])%8]
+        minor = root in (38,40,45) or (track == 'boss' and root == 43)
+        chord = [root + 12 + (0,3 if minor else 4,7)[i%3] + 12*(i//3) for i in range(7)]
+        if track == 'drums':
+            for i in range(16):
+                play(i/4,'hat',0,.16,.12 if i%4==2 else .045,(-1)**i*.38)
+            for k in (1.75,3.5,3.75) if bar%4==3 else (1.75,):
+                play(k,'snare',0,.25,.15)
+            continue
+        if track == 'lead':
+            for i, k in enumerate((0,.75,1.5,2.5,3)):
+                deg = motif[i if section%2==0 else 4-i]
+                if track == 'lift':
+                    play(k+.25,'bell',chord[min(6,deg+1)],.65,.12,(-1)**i*.45)
+                else:
+                    play(k,'lead',chord[deg],.94,.19)
+            continue
+        if bar == bars-1 and not loop:
+            continue
+        for i in range(3):
+            play(0,'pad',chord[i],5.7,.145,(i-1)*.42)
+        active = track in ('boss','victory') or (track=='sentence' and section>0)
+        if active and section != 2 or track=='boss':
+            for k in ((0,1.5,2,3.5) if track=='boss' else (0,2,2.75)):
+                play(k,'kick',0,.55,.68)
+            for k in (1,3):
+                play(k,'snare',0,.32,.225)
+            for i in range(4):
+                play(i+.5,'hat',0,.18,.073,.32)
+        for k in ((0,.75,1.5,2,2.5,3.5) if active else (0,2)):
+            play(k,'bass',root+(7 if k==2.5 else 0),.81 if active else 2.8,.38)
+        if section != 2 or bar%2:
+            for i, deg in enumerate(([0,2,3,1,4,2,3,2],[3,2,0,1,2,4,5,3])[section%2]):
+                play(i*.5,'bell',chord[deg],.82,.095,(-1)**i*.32)
+        if track != 'main' or section in (1,3) and bar%2:
+            for i,k in enumerate((0,.75,1.5,2,3)):
+                deg = motif[i if bar%2==0 else 4-i]
+                play(k,'lead',chord[deg],1.32,.155)
+    # Circular stereo early reflections and dotted eighth echo retain tails at the seam.
+    pcm = array('h')
+    d = round(.75*beat)
+    for i in range(n):
+        for a,b in ((left,right),(right,left)):
+            s = a[i]
+            for delay,g in ((701,.085),(1483,.065),(d,.18),(2*d,.075)):
+                if loop or i>=delay:
+                    s += b[i-delay]*g
+            pcm.append(int(26300*tanh(s) * (1 if loop else min(1,(n-i)/SR))))
+    with wave.open(str(OUT/f'bgm_{track}.wav'),'wb') as f:
+        f.setparams((2,2,SR,n,'NONE',''))
+        f.writeframes(pcm.tobytes())
+    print(track,n/SR,flush=True)
 
-def noise(dur, attack=0.001, curve=3.0):
-    n = int(SR * dur)
-    e = env(n, attack, 1.0, curve)
-    return [random.uniform(-1.0, 1.0) * e[i] for i in range(n)]
-
-
-def mix(*layers):
-    """把等长或不等长的若干层相加（长度取最长）"""
-    n = max(len(l) for l in layers)
-    out = [0.0] * n
-    for l in layers:
-        for i, s in enumerate(l):
-            out[i] += s
-    return out
-
-
-def note(freq, dur, kind="sine", attack=0.008, gain=1.0, detune=0.0):
-    return [s * gain for s in tone(freq, dur, kind, attack, 2.4, detune)]
-
-
-# ---------------------------------------------------------------- 平时的背景音乐
-
-def gen_main():
-    bpm = 100.0
-    beat = 60.0 / bpm
-    bars = 4
-    total = int(SR * beat * 4 * bars)
-    buf = [0.0] * total
-
-    # A 小调五声音阶（A C D E G），听起来温和、不刺耳
-    scale = [220.00, 261.63, 293.66, 329.63, 392.00, 440.00]
-    # 每小节一个低音，慢慢换：A - F - C - G
-    bass_roots = [110.00, 87.31, 130.81, 98.00]
-    # 每小节琶音的音级，八分音符
-    arp_sets = [
-        [0, 2, 4, 2, 5, 4, 2, 0],
-        [0, 1, 3, 1, 4, 3, 1, 0],
-        [0, 2, 3, 4, 5, 4, 3, 2],
-        [0, 1, 3, 4, 3, 1, 0, 1],
-    ]
-
-    for b in range(bars):
-        bar_start = b * 4 * beat
-        # 低音：一直垫着，音量很小
-        add(buf, bar_start, note(bass_roots[b], beat * 3.9, "triangle", 0.06, 0.30))
-        add(buf, bar_start, note(bass_roots[b] * 2, beat * 3.9, "sine", 0.10, 0.10))
-        # 琶音：八分音符，像八音盒
-        for k, deg in enumerate(arp_sets[b]):
-            f = scale[deg % len(scale)]
-            add(buf, bar_start + k * beat * 0.5, note(f, beat * 0.9, "sine", 0.005, 0.22))
-            add(buf, bar_start + k * beat * 0.5, note(f * 2, beat * 0.5, "sine", 0.005, 0.06))
-        # 每两小节的第 3 拍加一个很轻的沙锤，给一点推进
-        if b % 2 == 1:
-            add(buf, bar_start + beat * 2, noise(0.08, 0.001, 4.0), gain=0.06)
-
-    return buf
-
-
-# ---------------------------------------------------------------- BOSS 战
-
-def gen_boss():
-    bpm = 150.0
-    beat = 60.0 / bpm
-    bars = 4
-    total = int(SR * beat * 4 * bars)
-    buf = [0.0] * total
-
-    # D 小调：D F A C，硬一点
-    low = 73.42
-    pattern = [0, 0, 12, 0, 7, 0, 10, 7]   # 半音偏移，八分音符
-    stab = [587.33, 587.33, 698.46, 523.25]  # D5 F5 C5，每小节一个
-
-    for b in range(bars):
-        bar_start = b * 4 * beat
-        # 底鼓：1、3 拍
-        for k in (0, 2):
-            n = int(SR * 0.16)
-            kick = []
-            for i in range(n):
-                t = i / SR
-                f = 130.0 * math.exp(-t * 22.0) + 48.0
-                e = max(0.0, 1.0 - i / n) ** 1.6
-                kick.append(math.sin(math.tau * f * t) * e * 0.75)
-            add(buf, bar_start + k * beat, kick)
-        # 军鼓：2、4 拍（噪声 + 一点低频）
-        for k in (1, 3):
-            add(buf, bar_start + k * beat, noise(0.11, 0.001, 3.0), gain=0.22)
-            add(buf, bar_start + k * beat, note(190.0, 0.08, "triangle", 0.002, 0.10))
-        # 低音：八分音符锯齿，全程不断
-        for k, semi in enumerate(pattern):
-            f = low * (2 ** (semi / 12.0))
-            add(buf, bar_start + k * beat * 0.5, note(f, beat * 0.45, "square", 0.004, 0.26))
-        # 强音：每小节第 4 拍一个和弦刺
-        add(buf, bar_start + beat * 3, note(stab[b], beat * 0.9, "saw", 0.004, 0.16))
-        add(buf, bar_start + beat * 3, note(stab[b] * 1.5, beat * 0.7, "saw", 0.004, 0.08))
-        # 每两小节一次的镲片
-        if b % 2 == 0:
-            add(buf, bar_start, noise(0.35, 0.001, 2.2), gain=0.10)
-
-    return buf
-
-
-if __name__ == "__main__":
-    write_wav("bgm_main", gen_main())
-    write_wav("bgm_boss", gen_boss())
+if __name__ == '__main__':
+    OUT.mkdir(exist_ok=True)
+    with Pool(4) as pool:
+        pool.map(render,[*SCORES,'drums','lead'])

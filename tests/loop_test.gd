@@ -100,6 +100,13 @@ func _process(_delta: float) -> bool:
 			phase = "leak"
 			hp_at_leak = G.current_hp
 			ticks = 0
+			# 漏怪反向用例需要验证敌人的真实下落，关闭自动炮火避免击退或击杀改变结果。
+			var turret = game.get_node_or_null("HBoxContainer/MiddlePanel/Turret")
+			if turret != null:
+				turret.can_fire = false
+				if turret.fire_timer != null:
+					turret.fire_timer.stop()
+			G.set_enemy_speed_scale(2.0)
 		"leak":
 			# 反向用例：让剩余敌人跑到基地，应当扣基地血、记 miss。
 			# 注意不能等「场上没敌人」：清场会自动补刷（节奏设计），永远等不到空场。

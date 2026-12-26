@@ -1,0 +1,8938 @@
+{
+ "source_note": "人教版2024义务教育新教材词库（小学3上-6下，初中7上-9下）。",
+ "isbn_photo": "978-7-107-38944-3",
+ "books": [
+  {
+   "id": "pep-primary-g3-s1",
+   "edition": "pep2024",
+   "stage": "primary",
+   "stage_cn": "小学",
+   "grade": 3,
+   "term": 1,
+   "name": "三年级上册（2024新版）",
+   "short": "三上24",
+   "source": "萤光小语 https://flyabc.fun/words/",
+   "units": [
+    {
+     "id": "u1",
+     "name": "Unit 1 Making friends",
+     "words": [
+      "NAME",
+      "NICE",
+      "EAR",
+      "HAND",
+      "EYE",
+      "MOUTH",
+      "ARM",
+      "CAN",
+      "SHARE",
+      "SMILE",
+      "LISTEN",
+      "HELP",
+      "SAY",
+      "FRIEND",
+      "GOOD"
+     ],
+     "phrases": []
+    },
+    {
+     "id": "u2",
+     "name": "Unit 2 Different families",
+     "words": [
+      "MUM",
+      "DAD",
+      "GRANDMA",
+      "GRANDPA",
+      "GRANDFATHER",
+      "GRANDMOTHER",
+      "MOTHER",
+      "FATHER",
+      "ME",
+      "SISTER",
+      "FAMILY",
+      "HAVE",
+      "BIG",
+      "COUSIN",
+      "BROTHER",
+      "BABY",
+      "UNCLE",
+      "AUNT",
+      "SMALL"
+     ],
+     "phrases": []
+    },
+    {
+     "id": "u3",
+     "name": "Unit 3 Our animal friends",
+     "words": [
+      "LIKE",
+      "DOG",
+      "PET",
+      "CAT",
+      "FISH",
+      "BIRD",
+      "RABBIT",
+      "GO",
+      "ZOO",
+      "FOX",
+      "MISS",
+      "PANDA",
+      "CUTE",
+      "MONKEY",
+      "TIGER",
+      "ELEPHANT",
+      "LION",
+      "ANIMAL",
+      "GIRAFFE",
+      "TALL",
+      "FAST"
+     ],
+     "phrases": [
+      {
+       "en": "red panda",
+       "zh": "小熊猫"
+      }
+     ]
+    },
+    {
+     "id": "u4",
+     "name": "Unit 4 Plants around us",
+     "words": [
+      "APPLE",
+      "BANANA",
+      "FARM",
+      "AIR",
+      "ORANGE",
+      "GRAPE",
+      "SCHOOL",
+      "GARDEN",
+      "NEED",
+      "WATER",
+      "FLOWER",
+      "GRASS",
+      "PLANT",
+      "NEW",
+      "TREE",
+      "SUN",
+      "GIVE",
+      "US",
+      "THEM"
+     ],
+     "phrases": []
+    },
+    {
+     "id": "u5",
+     "name": "Unit 5 The colourful world",
+     "words": [
+      "COLOUR",
+      "ORANGE",
+      "GREEN",
+      "RED",
+      "BLUE",
+      "MAKE",
+      "PURPLE",
+      "BROWN",
+      "BEAR",
+      "YELLOW",
+      "DUCK",
+      "SEA",
+      "SOME",
+      "PINK",
+      "DRAW",
+      "WHITE",
+      "BLACK"
+     ],
+     "phrases": []
+    },
+    {
+     "id": "u6",
+     "name": "Unit 6 Useful numbers",
+     "words": [
+      "OLD",
+      "FIVE",
+      "YEAR",
+      "ONE",
+      "TWO",
+      "THREE",
+      "FOUR",
+      "TEN",
+      "SIX",
+      "SEVEN",
+      "EIGHT",
+      "NINE",
+      "CUT",
+      "EAT",
+      "CAKE"
+     ],
+     "phrases": [
+      {
+       "en": "o'clock",
+       "zh": "…点钟"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pep-primary-g3-s2",
+   "edition": "pep2024",
+   "stage": "primary",
+   "stage_cn": "小学",
+   "grade": 3,
+   "term": 2,
+   "name": "三年级下册（2024新版）",
+   "short": "三下24",
+   "source": "萤光小语 https://flyabc.fun/words/",
+   "units": [
+    {
+     "id": "u1",
+     "name": "Unit 1 Meeting new people",
+     "words": [
+      "WHERE",
+      "FROM",
+      "ABOUT",
+      "TODAY",
+      "TEACHER",
+      "STUDENT",
+      "AFTER",
+      "WHO",
+      "GIRL",
+      "NEIGHBOUR",
+      "BOY",
+      "WOMAN",
+      "MAN",
+      "MR",
+      "CLASSMATE",
+      "HE",
+      "ALSO",
+      "ENGLISH",
+      "SHE",
+      "VERY",
+      "UK",
+      "CHINA",
+      "CANADA",
+      "USA"
+     ],
+     "phrases": []
+    },
+    {
+     "id": "u2",
+     "name": "Unit 2 My words and actions",
+     "words": [
+      "HAS",
+      "LONG",
+      "BODY",
+      "SHORT",
+      "LEG",
+      "RIGHT",
+      "FAT",
+      "THIN",
+      "SLOW",
+      "LOVE",
+      "TAIL",
+      "HER",
+      "GIFT",
+      "PICTURE",
+      "CARD",
+      "SING",
+      "DANCE",
+      "TALK",
+      "FACE",
+      "ALL",
+      "SONG",
+      "OR",
+      "SO",
+      "MUCH"
+     ],
+     "phrases": []
+    },
+    {
+     "id": "u3",
+     "name": "Unit 3 Tools and senses for learning",
+     "words": [
+      "ERASER",
+      "FIND",
+      "RULER",
+      "PEN",
+      "PENCIL",
+      "BOOK",
+      "BAG",
+      "PAPER",
+      "THESE",
+      "SEE",
+      "SMELL",
+      "TASTE",
+      "HEAR",
+      "TOUCH",
+      "NOSE",
+      "TONGUE",
+      "CLASS",
+      "COMPUTER",
+      "LEARN"
+     ],
+     "phrases": [
+      {
+       "en": "in class",
+       "zh": "在课堂上"
+      }
+     ]
+    },
+    {
+     "id": "u4",
+     "name": "Unit 4 Healthy food",
+     "words": [
+      "BREAKFAST",
+      "TIME",
+      "BREAD",
+      "EGG",
+      "MILK",
+      "NOODLE",
+      "JUICE",
+      "RICE",
+      "MEAT",
+      "VEGETABLE",
+      "HEALTHY",
+      "PLATE",
+      "SOUP",
+      "FRUIT",
+      "COLOURFUL",
+      "CANDY",
+      "YUMMY"
+     ],
+     "phrases": []
+    },
+    {
+     "id": "u5",
+     "name": "Unit 5 Old things",
+     "words": [
+      "BOAT",
+      "COOL",
+      "KEEP",
+      "AT",
+      "HOME",
+      "BALL",
+      "DOLL",
+      "CAR",
+      "ON",
+      "SHELF",
+      "IN",
+      "BOX",
+      "CAP",
+      "MAP",
+      "UNDER",
+      "STILL",
+      "PUT"
+     ],
+     "phrases": []
+    },
+    {
+     "id": "u6",
+     "name": "Unit 6 Numbers in life",
+     "words": [
+      "FIFTEEN",
+      "TWELVE",
+      "FOURTEEN",
+      "THIRTEEN",
+      "ELEVEN",
+      "TWENTY",
+      "SEVENTEEN",
+      "SIXTEEN",
+      "EIGHTEEN",
+      "NINETEEN",
+      "PAY",
+      "BACK"
+     ],
+     "phrases": [
+      {
+       "en": "piggy bank",
+       "zh": "储蓄罐"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pep-primary-g4-s1",
+   "edition": "pep2024",
+   "stage": "primary",
+   "stage_cn": "小学",
+   "grade": 4,
+   "term": 1,
+   "name": "四年级上册（2024新版）",
+   "short": "四上24",
+   "source": "萤光小语 https://flyabc.fun/words/",
+   "units": [
+    {
+     "id": "u1",
+     "name": "Unit 1 Helping at home",
+     "words": [
+      "PE",
+      "JOB",
+      "DOCTOR",
+      "FARMER",
+      "NURSE",
+      "BUSY",
+      "TIRED",
+      "CHORE",
+      "COOK",
+      "CLEAN",
+      "ROOM",
+      "SWEEP",
+      "FLOOR",
+      "TOGETHER",
+      "PEOPLE",
+      "CHILD"
+     ],
+     "phrases": [
+      {
+       "en": "office worker",
+       "zh": "上班族；办公室职员"
+      },
+      {
+       "en": "factory worker",
+       "zh": "工厂工人"
+      },
+      {
+       "en": "look after",
+       "zh": "照顾"
+      }
+     ]
+    },
+    {
+     "id": "u2",
+     "name": "Unit 2 My friends",
+     "words": [
+      "HIS",
+      "STRONG",
+      "HAIR",
+      "KIND",
+      "QUIET",
+      "BEST",
+      "READ",
+      "CHINESE",
+      "PLAY",
+      "GAME",
+      "FOOTBALL",
+      "BASKETBALL",
+      "ALWAYS"
+     ],
+     "phrases": []
+    },
+    {
+     "id": "u3",
+     "name": "Unit 3 Places we live in",
+     "words": [
+      "AFTERNOON",
+      "THERE",
+      "PLAYGROUND",
+      "PARK",
+      "OVER",
+      "HOSPITAL",
+      "SHOP",
+      "TOILET",
+      "LIBRARY",
+      "SPORT",
+      "WALK",
+      "COMMUNITY",
+      "FAVOURITE",
+      "PLACE",
+      "PHOTO",
+      "STORY",
+      "BUY"
+     ],
+     "phrases": [
+      {
+       "en": "bus stop",
+       "zh": "公交车站"
+      }
+     ]
+    },
+    {
+     "id": "u4",
+     "name": "Unit 4 Helping in the community",
+     "words": [
+      "FIREFIGHTER",
+      "WHY",
+      "DRIVER",
+      "IMPORTANT",
+      "CLEANER",
+      "COOK",
+      "NOW",
+      "OLD",
+      "TELL",
+      "EVERYONE",
+      "MS"
+     ],
+     "phrases": [
+      {
+       "en": "delivery worker",
+       "zh": "快递员"
+      },
+      {
+       "en": "police officer",
+       "zh": "警察"
+      },
+      {
+       "en": "a lot of",
+       "zh": "许多"
+      },
+      {
+       "en": "make the bed",
+       "zh": "铺床"
+      }
+     ]
+    },
+    {
+     "id": "u5",
+     "name": "Unit 5 The weather and us",
+     "words": [
+      "SPEAK",
+      "WEATHER",
+      "SUNNY",
+      "HOT",
+      "BAD",
+      "COLD",
+      "WINDY",
+      "CLOUDY",
+      "RAINY",
+      "SNOWY",
+      "COOL",
+      "WARM",
+      "TOMORROW",
+      "RAIN",
+      "CLOSED",
+      "FILM",
+      "IDEA",
+      "FLY",
+      "KITE",
+      "SNOWMAN",
+      "FUN",
+      "THEIR",
+      "SWIM",
+      "SYDNEY"
+     ],
+     "phrases": []
+    },
+    {
+     "id": "u6",
+     "name": "Unit 6 Changing for the seasons",
+     "words": [
+      "WHOSE",
+      "SWEATER",
+      "SOCK",
+      "MINE",
+      "WEAR",
+      "SHIRT",
+      "COAT",
+      "DRESS",
+      "WHICH",
+      "SEASON",
+      "WINTER",
+      "SNOW",
+      "SPRING",
+      "SUMMER",
+      "AUTUMN",
+      "FALL",
+      "LEAF",
+      "GLOVE",
+      "THEN"
+     ],
+     "phrases": [
+      {
+       "en": "get together",
+       "zh": "聚会"
+      },
+      {
+       "en": "T-shirt",
+       "zh": "T恤衫"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pep-primary-g4-s2",
+   "edition": "pep2024",
+   "stage": "primary",
+   "stage_cn": "小学",
+   "grade": 4,
+   "term": 2,
+   "name": "四年级下册（2024新版）",
+   "short": "四下24",
+   "source": "萤光小语 https://flyabc.fun/words/",
+   "units": [
+    {
+     "id": "u1",
+     "name": "Unit 1 Class rules",
+     "words": [
+      "SORRY",
+      "LATE",
+      "CLASS",
+      "READY",
+      "RULE",
+      "CLASSROOM",
+      "LIGHT",
+      "BLACKBOARD",
+      "DESK",
+      "CHAIR",
+      "TIDY",
+      "MUSIC",
+      "DOOR",
+      "WINDOW",
+      "FAN",
+      "WHEN",
+      "UNDERSTAND",
+      "WALL",
+      "NEWSPAPER",
+      "WORKBOOK"
+     ],
+     "phrases": [
+      {
+       "en": "hurry up",
+       "zh": "快点"
+      },
+      {
+       "en": "turn off",
+       "zh": "关掉"
+      },
+      {
+       "en": "hand out",
+       "zh": "分发"
+      }
+     ]
+    },
+    {
+     "id": "u2",
+     "name": "Unit 2 Family rules",
+     "words": [
+      "WATCH",
+      "TV",
+      "HOMEWORK",
+      "FIRST",
+      "WET",
+      "RUN",
+      "SAFE",
+      "WORD",
+      "WASH",
+      "HELPFUL",
+      "LOUD",
+      "SLEEP",
+      "BEDROOM",
+      "KITCHEN",
+      "STUDY",
+      "BATHROOM",
+      "THINK",
+      "WORK",
+      "HARD",
+      "FOLLOW",
+      "FEEL"
+     ],
+     "phrases": [
+      {
+       "en": "living room",
+       "zh": "客厅"
+      }
+     ]
+    },
+    {
+     "id": "u3",
+     "name": "Unit 3 Time for school",
+     "words": [
+      "OVER",
+      "KID",
+      "DINNER",
+      "ART",
+      "LUNCH",
+      "MATHS",
+      "WANT",
+      "CLOCK",
+      "JUST",
+      "MINUTE"
+     ],
+     "phrases": [
+      {
+       "en": "get up",
+       "zh": "起床"
+      },
+      {
+       "en": "go to school",
+       "zh": "上学"
+      },
+      {
+       "en": "go home",
+       "zh": "回家"
+      },
+      {
+       "en": "go to bed",
+       "zh": "上床睡觉"
+      }
+     ]
+    },
+    {
+     "id": "u4",
+     "name": "Unit 4 Going shopping",
+     "words": [
+      "TROUSERS",
+      "PAIR",
+      "CLOTHES",
+      "THOSE",
+      "SHORTS",
+      "JACKET",
+      "SKIRT",
+      "DEAR",
+      "EXPENSIVE",
+      "TAKE",
+      "CHEAP",
+      "SHOE",
+      "BEAUTIFUL",
+      "HAT",
+      "SUNGLASSES",
+      "FREE",
+      "LARGE",
+      "SIZE",
+      "LIST",
+      "ANY"
+     ],
+     "phrases": [
+      {
+       "en": "try on",
+       "zh": "试穿"
+      }
+     ]
+    },
+    {
+     "id": "u5",
+     "name": "Unit 5 Farms and us",
+     "words": [
+      "COW",
+      "HORSE",
+      "SHEEP",
+      "PIG",
+      "CHICKEN",
+      "TOMATO",
+      "BEE",
+      "MOUSE",
+      "CARROT",
+      "POTATO",
+      "CAN"
+     ],
+     "phrases": [
+      {
+       "en": "green bean",
+       "zh": "四季豆"
+      },
+      {
+       "en": "a box of",
+       "zh": "一盒"
+      }
+     ]
+    },
+    {
+     "id": "u6",
+     "name": "Unit 6 From farm to table",
+     "words": [
+      "FEED",
+      "PASS",
+      "PICK",
+      "MILK",
+      "KNIFE",
+      "FORK",
+      "CHOPSTICK",
+      "WASTE",
+      "FOOD",
+      "DELICIOUS",
+      "BOWL",
+      "SPOON",
+      "SUPERMARKET",
+      "HERSELF",
+      "WEEK",
+      "SALAD"
+     ],
+     "phrases": [
+      {
+       "en": "clear the table",
+       "zh": "收拾餐桌"
+      },
+      {
+       "en": "set the table",
+       "zh": "摆放餐具"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pep-primary-g5-s1",
+   "edition": "pep2024",
+   "stage": "primary",
+   "stage_cn": "小学",
+   "grade": 5,
+   "term": 1,
+   "name": "五年级上册（2024新版）",
+   "short": "五上24",
+   "source": "萤光小语 https://flyabc.fun/words/",
+   "units": [
+    {
+     "id": "u1",
+     "name": "Unit 1 Different friends",
+     "words": [
+      "TEAM",
+      "PLAYER",
+      "HIM",
+      "LOVELY",
+      "CLEVER",
+      "YOUNG",
+      "SCIENCE",
+      "ROBOT",
+      "JUMP",
+      "ROPE",
+      "PIANO",
+      "CHESS",
+      "FRONT",
+      "EASY",
+      "STAR",
+      "WONDERFUL",
+      "AUSTRALIA"
+     ],
+     "phrases": [
+      {
+       "en": "hard-working",
+       "zh": "勤奋的"
+      }
+     ]
+    },
+    {
+     "id": "u2",
+     "name": "Unit 2 My feelings",
+     "words": [
+      "SAD",
+      "MATTER",
+      "PROJECT",
+      "CENTRE",
+      "AGREE",
+      "FINISH",
+      "WORRIED",
+      "BOTH",
+      "EXCITED",
+      "WRONG",
+      "ANGRY",
+      "AFRAID",
+      "PARENT",
+      "ASK",
+      "LAUGH",
+      "MOVE",
+      "YOURS"
+     ],
+     "phrases": []
+    },
+    {
+     "id": "u3",
+     "name": "Unit 3 Work and play",
+     "words": [
+      "WEDNESDAY",
+      "SUBJECT",
+      "TUESDAY",
+      "FRIDAY",
+      "BECAUSE",
+      "MONDAY",
+      "THURSDAY",
+      "START",
+      "USUALLY",
+      "WEEKEND",
+      "SOMETIMES",
+      "SATURDAY",
+      "SUNDAY",
+      "LESSON",
+      "EVENING",
+      "ANSWER",
+      "NIGHT",
+      "VISIT",
+      "GRANDPARENT"
+     ],
+     "phrases": [
+      {
+       "en": "ping-pong",
+       "zh": "乒乓球"
+      }
+     ]
+    },
+    {
+     "id": "u4",
+     "name": "Unit 4 Healthy habits",
+     "words": [
+      "STAY",
+      "SHOULD",
+      "FLU",
+      "ELSE",
+      "EXERCISE",
+      "ENOUGH",
+      "IF",
+      "HABIT",
+      "HOUSE",
+      "SHOW",
+      "PHONE",
+      "THEN",
+      "REST",
+      "CHECK",
+      "LESS",
+      "BRUSH",
+      "TOOTH",
+      "TWICE",
+      "HOUR",
+      "FREE"
+     ],
+     "phrases": [
+      {
+       "en": "take care of",
+       "zh": "照顾"
+      }
+     ]
+    },
+    {
+     "id": "u5",
+     "name": "Unit 5 Food we eat",
+     "words": [
+      "HUNGRY",
+      "BEEF",
+      "LITTLE",
+      "DUMPLING",
+      "TEA",
+      "HAMBURGER",
+      "MRS",
+      "COCONUT",
+      "INTERESTING",
+      "SEED",
+      "PULL",
+      "STEM",
+      "ROOT",
+      "LOTUS",
+      "LAKE",
+      "WORLD",
+      "ROUND",
+      "DIFFERENT",
+      "WAY"
+     ],
+     "phrases": [
+      {
+       "en": "ice cream",
+       "zh": "冰淇淋"
+      }
+     ]
+    },
+    {
+     "id": "u6",
+     "name": "Unit 6 Nature and us",
+     "words": [
+      "RIVER",
+      "NATURE",
+      "WATERFALL",
+      "FOREST",
+      "FAMOUS",
+      "MOUNTAIN",
+      "WIND",
+      "TRIP",
+      "DANGEROUS",
+      "HEAVY",
+      "HOTEL",
+      "CLOSE",
+      "UMBRELLA",
+      "RAINCOAT",
+      "WORRY",
+      "FINE",
+      "FOG",
+      "FLOOD",
+      "FIRE",
+      "KNOW",
+      "BEFORE",
+      "BRING"
+     ],
+     "phrases": [
+      {
+       "en": "go hiking",
+       "zh": "徒步旅行"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pep-primary-g5-s2",
+   "edition": "pep2024",
+   "stage": "primary",
+   "stage_cn": "小学",
+   "grade": 5,
+   "term": 2,
+   "name": "五年级下册（2024新版）",
+   "short": "五下24",
+   "source": "萤光小语 https://flyabc.fun/words/",
+   "units": [
+    {
+     "id": "u1",
+     "name": "Unit 1 Following the rules",
+     "words": [
+      "MUST",
+      "SIR",
+      "INSIDE",
+      "SCARE",
+      "PASSWORD",
+      "LINE",
+      "WAIT",
+      "GUARD",
+      "STAND",
+      "SHOUT",
+      "SMOKE",
+      "FLASH",
+      "OPEN",
+      "RETURN",
+      "BORROW",
+      "WRITE"
+     ],
+     "phrases": []
+    },
+    {
+     "id": "u2",
+     "name": "Unit 2 Our community",
+     "words": [
+      "ALONG",
+      "STREET",
+      "STATION",
+      "NEXT",
+      "FAR",
+      "CINEMA",
+      "BETWEEN",
+      "CITY",
+      "BEHIND",
+      "LEFT",
+      "TEACH",
+      "LITTER",
+      "RECYCLE",
+      "TAXI",
+      "TRAFFIC",
+      "DIRECT",
+      "ARTIST",
+      "MS",
+      "SCIENTIST",
+      "VOLUNTEER",
+      "LIVE",
+      "TRAIN",
+      "LOST",
+      "SIGN",
+      "NOTE",
+      "FOREIGN",
+      "VISITOR"
+     ],
+     "phrases": []
+    },
+    {
+     "id": "u3",
+     "name": "Unit 3 Life in different seasons",
+     "words": [
+      "JANUARY",
+      "FEBRUARY",
+      "SKATE",
+      "HOLIDAY",
+      "MARCH",
+      "APRIL",
+      "MAY",
+      "JUNE",
+      "PARTY",
+      "CELEBRATE",
+      "DECEMBER",
+      "CHRISTMAS",
+      "TURKEY",
+      "JULY",
+      "AUGUST",
+      "SEPTEMBER",
+      "OCTOBER",
+      "NOVEMBER",
+      "COUNTRY",
+      "SIT",
+      "BESIDE",
+      "WEST",
+      "CUP",
+      "SUNSHINE",
+      "CATCH",
+      "AGO",
+      "ICE"
+     ],
+     "phrases": [
+      {
+       "en": "Labour Day",
+       "zh": "劳动节"
+      },
+      {
+       "en": "Dragon Boat Festival",
+       "zh": "端午节"
+      },
+      {
+       "en": "CPC Founding Day",
+       "zh": "建党节"
+      },
+      {
+       "en": "PLA Day",
+       "zh": "建军节"
+      },
+      {
+       "en": "National Day",
+       "zh": "国庆节"
+      }
+     ]
+    },
+    {
+     "id": "u4",
+     "name": "Unit 4 My hometown",
+     "words": [
+      "HOMETOWN",
+      "ITS",
+      "COMMON",
+      "BEACH",
+      "DESERT",
+      "GRASSLAND",
+      "SPECIAL",
+      "WILD",
+      "KANGAROO",
+      "KOALA",
+      "WISH",
+      "COULD",
+      "HIGH",
+      "ISLAND",
+      "TRAVEL",
+      "MIDDLE",
+      "PAINTING",
+      "PYRAMID",
+      "RIDE",
+      "CAMEL",
+      "EVEN",
+      "CONFUCIUS",
+      "INDIA",
+      "ITALY",
+      "BRITAIN",
+      "CAIRO",
+      "HAWAII"
+     ],
+     "phrases": [
+      {
+       "en": "feel like",
+       "zh": "感觉像"
+      },
+      {
+       "en": "Beijing opera",
+       "zh": "京剧"
+      },
+      {
+       "en": "Mount Taishan",
+       "zh": "泰山"
+      }
+     ]
+    },
+    {
+     "id": "u5",
+     "name": "Unit 5 Travelling around",
+     "words": [
+      "EARLY",
+      "UNDERGROUND",
+      "BIKE",
+      "FOOT",
+      "PLANE",
+      "SHIP",
+      "HURT",
+      "ENVIRONMENT",
+      "TIP",
+      "HEALTH",
+      "CARRY",
+      "FINALLY",
+      "SUGGEST",
+      "EVERYDAY"
+     ],
+     "phrases": [
+      {
+       "en": "on foot",
+       "zh": "步行"
+      }
+     ]
+    },
+    {
+     "id": "u6",
+     "name": "Unit 6 Making a travel plan",
+     "words": [
+      "INTERNET",
+      "SEAFOOD",
+      "MAYBE",
+      "JOIN",
+      "HILL",
+      "EXPLORE",
+      "CULTURE",
+      "TOUR",
+      "LOCAL",
+      "HISTORY",
+      "PLAN",
+      "APP",
+      "INFORMATION",
+      "BLOG",
+      "MAGAZINE",
+      "NORTHEAST",
+      "BUILDING",
+      "PALACE",
+      "STONE",
+      "LAST"
+     ],
+     "phrases": [
+      {
+       "en": "hot pot",
+       "zh": "火锅"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pep-primary-g6-s1",
+   "edition": "pep2024",
+   "stage": "primary",
+   "stage_cn": "小学",
+   "grade": 6,
+   "term": 1,
+   "name": "六年级上册（2024新版）",
+   "short": "六上24",
+   "source": "萤光小语 https://flyabc.fun/words/",
+   "units": [
+    {
+     "id": "u1",
+     "name": "Unit 1 Amazing places",
+     "words": [
+      "WAS",
+      "CLIMB",
+      "KILOMETRE",
+      "SEND",
+      "GO",
+      "THOUSAND",
+      "CLAY",
+      "SEE",
+      "VILLAGE",
+      "EAT",
+      "DRY",
+      "TAKE",
+      "VIEW",
+      "INSPIRING",
+      "BAMBOO",
+      "PUMPKIN",
+      "RESTAURANT",
+      "AIRPORT",
+      "PARIS"
+     ],
+     "phrases": [
+      {
+       "en": "gingerbread house",
+       "zh": "姜饼屋"
+      },
+      {
+       "en": "New Zealand",
+       "zh": "新西兰"
+      },
+      {
+       "en": "Hong Kong-Zhuhai-Macao Bridge",
+       "zh": "港珠澳大桥"
+      },
+      {
+       "en": "Eiffel Tower",
+       "zh": "埃菲尔铁塔"
+      },
+      {
+       "en": "Terracotta Warriors",
+       "zh": "兵马俑"
+      },
+      {
+       "en": "Jinggangshan Revolution Museum",
+       "zh": "井冈山革命博物馆"
+      },
+      {
+       "en": "the Red Army",
+       "zh": "红军"
+      }
+     ]
+    },
+    {
+     "id": "u2",
+     "name": "Unit 2 Getting together",
+     "words": [
+      "PASTE",
+      "DRESS",
+      "GALA",
+      "MARATHON",
+      "AS",
+      "RACE",
+      "RUN",
+      "CHEER",
+      "WRITER",
+      "READ",
+      "MAKE",
+      "SING",
+      "WEAR",
+      "YESTERDAY",
+      "NOTICE",
+      "WAKE",
+      "LATER",
+      "JUDGE",
+      "BEGIN",
+      "WIN",
+      "WINNER",
+      "EVER",
+      "EXCITING"
+     ],
+     "phrases": [
+      {
+       "en": "count down",
+       "zh": "倒计时"
+      },
+      {
+       "en": "book fair",
+       "zh": "书市"
+      }
+     ]
+    },
+    {
+     "id": "u3",
+     "name": "Unit 3 Healthy life",
+     "words": [
+      "COLD",
+      "ILL",
+      "HEAD",
+      "SOON",
+      "FEVER",
+      "COUGH",
+      "DISCUSS",
+      "DIET",
+      "CRY",
+      "ANOTHER",
+      "CALL",
+      "EMAIL",
+      "UNHAPPY",
+      "GLASS",
+      "MAY",
+      "ADD",
+      "VIDEO",
+      "BETTER"
+     ],
+     "phrases": [
+      {
+       "en": "runny nose",
+       "zh": "流鼻涕"
+      },
+      {
+       "en": "stay up",
+       "zh": "熬夜"
+      }
+     ]
+    },
+    {
+     "id": "u4",
+     "name": "Unit 4 Managing money well",
+     "words": [
+      "MONEY",
+      "SCHOOLBAG",
+      "GOODS",
+      "DRINK",
+      "SERVICE",
+      "HAIRCUT",
+      "MICROSCOPE",
+      "LUCKY",
+      "HALF",
+      "SALE",
+      "TICKET",
+      "MANAGE",
+      "SELL",
+      "JAR"
+     ],
+     "phrases": [
+      {
+       "en": "pocket money",
+       "zh": "零花钱"
+      },
+      {
+       "en": "save up",
+       "zh": "攒钱"
+      },
+      {
+       "en": "for example",
+       "zh": "例如"
+      }
+     ]
+    },
+    {
+     "id": "u5",
+     "name": "Unit 5 Exploring space",
+     "words": [
+      "PLANET",
+      "EARTH",
+      "SKY",
+      "DAYTIME",
+      "CLOUD",
+      "MOON",
+      "STAR",
+      "SPACE",
+      "OCEAN",
+      "MARBLE",
+      "SATELLITE",
+      "SOIL",
+      "ALIEN",
+      "SUNRISE",
+      "ROVER",
+      "INTO",
+      "TELESCOPE",
+      "ASTRONAUT",
+      "SPACESHIP",
+      "MONTH",
+      "TAIKONAUT",
+      "CLOTH",
+      "TOOTHPASTE",
+      "QUESTION",
+      "SUNSET",
+      "TIME",
+      "MARS"
+     ],
+     "phrases": [
+      {
+       "en": "outer space",
+       "zh": "外太空"
+      },
+      {
+       "en": "space station",
+       "zh": "空间站"
+      }
+     ]
+    },
+    {
+     "id": "u6",
+     "name": "Unit 6 Energy, nature and us",
+     "words": [
+      "POWER",
+      "ELECTRICITY",
+      "SOLAR",
+      "TYPE",
+      "ENERGY",
+      "LIGHT",
+      "HEAT",
+      "COOL",
+      "RUN",
+      "RESOURCE",
+      "CHANGE",
+      "QUICK",
+      "SHOWER",
+      "UNPLUG",
+      "DIFFERENCE",
+      "REDUCE",
+      "DRIVE",
+      "REUSE",
+      "OWN",
+      "MARKET",
+      "BOTTLE",
+      "TOP",
+      "USEFUL",
+      "DIRTY",
+      "SIDE"
+     ],
+     "phrases": [
+      {
+       "en": "run out",
+       "zh": "用完"
+      },
+      {
+       "en": "air conditioner",
+       "zh": "空调"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pep-primary-g6-s2",
+   "edition": "pep2024",
+   "stage": "primary",
+   "stage_cn": "小学",
+   "grade": 6,
+   "term": 2,
+   "name": "六年级下册（2024新版）",
+   "short": "六下24",
+   "source": "21世纪教育网 26795602 单词精讲预览",
+   "units": [
+    {
+     "id": "u1",
+     "name": "Unit 1 Happy together",
+     "words": [
+      "CAMP",
+      "LANGUAGE",
+      "RUSSIAN",
+      "JAPANESE",
+      "JOKE",
+      "ITALIAN",
+      "FRENCH",
+      "HERO",
+      "ANYONE",
+      "NEVER",
+      "BRAVE",
+      "LEAD",
+      "THINKER",
+      "PIZZA",
+      "CHARACTER",
+      "BOW",
+      "RESPECT",
+      "SUSHI",
+      "UNIVERSITY",
+      "GOOD",
+      "RUSSIA",
+      "JAPAN",
+      "FRANCE"
+     ],
+     "phrases": [
+      {
+       "en": "Monkey King",
+       "zh": "孙悟空；美猴王"
+      },
+      {
+       "en": "Spider-Man",
+       "zh": "蜘蛛侠"
+      },
+      {
+       "en": "Mount Fuji",
+       "zh": "富士山"
+      },
+      {
+       "en": "William Shakespeare",
+       "zh": "威廉·莎士比亚"
+      },
+      {
+       "en": "Isaac Newton",
+       "zh": "艾萨克·牛顿"
+      }
+     ]
+    },
+    {
+     "id": "u2",
+     "name": "Unit 2 Our traditions",
+     "words": [
+      "DURING",
+      "TREASURE",
+      "TRADITIONAL",
+      "FOLK",
+      "EVENT",
+      "WISE",
+      "WISDOM",
+      "FRIENDSHIP",
+      "HOPE",
+      "RECORD",
+      "AGE",
+      "DIE",
+      "SON",
+      "FIELD",
+      "BUILD",
+      "SIMPLE",
+      "TOOL"
+     ],
+     "phrases": [
+      {
+       "en": "take part in",
+       "zh": "参与"
+      },
+      {
+       "en": "Mogao Caves",
+       "zh": "莫高窟"
+      },
+      {
+       "en": "Silk Road",
+       "zh": "丝绸之路"
+      },
+      {
+       "en": "Charlotte’s Web",
+       "zh": "《夏洛特的网》"
+      },
+      {
+       "en": "Emperor of Heaven",
+       "zh": "天帝"
+      },
+      {
+       "en": "Red Flag Canal",
+       "zh": "红旗渠"
+      }
+     ]
+    },
+    {
+     "id": "u3",
+     "name": "Unit 3 Then and now",
+     "words": [
+      "METRE",
+      "KILOGRAMME",
+      "WRITE",
+      "LETTER",
+      "ARRIVE",
+      "SECOND",
+      "PAST",
+      "CHAT",
+      "NEWS",
+      "RIDE",
+      "COMMUNICATION",
+      "COMMUNICATE",
+      "SOLDIER",
+      "SMOKE",
+      "MESSAGE",
+      "ROMAN",
+      "PIGEON",
+      "QUICKLY",
+      "RADIO",
+      "TELEPHONE",
+      "EASILY",
+      "FUTURE",
+      "EGYPT"
+     ],
+     "phrases": []
+    },
+    {
+     "id": "u4",
+     "name": "Unit 4 Great inventions",
+     "words": [
+      "INVENTION",
+      "BULB",
+      "IMAGINE",
+      "WITHOUT",
+      "CANDLE",
+      "INVENT",
+      "MACHINE",
+      "INVENTOR",
+      "COMPASS",
+      "GUNPOWDER",
+      "FIREWORK",
+      "PRINT",
+      "MODEL",
+      "GOAL",
+      "IMAGINATION",
+      "AIRPLANE",
+      "DREAM",
+      "WOOD",
+      "INTEREST",
+      "BALLOON",
+      "CLOTH",
+      "FLIGHT",
+      "END"
+     ],
+     "phrases": [
+      {
+       "en": "Montgolfier brothers",
+       "zh": "蒙哥尔费兄弟"
+      },
+      {
+       "en": "Wright brothers",
+       "zh": "莱特兄弟"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pep-junior-g7-s1",
+   "edition": "pep2024",
+   "stage": "junior",
+   "stage_cn": "初中",
+   "grade": 7,
+   "term": 1,
+   "name": "七年级上册（2024新版）",
+   "short": "七上24",
+   "source": "萤光小语 https://flyabc.fun/words/",
+   "units": [
+    {
+     "id": "starter1",
+     "name": "Starter Unit 1 Hello!",
+     "words": [
+      "UNIT",
+      "SECTION",
+      "GREET",
+      "OH",
+      "EVERYONE",
+      "START",
+      "CONVERSATION",
+      "SPELL",
+      "BELL",
+      "HELEN",
+      "ELLA",
+      "EMMA",
+      "PETER",
+      "BROWN",
+      "PRC",
+      "PLA",
+      "VR",
+      "WHO",
+      "UN",
+      "MILLER"
+     ],
+     "phrases": [
+      {
+       "en": "starter unit",
+       "zh": "预备单元"
+      }
+     ]
+    },
+    {
+     "id": "starter2",
+     "name": "Starter Unit 2 Keep Tidy!",
+     "words": [
+      "BOTTLE",
+      "ERASER",
+      "KEY",
+      "THING"
+     ],
+     "phrases": [
+      {
+       "en": "You're welcome",
+       "zh": "不客气；不用谢"
+      }
+     ]
+    },
+    {
+     "id": "starter3",
+     "name": "Starter Unit 3 Welcome!",
+     "words": [
+      "FUN",
+      "YARD",
+      "CARROT",
+      "GOOSE",
+      "COUNT",
+      "ANOTHER",
+      "ELSE",
+      "CIRCLE"
+     ],
+     "phrases": [
+      {
+       "en": "look at",
+       "zh": "看；瞧"
+      }
+     ]
+    },
+    {
+     "id": "u1",
+     "name": "Unit 1 You and Me",
+     "words": [
+      "EACH",
+      "OTHER",
+      "FULL",
+      "GRADE",
+      "CLASSMATE",
+      "MISTAKE",
+      "COUNTRY",
+      "SAME",
+      "TWIN",
+      "POT",
+      "TOFU",
+      "NEED",
+      "PARROT",
+      "GUITAR",
+      "TENNIS",
+      "WOULD",
+      "INFORMATION",
+      "HOBBY",
+      "RE",
+      "GREEN",
+      "UK",
+      "US",
+      "SMITH",
+      "LISA",
+      "TOM",
+      "SALLY",
+      "WOOD",
+      "SYDNEY",
+      "AUSTRALIA",
+      "SINGAPORE",
+      "PAULINE",
+      "LEE",
+      "COCO",
+      "LONDON"
+     ],
+     "phrases": [
+      {
+       "en": "make friends",
+       "zh": "交朋友"
+      },
+      {
+       "en": "get to know",
+       "zh": "认识；了解"
+      },
+      {
+       "en": "each other",
+       "zh": "互相；彼此"
+      },
+      {
+       "en": "full name",
+       "zh": "全名"
+      },
+      {
+       "en": "last name",
+       "zh": "姓"
+      },
+      {
+       "en": "class teacher",
+       "zh": "班主任"
+      },
+      {
+       "en": "first name",
+       "zh": "名字"
+      },
+      {
+       "en": "play the guitar",
+       "zh": "弹吉他"
+      },
+      {
+       "en": "would like to",
+       "zh": "想要；愿意"
+      },
+      {
+       "en": "hot pot",
+       "zh": "火锅"
+      },
+      {
+       "en": "Mapo tofu",
+       "zh": "麻婆豆腐"
+      },
+      {
+       "en": "Beijing roast duck",
+       "zh": "北京烤鸭"
+      },
+      {
+       "en": "the Great Wall",
+       "zh": "长城"
+      }
+     ]
+    },
+    {
+     "id": "u2",
+     "name": "Unit 2 We're Family!",
+     "words": [
+      "MEAN",
+      "HUSBAND",
+      "BAT",
+      "TOGETHER",
+      "SPEND",
+      "HEY",
+      "REALLY",
+      "MEMBER",
+      "ACTIVITY",
+      "CHESS",
+      "GRANDPARENT",
+      "FUNNY",
+      "LAUGH",
+      "DIFFERENT",
+      "HAT",
+      "HANDSOME",
+      "KNEE",
+      "GRANDCHILD",
+      "SON",
+      "DAVID",
+      "JIM",
+      "KATE",
+      "LILY",
+      "IRELAND",
+      "FRED",
+      "SAM",
+      "JANE",
+      "JACK",
+      "SARAH",
+      "OSCAR",
+      "LUCY"
+     ],
+     "phrases": [
+      {
+       "en": "ping-pong bat",
+       "zh": "乒乓球拍"
+      },
+      {
+       "en": "play ping-pong",
+       "zh": "打乒乓球"
+      },
+      {
+       "en": "every day",
+       "zh": "每天"
+      },
+      {
+       "en": "a lot of",
+       "zh": "许多；大量"
+      },
+      {
+       "en": "Chinese chess",
+       "zh": "中国象棋"
+      },
+      {
+       "en": "a lot",
+       "zh": "很；非常"
+      },
+      {
+       "en": "have fun",
+       "zh": "玩得开心"
+      },
+      {
+       "en": "at night",
+       "zh": "在夜晚"
+      },
+      {
+       "en": "listen to",
+       "zh": "听"
+      },
+      {
+       "en": "next to",
+       "zh": "紧挨"
+      }
+     ]
+    },
+    {
+     "id": "u3",
+     "name": "Unit 3 My School",
+     "words": [
+      "HALL",
+      "BUILDING",
+      "ACROSS",
+      "CENTRE",
+      "GYM",
+      "FIELD",
+      "OFFICE",
+      "LARGE",
+      "SPECIAL",
+      "SMART",
+      "WHITEBOARD",
+      "IMPORTANT",
+      "NOTICE",
+      "LOCKER",
+      "DRAWER",
+      "CORNER",
+      "BOOKCASE",
+      "SCREEN",
+      "MODERN",
+      "AMAZING",
+      "RAISE",
+      "FLAG",
+      "MOST",
+      "CHANGE",
+      "SEAT",
+      "DELICIOUS",
+      "YOURS",
+      "SEND",
+      "SIMILAR",
+      "SOUND",
+      "FLORA"
+     ],
+     "phrases": [
+      {
+       "en": "dining hall",
+       "zh": "餐厅"
+      },
+      {
+       "en": "in front of",
+       "zh": "在……前面"
+      },
+      {
+       "en": "in the middle of",
+       "zh": "在……中间"
+      },
+      {
+       "en": "across from",
+       "zh": "在……对面"
+      },
+      {
+       "en": "sports field",
+       "zh": "运动场"
+      },
+      {
+       "en": "put up",
+       "zh": "张贴；搭建"
+      },
+      {
+       "en": "at the back",
+       "zh": "在后面"
+      },
+      {
+       "en": "at school",
+       "zh": "在学校"
+      },
+      {
+       "en": "different from",
+       "zh": "与……不同"
+      },
+      {
+       "en": "do exercises",
+       "zh": "做体操"
+      },
+      {
+       "en": "How about",
+       "zh": "……怎么样？"
+      },
+      {
+       "en": "similar to",
+       "zh": "与……相似"
+      },
+      {
+       "en": "bye for now",
+       "zh": "再见"
+      }
+     ]
+    },
+    {
+     "id": "u4",
+     "name": "Unit 4 My Favourite Subject",
+     "words": [
+      "BIOLOGY",
+      "IT",
+      "GEOGRAPHY",
+      "HISTORY",
+      "BORING",
+      "USEFUL",
+      "EXCITING",
+      "PAST",
+      "NUMBER",
+      "REASON",
+      "REMEMBER",
+      "AS",
+      "AM",
+      "PM",
+      "FRENCH",
+      "EXCELLENT",
+      "INSTRUMENT",
+      "SINGER",
+      "FUTURE",
+      "TERM",
+      "PROBLEM",
+      "MAGIC",
+      "LIFE",
+      "SCIENTIST",
+      "BOTH",
+      "BAKER",
+      "MIKE",
+      "DAVIS",
+      "CANADA"
+     ],
+     "phrases": [
+      {
+       "en": "good with",
+       "zh": "善于应对……"
+      },
+      {
+       "en": "good at",
+       "zh": "擅长"
+      },
+      {
+       "en": "in the future",
+       "zh": "将来"
+      },
+      {
+       "en": "work out",
+       "zh": "算出；解决"
+      },
+      {
+       "en": "in class",
+       "zh": "在课堂上"
+      }
+     ]
+    },
+    {
+     "id": "u5",
+     "name": "Unit 5 Fun Clubs",
+     "words": [
+      "CLUB",
+      "JOIN",
+      "CHOOSE",
+      "DRAMA",
+      "FEELING",
+      "NEWS",
+      "MUSICAL",
+      "EXACTLY",
+      "VIOLIN",
+      "DRUM",
+      "ABILITY",
+      "PAINT",
+      "CLIMB",
+      "EVEN",
+      "MORE",
+      "ACT",
+      "INTERESTED",
+      "NATURE",
+      "HIKE",
+      "BEEF",
+      "SOON",
+      "THAN",
+      "MIND",
+      "FALL",
+      "COLLECT",
+      "INSECT",
+      "DISCOVER",
+      "WILDLIFE",
+      "LINDA",
+      "ALICE",
+      "BILL",
+      "JENNY"
+     ],
+     "phrases": [
+      {
+       "en": "play Chinese chess",
+       "zh": "下中国象棋"
+      },
+      {
+       "en": "musical instrument",
+       "zh": "乐器"
+      },
+      {
+       "en": "act out",
+       "zh": "表演"
+      },
+      {
+       "en": "at home",
+       "zh": "在家"
+      },
+      {
+       "en": "interested in",
+       "zh": "对……感兴趣"
+      },
+      {
+       "en": "more than",
+       "zh": "多于"
+      },
+      {
+       "en": "fall in love with",
+       "zh": "爱上……"
+      },
+      {
+       "en": "take photos",
+       "zh": "拍照"
+      }
+     ]
+    },
+    {
+     "id": "u6",
+     "name": "Unit 6 A Day in the Life",
+     "words": [
+      "QUARTER",
+      "SHOWER",
+      "BRUSH",
+      "TOOTH",
+      "DUTY",
+      "USUALLY",
+      "REPORTER",
+      "AROUND",
+      "HOMEWORK",
+      "SAYING",
+      "RISE",
+      "STAY",
+      "ROUTINE",
+      "RESTAURANT",
+      "HOUSEWORK",
+      "WHILE",
+      "WEEKEND",
+      "DAILY",
+      "ONLY",
+      "BREAK",
+      "FINNISH",
+      "FINISH",
+      "HOCKEY",
+      "ALREADY",
+      "DARK",
+      "OUTSIDE",
+      "PART",
+      "EVERYDAY",
+      "PREPARE",
+      "TIMO",
+      "HALLA",
+      "HELSINKI",
+      "FINLAND"
+     ],
+     "phrases": [
+      {
+       "en": "make use of",
+       "zh": "利用……"
+      },
+      {
+       "en": "take a shower",
+       "zh": "洗淋浴"
+      },
+      {
+       "en": "get dressed",
+       "zh": "穿好衣服"
+      },
+      {
+       "en": "on duty",
+       "zh": "值班"
+      },
+      {
+       "en": "get up",
+       "zh": "起床；站起"
+      },
+      {
+       "en": "go to bed",
+       "zh": "上床睡觉"
+      },
+      {
+       "en": "at weekends",
+       "zh": "在周末"
+      },
+      {
+       "en": "daily routine",
+       "zh": "日常生活"
+      },
+      {
+       "en": "ice hockey",
+       "zh": "冰球运动；冰上曲棍球"
+      },
+      {
+       "en": "home economics",
+       "zh": "家政学"
+      }
+     ]
+    },
+    {
+     "id": "u7",
+     "name": "Unit 7 Happy Birthday!",
+     "words": [
+      "CELEBRATE",
+      "SURPRISE",
+      "SOMETHING",
+      "SALE",
+      "KILO",
+      "YOGURT",
+      "TOTAL",
+      "PRICE",
+      "BALLOON",
+      "CHOCOLATE",
+      "PIZZA",
+      "LIST",
+      "OWN",
+      "EXAMPLE",
+      "LANGUAGE",
+      "INTERNATIONAL",
+      "MARK",
+      "NATIONAL",
+      "FOUND",
+      "MEANINGFUL",
+      "CELEBRATION",
+      "POST",
+      "CONTACT",
+      "SYMBOL",
+      "VILLAGE",
+      "GROW",
+      "BLOW",
+      "ENJOY",
+      "HEIGHT",
+      "LATER",
+      "WHOM",
+      "JUDY",
+      "CLARK"
+     ],
+     "phrases": [
+      {
+       "en": "for example",
+       "zh": "例如"
+      },
+      {
+       "en": "make a wish",
+       "zh": "许愿"
+      },
+      {
+       "en": "take a photo",
+       "zh": "拍照"
+      },
+      {
+       "en": "blow out",
+       "zh": "吹灭"
+      },
+      {
+       "en": "next time",
+       "zh": "下次"
+      },
+      {
+       "en": "William Shakespeare",
+       "zh": "威廉·莎士比亚"
+      },
+      {
+       "en": "Florence Nightingale",
+       "zh": "弗洛伦斯·南丁格尔"
+      },
+      {
+       "en": "National Day",
+       "zh": "国庆节"
+      },
+      {
+       "en": "CPC Founding Day",
+       "zh": "建党纪念日"
+      },
+      {
+       "en": "PLA Day",
+       "zh": "建军节"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pep-junior-g7-s2",
+   "edition": "pep2024",
+   "stage": "junior",
+   "stage_cn": "初中",
+   "grade": 7,
+   "term": 2,
+   "name": "七年级下册（2024新版）",
+   "short": "七下24",
+   "source": "萤光小语 https://flyabc.fun/words/",
+   "units": [
+    {
+     "id": "u1",
+     "name": "Unit 1 Animal Friends",
+     "words": [
+      "FOX",
+      "GIRAFFE",
+      "EAGLE",
+      "WOLF",
+      "PENGUIN",
+      "CARE",
+      "SANDWICH",
+      "SNAKE",
+      "SCARY",
+      "NECK",
+      "GUESS",
+      "SHARK",
+      "WHALE",
+      "HUGE",
+      "DANGEROUS",
+      "SAVE",
+      "LUCK",
+      "THAI",
+      "TRUNK",
+      "PICK",
+      "CARRY",
+      "PLAYFUL",
+      "SWIMMER",
+      "CULTURE",
+      "HOWEVER",
+      "DANGER",
+      "FOREST",
+      "KILL",
+      "IVORY",
+      "FRIENDLY",
+      "QUITE",
+      "FUR",
+      "BLIND",
+      "HEARING",
+      "ANTARCTICA",
+      "AFRICA",
+      "MALEE",
+      "THAILAND"
+     ],
+     "phrases": [
+      {
+       "en": "take care of",
+       "zh": "照顾；处理"
+      },
+      {
+       "en": "pick up",
+       "zh": "拿起；接载"
+      },
+      {
+       "en": "one another",
+       "zh": "互相"
+      },
+      {
+       "en": "look after",
+       "zh": "照顾"
+      },
+      {
+       "en": "in danger",
+       "zh": "处于危险中"
+      },
+      {
+       "en": "cut down",
+       "zh": "砍伐；减少"
+      },
+      {
+       "en": "too many",
+       "zh": "太多"
+      },
+      {
+       "en": "made of",
+       "zh": "由……制成"
+      },
+      {
+       "en": "quite a",
+       "zh": "相当"
+      }
+     ]
+    },
+    {
+     "id": "u2",
+     "name": "Unit 2 No Rules, No Order",
+     "words": [
+      "RULE",
+      "ORDER",
+      "FOLLOW",
+      "ARRIVE",
+      "HALLWAY",
+      "UNIFORM",
+      "LITTER",
+      "POLITE",
+      "TREAT",
+      "RESPECT",
+      "IF",
+      "JACKET",
+      "EVERYTHING",
+      "LEND",
+      "SWEET",
+      "SNACK",
+      "MOBILE",
+      "QUEUE",
+      "FEED",
+      "LEAVE",
+      "ABSENT",
+      "SHH",
+      "QUIETLY",
+      "BELT",
+      "NOISE",
+      "UNHAPPY",
+      "DR",
+      "EITHER",
+      "PRACTISE",
+      "HANG",
+      "WEEKDAY",
+      "AWFUL",
+      "BECOME",
+      "BETTER",
+      "PERSON",
+      "FOCUS",
+      "BUILD",
+      "SPIRIT",
+      "RELAX",
+      "ADVICE",
+      "UNDERSTAND",
+      "UNTIDY",
+      "MARY",
+      "TONY",
+      "ANNE",
+      "ERIC"
+     ],
+     "phrases": [
+      {
+       "en": "late for",
+       "zh": "迟到"
+      },
+      {
+       "en": "on time",
+       "zh": "准时"
+      },
+      {
+       "en": "have to",
+       "zh": "不得不"
+      },
+      {
+       "en": "of course",
+       "zh": "当然"
+      },
+      {
+       "en": "mobile phone",
+       "zh": "手机"
+      },
+      {
+       "en": "turn off",
+       "zh": "关掉"
+      },
+      {
+       "en": "jump the queue",
+       "zh": "插队"
+      },
+      {
+       "en": "absent from",
+       "zh": "缺席"
+      },
+      {
+       "en": "put on",
+       "zh": "穿上；戴上"
+      },
+      {
+       "en": "make the bed",
+       "zh": "铺床"
+      },
+      {
+       "en": "hang out",
+       "zh": "闲逛"
+      },
+      {
+       "en": "focus on",
+       "zh": "集中于"
+      },
+      {
+       "en": "think about",
+       "zh": "思考"
+      }
+     ]
+    },
+    {
+     "id": "u3",
+     "name": "Unit 3 Keep Fit",
+     "words": [
+      "FIT",
+      "BASEBALL",
+      "GLOVE",
+      "MAT",
+      "ROPE",
+      "RACKET",
+      "HARDLY",
+      "EVER",
+      "ONCE",
+      "TWICE",
+      "MINE",
+      "HERS",
+      "MAYBE",
+      "PRACTICE",
+      "PERFECT",
+      "SELDOM",
+      "BADMINTON",
+      "DOUBLE",
+      "SOMETIME",
+      "VOLLEYBALL",
+      "THEIRS",
+      "OURS",
+      "JOG",
+      "FEW",
+      "EXCUSE",
+      "JUST",
+      "BELONG",
+      "WORKING",
+      "ENERGY",
+      "GROUP",
+      "SKATEBOARD",
+      "ENCOURAGE",
+      "TRICK",
+      "SUCCEED",
+      "SKATEBOARDING",
+      "GOAL",
+      "APP",
+      "PROGRESS",
+      "MATCH",
+      "TEAM",
+      "LOSE",
+      "TEENAGER",
+      "STEVE"
+     ],
+     "phrases": [
+      {
+       "en": "jump rope",
+       "zh": "跳绳"
+      },
+      {
+       "en": "hardly ever",
+       "zh": "几乎从不"
+      },
+      {
+       "en": "well-used",
+       "zh": "使用得多的"
+      },
+      {
+       "en": "a few",
+       "zh": "几个；少数"
+      },
+      {
+       "en": "excuse me",
+       "zh": "劳驾；请原谅"
+      },
+      {
+       "en": "over there",
+       "zh": "在那边"
+      },
+      {
+       "en": "T-shirt",
+       "zh": "T恤"
+      },
+      {
+       "en": "belong to",
+       "zh": "属于"
+      },
+      {
+       "en": "working day",
+       "zh": "工作日"
+      },
+      {
+       "en": "full of",
+       "zh": "有许多；充满"
+      },
+      {
+       "en": "sit-up",
+       "zh": "仰卧起坐"
+      },
+      {
+       "en": "work out",
+       "zh": "锻炼"
+      }
+     ]
+    },
+    {
+     "id": "u4",
+     "name": "Unit 4 Eat Well",
+     "words": [
+      "WATERMELON",
+      "CABBAGE",
+      "MUTTON",
+      "COOKIE",
+      "ONION",
+      "DUMPLING",
+      "COFFEE",
+      "BEAN",
+      "CHIP",
+      "SALAD",
+      "PORRIDGE",
+      "WAITER",
+      "TASTE",
+      "ANYTHING",
+      "DISH",
+      "CHOICE",
+      "MEAL",
+      "PORK",
+      "STRAWBERRY",
+      "MENU",
+      "CUSTOMER",
+      "SERVE",
+      "WAITRESS",
+      "SIR",
+      "BILL",
+      "INSTEAD",
+      "PEAR",
+      "SUGAR",
+      "NEWSLETTER",
+      "IMPROVE",
+      "HABIT",
+      "SALT",
+      "FAT",
+      "WEIGHT",
+      "HAMBURGER",
+      "CAUSE",
+      "HEART",
+      "BALANCED",
+      "SLEEPY",
+      "AWAY",
+      "POOR",
+      "RESULT",
+      "ARTICLE",
+      "COMMON",
+      "AMONG",
+      "SOFT",
+      "ENOUGH",
+      "THIRSTY",
+      "AMERICA"
+     ],
+     "phrases": [
+      {
+       "en": "fish and chips",
+       "zh": "炸鱼薯条"
+      },
+      {
+       "en": "What about",
+       "zh": "怎么样？"
+      },
+      {
+       "en": "go with",
+       "zh": "搭配"
+      },
+      {
+       "en": "too much",
+       "zh": "太多"
+      },
+      {
+       "en": "fast food",
+       "zh": "快餐"
+      },
+      {
+       "en": "after all",
+       "zh": "毕竟"
+      },
+      {
+       "en": "soft drink",
+       "zh": "软饮料"
+      },
+      {
+       "en": "Gongbao chicken",
+       "zh": "宫保鸡丁"
+      },
+      {
+       "en": "Dongpo pork",
+       "zh": "东坡肉"
+      },
+      {
+       "en": "Joy Clinic",
+       "zh": "快乐诊所"
+      }
+     ]
+    },
+    {
+     "id": "u5",
+     "name": "Unit 5 Here and Now",
+     "words": [
+      "RIDE",
+      "MOMENT",
+      "DRAGON",
+      "FESTIVAL",
+      "HOLD",
+      "VOICE",
+      "RACE",
+      "DARLING",
+      "SOMEBODY",
+      "COULD",
+      "MESSAGE",
+      "KICK",
+      "WOW",
+      "ONLINE",
+      "SHUTTLECOCK",
+      "SIGHT",
+      "EXAM",
+      "HOPE",
+      "FORWARD",
+      "SKATE",
+      "HAPPEN",
+      "ZONE",
+      "RUSH",
+      "SHINE",
+      "BRIGHTLY",
+      "COLOURFUL",
+      "SLOWLY",
+      "SUCH",
+      "PAINTING",
+      "MARKET",
+      "SIDE",
+      "SUBWAY",
+      "BRIGHT",
+      "DROP",
+      "PASSENGER",
+      "CENTRAL",
+      "EXPLAIN",
+      "TOUR",
+      "SUNSHINE",
+      "DRIVE",
+      "ADAM",
+      "BETH",
+      "NAIROBI",
+      "KENYA",
+      "USA"
+     ],
+     "phrases": [
+      {
+       "en": "right now",
+       "zh": "现在；立刻"
+      },
+      {
+       "en": "at the moment",
+       "zh": "现在"
+      },
+      {
+       "en": "work on",
+       "zh": "做"
+      },
+      {
+       "en": "hold on",
+       "zh": "别挂电话；稍等"
+      },
+      {
+       "en": "take a message",
+       "zh": "捎口信"
+      },
+      {
+       "en": "leave a message",
+       "zh": "留口信"
+      },
+      {
+       "en": "call back",
+       "zh": "回电话"
+      },
+      {
+       "en": "look forward to",
+       "zh": "期待；盼望"
+      },
+      {
+       "en": "time zone",
+       "zh": "时区"
+      },
+      {
+       "en": "around the world",
+       "zh": "世界各地"
+      },
+      {
+       "en": "in a hurry",
+       "zh": "匆忙"
+      },
+      {
+       "en": "such as",
+       "zh": "例如"
+      },
+      {
+       "en": "side by side",
+       "zh": "并肩"
+      },
+      {
+       "en": "rush hour",
+       "zh": "交通高峰期"
+      },
+      {
+       "en": "drop off",
+       "zh": "把某人送到某处"
+      },
+      {
+       "en": "take part in",
+       "zh": "参加"
+      },
+      {
+       "en": "Dragon Boat Festival",
+       "zh": "端午节"
+      },
+      {
+       "en": "New York",
+       "zh": "纽约"
+      },
+      {
+       "en": "Central Park",
+       "zh": "中央公园"
+      }
+     ]
+    },
+    {
+     "id": "u6",
+     "name": "Unit 6 Rain or Shine",
+     "words": [
+      "AFFECT",
+      "DRY",
+      "LIGHTNING",
+      "STORMY",
+      "NORTH",
+      "WEST",
+      "SOUTH",
+      "EAST",
+      "LUCKY",
+      "SUNBATHE",
+      "TEMPERATURE",
+      "SNOWMAN",
+      "HEAVILY",
+      "SNOWY",
+      "HIGH",
+      "FREEZING",
+      "TOURIST",
+      "MOUNT",
+      "CLOUD",
+      "MAGICAL",
+      "ROCK",
+      "REST",
+      "AREA",
+      "ALTHOUGH",
+      "STILL",
+      "EXPERIENCE",
+      "THROUGH",
+      "GLAD",
+      "PEAK",
+      "GREY",
+      "FOG",
+      "GROUND",
+      "WET",
+      "TIRING",
+      "SEEM",
+      "SUNLIGHT",
+      "DESCRIPTION",
+      "MOUNTAIN",
+      "END",
+      "STORM",
+      "POUR",
+      "WIND",
+      "SHOUT",
+      "ANNA",
+      "JOHN",
+      "STOCKHOLM"
+     ],
+     "phrases": [
+      {
+       "en": "rain or shine",
+       "zh": "不论晴雨"
+      },
+      {
+       "en": "stay in",
+       "zh": "待在家里"
+      },
+      {
+       "en": "lucky you",
+       "zh": "你真幸运"
+      },
+      {
+       "en": "some day",
+       "zh": "有朝一日；将来"
+      },
+      {
+       "en": "beach volleyball",
+       "zh": "沙滩排球"
+      },
+      {
+       "en": "feel like",
+       "zh": "感觉像"
+      },
+      {
+       "en": "rest area",
+       "zh": "休息区"
+      },
+      {
+       "en": "make progress",
+       "zh": "取得进步"
+      },
+      {
+       "en": "in high spirits",
+       "zh": "兴高采烈"
+      },
+      {
+       "en": "because of",
+       "zh": "因为"
+      },
+      {
+       "en": "at the top",
+       "zh": "在顶部"
+      },
+      {
+       "en": "at the start",
+       "zh": "起初"
+      },
+      {
+       "en": "at the end",
+       "zh": "最后"
+      },
+      {
+       "en": "run after",
+       "zh": "追赶"
+      },
+      {
+       "en": "Mount Huangshan",
+       "zh": "黄山"
+      },
+      {
+       "en": "Bright Peak",
+       "zh": "光明顶"
+      }
+     ]
+    },
+    {
+     "id": "u7",
+     "name": "Unit 7 A Day to Remember",
+     "words": [
+      "MUSEUM",
+      "EXHIBITION",
+      "DIRECTION",
+      "TRIP",
+      "WASTEWATER",
+      "PLANT",
+      "INTO",
+      "SCREEN",
+      "REMOVE",
+      "PIECE",
+      "WASTE",
+      "MACHINE",
+      "GERM",
+      "STEP",
+      "REALIZE",
+      "INSIDE",
+      "PROCESS",
+      "THEATRE",
+      "FACTORY",
+      "TERRIBLE",
+      "ACTOR",
+      "GUN",
+      "ALONG",
+      "ROAD",
+      "CREATE",
+      "RECORD",
+      "THOUGHT",
+      "SKILL",
+      "EXPLORE",
+      "TENT",
+      "CUCUMBER",
+      "STRAIGHT",
+      "FILL",
+      "BASKET",
+      "TEACH",
+      "BRANCH",
+      "LEAF",
+      "FINALLY",
+      "GRAIN",
+      "FRESH",
+      "CERTAINLY",
+      "DIARY",
+      "ENTRY",
+      "AGREE"
+     ],
+     "phrases": [
+      {
+       "en": "meet up",
+       "zh": "碰头"
+      },
+      {
+       "en": "used to",
+       "zh": "过去常常"
+      },
+      {
+       "en": "go on a trip",
+       "zh": "去旅行"
+      },
+      {
+       "en": "try on",
+       "zh": "试穿"
+      },
+      {
+       "en": "write down",
+       "zh": "写下"
+      },
+      {
+       "en": "think of",
+       "zh": "想起；考虑"
+      },
+      {
+       "en": "agree with",
+       "zh": "同意"
+      }
+     ]
+    },
+    {
+     "id": "u8",
+     "name": "Unit 8 Once upon a Time",
+     "words": [
+      "UPON",
+      "BITE",
+      "NET",
+      "HUNTER",
+      "PROMISE",
+      "WAR",
+      "NEIGHBOUR",
+      "WISE",
+      "EMPEROR",
+      "LIE",
+      "PRETEND",
+      "OFFICIAL",
+      "SILLY",
+      "DECIDE",
+      "PRAISE",
+      "AFRAID",
+      "SUDDENLY",
+      "TRUTH",
+      "TRUE",
+      "HATE",
+      "KING",
+      "ARTIST",
+      "QUICKLY",
+      "SMILE",
+      "UGLY",
+      "DUCKLING",
+      "REAL",
+      "SEARCH",
+      "HEN",
+      "HOPEFULLY",
+      "PURR",
+      "LAY",
+      "SWAN",
+      "FEATHER",
+      "SIZE",
+      "FISHERMAN",
+      "FISHING",
+      "GENIE",
+      "DIE",
+      "SOMEONE",
+      "SET",
+      "RICH",
+      "POWERFUL",
+      "ANYONE",
+      "HIMSELF"
+     ],
+     "phrases": [
+      {
+       "en": "once upon a time",
+       "zh": "从前"
+      },
+      {
+       "en": "bite through",
+       "zh": "咬穿"
+      },
+      {
+       "en": "long ago",
+       "zh": "很久以前"
+      },
+      {
+       "en": "at first",
+       "zh": "起初"
+      },
+      {
+       "en": "tell the truth",
+       "zh": "说实话"
+      },
+      {
+       "en": "make money",
+       "zh": "赚钱"
+      },
+      {
+       "en": "get out",
+       "zh": "逃脱；离开"
+      },
+      {
+       "en": "all over",
+       "zh": "到处"
+      },
+      {
+       "en": "laugh at",
+       "zh": "嘲笑"
+      },
+      {
+       "en": "go away",
+       "zh": "走开"
+      },
+      {
+       "en": "search for",
+       "zh": "寻找"
+      },
+      {
+       "en": "only if",
+       "zh": "只有"
+      },
+      {
+       "en": "come out",
+       "zh": "出现；盛开"
+      },
+      {
+       "en": "make a promise",
+       "zh": "许下承诺"
+      },
+      {
+       "en": "instead of",
+       "zh": "而不是；代替"
+      },
+      {
+       "en": "in the end",
+       "zh": "最终"
+      },
+      {
+       "en": "Hans Christian Andersen",
+       "zh": "汉斯·克里斯蒂安·安徒生"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pep-junior-g8-s1",
+   "edition": "pep2024",
+   "stage": "junior",
+   "stage_cn": "初中",
+   "grade": 8,
+   "term": 1,
+   "name": "八年级上册（2024新版）",
+   "short": "八上24",
+   "source": "萤光小语 https://flyabc.fun/words/",
+   "units": [
+    {
+     "id": "u1",
+     "name": "Unit 1 Happy Holiday",
+     "words": [
+      "ANCIENT",
+      "CAMP",
+      "LANDSCAPE",
+      "STRANGE",
+      "VACATION",
+      "FANTASTIC",
+      "TOWN",
+      "BREATH",
+      "ESPECIALLY",
+      "ANYWHERE",
+      "NOTHING",
+      "RELAXING",
+      "GUIDE",
+      "SCENERY",
+      "SILK",
+      "SCARF",
+      "READY",
+      "SOMEWHERE",
+      "MYSELF",
+      "HOTEL",
+      "COMFORTABLE",
+      "BORED",
+      "SKY",
+      "TOWARDS",
+      "RAINBOW",
+      "SQUARE",
+      "DURING",
+      "VICTORY",
+      "RUSSIAN",
+      "FIGHT",
+      "AGAINST",
+      "ARTWORK",
+      "TEAR",
+      "REMIND",
+      "PEACE",
+      "EASILY",
+      "FORGET",
+      "NOON",
+      "SICK",
+      "METRO",
+      "STATION",
+      "PALACE",
+      "ACCORDION",
+      "TOWER",
+      "MIGHT",
+      "BUDGET",
+      "PASSPORT",
+      "FORGETFUL",
+      "FARAWAY",
+      "REGULAR",
+      "COUNTRYSIDE",
+      "SURPRISED",
+      "DEER",
+      "PROBABLY",
+      "SEATTLE",
+      "VINCENT",
+      "MOSCOW",
+      "RUSSIA",
+      "NAZI",
+      "SCOTLAND"
+     ],
+     "phrases": [
+      {
+       "en": "steamed chicken soup",
+       "zh": "汽锅鸡"
+      },
+      {
+       "en": "nothing but",
+       "zh": "只有"
+      },
+      {
+       "en": "thousands of",
+       "zh": "成千上万的"
+      },
+      {
+       "en": "get together",
+       "zh": "聚会"
+      },
+      {
+       "en": "in the sun",
+       "zh": "在阳光下"
+      },
+      {
+       "en": "turn around",
+       "zh": "转身；翻转"
+      },
+      {
+       "en": "look for",
+       "zh": "寻找"
+      },
+      {
+       "en": "Guest-Greeting Pine",
+       "zh": "迎客松"
+      },
+      {
+       "en": "Sea of Clouds",
+       "zh": "云海"
+      },
+      {
+       "en": "Red Square",
+       "zh": "红场"
+      },
+      {
+       "en": "Alexander Garden",
+       "zh": "亚历山大花园"
+      },
+      {
+       "en": "the Victory Museum",
+       "zh": "胜利博物馆"
+      },
+      {
+       "en": "World War II",
+       "zh": "第二次世界大战"
+      },
+      {
+       "en": "Moscow Metro",
+       "zh": "莫斯科地铁"
+      }
+     ]
+    },
+    {
+     "id": "u2",
+     "name": "Unit 2 Home Sweet Home",
+     "words": [
+      "PACK",
+      "BATHROOM",
+      "SORT",
+      "BEDROOM",
+      "BALCONY",
+      "INVITE",
+      "ARRIVAL",
+      "YET",
+      "ADD",
+      "BISCUIT",
+      "BORROW",
+      "PLAN",
+      "TREASURE",
+      "HUNT",
+      "LIFT",
+      "UNTIL",
+      "MOVIE",
+      "DEAD",
+      "NOTE",
+      "COMMUNITY",
+      "RUBBISH",
+      "ALMOST",
+      "JOURNEY",
+      "PULL",
+      "LUGGAGE",
+      "AH",
+      "MM",
+      "FAMILIAR",
+      "JOKE",
+      "SEVERAL",
+      "NOD",
+      "WRITER",
+      "TEXT",
+      "DESCRIBE",
+      "WHEREVER",
+      "MATTER",
+      "PERHAPS",
+      "PLATE",
+      "FRESHLY",
+      "SMELL",
+      "JOY",
+      "APARTMENT",
+      "BLOCK",
+      "DECORATE",
+      "COVER",
+      "POSTER",
+      "SCISSORS",
+      "GLUE"
+     ],
+     "phrases": [
+      {
+       "en": "pack up",
+       "zh": "打包"
+      },
+      {
+       "en": "hang up",
+       "zh": "挂起；挂断"
+      },
+      {
+       "en": "living room",
+       "zh": "客厅"
+      },
+      {
+       "en": "go shopping",
+       "zh": "购物"
+      },
+      {
+       "en": "treasure hunt",
+       "zh": "寻宝游戏"
+      },
+      {
+       "en": "be careful with",
+       "zh": "当心；注意"
+      },
+      {
+       "en": "the movies",
+       "zh": "电影院"
+      },
+      {
+       "en": "take notes",
+       "zh": "做笔记"
+      },
+      {
+       "en": "clean up",
+       "zh": "打扫"
+      },
+      {
+       "en": "no matter",
+       "zh": "不论；不要紧"
+      },
+      {
+       "en": "paper-cut",
+       "zh": "剪纸"
+      }
+     ]
+    },
+    {
+     "id": "u3",
+     "name": "Unit 3 Same or Different?",
+     "words": [
+      "COMPARE",
+      "SHY",
+      "LAZY",
+      "LOUD",
+      "OUTGOING",
+      "PERFORM",
+      "ALONE",
+      "SOLVE",
+      "FLUTE",
+      "CONGRATULATION",
+      "CONGRATULATIONS",
+      "PRIZE",
+      "ATTEND",
+      "BESIDES",
+      "SPARE",
+      "PLEASURE",
+      "APPEARANCE",
+      "PERSONALITY",
+      "SERIOUS",
+      "STRENGTH",
+      "SLIM",
+      "FACT",
+      "POPULATION",
+      "KM",
+      "AVERAGE",
+      "RAINFALL",
+      "PER",
+      "MM",
+      "PLEASANT",
+      "FORUM",
+      "DIFFERENCE",
+      "ALIKE",
+      "MIRROR",
+      "INTEREST",
+      "NOVEL",
+      "SENSE",
+      "HUMOUR",
+      "OPINION",
+      "LESS",
+      "STRAIGHTFORWARD",
+      "HONEST",
+      "DIRECT",
+      "SIMILARITY",
+      "FRIENDSHIP",
+      "METRE",
+      "PRINCE",
+      "CHARACTER",
+      "PAUPER",
+      "EXCHANGE",
+      "ACCIDENT",
+      "EXPECT",
+      "SILVER",
+      "LINING",
+      "SITUATION",
+      "REACH",
+      "TOUCH",
+      "JULIE",
+      "VANCOUVER",
+      "MATT",
+      "STEPHEN",
+      "DIANA",
+      "EDWARD",
+      "ROSE"
+     ],
+     "phrases": [
+      {
+       "en": "hard-working",
+       "zh": "勤奋的"
+      },
+      {
+       "en": "spare time",
+       "zh": "空闲时间"
+      },
+      {
+       "en": "thanks to",
+       "zh": "由于；归功于"
+      },
+      {
+       "en": "make a mistake",
+       "zh": "犯错误"
+      },
+      {
+       "en": "by accident",
+       "zh": "偶然"
+      },
+      {
+       "en": "silver lining",
+       "zh": "一线光明"
+      },
+      {
+       "en": "care about",
+       "zh": "关心"
+      },
+      {
+       "en": "reach for",
+       "zh": "伸手去够"
+      },
+      {
+       "en": "lend a hand",
+       "zh": "帮忙"
+      },
+      {
+       "en": "Mark Twain",
+       "zh": "马克·吐温"
+      }
+     ]
+    },
+    {
+     "id": "u4",
+     "name": "Unit 4 Amazing Plants and Animals",
+     "words": [
+      "MOSS",
+      "REDWOOD",
+      "CHEETAH",
+      "FOLDING",
+      "BAMBOO",
+      "YEAH",
+      "POPULAR",
+      "GOODNESS",
+      "TOOL",
+      "ACTUALLY",
+      "SHOOT",
+      "APPEAR",
+      "LAND",
+      "AFRICAN",
+      "ROSE",
+      "PEONY",
+      "LOTUS",
+      "BUTTERFLY",
+      "WING",
+      "FROG",
+      "WEIGH",
+      "KG",
+      "GINKGO",
+      "BELIEVE",
+      "PROVINCE",
+      "CONNECT",
+      "CONNECTED",
+      "WITHOUT",
+      "IMAGINE",
+      "HONEY",
+      "DISAPPOINTED",
+      "CONNECTION",
+      "POLLINATION",
+      "POLLEN",
+      "ACTION",
+      "PLANET",
+      "STORE",
+      "HONEYCOMB",
+      "COMMUNICATE",
+      "ECOSYSTEM",
+      "PROTECT",
+      "IMPORTANCE",
+      "TITLE",
+      "HUMAN",
+      "ANT",
+      "HAPPINESS",
+      "DISAPPOINT",
+      "MUSHROOM",
+      "TON",
+      "ROLE",
+      "PEA",
+      "CLIMATE",
+      "OCEAN",
+      "EXCEPT",
+      "TINY",
+      "LIVELY",
+      "BILLY"
+     ],
+     "phrases": [
+      {
+       "en": "folding fan",
+       "zh": "折扇"
+      },
+      {
+       "en": "feel free",
+       "zh": "随意做某事"
+      },
+      {
+       "en": "up to",
+       "zh": "接近；直到"
+      },
+      {
+       "en": "take a walk",
+       "zh": "散步"
+      },
+      {
+       "en": "be connected with",
+       "zh": "与……相连"
+      },
+      {
+       "en": "in fact",
+       "zh": "实际上"
+      },
+      {
+       "en": "per cent",
+       "zh": "百分之……"
+      },
+      {
+       "en": "for this reason",
+       "zh": "出于这个原因"
+      },
+      {
+       "en": "in order to",
+       "zh": "为了；以便"
+      },
+      {
+       "en": "play a part",
+       "zh": "起作用；参与"
+      },
+      {
+       "en": "play a role",
+       "zh": "发挥作用"
+      },
+      {
+       "en": "the Arctic Ocean",
+       "zh": "北冰洋"
+      }
+     ]
+    },
+    {
+     "id": "u5",
+     "name": "Unit 5 What a Delicious Meal!",
+     "words": [
+      "PEPPER",
+      "MIX",
+      "BAKE",
+      "OVEN",
+      "FLOUR",
+      "BOIL",
+      "BUTTER",
+      "CHEESE",
+      "TABLESPOON",
+      "MASH",
+      "BOWL",
+      "HEAT",
+      "OIL",
+      "PAN",
+      "SIMPLE",
+      "INGREDIENT",
+      "INSTRUCTION",
+      "SOUR",
+      "MESS",
+      "PRETTY",
+      "CHRISTMAS",
+      "PANCAKE",
+      "DREAM",
+      "UNIVERSITY",
+      "MEMORY",
+      "VISIBLE",
+      "PUMPKIN",
+      "PIE",
+      "CINNAMON",
+      "SWEETNESS",
+      "COLLEGE",
+      "HOST",
+      "HOSTESS",
+      "RECIPE",
+      "CREAM",
+      "CRUST",
+      "MIXTURE",
+      "LEAST",
+      "SECRET",
+      "WHENEVER",
+      "ITEM",
+      "SPAGHETTI",
+      "SPOON",
+      "SLICE",
+      "COUPLE",
+      "ISLAND",
+      "WIFE",
+      "SEPARATE",
+      "BORN",
+      "THANKSGIVING"
+     ],
+     "phrases": [
+      {
+       "en": "cut up",
+       "zh": "切碎"
+      },
+      {
+       "en": "mashed potatoes",
+       "zh": "土豆泥"
+      },
+      {
+       "en": "stir-fry",
+       "zh": "翻炒"
+      },
+      {
+       "en": "do with",
+       "zh": "处理"
+      },
+      {
+       "en": "steamed fish",
+       "zh": "清蒸鱼"
+      },
+      {
+       "en": "hot and sour soup",
+       "zh": "酸辣汤"
+      },
+      {
+       "en": "go boating",
+       "zh": "去划船"
+      },
+      {
+       "en": "warm up",
+       "zh": "变暖；热身"
+      },
+      {
+       "en": "at least",
+       "zh": "至少"
+      },
+      {
+       "en": "according to",
+       "zh": "根据"
+      },
+      {
+       "en": "one by one",
+       "zh": "逐个"
+      },
+      {
+       "en": "Guoqiao Rice Noodles",
+       "zh": "过桥米线"
+      }
+     ]
+    },
+    {
+     "id": "u6",
+     "name": "Unit 6 Plan for Yourself",
+     "words": [
+      "YOURSELF",
+      "ENGINEER",
+      "FASHION",
+      "DESIGNER",
+      "DIRECTOR",
+      "MUSICIAN",
+      "FIREMAN",
+      "AI",
+      "ESSAY",
+      "CLASSIC",
+      "LITERATURE",
+      "ATHLETE",
+      "PHOTOGRAPHER",
+      "PAINTER",
+      "BUSINESSMAN",
+      "ACTRESS",
+      "LAWYER",
+      "LAW",
+      "BATH",
+      "MISS",
+      "ABLE",
+      "STICK",
+      "RESOLUTION",
+      "ACHIEVE",
+      "PHYSICAL",
+      "HEALTH",
+      "HEALTHILY",
+      "PHOTOGRAPHY",
+      "CONFIDENT",
+      "ORGANIZED",
+      "WISELY",
+      "POSSIBLE",
+      "PARAGRAPH",
+      "INTRODUCE",
+      "MEANING",
+      "FAIL",
+      "AHEAD",
+      "DESIGN",
+      "BRIDGE",
+      "FINAL",
+      "CONFIDENCE",
+      "FORM",
+      "RELATIONSHIP",
+      "ENERGETIC",
+      "JASON",
+      "TINA"
+     ],
+     "phrases": [
+      {
+       "en": "make sure",
+       "zh": "确保"
+      },
+      {
+       "en": "be tired of",
+       "zh": "对……厌倦"
+      },
+      {
+       "en": "mini-goal",
+       "zh": "小目标"
+      },
+      {
+       "en": "take up",
+       "zh": "开始学；从事"
+      },
+      {
+       "en": "self-improvement",
+       "zh": "自我提高"
+      },
+      {
+       "en": "put out",
+       "zh": "扑灭；摆好"
+      },
+      {
+       "en": "find out",
+       "zh": "查明；弄清"
+      },
+      {
+       "en": "draw to a close",
+       "zh": "即将结束"
+      },
+      {
+       "en": "push-up",
+       "zh": "俯卧撑"
+      },
+      {
+       "en": "last but not least",
+       "zh": "最后但同样重要"
+      }
+     ]
+    },
+    {
+     "id": "u7",
+     "name": "Unit 7 When Tomorrow Comes",
+     "words": [
+      "PREDICTION",
+      "OUTER",
+      "WORSE",
+      "TICKET",
+      "POSITIVE",
+      "TRAFFIC",
+      "TECHNOLOGY",
+      "VIDEO",
+      "TRANSPORT",
+      "SYSTEM",
+      "EFFICIENT",
+      "EDUCATION",
+      "LENGTH",
+      "TOPIC",
+      "PARTNER",
+      "SHALL",
+      "PASS",
+      "WINNER",
+      "CURE",
+      "CANCER",
+      "CONCERT",
+      "CASH",
+      "WALLET",
+      "GUEST",
+      "CHIEF",
+      "RESEARCHER",
+      "RESEARCH",
+      "FUTURIST",
+      "EVERYWHERE",
+      "ROBOTICS",
+      "INDUSTRY",
+      "SERVICE",
+      "DISASTER",
+      "EMERGENCY",
+      "DISAPPEAR",
+      "CHALLENGING",
+      "PILOT",
+      "EXPERT",
+      "REPLACE",
+      "CREATIVITY",
+      "EMOTIONAL",
+      "INTELLIGENCE",
+      "MENTION",
+      "REFRIGERATOR",
+      "LOW",
+      "ACCEPT",
+      "INFLUENCE",
+      "CREATIVE",
+      "IMPOSSIBLE",
+      "QUALITY",
+      "DEVELOP",
+      "GERMAN",
+      "VALUABLE",
+      "PUBLIC",
+      "MEDICAL",
+      "CHALLENGE",
+      "TASK",
+      "DEPEND",
+      "JENNIFER",
+      "HARRY",
+      "ASIMOV",
+      "FRANCE",
+      "MANDY"
+     ],
+     "phrases": [
+      {
+       "en": "outer space",
+       "zh": "太空"
+      },
+      {
+       "en": "take over",
+       "zh": "接管；接替"
+      },
+      {
+       "en": "sci-fi",
+       "zh": "科幻小说"
+      },
+      {
+       "en": "Shall I",
+       "zh": "要不要……？"
+      },
+      {
+       "en": "emotional intelligence",
+       "zh": "情绪智力"
+      },
+      {
+       "en": "run low",
+       "zh": "即将用尽"
+      },
+      {
+       "en": "depend on",
+       "zh": "取决于；依靠"
+      },
+      {
+       "en": "come over",
+       "zh": "来访"
+      },
+      {
+       "en": "come true",
+       "zh": "实现"
+      },
+      {
+       "en": "as long as",
+       "zh": "只要"
+      }
+     ]
+    },
+    {
+     "id": "u8",
+     "name": "Unit 8 Let's Communicate!",
+     "words": [
+      "COMMUNICATION",
+      "SIGN",
+      "SPEAKER",
+      "REHEARSAL",
+      "LOCAL",
+      "PROFESSOR",
+      "SPEECH",
+      "ARGUE",
+      "PREFER",
+      "CALM",
+      "EXPRESSION",
+      "CHANCE",
+      "MEETING",
+      "DIFFICULTY",
+      "LINE",
+      "DETAIL",
+      "REUNION",
+      "SERIOUSLY",
+      "TRAINING",
+      "NERVOUS",
+      "STRANGER",
+      "TIP",
+      "CAREFULLY",
+      "LISTENER",
+      "POINT",
+      "SURELY",
+      "CONTINUE",
+      "IMPOLITE",
+      "PERSONAL",
+      "SINCERE",
+      "PAY",
+      "ATTENTION",
+      "OFFER",
+      "REASONABLE",
+      "SOCIAL",
+      "MEDIUM",
+      "TRUST",
+      "MISUNDERSTANDING",
+      "EVENT",
+      "COST",
+      "OPPORTUNITY",
+      "BENEFIT",
+      "REPLY",
+      "HONOUR",
+      "SINCERELY",
+      "OPENING",
+      "CLOSING",
+      "SENTENCE",
+      "DATE",
+      "CLAUSE",
+      "SUSAN",
+      "JONES"
+     ],
+     "phrases": [
+      {
+       "en": "face to face",
+       "zh": "面对面"
+      },
+      {
+       "en": "text message",
+       "zh": "短信"
+      },
+      {
+       "en": "face-to-face",
+       "zh": "面对面的"
+      },
+      {
+       "en": "make up",
+       "zh": "和好"
+      },
+      {
+       "en": "in person",
+       "zh": "亲自"
+      },
+      {
+       "en": "worry about",
+       "zh": "为……担心"
+      },
+      {
+       "en": "right away",
+       "zh": "立刻"
+      },
+      {
+       "en": "move on",
+       "zh": "换话题"
+      },
+      {
+       "en": "pay attention",
+       "zh": "注意"
+      },
+      {
+       "en": "be yourself",
+       "zh": "做自己；不做作"
+      },
+      {
+       "en": "social media",
+       "zh": "社交媒体"
+      },
+      {
+       "en": "take place",
+       "zh": "发生；举行"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pep-junior-g8-s2",
+   "edition": "pep2024",
+   "stage": "junior",
+   "stage_cn": "初中",
+   "grade": 8,
+   "term": 2,
+   "name": "八年级下册（2024新版）",
+   "short": "八下24",
+   "source": "萤光小语 https://flyabc.fun/words/",
+   "units": [
+    {
+     "id": "u1",
+     "name": "Unit 1 Time to Relax",
+     "words": [
+      "CALLIGRAPHY",
+      "SKI",
+      "PROGRAM",
+      "EXPRESS",
+      "INSTRUCTOR",
+      "SCARED",
+      "FEAR",
+      "POEM",
+      "SINGLE",
+      "STROKE",
+      "INK",
+      "RETURN",
+      "DEAL",
+      "MANAGE",
+      "PUSH",
+      "CHAT",
+      "OUTING",
+      "REDUCE",
+      "STRESS",
+      "YOGA",
+      "OBJECT",
+      "ITALIAN",
+      "PROGRAMMER",
+      "ALLOW",
+      "ACHIEVEMENT",
+      "COIN",
+      "STAMP",
+      "TEENAGE",
+      "POSTCARD",
+      "RATHER",
+      "FOREIGN",
+      "SUGGESTION",
+      "FAILURE",
+      "INSPIRATION",
+      "STRICT",
+      "SURPRISINGLY",
+      "STAGE",
+      "IMPORTANTLY",
+      "LUCA",
+      "BRUNO",
+      "INDIA",
+      "MAYA",
+      "BADAL"
+     ],
+     "phrases": [
+      {
+       "en": "ice skating",
+       "zh": "滑冰"
+      },
+      {
+       "en": "give up",
+       "zh": "放弃"
+      },
+      {
+       "en": "scared of",
+       "zh": "害怕"
+      },
+      {
+       "en": "get over",
+       "zh": "克服"
+      },
+      {
+       "en": "up to",
+       "zh": "正在做；由……决定"
+      },
+      {
+       "en": "in return",
+       "zh": "作为回报"
+      },
+      {
+       "en": "ice-skate",
+       "zh": "滑冰"
+      },
+      {
+       "en": "get into",
+       "zh": "进入；开始做"
+      },
+      {
+       "en": "give it a go",
+       "zh": "试一试"
+      },
+      {
+       "en": "kung fu",
+       "zh": "功夫"
+      },
+      {
+       "en": "once in a while",
+       "zh": "偶尔"
+      },
+      {
+       "en": "go on an outing",
+       "zh": "出去游玩"
+      },
+      {
+       "en": "old-fashioned",
+       "zh": "过时的；守旧的"
+      },
+      {
+       "en": "dream of",
+       "zh": "梦想"
+      },
+      {
+       "en": "so far",
+       "zh": "到目前为止"
+      },
+      {
+       "en": "Mogao Caves",
+       "zh": "莫高窟"
+      }
+     ]
+    },
+    {
+     "id": "u2",
+     "name": "Unit 2 Stay Healthy",
+     "words": [
+      "OURSELVES",
+      "SORE",
+      "THROAT",
+      "STOMACHACHE",
+      "HEADACHE",
+      "TOOTHACHE",
+      "BACKACHE",
+      "SUFFER",
+      "PRESS",
+      "NOSEBLEED",
+      "DENTIST",
+      "FEVER",
+      "STOMACH",
+      "AVOID",
+      "GAS",
+      "ACHE",
+      "CARELESS",
+      "RUNNY",
+      "COUGH",
+      "BRUISED",
+      "TEST",
+      "FLU",
+      "MEDICINE",
+      "MASK",
+      "VIRUS",
+      "DESCRIPTION",
+      "PATIENT",
+      "INJURY",
+      "ILLNESS",
+      "KNIFE",
+      "SAFETY",
+      "CLEAR",
+      "PAIN",
+      "BRIGHTNESS",
+      "ENVIRONMENT",
+      "CROSS",
+      "THEMSELVES",
+      "FRY",
+      "STOVE",
+      "HAPPILY",
+      "BURN",
+      "FLAME",
+      "PANIC",
+      "ONTO",
+      "THROW",
+      "ROLL",
+      "QUICK",
+      "AID",
+      "EXTINGUISHER",
+      "TONIGHT",
+      "SADLY",
+      "SMOKE",
+      "LUCKILY",
+      "BADLY",
+      "HARM",
+      "PILL",
+      "HARMFUL",
+      "HIT",
+      "SHOCK",
+      "BLEED",
+      "CHECK",
+      "TIGHT",
+      "PEANUT",
+      "NERVOUSLY",
+      "ALLERGIC",
+      "BEN",
+      "NANCY",
+      "JEFF",
+      "JAMES",
+      "ALLEN",
+      "KELLY",
+      "COOPER"
+     ],
+     "phrases": [
+      {
+       "en": "suffer from",
+       "zh": "患；遭受"
+      },
+      {
+       "en": "X-ray",
+       "zh": "X光检查"
+      },
+      {
+       "en": "take a seat",
+       "zh": "坐下"
+      },
+      {
+       "en": "what's more",
+       "zh": "更重要的是"
+      },
+      {
+       "en": "catch fire",
+       "zh": "着火"
+      },
+      {
+       "en": "turn on",
+       "zh": "打开"
+      },
+      {
+       "en": "no way",
+       "zh": "不可能；没门"
+      },
+      {
+       "en": "on fire",
+       "zh": "着火"
+      },
+      {
+       "en": "be about to",
+       "zh": "即将；正要"
+      },
+      {
+       "en": "stop short",
+       "zh": "突然停住"
+      },
+      {
+       "en": "first aid",
+       "zh": "急救"
+      },
+      {
+       "en": "eat out",
+       "zh": "外出就餐"
+      },
+      {
+       "en": "from now on",
+       "zh": "从现在起"
+      }
+     ]
+    },
+    {
+     "id": "u3",
+     "name": "Unit 3 Growing Up",
+     "words": [
+      "EMOTION",
+      "UPSET",
+      "LONELY",
+      "SHOCKED",
+      "ADVISE",
+      "HURTFUL",
+      "CONTROL",
+      "ANGER",
+      "FORGIVE",
+      "FAULT",
+      "PRESENT",
+      "STANDARD",
+      "AWARD",
+      "CLEARLY",
+      "PRESSURE",
+      "PURPOSE",
+      "SHUT",
+      "LASTLY",
+      "PLENTY",
+      "RING",
+      "ENTER",
+      "DARE",
+      "EVERYBODY",
+      "PLAYER",
+      "REFEREE",
+      "DECISION",
+      "SCORE",
+      "PROUD",
+      "COACH",
+      "BIT",
+      "REPEAT",
+      "SOLUTION",
+      "THOUGH",
+      "APOLOGIZE",
+      "JOYFUL",
+      "THANKFUL",
+      "NEGATIVE",
+      "BULLY",
+      "BEHAVE",
+      "DIFFERENTLY",
+      "PHYSICS",
+      "LIE",
+      "AWAKE",
+      "RELAXED",
+      "NORMAL",
+      "MAD",
+      "MEAN",
+      "DEEP",
+      "ANYBODY",
+      "REMAIN",
+      "THOMPSON"
+     ],
+     "phrases": [
+      {
+       "en": "deal with",
+       "zh": "处理；对付"
+      },
+      {
+       "en": "in future",
+       "zh": "今后"
+      },
+      {
+       "en": "so that",
+       "zh": "以便；因此"
+      },
+      {
+       "en": "clear the air",
+       "zh": "尽释前嫌"
+      },
+      {
+       "en": "look on the bright side",
+       "zh": "往好处想"
+      },
+      {
+       "en": "get across",
+       "zh": "说清楚；传达"
+      },
+      {
+       "en": "on purpose",
+       "zh": "故意"
+      },
+      {
+       "en": "plenty of",
+       "zh": "大量"
+      },
+      {
+       "en": "feel blue",
+       "zh": "感到忧郁"
+      },
+      {
+       "en": "on top of the world",
+       "zh": "欢天喜地"
+      },
+      {
+       "en": "all smiles",
+       "zh": "笑容满面"
+      },
+      {
+       "en": "in low spirits",
+       "zh": "情绪低落"
+      },
+      {
+       "en": "let down",
+       "zh": "使失望"
+      },
+      {
+       "en": "be hard on",
+       "zh": "对……苛刻"
+      },
+      {
+       "en": "take back",
+       "zh": "收回"
+      },
+      {
+       "en": "proud of",
+       "zh": "为……自豪"
+      },
+      {
+       "en": "as well",
+       "zh": "也"
+      },
+      {
+       "en": "a bit",
+       "zh": "一点儿"
+      },
+      {
+       "en": "pull together",
+       "zh": "齐心协力"
+      },
+      {
+       "en": "even though",
+       "zh": "即使"
+      },
+      {
+       "en": "go wrong",
+       "zh": "出错；出故障"
+      },
+      {
+       "en": "shout at",
+       "zh": "对……大喊"
+      },
+      {
+       "en": "wake up",
+       "zh": "醒来"
+      },
+      {
+       "en": "from time to time",
+       "zh": "偶尔；不时"
+      },
+      {
+       "en": "take a deep breath",
+       "zh": "深呼吸"
+      },
+      {
+       "en": "pass away",
+       "zh": "去世"
+      }
+     ]
+    },
+    {
+     "id": "u4",
+     "name": "Unit 4 The Wonders of Nature",
+     "words": [
+      "WONDER",
+      "DESERT",
+      "MEASUREMENT",
+      "BELOW",
+      "LEVEL",
+      "SURFACE",
+      "DEPTH",
+      "DIVE",
+      "SUBMERSIBLE",
+      "UNUSUAL",
+      "BOTTOM",
+      "WATERFALL",
+      "CIVILIZATION",
+      "DEVELOPMENT",
+      "CUBIC",
+      "MILE",
+      "POOL",
+      "CLIMBER",
+      "NORTHERN",
+      "DISTANCE",
+      "SURVIVE",
+      "CONDITION",
+      "DEGREE",
+      "CLIFF",
+      "CHANGEABLE",
+      "DEATH",
+      "DETERMINED",
+      "ABOVE",
+      "TEAMMATE",
+      "SHOULDER",
+      "LADDER",
+      "MEASURE",
+      "SUCCESSFULLY",
+      "RISK",
+      "CURIOSITY",
+      "AMBITION",
+      "EXPLORER",
+      "SIMPLY",
+      "RISKY",
+      "SOUTHERN",
+      "LOCATED",
+      "FRESHWATER",
+      "TYPE",
+      "ATTRACT",
+      "CURIOUS",
+      "TRAVELLER",
+      "NATURAL",
+      "REEF",
+      "UNDERWATER",
+      "NORTHEASTERN",
+      "COAST",
+      "CORAL",
+      "INCLUDE",
+      "SAND",
+      "ALIVE",
+      "STRUCTURE",
+      "TURTLE",
+      "LIFETIME",
+      "TITANIC",
+      "EGYPT",
+      "SIBERIA",
+      "BELGIUM"
+     ],
+     "phrases": [
+      {
+       "en": "square kilometre",
+       "zh": "平方千米"
+      },
+      {
+       "en": "sea level",
+       "zh": "海平面"
+      },
+      {
+       "en": "at all costs",
+       "zh": "不惜一切代价"
+      },
+      {
+       "en": "cubic metre",
+       "zh": "立方米"
+      },
+      {
+       "en": "bit by bit",
+       "zh": "一点一点地"
+      },
+      {
+       "en": "Nile River",
+       "zh": "尼罗河"
+      },
+      {
+       "en": "Angel Falls",
+       "zh": "安赫尔瀑布"
+      },
+      {
+       "en": "Mount Qomolangma",
+       "zh": "珠穆朗玛峰"
+      },
+      {
+       "en": "Dead Sea",
+       "zh": "死海"
+      },
+      {
+       "en": "Sahara Desert",
+       "zh": "撒哈拉沙漠"
+      },
+      {
+       "en": "Mariana Trench",
+       "zh": "马里亚纳海沟"
+      },
+      {
+       "en": "Yangtze River",
+       "zh": "长江"
+      },
+      {
+       "en": "Taklimakan Desert",
+       "zh": "塔克拉玛干沙漠"
+      },
+      {
+       "en": "Mount Kilimanjaro",
+       "zh": "乞力马扎罗山"
+      },
+      {
+       "en": "Inga Falls",
+       "zh": "英加瀑布"
+      },
+      {
+       "en": "East African Rift Valley",
+       "zh": "东非大裂谷"
+      },
+      {
+       "en": "Victoria Falls",
+       "zh": "维多利亚瀑布"
+      },
+      {
+       "en": "George Mallory",
+       "zh": "乔治·马洛里"
+      },
+      {
+       "en": "Lake Baikal",
+       "zh": "贝加尔湖"
+      },
+      {
+       "en": "Great Barrier Reef",
+       "zh": "大堡礁"
+      }
+     ]
+    },
+    {
+     "id": "u5",
+     "name": "Unit 5 Nature's Temper",
+     "words": [
+      "TEMPER",
+      "EARTHQUAKE",
+      "TYPHOON",
+      "WILDFIRE",
+      "SNOWSTORM",
+      "FLOOD",
+      "DROUGHT",
+      "WARN",
+      "WAVE",
+      "TSUNAMI",
+      "INTERVIEW",
+      "NEIGHBOURHOOD",
+      "ROOF",
+      "NEARLY",
+      "REPORT",
+      "TROUBLE",
+      "RELATIVE",
+      "TRUCK",
+      "SUPPLY",
+      "PREPARATION",
+      "POWER",
+      "SOUNDLY",
+      "THICK",
+      "BEAT",
+      "HIDE",
+      "TORNADO",
+      "WORST",
+      "SCHOOLGIRL",
+      "FROTH",
+      "UNFORTUNATELY",
+      "REFUSE",
+      "SECURITY",
+      "GUARD",
+      "NEARBY",
+      "SCREAM",
+      "THANKFULLY",
+      "KNOWLEDGE",
+      "THINKING",
+      "HERO",
+      "LANDSLIDE",
+      "SAFEGUARD",
+      "FLOODWATER",
+      "MANPOWER",
+      "HEARTBEAT",
+      "RESCUE",
+      "HEATWAVE",
+      "SOUTHWESTERN",
+      "FIREFIGHTER",
+      "VOLUNTEER",
+      "TERRIBLY",
+      "ALARM",
+      "REVIEW",
+      "SUDDEN",
+      "THUNDER",
+      "USUAL",
+      "RAINSTORM",
+      "UNLUCKY",
+      "TILLY",
+      "PHUKET",
+      "INDONESIA",
+      "JAPAN"
+     ],
+     "phrases": [
+      {
+       "en": "do chores",
+       "zh": "做家务"
+      },
+      {
+       "en": "slow down",
+       "zh": "减速"
+      },
+      {
+       "en": "come off",
+       "zh": "脱落"
+      },
+      {
+       "en": "make preparations",
+       "zh": "做准备"
+      },
+      {
+       "en": "security guard",
+       "zh": "保安"
+      },
+      {
+       "en": "as soon as",
+       "zh": "一……就……"
+      },
+      {
+       "en": "alarm clock",
+       "zh": "闹钟"
+      },
+      {
+       "en": "go off",
+       "zh": "响起"
+      },
+      {
+       "en": "all of a sudden",
+       "zh": "突然"
+      },
+      {
+       "en": "by the time",
+       "zh": "到……的时候"
+      },
+      {
+       "en": "out of breath",
+       "zh": "上气不接下气"
+      },
+      {
+       "en": "as a result",
+       "zh": "结果；因此"
+      }
+     ]
+    },
+    {
+     "id": "u6",
+     "name": "Unit 6 Crossing Cultures",
+     "words": [
+      "SHAKE",
+      "BOW",
+      "BUMP",
+      "FIST",
+      "RUB",
+      "KISS",
+      "CHEEK",
+      "HUG",
+      "EMBARRASSED",
+      "CONFUSED",
+      "FORMAL",
+      "CURRY",
+      "RUDE",
+      "UNCOMMON",
+      "PALM",
+      "NAMASTE",
+      "FORK",
+      "INDIAN",
+      "MANNER",
+      "CONFUSING",
+      "UNLESS",
+      "PROPER",
+      "ELBOW",
+      "SERVING",
+      "CHOPSTICK",
+      "SURPRISING",
+      "EMBARRASSING",
+      "CULTURAL",
+      "CUSTOM",
+      "OCCASION",
+      "NICELY",
+      "BLOUSE",
+      "PRIVATE",
+      "WHETHER",
+      "MARRIED",
+      "MERCI",
+      "CORRECT",
+      "UNSAFE",
+      "INFORMAL",
+      "IMPROPER",
+      "JEANS",
+      "MARRY",
+      "CONGRATULATE",
+      "ASIAN",
+      "TRADITION",
+      "FIRSTLY",
+      "SECONDLY",
+      "THIRDLY",
+      "CORRECTLY",
+      "RECEIVE",
+      "MAIN",
+      "FALSE",
+      "IMPRESSION",
+      "CHEERS",
+      "KAITO",
+      "MARIE",
+      "MEXICO",
+      "PERU",
+      "GERMANY",
+      "PARIS"
+     ],
+     "phrases": [
+      {
+       "en": "table manners",
+       "zh": "餐桌礼仪"
+      },
+      {
+       "en": "sit up",
+       "zh": "坐直"
+      },
+      {
+       "en": "serving chopsticks",
+       "zh": "公筷"
+      },
+      {
+       "en": "be used to",
+       "zh": "习惯于"
+      },
+      {
+       "en": "hear from",
+       "zh": "得到……的消息"
+      },
+      {
+       "en": "go a long way",
+       "zh": "大有帮助"
+      },
+      {
+       "en": "au revoir",
+       "zh": "再见"
+      },
+      {
+       "en": "get along",
+       "zh": "相处融洽；进展"
+      },
+      {
+       "en": "sign-off",
+       "zh": "结束语"
+      },
+      {
+       "en": "Ji-Hoon",
+       "zh": "智勋"
+      }
+     ]
+    },
+    {
+     "id": "u7",
+     "name": "Unit 7 A Good Read",
+     "words": [
+      "ADVENTURE",
+      "FANTASY",
+      "MYSTERY",
+      "FICTION",
+      "DETECTIVE",
+      "ALIEN",
+      "ATTACK",
+      "KINGDOM",
+      "HISTORICAL",
+      "FORCE",
+      "STEAL",
+      "PUNISH",
+      "IDIOM",
+      "RECENTLY",
+      "LOST",
+      "RECOMMEND",
+      "SOCIETY",
+      "LITERARY",
+      "BASE",
+      "SUMMARY",
+      "SPOILED",
+      "SELFISH",
+      "PAINFUL",
+      "LOCK",
+      "UNLOCK",
+      "HIDDEN",
+      "NOBODY",
+      "THEREFORE",
+      "STATE",
+      "WEAK",
+      "SINCE",
+      "SECRETLY",
+      "PROVE",
+      "CLIMAX",
+      "EFFECT",
+      "READER",
+      "LIBRARIAN",
+      "CONSIDER",
+      "ENEMY",
+      "NAUGHTY",
+      "GENTLE",
+      "DEFEAT",
+      "BASIC",
+      "RECOMMENDATION",
+      "AMERICAN",
+      "BONE",
+      "DOUBT",
+      "INSPIRE",
+      "DESTROY",
+      "INTRODUCTION",
+      "LENNOX",
+      "CRAVEN",
+      "DICKON",
+      "COLIN"
+     ],
+     "phrases": [
+      {
+       "en": "a good read",
+       "zh": "好书"
+      },
+      {
+       "en": "hear of",
+       "zh": "听说；得知"
+      },
+      {
+       "en": "get lost",
+       "zh": "迷路"
+      },
+      {
+       "en": "lock up",
+       "zh": "锁好门"
+      },
+      {
+       "en": "day by day",
+       "zh": "一天天地"
+      },
+      {
+       "en": "build-up",
+       "zh": "准备过程"
+      },
+      {
+       "en": "in time",
+       "zh": "及时"
+      },
+      {
+       "en": "Journey to the West",
+       "zh": "《西游记》"
+      },
+      {
+       "en": "Harry Potter and the Philosopher's Stone",
+       "zh": "《哈利·波特与魔法石》"
+      },
+      {
+       "en": "The Time Machine",
+       "zh": "《时间机器》"
+      },
+      {
+       "en": "The Final Problem",
+       "zh": "《最后一案》"
+      },
+      {
+       "en": "The Three-Body Problem",
+       "zh": "《三体》"
+      },
+      {
+       "en": "Around the World in Eighty Days",
+       "zh": "《八十天环游地球》"
+      },
+      {
+       "en": "Sherlock Holmes",
+       "zh": "夏洛克·福尔摩斯"
+      },
+      {
+       "en": "The Romance of the Three Kingdoms",
+       "zh": "《三国演义》"
+      },
+      {
+       "en": "Oliver Twist",
+       "zh": "《雾都孤儿》"
+      },
+      {
+       "en": "Charles Dickens",
+       "zh": "查尔斯·狄更斯"
+      },
+      {
+       "en": "Alice's Adventures in Wonderland",
+       "zh": "《爱丽丝梦游仙境》"
+      },
+      {
+       "en": "Lewis Carroll",
+       "zh": "刘易斯·卡罗尔"
+      },
+      {
+       "en": "The Little Prince",
+       "zh": "《小王子》"
+      },
+      {
+       "en": "The Little Match Girl",
+       "zh": "《卖火柴的小女孩》"
+      },
+      {
+       "en": "Outlaws of the Marsh",
+       "zh": "《水浒传》"
+      },
+      {
+       "en": "The Adventures of Tom Sawyer",
+       "zh": "《汤姆·索亚历险记》"
+      },
+      {
+       "en": "My Childhood",
+       "zh": "《童年》"
+      },
+      {
+       "en": "The Wonderful Wizard of Oz",
+       "zh": "《绿野仙踪》"
+      },
+      {
+       "en": "A Dream of Red Mansions",
+       "zh": "《红楼梦》"
+      },
+      {
+       "en": "Treasure Island",
+       "zh": "《金银岛》"
+      },
+      {
+       "en": "Red Star over China",
+       "zh": "《红星照耀中国》"
+      },
+      {
+       "en": "The Secret Garden",
+       "zh": "《秘密花园》"
+      },
+      {
+       "en": "Frances Hodgson Burnett",
+       "zh": "弗朗西丝·霍奇森·伯内特"
+      },
+      {
+       "en": "The Old Man and the Sea",
+       "zh": "《老人与海》"
+      },
+      {
+       "en": "Ernest Hemingway",
+       "zh": "欧内斯特·海明威"
+      },
+      {
+       "en": "Pulitzer Prize",
+       "zh": "普利策奖"
+      }
+     ]
+    },
+    {
+     "id": "u8",
+     "name": "Unit 8 Making a Difference",
+     "words": [
+      "VISITOR",
+      "ELDERLY",
+      "ORGANIZATION",
+      "STADIUM",
+      "PROVIDE",
+      "CAN",
+      "OWNER",
+      "CAGE",
+      "DONATION",
+      "SHELTER",
+      "INTERVIEWER",
+      "YOUTH",
+      "ACTIVE",
+      "ARMY",
+      "SOLDIER",
+      "PRIMARY",
+      "CHARITY",
+      "WARMLY",
+      "LADY",
+      "GENTLEMAN",
+      "BARK",
+      "ADULT",
+      "MISSING",
+      "PRACTICAL",
+      "TEAMWORK",
+      "SUCCESSFUL",
+      "VALUE",
+      "VOLUNTARY",
+      "ORDINARY",
+      "WORTH",
+      "AUDIENCE",
+      "WILLING",
+      "COMPLETELY",
+      "SUCCESS",
+      "ELDER",
+      "DONATE",
+      "POCKET",
+      "EFFORT",
+      "ETC",
+      "TALENT",
+      "MADAM",
+      "ADVERTISEMENT",
+      "ROBERT",
+      "ARGENTINA",
+      "PHILIPPINES"
+     ],
+     "phrases": [
+      {
+       "en": "make a difference",
+       "zh": "起作用；有影响"
+      },
+      {
+       "en": "the elderly",
+       "zh": "老年人"
+      },
+      {
+       "en": "nursing home",
+       "zh": "养老院"
+      },
+      {
+       "en": "come along",
+       "zh": "跟着来"
+      },
+      {
+       "en": "help out",
+       "zh": "帮忙"
+      },
+      {
+       "en": "sign up",
+       "zh": "报名"
+      },
+      {
+       "en": "ever since",
+       "zh": "自从"
+      },
+      {
+       "en": "life-saving",
+       "zh": "救命的"
+      },
+      {
+       "en": "most of all",
+       "zh": "最重要的是"
+      },
+      {
+       "en": "on the go",
+       "zh": "忙碌中"
+      },
+      {
+       "en": "in need",
+       "zh": "需要帮助的"
+      },
+      {
+       "en": "pocket money",
+       "zh": "零花钱"
+      },
+      {
+       "en": "hand out",
+       "zh": "分发"
+      },
+      {
+       "en": "familiar with",
+       "zh": "熟悉"
+      },
+      {
+       "en": "Blue Sky Rescue",
+       "zh": "蓝天救援队"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pep-junior-g9",
+   "edition": "pep2024",
+   "stage": "junior",
+   "stage_cn": "初中",
+   "grade": 9,
+   "term": 1,
+   "name": "九年级上册（2024新版）",
+   "short": "九上24",
+   "source": "萤光小语 https://flyabc.fun/words/",
+   "units": [
+    {
+     "id": "u1",
+     "name": "Unit 1 The Changing World",
+     "words": [
+      "ROUGH",
+      "SANDSTORM",
+      "SHORTAGE",
+      "FARMLAND",
+      "LACK",
+      "BUSH",
+      "ROOT",
+      "SOIL",
+      "SANDY",
+      "GOVERNMENT",
+      "SUPPORT",
+      "CORN",
+      "GREENHOUSE",
+      "HIGHWAY",
+      "RAILWAY",
+      "ATTRACTION",
+      "PRODUCT",
+      "GREATLY",
+      "SOCIALIST",
+      "HOUSING",
+      "DIGITAL",
+      "AUDIO",
+      "DIRT",
+      "TRACK",
+      "WIDE",
+      "TUNNEL",
+      "LINK",
+      "PORT",
+      "CAPITAL",
+      "COMPLETE",
+      "KENYAN",
+      "CONVENIENT",
+      "BUSINESS",
+      "EASE",
+      "LORRY",
+      "MANAGER",
+      "COMMENT",
+      "CONCLUSION",
+      "RAIL",
+      "NARROW",
+      "VILLAGER",
+      "LEAD",
+      "MIRACLE",
+      "JUNIOR",
+      "FLAT",
+      "DISCUSSION",
+      "ASPECT",
+      "MOMBASA"
+     ],
+     "phrases": [
+      {
+       "en": "bring about",
+       "zh": "带来；引起"
+      },
+      {
+       "en": "be covered with",
+       "zh": "被……覆盖"
+      },
+      {
+       "en": "high-tech",
+       "zh": "高科技的"
+      },
+      {
+       "en": "e-payment",
+       "zh": "电子支付"
+      },
+      {
+       "en": "with ease",
+       "zh": "轻松地"
+      },
+      {
+       "en": "the Olympics",
+       "zh": "奥运会"
+      },
+      {
+       "en": "man-made",
+       "zh": "人造的"
+      }
+     ]
+    },
+    {
+     "id": "u2",
+     "name": "Unit 2 Inspiring People",
+     "words": [
+      "INSPIRING",
+      "ADMIRE",
+      "HISTORIAN",
+      "CHEMIST",
+      "PHYSICIST",
+      "HUNGER",
+      "CHEMISTRY",
+      "CALENDAR",
+      "DISCOVERY",
+      "CENTURY",
+      "WOUNDED",
+      "BRITISH",
+      "AIRPORT",
+      "NATION",
+      "SPREAD",
+      "DISEASE",
+      "PIONEER",
+      "ADMIRABLE",
+      "PYRAMID",
+      "BALANCE",
+      "COURAGE",
+      "WISDOM",
+      "LIVE",
+      "BRAVE",
+      "NECESSARY",
+      "SEED",
+      "CHILDHOOD",
+      "DYNASTY",
+      "WESTERN",
+      "REGION",
+      "SCIENTIFIC",
+      "BIOLOGIST",
+      "WHOLE",
+      "BANK",
+      "FOREVER",
+      "RADIO",
+      "COLLECTION",
+      "EXPLORATION",
+      "UNIVERSE",
+      "SOCIALISM",
+      "HOLE",
+      "DAUGHTER",
+      "HERSELF",
+      "FLIGHT",
+      "WOODWORK",
+      "INVENTOR",
+      "THINKER",
+      "PERIOD",
+      "KINDNESS",
+      "MANKIND",
+      "BELIEF",
+      "CONFUCIUS",
+      "BCE"
+     ],
+     "phrases": [
+      {
+       "en": "drop out",
+       "zh": "辍学；退出"
+      },
+      {
+       "en": "leave behind",
+       "zh": "留下"
+      },
+      {
+       "en": "live on",
+       "zh": "继续存在；继续活着"
+      },
+      {
+       "en": "above all",
+       "zh": "最重要的是"
+      },
+      {
+       "en": "Michael Faraday",
+       "zh": "迈克尔·法拉第"
+      },
+      {
+       "en": "Marie Curie",
+       "zh": "玛丽·居里"
+      },
+      {
+       "en": "Nobel Prize",
+       "zh": "诺贝尔奖"
+      },
+      {
+       "en": "Isaac Newton",
+       "zh": "艾萨克·牛顿"
+      },
+      {
+       "en": "Isambard Brunel",
+       "zh": "伊桑巴德·布鲁内尔"
+      },
+      {
+       "en": "Alan Turing",
+       "zh": "阿兰·图灵"
+      },
+      {
+       "en": "Louvre Museum",
+       "zh": "卢浮宫博物馆"
+      },
+      {
+       "en": "Victor Hugo",
+       "zh": "维克多·雨果"
+      },
+      {
+       "en": "the Silk Road",
+       "zh": "丝绸之路"
+      },
+      {
+       "en": "the Western Regions",
+       "zh": "西域"
+      },
+      {
+       "en": "Amelia Earhart",
+       "zh": "阿梅莉亚·埃尔哈特"
+      },
+      {
+       "en": "Atlantic Ocean",
+       "zh": "大西洋"
+      },
+      {
+       "en": "the Warring States Period",
+       "zh": "战国时期"
+      }
+     ]
+    },
+    {
+     "id": "u3",
+     "name": "Unit 3 Smart Learning",
+     "words": [
+      "LEARNER",
+      "FLASHCARD",
+      "PROJECT",
+      "WEBSITE",
+      "EXPERIMENT",
+      "DICTIONARY",
+      "ALOUD",
+      "DIALOGUE",
+      "GENERAL",
+      "SUIT",
+      "SPEED",
+      "GRAMMAR",
+      "PODCAST",
+      "ZERO",
+      "ACTIVELY",
+      "ENJOYABLE",
+      "STRATEGY",
+      "SUGGEST",
+      "METHOD",
+      "SUMMARIZE",
+      "GROWTH",
+      "MINDSET",
+      "MATERIAL",
+      "GUIDANCE",
+      "FEEDBACK",
+      "ADDITION",
+      "RESOURCE",
+      "TEXTBOOK",
+      "ADVANTAGE",
+      "EFFICIENTLY",
+      "VALLEY",
+      "PRONUNCIATION",
+      "CLICK",
+      "NEWSPAPER",
+      "MAGAZINE",
+      "SHELF",
+      "PRINT",
+      "SCHOOLWORK",
+      "RECENT",
+      "FRANK",
+      "HSK",
+      "CATHY",
+      "TERRY"
+     ],
+     "phrases": [
+      {
+       "en": "hands-on",
+       "zh": "动手的"
+      },
+      {
+       "en": "look up",
+       "zh": "查阅"
+      },
+      {
+       "en": "in general",
+       "zh": "总的来说"
+      },
+      {
+       "en": "come across",
+       "zh": "偶然遇见"
+      },
+      {
+       "en": "step by step",
+       "zh": "逐步地"
+      },
+      {
+       "en": "build up",
+       "zh": "增强；建立"
+      },
+      {
+       "en": "in part",
+       "zh": "部分地"
+      },
+      {
+       "en": "in addition",
+       "zh": "另外"
+      },
+      {
+       "en": "take advantage of",
+       "zh": "利用"
+      },
+      {
+       "en": "open up",
+       "zh": "打开；开放"
+      },
+      {
+       "en": "e-book",
+       "zh": "电子书"
+      }
+     ]
+    },
+    {
+     "id": "u4",
+     "name": "Unit 4 Our Memory",
+     "words": [
+      "POSITION",
+      "SADNESS",
+      "LECTURE",
+      "REACT",
+      "BRAIN",
+      "CHAIN",
+      "STABLE",
+      "RETELL",
+      "MEMORIZE",
+      "TICK",
+      "GRANDSON",
+      "CASE",
+      "OPERA",
+      "PICNIC",
+      "PARDON",
+      "GUNSHOT",
+      "RECALL",
+      "GRAPEVINE",
+      "BOOST",
+      "TECHNIQUE",
+      "PASSAGE",
+      "LIKELY",
+      "DISCUSS",
+      "IMAGE",
+      "GRAPH",
+      "ORGANIZE",
+      "VIEW",
+      "EFFECTIVE",
+      "ENGINE",
+      "FUEL",
+      "ANXIETY",
+      "ADDRESS",
+      "PASSWORD",
+      "ACCOUNT",
+      "INCREASE",
+      "BLOOD",
+      "WOUND",
+      "MALL",
+      "NOTEBOOK",
+      "SQUIRREL",
+      "NUT",
+      "WILD",
+      "DOLPHIN",
+      "RECOGNIZE",
+      "OUTLINE",
+      "DIVIDE",
+      "FULLY",
+      "RICK",
+      "JOHNNY",
+      "BOB"
+     ],
+     "phrases": [
+      {
+       "en": "run out",
+       "zh": "用完"
+      },
+      {
+       "en": "mix up",
+       "zh": "混淆"
+      },
+      {
+       "en": "go through",
+       "zh": "经历；仔细查看"
+      },
+      {
+       "en": "happen to",
+       "zh": "发生在……身上"
+      },
+      {
+       "en": "keep in mind",
+       "zh": "记在心中"
+      },
+      {
+       "en": "grown-up",
+       "zh": "成年的"
+      },
+      {
+       "en": "to start with",
+       "zh": "首先"
+      },
+      {
+       "en": "short-term",
+       "zh": "短期的"
+      },
+      {
+       "en": "long-term",
+       "zh": "长期的"
+      },
+      {
+       "en": "wear out",
+       "zh": "使疲乏；磨损"
+      },
+      {
+       "en": "one-size-fits-all",
+       "zh": "通用的"
+      }
+     ]
+    },
+    {
+     "id": "u5",
+     "name": "Unit 5 Power of Ideas",
+     "words": [
+      "INVENTION",
+      "CAMERA",
+      "LAPTOP",
+      "SUPER",
+      "SUNGLASSES",
+      "BUTTON",
+      "ITSELF",
+      "HUNDREDS",
+      "PRINTER",
+      "PRODUCE",
+      "FILE",
+      "PLASTIC",
+      "INVENT",
+      "TELEPHONE",
+      "SUPPOSE",
+      "WHEEL",
+      "EASTERN",
+      "LAYER",
+      "FROZEN",
+      "MELT",
+      "PIPE",
+      "TOURISM",
+      "ECONOMIC",
+      "GAIN",
+      "REALITY",
+      "PAPERMAKING",
+      "RESPONSIBLE",
+      "RAPID",
+      "SHAPE",
+      "BRONZE",
+      "WARE",
+      "STONE",
+      "JUTE",
+      "FIBRE",
+      "EXPENSIVE",
+      "OFFICER",
+      "WORKSHOP",
+      "NONE",
+      "IDEAL",
+      "BARK",
+      "CERTAIN",
+      "SUITABLE",
+      "LIQUID",
+      "CHEAP",
+      "CREATION",
+      "ARAB",
+      "BIRTH",
+      "RAPIDLY",
+      "AFFORD",
+      "COMPANY",
+      "STICKY",
+      "SONGBOOK",
+      "PRODUCTION",
+      "GRADUALLY",
+      "WIDELY",
+      "GLIDER",
+      "EUROPE",
+      "LHASA",
+      "CE",
+      "OAKLAND"
+     ],
+     "phrases": [
+      {
+       "en": "high-speed train",
+       "zh": "高速列车"
+      },
+      {
+       "en": "be supposed to do",
+       "zh": "应该做"
+      },
+      {
+       "en": "later on",
+       "zh": "后来"
+      },
+      {
+       "en": "speed up",
+       "zh": "加速"
+      },
+      {
+       "en": "result in",
+       "zh": "造成"
+      },
+      {
+       "en": "lead to",
+       "zh": "导致"
+      },
+      {
+       "en": "Guglielmo Marconi",
+       "zh": "古列尔莫·马科尼"
+      },
+      {
+       "en": "Alexander Bell",
+       "zh": "亚历山大·贝尔"
+      },
+      {
+       "en": "Tanggula Pass",
+       "zh": "唐古拉山口"
+      },
+      {
+       "en": "Spencer Silver",
+       "zh": "斯潘塞·西尔弗"
+      },
+      {
+       "en": "Arthur Fry",
+       "zh": "亚瑟·弗赖伊"
+      },
+      {
+       "en": "Orville Wright",
+       "zh": "奥维尔·赖特"
+      },
+      {
+       "en": "Wilbur Wright",
+       "zh": "威尔伯·赖特"
+      }
+     ]
+    },
+    {
+     "id": "u6",
+     "name": "Unit 6 Beyond Earth",
+     "words": [
+      "BEYOND",
+      "MISSION",
+      "TELESCOPE",
+      "ROVER",
+      "MANNED",
+      "LAUNCH",
+      "WEIGHTLESS",
+      "MOVEMENT",
+      "ASLEEP",
+      "TIE",
+      "GEOLOGY",
+      "SATELLITE",
+      "CRAZY",
+      "REQUIRE",
+      "CANCEL",
+      "PUBLISH",
+      "ROCKET",
+      "EXOPLANET",
+      "SOLAR",
+      "GOD",
+      "MYSTERIOUS",
+      "SPACECRAFT",
+      "BOARD",
+      "BILLION",
+      "TRILLION",
+      "COOPERATE",
+      "GALAXY",
+      "IMAGINATION",
+      "EXPECTATION",
+      "CRAFT",
+      "SPACESHIP",
+      "SURVEY",
+      "CROWDED",
+      "OPERATE",
+      "MARS",
+      "ANN"
+     ],
+     "phrases": [
+      {
+       "en": "fall asleep",
+       "zh": "入睡"
+      },
+      {
+       "en": "human being",
+       "zh": "人；人类"
+      },
+      {
+       "en": "in case",
+       "zh": "以防万一"
+      },
+      {
+       "en": "on board",
+       "zh": "在船、车、飞机上"
+      },
+      {
+       "en": "cooperate with",
+       "zh": "与……合作"
+      },
+      {
+       "en": "set foot on",
+       "zh": "踏足；到访"
+      },
+      {
+       "en": "Proxima Centauri",
+       "zh": "比邻星"
+      }
+     ]
+    },
+    {
+     "id": "u7",
+     "name": "Unit 7 Feel the Rhythm",
+     "words": [
+      "RHYTHM",
+      "FOLK",
+      "CLASSICAL",
+      "POP",
+      "JAZZ",
+      "RAP",
+      "TRADITIONAL",
+      "LYRIC",
+      "ELECTRIC",
+      "KEYBOARD",
+      "TRUMPET",
+      "STYLE",
+      "PIECE",
+      "PERFORMANCE",
+      "GOLDEN",
+      "LOVER",
+      "ROMANTIC",
+      "PERFORMER",
+      "PURPLE",
+      "GIFTED",
+      "POET",
+      "POLICEWOMAN",
+      "DEAF",
+      "COMPOSER",
+      "ELECTRONIC",
+      "DOWNLOAD",
+      "RATING",
+      "GENIUS",
+      "PIANIST",
+      "OUTDO",
+      "WIDEN",
+      "SOUL",
+      "POLISH",
+      "CHARACTERISTIC",
+      "PROUDLY",
+      "FUNERAL",
+      "PROFESSION",
+      "CONTRIBUTION",
+      "CARTOON",
+      "FAIR",
+      "TAPE",
+      "TAP",
+      "CHAMPION",
+      "FLOWING",
+      "FINGER",
+      "SCHOOLMATE",
+      "NOWADAYS",
+      "CLARICE",
+      "DEBBIE",
+      "POLAND",
+      "VIENNA"
+     ],
+     "phrases": [
+      {
+       "en": "dance to",
+       "zh": "随着……跳舞"
+      },
+      {
+       "en": "sing along to",
+       "zh": "跟着……唱"
+      },
+      {
+       "en": "electric guitar",
+       "zh": "电吉他"
+      },
+      {
+       "en": "hats off",
+       "zh": "表示敬佩"
+      },
+      {
+       "en": "look down on",
+       "zh": "看不起"
+      },
+      {
+       "en": "young and old",
+       "zh": "老老少少"
+      },
+      {
+       "en": "fair and square",
+       "zh": "光明正大"
+      },
+      {
+       "en": "Robert Schumann",
+       "zh": "罗伯特·舒曼"
+      }
+     ]
+    },
+    {
+     "id": "u8",
+     "name": "Unit 8 More than a Game",
+     "words": [
+      "RELAY",
+      "BOXING",
+      "COMPETITION",
+      "TRYOUT",
+      "HANDOFF",
+      "BATON",
+      "JUDGE",
+      "RUNNER",
+      "SMOOTH",
+      "FIGURE",
+      "AMAZE",
+      "TRULY",
+      "SWIMMING",
+      "ANYWAY",
+      "CEREMONY",
+      "NEITHER",
+      "NOR",
+      "UNIQUE",
+      "BOULDERING",
+      "COMPETE",
+      "MASCOT",
+      "MOTTO",
+      "DRAMATIC",
+      "FREESTYLE",
+      "TALENTED",
+      "GOLD",
+      "MEDAL",
+      "REFORM",
+      "WORLDWIDE",
+      "CITIZEN",
+      "PRIDE",
+      "HARMONY",
+      "DEEPLY",
+      "MASTER",
+      "SATISFY",
+      "GREEK",
+      "ROMAN",
+      "DROWN",
+      "CHEER",
+      "CROWD",
+      "GREECE"
+     ],
+     "phrases": [
+      {
+       "en": "pull-up",
+       "zh": "引体向上"
+      },
+      {
+       "en": "shot-put",
+       "zh": "推铅球"
+      },
+      {
+       "en": "take the lead",
+       "zh": "带头"
+      },
+      {
+       "en": "catch up with",
+       "zh": "赶上"
+      },
+      {
+       "en": "figure skating",
+       "zh": "花样滑冰"
+      },
+      {
+       "en": "try out",
+       "zh": "参加选拔；试用"
+      },
+      {
+       "en": "compete against",
+       "zh": "与……竞争"
+      },
+      {
+       "en": "in wonder",
+       "zh": "惊奇地"
+      },
+      {
+       "en": "set a record",
+       "zh": "创造纪录"
+      },
+      {
+       "en": "reform and opening-up",
+       "zh": "改革开放"
+      },
+      {
+       "en": "Bing Dwen Dwen",
+       "zh": "冰墩墩"
+      },
+      {
+       "en": "Usain Bolt",
+       "zh": "尤塞恩·博尔特"
+      },
+      {
+       "en": "Eric Moussambani",
+       "zh": "埃里克·穆桑巴尼"
+      },
+      {
+       "en": "Equatorial Guinea",
+       "zh": "赤道几内亚"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pep-junior-g9-s2",
+   "edition": "pep2024",
+   "stage": "junior",
+   "stage_cn": "初中",
+   "grade": 9,
+   "term": 2,
+   "name": "九年级下册（2024新版）",
+   "short": "九下24",
+   "source": "21世纪教育网 26917619 / threeher 11ec47450ba0c8",
+   "units": [
+    {
+     "id": "u1",
+     "name": "Unit 1 Let's Celebrate!",
+     "words": [
+      "LANTERN",
+      "EVE",
+      "TOMB",
+      "PARADE",
+      "ANCESTOR",
+      "COSTUME",
+      "ROW",
+      "PRINCESS",
+      "PALE",
+      "POLICEMAN",
+      "SHAME",
+      "PRESIDENT",
+      "REGRET",
+      "SOFA",
+      "COMPOUND",
+      "COMPLEX",
+      "LUNAR",
+      "REUNITE",
+      "MOONCAKE",
+      "STEAL",
+      "COUPLET",
+      "FIREWORK",
+      "GATHER",
+      "MIDNIGHT",
+      "SCOTTISH",
+      "DUST",
+      "BREEZE",
+      "THROUGHOUT",
+      "FOOL",
+      "POWDER",
+      "BACKGROUND",
+      "CARNIVAL",
+      "SAMBA",
+      "VICTOR",
+      "MALAYSIA",
+      "ITALY",
+      "HOLI",
+      "BRAZIL",
+      "JASON"
+     ],
+     "phrases": [
+      {
+       "en": "wash away",
+       "zh": "洗掉；冲走"
+      },
+      {
+       "en": "go all out",
+       "zh": "全力以赴；竭尽全力"
+      },
+      {
+       "en": "bring together",
+       "zh": "把…… 召集起来"
+      },
+      {
+       "en": "count down",
+       "zh": "倒计时"
+      },
+      {
+       "en": "set off",
+       "zh": "点燃；动身"
+      },
+      {
+       "en": "Chinese lunar calendar",
+       "zh": "中国农历"
+      },
+      {
+       "en": "sweep out",
+       "zh": "清扫干净（房间等）"
+      },
+      {
+       "en": "Tomb-sweeping Day",
+       "zh": "清明节"
+      },
+      {
+       "en": "Mid-Autumn Festival",
+       "zh": "中秋节"
+      },
+      {
+       "en": "Big Ben",
+       "zh": "大本钟"
+      },
+      {
+       "en": "Auld Lang Syne",
+       "zh": "《友谊地久天长》"
+      },
+      {
+       "en": "Times Square",
+       "zh": "时代广场"
+      },
+      {
+       "en": "Sham El-Nessim",
+       "zh": "（埃及）闻风节"
+      },
+      {
+       "en": "April Fool's Day",
+       "zh": "愚人节"
+      },
+      {
+       "en": "Rio de Janeiro",
+       "zh": "里约热内卢"
+      }
+     ]
+    },
+    {
+     "id": "u2",
+     "name": "Unit 2 A Look into the Past",
+     "words": [
+      "SITE",
+      "ARTEFACT",
+      "HORN",
+      "EGYPTIAN",
+      "EMPRESS",
+      "QUEEN",
+      "MUMMY",
+      "ARCHAEOLOGIST",
+      "WEALTHY",
+      "CLOTHING",
+      "COTTON",
+      "GRAM",
+      "POUND",
+      "MATCHBOX",
+      "ASH",
+      "UNLIKELY",
+      "JADE",
+      "WEALTH",
+      "TRADE",
+      "REPAIR",
+      "ARCHAEOLOGICAL",
+      "GATE",
+      "AWARE",
+      "UNDERGROUND",
+      "PIT",
+      "DIG",
+      "REMAINS",
+      "ERA",
+      "HIGHLY",
+      "SKILLED",
+      "METAL",
+      "CARVE",
+      "STYLE",
+      "UNIQUE",
+      "EVIDENCE",
+      "AIM",
+      "DOLLAR",
+      "CENT",
+      "STATUE",
+      "MAYAN",
+      "SHADOW",
+      "CRAWL",
+      "INTERESTINGLY",
+      "ASIA",
+      "SPHINX",
+      "CAIRO",
+      "STONEHENGE",
+      "KUKULKAN"
+     ],
+     "phrases": [
+      {
+       "en": "bring to life",
+       "zh": "使……鲜活起来；赋予生命"
+      },
+      {
+       "en": "millions (of )",
+       "zh": "数百万的；大量的"
+      },
+      {
+       "en": "aware of",
+       "zh": "知道；意识到"
+      },
+      {
+       "en": "world-famous",
+       "zh": "举世闻名的"
+      },
+      {
+       "en": "skilled in",
+       "zh": "善于；精通"
+      },
+      {
+       "en": "King Tut",
+       "zh": "图坦卡蒙国王"
+      },
+      {
+       "en": "Great Pyramid",
+       "zh": "大金字塔"
+      },
+      {
+       "en": "CT scan",
+       "zh": "计算机层析成像扫描"
+      },
+      {
+       "en": "DNA test",
+       "zh": "DNA 检测"
+      },
+      {
+       "en": "Terracotta Army",
+       "zh": "兵马俑"
+      },
+      {
+       "en": "Central America",
+       "zh": "中美洲"
+      }
+     ]
+    },
+    {
+     "id": "u3",
+     "name": "Unit 3 A Taste of Art",
+     "words": [
+      "SHRIMP",
+      "BURST",
+      "BRUSHSTROKE",
+      "LIFELIKE",
+      "COMBINE",
+      "OPPOSITE",
+      "SCENE",
+      "EMPTY",
+      "PERFECTLY",
+      "BEAUTY",
+      "SCULPTOR",
+      "SKIN",
+      "LAB",
+      "DIET",
+      "KNOCK",
+      "MODEL",
+      "PORCELAIN",
+      "RARE",
+      "COMMONLY",
+      "CHINA",
+      "ARTISTIC",
+      "CALLIGRAPHER",
+      "RECREATE",
+      "PITY",
+      "ORIGINAL",
+      "VERSION",
+      "COPY",
+      "APART",
+      "POSTMAN",
+      "PACKET",
+      "CHALK",
+      "BOSS",
+      "WITHIN",
+      "NOISY",
+      "POND",
+      "SUNFLOWER",
+      "STARRY",
+      "PASSION",
+      "JOE",
+      "BETTY",
+      "DAVE",
+      "NETHERLANDS"
+     ],
+     "phrases": [
+      {
+       "en": "combine with",
+       "zh": "把……与……结合起来"
+      },
+      {
+       "en": "cover in",
+       "zh": "覆盖"
+      },
+      {
+       "en": "on a diet",
+       "zh": "节食"
+      },
+      {
+       "en": "on show",
+       "zh": "在展出"
+      },
+      {
+       "en": "apart from",
+       "zh": "除了……(还有)；除了……(别无)"
+      },
+      {
+       "en": "Venus de Milo",
+       "zh": "《米洛的维纳斯》(雕塑)"
+      },
+      {
+       "en": "Mona Lisa",
+       "zh": "《蒙娜丽莎》(油画)"
+      },
+      {
+       "en": "Da Vinci",
+       "zh": "达·芬奇"
+      },
+      {
+       "en": "Hong Kong",
+       "zh": "中华人民共和国香港特别行政区"
+      },
+      {
+       "en": "Orchid Pavilion",
+       "zh": "兰亭"
+      },
+      {
+       "en": "Astor / Garden Court",
+       "zh": "阿斯特花园球场"
+      },
+      {
+       "en": "Metropolitan Museum of Art",
+       "zh": "大都会艺术博物馆"
+      },
+      {
+       "en": "Vincent van Gogh",
+       "zh": "文森特 梵高"
+      }
+     ]
+    },
+    {
+     "id": "u4",
+     "name": "Unit 4 Reduce, Reuse, Recycle",
+     "words": [
+      "REUSE",
+      "RECYCLE",
+      "POLLUTION",
+      "CHEMICAL",
+      "SMOG",
+      "GLOBAL",
+      "POLLUTE",
+      "DISPOSAL",
+      "PACKAGE",
+      "ENVIRONMENTAL",
+      "DISTURB",
+      "TRAP",
+      "LAMP",
+      "BOTHER",
+      "LOSS",
+      "GUARDIAN",
+      "SMELLY",
+      "BAN",
+      "RIVERBANK",
+      "STEADY",
+      "INCOME",
+      "GENERATION",
+      "PROTECTION",
+      "TYRE",
+      "BURY",
+      "LANDFILL",
+      "OUTDOOR",
+      "BIN"
+     ],
+     "phrases": [
+      {
+       "en": "global warming",
+       "zh": "全球 (气候) 变暖"
+      },
+      {
+       "en": "well-known",
+       "zh": "众所周知的；著名的"
+      },
+      {
+       "en": "clean-up",
+       "zh": "清扫；清理"
+      },
+      {
+       "en": "leave behind",
+       "zh": "丢下；忘了带"
+      },
+      {
+       "en": "come up with",
+       "zh": "找到；想到"
+      },
+      {
+       "en": "wash up",
+       "zh": "把…… 冲到陆地上；清洗"
+      }
+     ]
+    },
+    {
+     "id": "u5",
+     "name": "Unit 5 Open to New Beginnings",
+     "words": [
+      "GRADUATION",
+      "VOTE",
+      "LEADER",
+      "PRESENTATION",
+      "LIFELONG",
+      "PROJECTOR",
+      "VOCATIONAL",
+      "WHATEVER",
+      "PATH",
+      "MAINLY",
+      "SILENT",
+      "PRONOUNCE",
+      "ABROAD",
+      "GRADUATE",
+      "CONTINUOUS",
+      "MADAM",
+      "TRANSLATE",
+      "SENIOR",
+      "TECHNICAL",
+      "GRATEFUL",
+      "ENCOURAGEMENT",
+      "DILIGENCE",
+      "EQUALLY",
+      "CHERISH",
+      "LEMON",
+      "LEMONADE",
+      "CHEAT",
+      "TILL",
+      "INFORM",
+      "VOCATION",
+      "PATIENCE",
+      "HONESTLY",
+      "ACHIEVABLE",
+      "FELLOW",
+      "UNFORGETTABLE"
+     ],
+     "phrases": [
+      {
+       "en": "part-time",
+       "zh": "兼职的"
+      },
+      {
+       "en": "full-time",
+       "zh": "全职的"
+      },
+      {
+       "en": "line of work",
+       "zh": "行业；职业"
+      },
+      {
+       "en": "bear in mind",
+       "zh": "记住；将……记在心中"
+      },
+      {
+       "en": "fall behind",
+       "zh": "落在后面"
+      },
+      {
+       "en": "from the (bottom of one's) heart",
+       "zh": "真诚地；从内心(深处)"
+      },
+      {
+       "en": "worth doing sth",
+       "zh": "值得做某事"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "word_defs": {
+  "ABILITY": "能力；才能",
+  "ABLE": "能够的",
+  "ABOUT": "大约；关于",
+  "ABOVE": "在……上方；高于",
+  "ABROAD": "在国外；到国外",
+  "ABSENT": "缺席的",
+  "ACCEPT": "接受；相信",
+  "ACCIDENT": "意外；事故",
+  "ACCORDION": "手风琴",
+  "ACCOUNT": "账户",
+  "ACHE": "疼痛",
+  "ACHIEVABLE": "可达到的",
+  "ACHIEVE": "达到；完成",
+  "ACHIEVEMENT": "成就",
+  "ACROSS": "在……对面；横过",
+  "ACT": "扮演；行动",
+  "ACTION": "行动",
+  "ACTIVE": "积极的；活跃的",
+  "ACTIVELY": "积极地",
+  "ACTIVITY": "活动",
+  "ACTOR": "演员",
+  "ACTRESS": "女演员",
+  "ACTUALLY": "实际上；居然",
+  "ADAM": "亚当",
+  "ADD": "补充；增加",
+  "ADDITION": "添加；加法",
+  "ADDRESS": "地址",
+  "ADMIRABLE": "令人钦佩的",
+  "ADMIRE": "钦佩；赞赏",
+  "ADULT": "成年人",
+  "ADVANTAGE": "优势",
+  "ADVENTURE": "冒险",
+  "ADVERTISEMENT": "广告",
+  "ADVICE": "建议；意见",
+  "ADVISE": "建议；劝告",
+  "AFFECT": "影响",
+  "AFFORD": "买得起",
+  "AFRAID": "害怕的",
+  "AFRICA": "非洲",
+  "AFRICAN": "非洲的；非洲人",
+  "AFTER": "在…之后",
+  "AFTERNOON": "下午",
+  "AGAINST": "反对；靠着",
+  "AGE": "年龄",
+  "AGO": "以前",
+  "AGREE": "同意",
+  "AH": "啊",
+  "AHEAD": "提前；在前面",
+  "AI": "人工智能",
+  "AID": "帮助",
+  "AIM": "目的；目标；v. 力求达到；力争做到",
+  "AIR": "空气",
+  "AIRPLANE": "飞机",
+  "AIRPORT": "机场",
+  "ALARM": "警报；惊恐",
+  "ALICE": "爱丽丝",
+  "ALIEN": "外星生物",
+  "ALIKE": "相像的",
+  "ALIVE": "活着的",
+  "ALL": "所有；全部",
+  "ALLEN": "艾伦",
+  "ALLERGIC": "过敏的",
+  "ALLOW": "允许",
+  "ALMOST": "几乎",
+  "ALONE": "独自",
+  "ALONG": "沿着",
+  "ALOUD": "大声地",
+  "ALREADY": "已经",
+  "ALSO": "也",
+  "ALTHOUGH": "虽然",
+  "ALWAYS": "总是",
+  "AM": "上午",
+  "AMAZE": "使惊讶",
+  "AMAZING": "令人惊奇的",
+  "AMBITION": "雄心；野心",
+  "AMERICA": "美国；美洲",
+  "AMERICAN": "美国的；美国人",
+  "AMONG": "在……之中",
+  "ANCESTOR": "祖宗；祖先",
+  "ANCIENT": "古代的",
+  "ANGER": "愤怒",
+  "ANGRY": "生气的",
+  "ANIMAL": "动物",
+  "ANN": "安",
+  "ANNA": "安娜",
+  "ANNE": "安妮",
+  "ANOTHER": "另一个",
+  "ANSWER": "回答",
+  "ANT": "蚂蚁",
+  "ANTARCTICA": "南极洲",
+  "ANXIETY": "焦虑",
+  "ANY": "任何的",
+  "ANYBODY": "任何人",
+  "ANYONE": "任何人",
+  "ANYTHING": "任何事物",
+  "ANYWAY": "无论如何",
+  "ANYWHERE": "任何地方",
+  "APART": "除外；分开",
+  "APARTMENT": "公寓",
+  "APOLOGIZE": "道歉",
+  "APP": "应用软件",
+  "APPEAR": "出现",
+  "APPEARANCE": "外表；露面",
+  "APPLE": "苹果",
+  "APRIL": "四月",
+  "ARAB": "阿拉伯的；阿拉伯人",
+  "ARCHAEOLOGICAL": "考古学的",
+  "ARCHAEOLOGIST": "考古学家",
+  "AREA": "地区；场地",
+  "ARGENTINA": "阿根廷",
+  "ARGUE": "争论；争吵",
+  "ARM": "胳膊",
+  "ARMY": "军队",
+  "AROUND": "大约；环绕",
+  "ARRIVAL": "到达",
+  "ARRIVE": "到达",
+  "ART": "美术",
+  "ARTEFACT": "人工制品；手工艺品",
+  "ARTICLE": "文章；冠词",
+  "ARTIST": "艺术家",
+  "ARTISTIC": "美术的；艺术的",
+  "ARTWORK": "艺术作品",
+  "AS": "作为",
+  "ASH": "灰；灰烬；废墟",
+  "ASIA": "亚洲",
+  "ASIAN": "亚洲的；亚洲人",
+  "ASIMOV": "阿西莫夫",
+  "ASK": "问",
+  "ASLEEP": "睡着的",
+  "ASPECT": "方面",
+  "ASTRONAUT": "宇航员",
+  "AT": "在（某处）",
+  "ATHLETE": "运动员",
+  "ATTACK": "攻击",
+  "ATTEND": "参加",
+  "ATTENTION": "注意",
+  "ATTRACT": "吸引",
+  "ATTRACTION": "景点；吸引力",
+  "AUDIENCE": "观众；听众",
+  "AUDIO": "音频的",
+  "AUGUST": "八月",
+  "AUNT": "阿姨；姑姑",
+  "AUSTRALIA": "澳大利亚",
+  "AUTUMN": "秋天",
+  "AVERAGE": "平均的；平均数",
+  "AVOID": "避免；防止",
+  "AWAKE": "醒着的",
+  "AWARD": "奖项",
+  "AWARE": "知道的；意识到的",
+  "AWAY": "离开",
+  "AWFUL": "糟糕的；讨厌的",
+  "BABY": "婴儿",
+  "BACK": "回；后面",
+  "BACKACHE": "背痛；腰痛",
+  "BACKGROUND": "背景",
+  "BAD": "坏的；糟糕的",
+  "BADAL": "巴达尔",
+  "BADLY": "严重地",
+  "BADMINTON": "羽毛球运动",
+  "BAG": "包",
+  "BAKE": "烘焙；烤",
+  "BAKER": "贝克",
+  "BALANCE": "平衡",
+  "BALANCED": "均衡的",
+  "BALCONY": "阳台",
+  "BALL": "球",
+  "BALLOON": "气球",
+  "BAMBOO": "竹子",
+  "BAN": "明令禁止；禁令",
+  "BANANA": "香蕉",
+  "BANK": "银行",
+  "BARK": "吠叫",
+  "BASE": "基础；据点",
+  "BASEBALL": "棒球",
+  "BASIC": "基本的",
+  "BASKET": "篮子",
+  "BASKETBALL": "篮球",
+  "BAT": "球拍；球棒",
+  "BATH": "洗澡；浴缸",
+  "BATHROOM": "浴室；洗手间",
+  "BATON": "接力棒",
+  "BCE": "公元前",
+  "BEACH": "海滩",
+  "BEAN": "豆",
+  "BEAR": "熊",
+  "BEAT": "敲打；跳动",
+  "BEAUTIFUL": "美丽的",
+  "BEAUTY": "美人；美丽",
+  "BECAUSE": "因为",
+  "BECOME": "成为",
+  "BEDROOM": "卧室",
+  "BEE": "蜜蜂",
+  "BEEF": "牛肉",
+  "BEFORE": "在…之前",
+  "BEGIN": "开始（过去式 began）",
+  "BEHAVE": "表现；举止得体",
+  "BEHIND": "在…后面",
+  "BELGIUM": "比利时",
+  "BELIEF": "信念；看法",
+  "BELIEVE": "相信",
+  "BELL": "铃；钟",
+  "BELONG": "属于；应在某处",
+  "BELOW": "在……下面；低于",
+  "BELT": "安全带；腰带",
+  "BEN": "本",
+  "BENEFIT": "益处；使受益",
+  "BESIDE": "在…旁边",
+  "BESIDES": "除……之外；而且",
+  "BEST": "最好的",
+  "BETH": "贝丝",
+  "BETTER": "好些的",
+  "BETTY": "贝蒂",
+  "BETWEEN": "在…之间",
+  "BEYOND": "超出；在更远处",
+  "BIG": "大的",
+  "BIKE": "自行车",
+  "BILL": "比尔",
+  "BILLION": "十亿",
+  "BILLY": "比利",
+  "BIN": "垃圾箱；(有盖) 大容器",
+  "BIOLOGIST": "生物学家",
+  "BIOLOGY": "生物学",
+  "BIRD": "鸟",
+  "BIRTH": "诞生；出现",
+  "BISCUIT": "饼干",
+  "BIT": "一点儿",
+  "BITE": "咬",
+  "BLACK": "黑色",
+  "BLACKBOARD": "黑板",
+  "BLEED": "流血",
+  "BLIND": "失明的",
+  "BLOCK": "街区；大楼",
+  "BLOG": "博客",
+  "BLOOD": "血液",
+  "BLOUSE": "女衬衫",
+  "BLOW": "吹；刮",
+  "BLUE": "蓝色",
+  "BOARD": "板；牌子",
+  "BOAT": "小船",
+  "BOB": "鲍勃",
+  "BODY": "身体",
+  "BOIL": "煮沸；烧开",
+  "BONE": "骨头",
+  "BOOK": "书",
+  "BOOKCASE": "书柜",
+  "BOOST": "促进；提高",
+  "BORED": "无聊的；厌倦的",
+  "BORING": "无聊的；乏味的",
+  "BORN": "出生；天生的",
+  "BORROW": "借",
+  "BOSS": "老板；上司",
+  "BOTH": "两者都",
+  "BOTHER": "费心；花费精力 (做某事)",
+  "BOTTLE": "瓶子",
+  "BOTTOM": "底部",
+  "BOULDERING": "攀岩",
+  "BOW": "鞠躬",
+  "BOWL": "碗",
+  "BOX": "盒子；箱子",
+  "BOXING": "拳击",
+  "BOY": "男孩",
+  "BRAIN": "大脑",
+  "BRANCH": "树枝；分支",
+  "BRAVE": "勇敢的；勇敢面对",
+  "BRAZIL": "巴西",
+  "BREAD": "面包",
+  "BREAK": "休息；破碎",
+  "BREAKFAST": "早餐",
+  "BREATH": "气息；一口气",
+  "BREEZE": "微风；秋风",
+  "BRIDGE": "桥",
+  "BRIGHT": "明亮的；鲜艳的",
+  "BRIGHTLY": "明亮地",
+  "BRIGHTNESS": "亮度",
+  "BRING": "带来",
+  "BRITAIN": "不列颠",
+  "BRITISH": "英国的；英国人",
+  "BRONZE": "青铜",
+  "BROTHER": "哥哥；弟弟",
+  "BROWN": "棕色",
+  "BRUISED": "有瘀伤的",
+  "BRUNO": "布鲁诺",
+  "BRUSH": "刷",
+  "BRUSHSTROKE": "一笔；一画",
+  "BUDGET": "预算",
+  "BUILD": "建造；创建",
+  "BUILDING": "建筑物",
+  "BULB": "电灯泡",
+  "BULLY": "霸凌；恶霸",
+  "BUMP": "碰；撞",
+  "BURN": "燃烧；烧伤",
+  "BURST": "冲；迸发；爆发",
+  "BURY": "覆盖；埋葬",
+  "BUSH": "灌木",
+  "BUSINESS": "生意；商业",
+  "BUSINESSMAN": "商人；企业家",
+  "BUSY": "忙碌的",
+  "BUTTER": "黄油",
+  "BUTTERFLY": "蝴蝶",
+  "BUTTON": "按钮；纽扣",
+  "BUY": "买",
+  "CABBAGE": "卷心菜",
+  "CAGE": "笼子",
+  "CAIRO": "开罗",
+  "CAKE": "蛋糕",
+  "CALENDAR": "日历",
+  "CALL": "打电话",
+  "CALLIGRAPHER": "书法家",
+  "CALLIGRAPHY": "书法",
+  "CALM": "镇静的；使平静",
+  "CAMEL": "骆驼",
+  "CAMERA": "照相机",
+  "CAMP": "营地；露营",
+  "CAN": "能；会",
+  "CANADA": "加拿大",
+  "CANCEL": "取消",
+  "CANCER": "癌症",
+  "CANDLE": "蜡烛",
+  "CANDY": "糖果",
+  "CAP": "帽子",
+  "CAPITAL": "首都",
+  "CAR": "小汽车",
+  "CARD": "卡片",
+  "CARE": "照顾；关心",
+  "CAREFULLY": "仔细地",
+  "CARELESS": "粗心的",
+  "CARNIVAL": "狂欢节；嘉年华",
+  "CARROT": "胡萝卜",
+  "CARRY": "运送；承载",
+  "CARTOON": "动画片；漫画",
+  "CARVE": "雕刻",
+  "CASE": "情况；事实",
+  "CASH": "现金；兑现",
+  "CAT": "猫",
+  "CATCH": "接住；捕捉",
+  "CATHY": "凯茜",
+  "CAUSE": "造成",
+  "CE": "公元",
+  "CELEBRATE": "庆祝",
+  "CELEBRATION": "庆祝活动",
+  "CENT": "分；分币",
+  "CENTRAL": "中心的",
+  "CENTRE": "中心",
+  "CENTURY": "世纪",
+  "CEREMONY": "典礼",
+  "CERTAIN": "某些；确定的",
+  "CERTAINLY": "当然",
+  "CHAIN": "链条",
+  "CHAIR": "椅子",
+  "CHALK": "粉笔",
+  "CHALLENGE": "挑战",
+  "CHALLENGING": "有挑战性的",
+  "CHAMPION": "冠军",
+  "CHANCE": "机会；可能性",
+  "CHANGE": "改变",
+  "CHANGEABLE": "易变的",
+  "CHARACTER": "人物；性格",
+  "CHARACTERISTIC": "特征；独特的",
+  "CHARITY": "慈善机构",
+  "CHAT": "闲聊",
+  "CHEAP": "便宜的",
+  "CHEAT": "欺骗；作弊",
+  "CHECK": "检查；查看",
+  "CHEEK": "脸颊",
+  "CHEER": "欢呼；加油",
+  "CHEERS": "干杯；再见",
+  "CHEESE": "奶酪",
+  "CHEETAH": "猎豹",
+  "CHEMICAL": "化学制品；化学品；adj. 化学的",
+  "CHEMIST": "化学家",
+  "CHEMISTRY": "化学",
+  "CHERISH": "珍视；珍爱",
+  "CHESS": "国际象棋",
+  "CHICKEN": "鸡；鸡肉",
+  "CHIEF": "首席的；首领",
+  "CHILD": "孩子",
+  "CHILDHOOD": "童年",
+  "CHINA": "中国",
+  "CHINESE": "语文；中文",
+  "CHIP": "炸薯条",
+  "CHOCOLATE": "巧克力",
+  "CHOICE": "选择",
+  "CHOOSE": "选择",
+  "CHOPSTICK": "筷子",
+  "CHORE": "家务活",
+  "CHRISTMAS": "圣诞节",
+  "CINEMA": "电影院",
+  "CINNAMON": "肉桂",
+  "CIRCLE": "圈出；圆圈",
+  "CITIZEN": "市民",
+  "CITY": "城市",
+  "CIVILIZATION": "文明",
+  "CLARICE": "克拉丽斯",
+  "CLARK": "克拉克",
+  "CLASS": "班级；课",
+  "CLASSIC": "经典作品；古典的",
+  "CLASSICAL": "古典音乐的",
+  "CLASSMATE": "同班同学",
+  "CLASSROOM": "教室",
+  "CLAUSE": "从句",
+  "CLAY": "黏土",
+  "CLEAN": "打扫；干净的",
+  "CLEANER": "清洁工",
+  "CLEAR": "清楚的；清理",
+  "CLEARLY": "清楚地",
+  "CLEVER": "聪明的",
+  "CLICK": "点击",
+  "CLIFF": "悬崖",
+  "CLIMATE": "气候",
+  "CLIMAX": "高潮",
+  "CLIMB": "爬；攀登",
+  "CLIMBER": "登山者",
+  "CLOCK": "时钟",
+  "CLOSE": "关闭",
+  "CLOSED": "关着的",
+  "CLOSING": "结尾的；结束的",
+  "CLOTH": "布",
+  "CLOTHES": "衣服",
+  "CLOTHING": "衣物；服装",
+  "CLOUD": "云",
+  "CLOUDY": "多云的",
+  "CLUB": "俱乐部；社团",
+  "COACH": "教练",
+  "COAST": "海岸",
+  "COAT": "外套",
+  "COCO": "科科",
+  "COCONUT": "椰子",
+  "COFFEE": "咖啡",
+  "COIN": "硬币",
+  "COLD": "冷的",
+  "COLIN": "科林",
+  "COLLECT": "收集",
+  "COLLECTION": "收集物",
+  "COLLEGE": "学院；大学",
+  "COLOUR": "颜色",
+  "COLOURFUL": "色彩丰富的",
+  "COMBINE": "(使)结合；(使)组合",
+  "COMFORTABLE": "舒适的",
+  "COMMENT": "评论",
+  "COMMON": "共同的",
+  "COMMONLY": "通常；一般",
+  "COMMUNICATE": "交流；沟通",
+  "COMMUNICATION": "交流",
+  "COMMUNITY": "社区",
+  "COMPANY": "公司；陪伴",
+  "COMPARE": "比较",
+  "COMPASS": "罗盘；指南针",
+  "COMPETE": "竞争；比赛",
+  "COMPETITION": "比赛",
+  "COMPLETE": "完成；完全的",
+  "COMPLETELY": "完全地",
+  "COMPLEX": "复杂的",
+  "COMPOSER": "作曲家",
+  "COMPOUND": "复合的；n. 复合词；混合物",
+  "COMPUTER": "电脑",
+  "CONCERT": "音乐会",
+  "CONCLUSION": "结论；总结",
+  "CONDITION": "条件；环境",
+  "CONFIDENCE": "信心；信任",
+  "CONFIDENT": "自信的",
+  "CONFUCIUS": "孔子",
+  "CONFUSED": "困惑的",
+  "CONFUSING": "令人困惑的",
+  "CONGRATULATE": "祝贺",
+  "CONGRATULATION": "祝贺",
+  "CONGRATULATIONS": "祝贺！",
+  "CONNECT": "连接",
+  "CONNECTED": "相连的；相关的",
+  "CONNECTION": "联系",
+  "CONSIDER": "考虑；认为",
+  "CONTACT": "联系",
+  "CONTINUE": "继续；持续",
+  "CONTINUOUS": "持续的；连续的",
+  "CONTRIBUTION": "贡献；捐款",
+  "CONTROL": "控制",
+  "CONVENIENT": "方便的",
+  "CONVERSATION": "对话",
+  "COOK": "做饭",
+  "COOKIE": "曲奇饼",
+  "COOL": "酷的；凉爽的",
+  "COOPER": "库珀",
+  "COOPERATE": "合作",
+  "COPY": "模仿；复制；n. 复制件",
+  "CORAL": "珊瑚",
+  "CORN": "玉米；谷物",
+  "CORNER": "角落",
+  "CORRECT": "正确的",
+  "CORRECTLY": "正确地",
+  "COST": "费用；代价",
+  "COSTUME": "戏装；服装",
+  "COTTON": "棉；棉花；棉织物",
+  "COUGH": "咳嗽",
+  "COULD": "可以；可能",
+  "COUNT": "数数",
+  "COUNTRY": "国家",
+  "COUNTRYSIDE": "乡村",
+  "COUPLE": "夫妻；情侣",
+  "COUPLET": "对联",
+  "COURAGE": "勇气",
+  "COUSIN": "堂（表）兄弟姐妹",
+  "COVER": "遮盖；封皮",
+  "COW": "奶牛",
+  "CRAFT": "工艺；飞行器",
+  "CRAVEN": "克雷文",
+  "CRAWL": "爬行",
+  "CRAZY": "疯狂的",
+  "CREAM": "奶油；护肤霜",
+  "CREATE": "创造",
+  "CREATION": "创造；作品",
+  "CREATIVE": "有创造力的",
+  "CREATIVITY": "创造力",
+  "CROSS": "穿过；交叉",
+  "CROWD": "人群；观众",
+  "CROWDED": "拥挤的",
+  "CRUST": "酥皮；面包皮",
+  "CRY": "哭",
+  "CUBIC": "立方的",
+  "CUCUMBER": "黄瓜",
+  "CULTURAL": "文化的",
+  "CULTURE": "文化",
+  "CUP": "杯子；一杯",
+  "CURE": "疗法；治愈",
+  "CURIOSITY": "好奇心",
+  "CURIOUS": "好奇的",
+  "CURRY": "咖喱",
+  "CUSTOM": "习俗",
+  "CUSTOMER": "顾客",
+  "CUT": "切",
+  "CUTE": "可爱的",
+  "DAD": "爸爸",
+  "DAILY": "每日的",
+  "DANCE": "跳舞",
+  "DANGER": "危险",
+  "DANGEROUS": "危险的",
+  "DARE": "敢",
+  "DARK": "昏暗的；深色的",
+  "DARLING": "亲爱的",
+  "DATE": "日期；约会",
+  "DAUGHTER": "女儿",
+  "DAVE": "戴夫",
+  "DAVID": "戴维",
+  "DAVIS": "戴维斯",
+  "DAYTIME": "白天",
+  "DEAD": "死的；不运行的",
+  "DEAF": "聋的",
+  "DEAL": "交易；对付",
+  "DEAR": "亲爱的",
+  "DEATH": "死亡；毁灭",
+  "DEBBIE": "黛比",
+  "DECEMBER": "十二月",
+  "DECIDE": "决定",
+  "DECISION": "决定",
+  "DECORATE": "装饰",
+  "DEEP": "深的",
+  "DEEPLY": "深深地；非常",
+  "DEER": "鹿",
+  "DEFEAT": "击败",
+  "DEGREE": "度；程度",
+  "DELICIOUS": "美味的",
+  "DENTIST": "牙医",
+  "DEPEND": "取决于；依靠",
+  "DEPTH": "深度",
+  "DESCRIBE": "描述；形容",
+  "DESCRIPTION": "描述",
+  "DESERT": "沙漠",
+  "DESIGN": "设计",
+  "DESIGNER": "设计师",
+  "DESK": "书桌",
+  "DESTROY": "摧毁",
+  "DETAIL": "细节",
+  "DETECTIVE": "侦探",
+  "DETERMINED": "坚定的；有决心的",
+  "DEVELOP": "发展；增强",
+  "DEVELOPMENT": "发展",
+  "DIALOGUE": "对话",
+  "DIANA": "戴安娜",
+  "DIARY": "日记",
+  "DICKON": "迪康",
+  "DICTIONARY": "词典",
+  "DIE": "死；消失",
+  "DIET": "饮食",
+  "DIFFERENCE": "差别",
+  "DIFFERENT": "不同的",
+  "DIFFERENTLY": "不同地",
+  "DIFFICULTY": "困难",
+  "DIG": "挖（土）；掘（地）",
+  "DIGITAL": "数字的",
+  "DILIGENCE": "勤勉；勤奋",
+  "DINNER": "晚饭；正餐",
+  "DIRECT": "指路；指挥",
+  "DIRECTION": "方向",
+  "DIRECTOR": "导演；主任",
+  "DIRT": "泥土",
+  "DIRTY": "脏的",
+  "DISAPPEAR": "消失",
+  "DISAPPOINT": "使失望",
+  "DISAPPOINTED": "失望的",
+  "DISASTER": "灾难；不幸",
+  "DISCOVER": "发现",
+  "DISCOVERY": "发现",
+  "DISCUSS": "讨论",
+  "DISCUSSION": "讨论",
+  "DISEASE": "疾病",
+  "DISH": "一道菜；盘子",
+  "DISPOSAL": "丢弃；清理",
+  "DISTANCE": "距离",
+  "DISTURB": "打扰；使焦虑",
+  "DIVE": "潜水；跳水",
+  "DIVIDE": "分成",
+  "DOCTOR": "医生",
+  "DOG": "狗",
+  "DOLL": "玩偶",
+  "DOLLAR": "元 (英国、加拿大等国的货币单位)",
+  "DOLPHIN": "海豚",
+  "DONATE": "捐赠",
+  "DONATION": "捐赠",
+  "DOOR": "门",
+  "DOUBLE": "双打；两倍",
+  "DOUBT": "怀疑",
+  "DOWNLOAD": "下载",
+  "DR": "博士；医生",
+  "DRAGON": "龙",
+  "DRAMA": "戏剧",
+  "DRAMATIC": "激动人心的",
+  "DRAW": "画",
+  "DRAWER": "抽屉",
+  "DREAM": "梦想；做梦",
+  "DRESS": "连衣裙",
+  "DRINK": "饮料",
+  "DRIVE": "开车；驾驶",
+  "DRIVER": "司机",
+  "DROP": "运送；落下",
+  "DROUGHT": "旱灾",
+  "DROWN": "淹死",
+  "DRUM": "鼓",
+  "DRY": "干的",
+  "DUCK": "鸭子",
+  "DUCKLING": "小鸭",
+  "DUMPLING": "饺子",
+  "DURING": "在……期间",
+  "DUST": "尘土；v. 擦去",
+  "DUTY": "值班；职责",
+  "DYNASTY": "朝代",
+  "EACH": "每个；各自",
+  "EAGLE": "鹰",
+  "EAR": "耳朵",
+  "EARLY": "早的；提前的",
+  "EARTH": "地球",
+  "EARTHQUAKE": "地震",
+  "EASE": "轻松；自在",
+  "EASILY": "容易地",
+  "EAST": "东方；东部",
+  "EASTERN": "东部的；东方的",
+  "EASY": "容易的",
+  "EAT": "吃",
+  "ECONOMIC": "经济的",
+  "ECOSYSTEM": "生态系统",
+  "EDUCATION": "教育",
+  "EDWARD": "爱德华",
+  "EFFECT": "影响；结果",
+  "EFFECTIVE": "有效的",
+  "EFFICIENT": "高效的",
+  "EFFICIENTLY": "高效地",
+  "EFFORT": "努力",
+  "EGG": "鸡蛋",
+  "EGYPT": "埃及",
+  "EGYPTIAN": "埃及的；埃及人的；n. 埃及人",
+  "EIGHT": "八",
+  "EIGHTEEN": "十八",
+  "EITHER": "也",
+  "ELBOW": "肘部",
+  "ELDER": "年长的",
+  "ELDERLY": "年长的",
+  "ELECTRIC": "电的；令人激动的",
+  "ELECTRICITY": "电",
+  "ELECTRONIC": "电子的",
+  "ELEPHANT": "大象",
+  "ELEVEN": "十一",
+  "ELLA": "埃拉",
+  "ELSE": "别的；其他的",
+  "EMAIL": "电子邮件",
+  "EMBARRASSED": "尴尬的",
+  "EMBARRASSING": "令人难堪的",
+  "EMERGENCY": "紧急情况",
+  "EMMA": "埃玛",
+  "EMOTION": "情绪",
+  "EMOTIONAL": "情感的",
+  "EMPEROR": "皇帝",
+  "EMPRESS": "女皇；皇后",
+  "EMPTY": "空的；倒空",
+  "ENCOURAGE": "鼓励",
+  "ENCOURAGEMENT": "鼓舞；鼓励",
+  "END": "结束；末尾",
+  "ENEMY": "敌人",
+  "ENERGETIC": "精力充沛的",
+  "ENERGY": "能源",
+  "ENGINE": "发动机",
+  "ENGINEER": "工程师",
+  "ENGLISH": "英语；英国的",
+  "ENJOY": "享受；喜欢",
+  "ENJOYABLE": "有乐趣的",
+  "ENOUGH": "足够的",
+  "ENTER": "进入",
+  "ENTRY": "一则日记；入口",
+  "ENVIRONMENT": "环境",
+  "ENVIRONMENTAL": "自然环境的；生态环境的",
+  "EQUALLY": "平等地；同样地",
+  "ERA": "时代；年代",
+  "ERASER": "橡皮",
+  "ERIC": "埃里克",
+  "ESPECIALLY": "尤其；特别",
+  "ESSAY": "文章",
+  "ETC": "等等",
+  "EUROPE": "欧洲",
+  "EVE": "前夜；前夕",
+  "EVEN": "甚至",
+  "EVENING": "晚上",
+  "EVENT": "活动；大事",
+  "EVER": "曾经",
+  "EVERYBODY": "每个人；大家",
+  "EVERYDAY": "每天的；日常的",
+  "EVERYONE": "每个人",
+  "EVERYTHING": "一切",
+  "EVERYWHERE": "到处",
+  "EVIDENCE": "证据；证明",
+  "EXACTLY": "确切地；正是如此",
+  "EXAM": "考试",
+  "EXAMPLE": "例子",
+  "EXCELLENT": "优秀的",
+  "EXCEPT": "除……之外",
+  "EXCHANGE": "交换",
+  "EXCITED": "兴奋的",
+  "EXCITING": "令人兴奋的",
+  "EXCUSE": "原谅",
+  "EXERCISE": "锻炼",
+  "EXHIBITION": "展览",
+  "EXOPLANET": "系外行星",
+  "EXPECT": "预料；期待",
+  "EXPECTATION": "期望",
+  "EXPENSIVE": "昂贵的",
+  "EXPERIENCE": "经历；经验",
+  "EXPERIMENT": "实验",
+  "EXPERT": "专家；熟练的",
+  "EXPLAIN": "解释",
+  "EXPLORATION": "探索",
+  "EXPLORE": "探索",
+  "EXPLORER": "探险家",
+  "EXPRESS": "表达",
+  "EXPRESSION": "表达方式",
+  "EXTINGUISHER": "灭火器",
+  "EYE": "眼睛",
+  "FACE": "脸",
+  "FACT": "事实",
+  "FACTORY": "工厂",
+  "FAIL": "失败；未能",
+  "FAILURE": "失败",
+  "FAIR": "公平的；集市",
+  "FALL": "落下",
+  "FALSE": "错误的",
+  "FAMILIAR": "熟悉的",
+  "FAMILY": "家；家庭",
+  "FAMOUS": "著名的",
+  "FAN": "风扇",
+  "FANTASTIC": "极好的",
+  "FANTASY": "幻想作品",
+  "FAR": "远的",
+  "FARAWAY": "遥远的",
+  "FARM": "农场",
+  "FARMER": "农民",
+  "FARMLAND": "耕地",
+  "FASHION": "时尚",
+  "FAST": "快的",
+  "FAT": "胖的",
+  "FATHER": "父亲",
+  "FAULT": "过错",
+  "FAVOURITE": "最喜欢的",
+  "FEAR": "恐惧；害怕",
+  "FEATHER": "羽毛",
+  "FEBRUARY": "二月",
+  "FEED": "喂；饲养",
+  "FEEDBACK": "反馈",
+  "FEEL": "觉得；感到",
+  "FEELING": "感觉；感情",
+  "FELLOW": "一同…… 的",
+  "FESTIVAL": "节日",
+  "FEVER": "发烧",
+  "FEW": "很少的",
+  "FIBRE": "纤维",
+  "FICTION": "小说",
+  "FIELD": "场地；田地",
+  "FIFTEEN": "十五",
+  "FIGHT": "战斗；打架",
+  "FIGURE": "花样；数字",
+  "FILE": "文件",
+  "FILL": "装满",
+  "FILM": "电影",
+  "FINAL": "最后的；决赛",
+  "FINALLY": "最后；终于",
+  "FIND": "找到",
+  "FINE": "晴朗的",
+  "FINGER": "手指",
+  "FINISH": "完成",
+  "FINLAND": "芬兰",
+  "FINNISH": "芬兰语；芬兰的",
+  "FIRE": "火；火灾",
+  "FIREFIGHTER": "消防员",
+  "FIREMAN": "消防员",
+  "FIREWORK": "烟火；烟花",
+  "FIRST": "首先；第一",
+  "FIRSTLY": "首先",
+  "FISH": "鱼",
+  "FISHERMAN": "渔夫",
+  "FISHING": "钓鱼",
+  "FIST": "拳头",
+  "FIT": "健康的；适合",
+  "FIVE": "五",
+  "FLAG": "旗",
+  "FLAME": "火焰",
+  "FLASH": "闪光灯",
+  "FLASHCARD": "学习卡片",
+  "FLAT": "公寓",
+  "FLIGHT": "飞行；航班",
+  "FLOOD": "洪水",
+  "FLOODWATER": "洪水",
+  "FLOOR": "地板",
+  "FLORA": "弗洛拉",
+  "FLOUR": "面粉",
+  "FLOWER": "花",
+  "FLOWING": "流畅的",
+  "FLU": "流感",
+  "FLUTE": "长笛",
+  "FLY": "放（风筝）；飞",
+  "FOCUS": "集中",
+  "FOG": "雾",
+  "FOLDING": "可折叠的",
+  "FOLK": "民间的；民间音乐",
+  "FOLLOW": "遵循；听从",
+  "FOOD": "食物",
+  "FOOL": "蠢人；傻瓜；v. 欺骗",
+  "FOOT": "脚",
+  "FOOTBALL": "足球",
+  "FORCE": "强迫；力量",
+  "FOREIGN": "外国的",
+  "FOREST": "森林",
+  "FOREVER": "永远",
+  "FORGET": "忘记",
+  "FORGETFUL": "健忘的",
+  "FORGIVE": "原谅",
+  "FORK": "餐叉",
+  "FORM": "形成；形式",
+  "FORMAL": "正式的",
+  "FORUM": "论坛",
+  "FORWARD": "向前",
+  "FOUND": "创立",
+  "FOUR": "四",
+  "FOURTEEN": "十四",
+  "FOX": "狐狸",
+  "FRANCE": "法国",
+  "FRANK": "弗兰克",
+  "FRED": "弗雷德",
+  "FREE": "免费的",
+  "FREESTYLE": "自由式体育比赛",
+  "FREEZING": "极冷的",
+  "FRENCH": "法语；法国的",
+  "FRESH": "新鲜的",
+  "FRESHLY": "刚刚",
+  "FRESHWATER": "淡水的",
+  "FRIDAY": "星期五",
+  "FRIEND": "朋友",
+  "FRIENDLY": "友好的",
+  "FRIENDSHIP": "友谊",
+  "FROG": "青蛙",
+  "FROM": "来自；从",
+  "FRONT": "前面",
+  "FROTH": "泡沫",
+  "FROZEN": "冻硬的",
+  "FRUIT": "水果",
+  "FRY": "油炸；煎",
+  "FUEL": "燃料",
+  "FULL": "满的；完整的",
+  "FULLY": "完全地",
+  "FUN": "乐趣",
+  "FUNERAL": "葬礼",
+  "FUNNY": "好笑的；奇怪的",
+  "FUR": "软毛",
+  "FUTURE": "将来",
+  "FUTURIST": "未来学家",
+  "GAIN": "获得",
+  "GALA": "演出；庆典",
+  "GALAXY": "星系",
+  "GAME": "游戏",
+  "GARDEN": "花园",
+  "GAS": "气体；燃气",
+  "GATE": "门；大门",
+  "GATHER": "聚集；集合",
+  "GENERAL": "总的",
+  "GENERATION": "一代人；同龄人",
+  "GENIE": "妖怪；鬼",
+  "GENIUS": "天才",
+  "GENTLE": "温柔的",
+  "GENTLEMAN": "先生；君子",
+  "GEOGRAPHY": "地理",
+  "GEOLOGY": "地质学",
+  "GERM": "细菌",
+  "GERMAN": "德语；德国的",
+  "GERMANY": "德国",
+  "GIFT": "礼物",
+  "GIFTED": "有天赋的",
+  "GINKGO": "银杏",
+  "GIRAFFE": "长颈鹿",
+  "GIRL": "女孩",
+  "GIVE": "给",
+  "GLAD": "高兴的",
+  "GLASS": "一杯；玻璃",
+  "GLIDER": "滑翔机",
+  "GLOBAL": "全球的；全世界的",
+  "GLOVE": "手套",
+  "GLUE": "胶水；粘贴",
+  "GO": "去",
+  "GOAL": "目标",
+  "GOD": "神",
+  "GOLD": "金牌；金色",
+  "GOLDEN": "金色的",
+  "GOOD": "好的",
+  "GOODNESS": "营养；美德",
+  "GOODS": "商品",
+  "GOOSE": "鹅",
+  "GOVERNMENT": "政府",
+  "GRADE": "年级；等级",
+  "GRADUALLY": "逐渐地",
+  "GRADUATE": "毕业；n. 毕业生",
+  "GRADUATION": "毕业",
+  "GRAIN": "谷物",
+  "GRAM": "克（重量单位）",
+  "GRAMMAR": "语法",
+  "GRANDCHILD": "孙子；孙女",
+  "GRANDFATHER": "祖父；外公",
+  "GRANDMA": "奶奶；外婆",
+  "GRANDMOTHER": "祖母；外婆",
+  "GRANDPA": "爷爷；外公",
+  "GRANDPARENT": "祖父母；外祖父母",
+  "GRANDSON": "孙子；外孙",
+  "GRAPE": "葡萄",
+  "GRAPEVINE": "葡萄藤",
+  "GRAPH": "图",
+  "GRASS": "草",
+  "GRASSLAND": "草原",
+  "GRATEFUL": "感激的；表示感谢的",
+  "GREATLY": "大大地",
+  "GREECE": "希腊",
+  "GREEK": "希腊的；希腊人",
+  "GREEN": "绿色",
+  "GREENHOUSE": "温室",
+  "GREET": "问候；打招呼",
+  "GREY": "灰色的",
+  "GROUND": "地面",
+  "GROUP": "小组；群体",
+  "GROW": "生长；长大",
+  "GROWTH": "成长；增长",
+  "GUARD": "门卫；看守",
+  "GUARDIAN": "保护者；守卫者",
+  "GUESS": "猜",
+  "GUEST": "客人",
+  "GUIDANCE": "指导",
+  "GUIDE": "导游；领路",
+  "GUITAR": "吉他",
+  "GUN": "枪",
+  "GUNPOWDER": "火药",
+  "GUNSHOT": "枪声",
+  "GYM": "体育馆；健身房",
+  "HABIT": "习惯",
+  "HAIR": "头发",
+  "HAIRCUT": "理发",
+  "HALF": "一半",
+  "HALL": "礼堂；大厅",
+  "HALLA": "哈拉",
+  "HALLWAY": "走廊",
+  "HAMBURGER": "汉堡包",
+  "HAND": "手",
+  "HANDOFF": "递传",
+  "HANDSOME": "英俊的",
+  "HANG": "悬挂",
+  "HAPPEN": "发生",
+  "HAPPILY": "快乐地；高兴地",
+  "HAPPINESS": "幸福",
+  "HARD": "努力地",
+  "HARDLY": "几乎不",
+  "HARM": "伤害",
+  "HARMFUL": "有害的",
+  "HARMONY": "和谐",
+  "HARRY": "哈里；哈丽",
+  "HAS": "有（第三人称）",
+  "HAT": "帽子",
+  "HATE": "讨厌",
+  "HAVE": "有",
+  "HAWAII": "夏威夷",
+  "HE": "他",
+  "HEAD": "头",
+  "HEADACHE": "头痛",
+  "HEALTH": "健康",
+  "HEALTHILY": "健康地",
+  "HEALTHY": "健康的",
+  "HEAR": "听见",
+  "HEARING": "听力",
+  "HEART": "心脏",
+  "HEARTBEAT": "心跳",
+  "HEAT": "加热",
+  "HEATWAVE": "热浪",
+  "HEAVILY": "大量地",
+  "HEAVY": "大的；严重的",
+  "HEIGHT": "身高；高度",
+  "HELEN": "海伦",
+  "HELP": "帮助",
+  "HELPFUL": "有帮助的",
+  "HELSINKI": "赫尔辛基",
+  "HEN": "母鸡",
+  "HER": "她的；她",
+  "HERO": "英雄",
+  "HERS": "她的",
+  "HERSELF": "她自己",
+  "HEY": "嘿；喂",
+  "HIDDEN": "隐藏的；秘密的",
+  "HIDE": "躲藏；隐蔽",
+  "HIGH": "高的",
+  "HIGHLY": "非常；极",
+  "HIGHWAY": "公路",
+  "HIKE": "远足",
+  "HILL": "小山",
+  "HIM": "他",
+  "HIMSELF": "他自己",
+  "HIS": "他的",
+  "HISTORIAN": "历史学家",
+  "HISTORICAL": "历史的",
+  "HISTORY": "历史",
+  "HIT": "打；撞",
+  "HOBBY": "业余爱好",
+  "HOCKEY": "曲棍球",
+  "HOLD": "拿着",
+  "HOLE": "洞",
+  "HOLI": "(印度)洒红节",
+  "HOLIDAY": "假期",
+  "HOME": "家",
+  "HOMETOWN": "家乡",
+  "HOMEWORK": "作业",
+  "HONEST": "诚实的",
+  "HONESTLY": "真的；诚实地",
+  "HONEY": "蜂蜜",
+  "HONEYCOMB": "蜂巢",
+  "HONOUR": "荣幸；尊敬",
+  "HOPE": "希望",
+  "HOPEFULLY": "有希望地",
+  "HORN": "(羊、牛等动物的) 角",
+  "HORSE": "马",
+  "HOSPITAL": "医院",
+  "HOST": "主人；主办",
+  "HOSTESS": "女主人；女房东",
+  "HOT": "热的",
+  "HOTEL": "旅馆",
+  "HOUR": "小时",
+  "HOUSE": "房子",
+  "HOUSEWORK": "家务",
+  "HOUSING": "住房",
+  "HOWEVER": "然而",
+  "HSK": "汉语水平考试",
+  "HUG": "拥抱",
+  "HUGE": "巨大的",
+  "HUMAN": "人类；人的",
+  "HUMOUR": "幽默",
+  "HUNDREDS": "许多；大量",
+  "HUNGER": "饥饿",
+  "HUNGRY": "饿的",
+  "HUNT": "搜寻；狩猎",
+  "HUNTER": "猎人",
+  "HURT": "伤害；疼痛",
+  "HURTFUL": "伤人的",
+  "HUSBAND": "丈夫",
+  "ICE": "冰",
+  "IDEA": "主意",
+  "IDEAL": "理想的",
+  "IDIOM": "习语；成语",
+  "IF": "如果",
+  "ILL": "生病的",
+  "ILLNESS": "疾病",
+  "IMAGE": "图像；形象",
+  "IMAGINATION": "想象力",
+  "IMAGINE": "想象",
+  "IMPOLITE": "不礼貌的；粗鲁的",
+  "IMPORTANCE": "重要性",
+  "IMPORTANT": "重要的",
+  "IMPORTANTLY": "重要地",
+  "IMPOSSIBLE": "不可能的",
+  "IMPRESSION": "印象",
+  "IMPROPER": "不合适的",
+  "IMPROVE": "改善",
+  "IN": "在…里",
+  "INCLUDE": "包括",
+  "INCOME": "收入；收益",
+  "INCREASE": "增长",
+  "INDIA": "印度",
+  "INDIAN": "印度的；印度人",
+  "INDONESIA": "印度尼西亚",
+  "INDUSTRY": "行业；工业",
+  "INFLUENCE": "影响",
+  "INFORM": "通知；知会",
+  "INFORMAL": "非正式的",
+  "INFORMATION": "信息",
+  "INGREDIENT": "食材；成分",
+  "INJURY": "伤害",
+  "INK": "墨水",
+  "INSECT": "昆虫",
+  "INSIDE": "在…里面",
+  "INSPIRATION": "灵感；启发",
+  "INSPIRE": "激励",
+  "INSPIRING": "鼓舞人心的",
+  "INSTEAD": "反而；代替",
+  "INSTRUCTION": "用法说明",
+  "INSTRUCTOR": "教练",
+  "INSTRUMENT": "乐器；工具",
+  "INTELLIGENCE": "智力",
+  "INTEREST": "兴趣；业余爱好",
+  "INTERESTED": "感兴趣的",
+  "INTERESTING": "有趣的",
+  "INTERESTINGLY": "有趣地",
+  "INTERNATIONAL": "国际的",
+  "INTERNET": "互联网",
+  "INTERVIEW": "采访；面试",
+  "INTERVIEWER": "面试官；采访者",
+  "INTO": "进入",
+  "INTRODUCE": "介绍；引见",
+  "INTRODUCTION": "介绍；序言",
+  "INVENT": "发明",
+  "INVENTION": "发明；创造",
+  "INVENTOR": "发明家",
+  "INVITE": "邀请",
+  "IRELAND": "爱尔兰",
+  "ISLAND": "岛",
+  "IT": "信息技术",
+  "ITALIAN": "意大利的；意大利人",
+  "ITALY": "意大利",
+  "ITEM": "项目；条目",
+  "ITS": "它的",
+  "ITSELF": "它自己",
+  "IVORY": "象牙",
+  "JACK": "杰克",
+  "JACKET": "夹克衫",
+  "JADE": "玉；翡翠",
+  "JAMES": "詹姆斯",
+  "JANE": "简",
+  "JANUARY": "一月",
+  "JAPAN": "日本",
+  "JAPANESE": "日语；日本的；日本人",
+  "JAR": "罐子",
+  "JASON": "贾森",
+  "JAZZ": "爵士乐",
+  "JEANS": "牛仔裤",
+  "JEFF": "杰夫",
+  "JENNIFER": "珍妮弗",
+  "JENNY": "珍妮",
+  "JIM": "吉姆",
+  "JOB": "工作",
+  "JOE": "乔",
+  "JOG": "慢跑",
+  "JOHN": "约翰",
+  "JOHNNY": "约翰尼",
+  "JOIN": "参加；加入",
+  "JOKE": "笑话；开玩笑",
+  "JONES": "琼斯",
+  "JOURNEY": "旅程",
+  "JOY": "喜悦；乐趣",
+  "JOYFUL": "快乐的",
+  "JUDGE": "裁判",
+  "JUDY": "朱迪",
+  "JUICE": "果汁",
+  "JULIE": "朱莉",
+  "JULY": "七月",
+  "JUMP": "跳",
+  "JUNE": "六月",
+  "JUNIOR": "初级的；低年级的",
+  "JUST": "只是；正要",
+  "JUTE": "黄麻纤维",
+  "KAITO": "海斗",
+  "KANGAROO": "袋鼠",
+  "KATE": "凯特",
+  "KEEP": "保存；保持",
+  "KELLY": "凯莉",
+  "KENYA": "肯尼亚",
+  "KENYAN": "肯尼亚的；肯尼亚人",
+  "KEY": "钥匙；关键",
+  "KEYBOARD": "键盘；电子琴",
+  "KG": "千克",
+  "KICK": "踢",
+  "KID": "小孩",
+  "KILL": "杀死",
+  "KILO": "千克",
+  "KILOGRAMME": "公斤；千克",
+  "KILOMETRE": "千米",
+  "KIND": "友好的；善良的",
+  "KINDNESS": "善良",
+  "KING": "国王",
+  "KINGDOM": "王国",
+  "KISS": "亲吻",
+  "KITCHEN": "厨房",
+  "KITE": "风筝",
+  "KM": "千米；公里",
+  "KNEE": "膝盖",
+  "KNIFE": "刀",
+  "KNOCK": "敲 (门)；敲击；n. 敲击",
+  "KNOW": "知道",
+  "KNOWLEDGE": "知识",
+  "KOALA": "考拉",
+  "KUKULKAN": "库库尔坎",
+  "LAB": "实验室",
+  "LACK": "缺乏",
+  "LADDER": "梯子",
+  "LADY": "女士",
+  "LAKE": "湖",
+  "LAMP": "台灯",
+  "LAND": "陆地；降落",
+  "LANDFILL": "垃圾填埋地 (或场)；垃圾填埋",
+  "LANDSCAPE": "风景",
+  "LANDSLIDE": "滑坡",
+  "LANGUAGE": "语言",
+  "LANTERN": "灯笼；提灯",
+  "LAPTOP": "笔记本电脑",
+  "LARGE": "大号的",
+  "LAST": "最后的",
+  "LASTLY": "最后",
+  "LATE": "迟到；晚",
+  "LATER": "随后；后来",
+  "LAUGH": "笑",
+  "LAUNCH": "发射；发起",
+  "LAW": "法律",
+  "LAWYER": "律师",
+  "LAY": "下蛋；放置",
+  "LAYER": "层",
+  "LAZY": "懒惰的",
+  "LEAD": "带领；领先",
+  "LEADER": "领导者；领袖",
+  "LEAF": "叶子",
+  "LEARN": "学习",
+  "LEARNER": "学习者",
+  "LEAST": "最小",
+  "LEAVE": "离开；留下",
+  "LECTURE": "讲座",
+  "LEE": "李",
+  "LEFT": "左边；向左",
+  "LEG": "腿",
+  "LEMON": "柠檬",
+  "LEMONADE": "柠檬水；柠檬汽水",
+  "LEND": "借给",
+  "LENGTH": "长度；时长",
+  "LENNOX": "伦诺克斯",
+  "LESS": "更少的",
+  "LESSON": "课",
+  "LETTER": "信；函",
+  "LEVEL": "水平；高度",
+  "LHASA": "拉萨",
+  "LIBRARIAN": "图书管理员",
+  "LIBRARY": "图书馆",
+  "LIE": "撒谎；谎言",
+  "LIFE": "生活；生命",
+  "LIFELIKE": "生动的，逼真的",
+  "LIFELONG": "终身的；毕生的",
+  "LIFETIME": "一生",
+  "LIFT": "搭便车；电梯",
+  "LIGHT": "灯",
+  "LIGHTNING": "闪电",
+  "LIKE": "喜欢",
+  "LIKELY": "可能的",
+  "LILY": "莉莉",
+  "LINDA": "琳达",
+  "LINE": "队伍；线",
+  "LINING": "衬里",
+  "LINK": "交通路线；连接",
+  "LION": "狮子",
+  "LIQUID": "液体",
+  "LISA": "莉萨",
+  "LIST": "清单",
+  "LISTEN": "听",
+  "LISTENER": "听者",
+  "LITERARY": "文学的",
+  "LITERATURE": "文学；文献",
+  "LITTER": "垃圾",
+  "LITTLE": "一点；少许",
+  "LIVE": "居住",
+  "LIVELY": "生机勃勃的",
+  "LOCAL": "当地的",
+  "LOCATED": "位于",
+  "LOCK": "锁；锁上",
+  "LOCKER": "储物柜",
+  "LONDON": "伦敦",
+  "LONELY": "孤独的",
+  "LONG": "长的",
+  "LORRY": "卡车",
+  "LOSE": "输；丢失",
+  "LOSS": "丧失；亏损；丢失",
+  "LOST": "迷路的",
+  "LOTUS": "莲花",
+  "LOUD": "大声的；吵闹的",
+  "LOVE": "爱；喜爱",
+  "LOVELY": "可爱的；美丽的",
+  "LOVER": "爱好者",
+  "LOW": "低的；矮的",
+  "LUCA": "卢卡",
+  "LUCK": "运气",
+  "LUCKILY": "幸运地",
+  "LUCKY": "幸运的",
+  "LUCY": "露西",
+  "LUGGAGE": "行李",
+  "LUNAR": "月亮的",
+  "LUNCH": "午餐",
+  "LYRIC": "歌词",
+  "MACHINE": "机器",
+  "MAD": "生气的；疯狂的",
+  "MADAM": "女士；夫人",
+  "MAGAZINE": "杂志",
+  "MAGIC": "魔法；有魔力的",
+  "MAGICAL": "神奇的",
+  "MAIN": "主要的",
+  "MAINLY": "主要地；首要地",
+  "MAKE": "做；制作",
+  "MALAYSIA": "马来西亚",
+  "MALEE": "马莉",
+  "MALL": "购物中心",
+  "MAN": "男人",
+  "MANAGE": "管理",
+  "MANAGER": "经理",
+  "MANDY": "曼迪",
+  "MANKIND": "人类",
+  "MANNED": "载人的",
+  "MANNER": "方式；礼仪",
+  "MANPOWER": "劳动力",
+  "MAP": "地图",
+  "MARATHON": "马拉松",
+  "MARBLE": "弹珠",
+  "MARCH": "三月",
+  "MARIE": "玛丽",
+  "MARK": "标记；打分",
+  "MARKET": "市场",
+  "MARRIED": "已婚的",
+  "MARRY": "结婚；娶",
+  "MARS": "火星",
+  "MARY": "玛丽",
+  "MASCOT": "吉祥物",
+  "MASH": "捣碎",
+  "MASK": "口罩",
+  "MASTER": "能手；掌握",
+  "MAT": "垫子",
+  "MATCH": "比赛",
+  "MATCHBOX": "火柴盒",
+  "MATERIAL": "材料",
+  "MATHS": "数学",
+  "MATT": "马特",
+  "MATTER": "事情；问题",
+  "MAY": "五月",
+  "MAYA": "马娅",
+  "MAYAN": "玛雅人的；玛雅语的；n. 玛雅人；玛雅语",
+  "MAYBE": "也许",
+  "ME": "我",
+  "MEAL": "一餐；饭菜",
+  "MEAN": "意思是；打算",
+  "MEANING": "意义",
+  "MEANINGFUL": "有意义的",
+  "MEASURE": "测量；措施",
+  "MEASUREMENT": "测量；数量",
+  "MEAT": "肉",
+  "MEDAL": "奖牌",
+  "MEDICAL": "医学的；医疗的",
+  "MEDICINE": "药；医学",
+  "MEDIUM": "媒介；中等的",
+  "MEETING": "会议",
+  "MELT": "融化",
+  "MEMBER": "成员；会员",
+  "MEMORIZE": "记住",
+  "MEMORY": "回忆；记忆",
+  "MENTION": "提到",
+  "MENU": "菜单",
+  "MERCI": "谢谢",
+  "MESS": "脏乱",
+  "MESSAGE": "消息",
+  "METAL": "金属",
+  "METHOD": "方法",
+  "METRE": "米",
+  "METRO": "地铁",
+  "MEXICO": "墨西哥",
+  "MICROSCOPE": "显微镜",
+  "MIDDLE": "中间",
+  "MIDNIGHT": "午夜；子夜",
+  "MIGHT": "可能",
+  "MIKE": "迈克",
+  "MILE": "英里",
+  "MILK": "牛奶",
+  "MILLER": "米勒",
+  "MIND": "头脑；心思",
+  "MINDSET": "思维模式",
+  "MINE": "我的",
+  "MINUTE": "分钟",
+  "MIRACLE": "奇迹",
+  "MIRROR": "镜子",
+  "MISS": "小姐；老师",
+  "MISSING": "失踪的；丢失的",
+  "MISSION": "任务；使命",
+  "MISTAKE": "错误",
+  "MISUNDERSTANDING": "误解",
+  "MIX": "混合",
+  "MIXTURE": "混合物",
+  "MM": "嗯",
+  "MOBILE": "可移动的",
+  "MODEL": "做模型；模拟；n. 模特、模型",
+  "MODERN": "现代的",
+  "MOMBASA": "蒙巴萨",
+  "MOMENT": "片刻；时刻",
+  "MONDAY": "星期一",
+  "MONEY": "钱",
+  "MONKEY": "猴子",
+  "MONTH": "月份",
+  "MOON": "月亮",
+  "MOONCAKE": "月饼",
+  "MORE": "更多",
+  "MOSCOW": "莫斯科",
+  "MOSS": "苔藓",
+  "MOST": "大多数；最",
+  "MOTHER": "母亲",
+  "MOTTO": "口号；格言",
+  "MOUNT": "山",
+  "MOUNTAIN": "高山",
+  "MOUSE": "老鼠",
+  "MOUTH": "嘴",
+  "MOVE": "搬家；移动",
+  "MOVEMENT": "运动；活动",
+  "MOVIE": "电影",
+  "MR": "先生",
+  "MRS": "太太",
+  "MS": "女士",
+  "MUCH": "许多；非常",
+  "MUM": "妈妈",
+  "MUMMY": "木乃伊；(儿语) 妈妈",
+  "MUSEUM": "博物馆",
+  "MUSHROOM": "蘑菇",
+  "MUSIC": "音乐",
+  "MUSICAL": "音乐的；有音乐天赋的",
+  "MUSICIAN": "音乐家",
+  "MUST": "必须",
+  "MUTTON": "羊肉",
+  "MYSELF": "我自己",
+  "MYSTERIOUS": "神秘的",
+  "MYSTERY": "悬疑小说；神秘的事物",
+  "NAIROBI": "内罗毕",
+  "NAMASTE": "合十礼问候语",
+  "NAME": "名字",
+  "NANCY": "南希",
+  "NARROW": "狭窄的",
+  "NATION": "国家；民族",
+  "NATIONAL": "国家的；民族的",
+  "NATURAL": "自然的",
+  "NATURE": "大自然",
+  "NAUGHTY": "淘气的",
+  "NAZI": "纳粹分子",
+  "NEARBY": "附近的",
+  "NEARLY": "几乎",
+  "NECESSARY": "必要的",
+  "NECK": "脖子",
+  "NEED": "需要",
+  "NEGATIVE": "消极的；否定的",
+  "NEIGHBOUR": "邻居",
+  "NEIGHBOURHOOD": "街区；附近",
+  "NEITHER": "两者都不；也不",
+  "NERVOUS": "紧张的；焦虑的",
+  "NERVOUSLY": "紧张地",
+  "NET": "网",
+  "NETHERLANDS": "荷兰",
+  "NEVER": "从不",
+  "NEW": "新的",
+  "NEWS": "新闻；消息",
+  "NEWSLETTER": "简讯",
+  "NEWSPAPER": "报纸",
+  "NEXT": "紧邻",
+  "NICE": "好的；友好的",
+  "NICELY": "漂亮地；愉快地",
+  "NIGHT": "夜晚",
+  "NINE": "九",
+  "NINETEEN": "十九",
+  "NOBODY": "没有人",
+  "NOD": "点头",
+  "NOISE": "声音",
+  "NOISY": "喧闹的；吵闹的",
+  "NONE": "没有一个；毫无",
+  "NOODLE": "面条",
+  "NOON": "中午",
+  "NOR": "也不",
+  "NORMAL": "正常的",
+  "NORTH": "北方；北部",
+  "NORTHEAST": "东北",
+  "NORTHEASTERN": "东北的",
+  "NORTHERN": "北部的",
+  "NOSE": "鼻子",
+  "NOSEBLEED": "流鼻血",
+  "NOTE": "便条",
+  "NOTEBOOK": "笔记本；笔记本电脑",
+  "NOTHING": "什么也没有",
+  "NOTICE": "通知",
+  "NOVEL": "小说",
+  "NOVEMBER": "十一月",
+  "NOW": "现在",
+  "NOWADAYS": "现在",
+  "NUMBER": "数字；号码",
+  "NURSE": "护士",
+  "NUT": "坚果",
+  "OAKLAND": "奥克兰",
+  "OBJECT": "物体；宾语",
+  "OCCASION": "场合；重大活动",
+  "OCEAN": "海洋",
+  "OCTOBER": "十月",
+  "OFFER": "提供；提议",
+  "OFFICE": "办公室",
+  "OFFICER": "官员；军官",
+  "OFFICIAL": "官员",
+  "OH": "哦；啊",
+  "OIL": "食用油；石油",
+  "OLD": "年老的；…岁",
+  "ON": "在…上",
+  "ONCE": "一次；一旦",
+  "ONE": "一",
+  "ONION": "洋葱",
+  "ONLINE": "在线的",
+  "ONLY": "只；仅",
+  "ONTO": "向；到……上",
+  "OPEN": "打开；开放",
+  "OPENING": "开篇的；开始",
+  "OPERA": "歌剧",
+  "OPERATE": "操作；运行",
+  "OPINION": "看法；意见",
+  "OPPORTUNITY": "机会",
+  "OPPOSITE": "截然相反的；对立的；n. 反面",
+  "OR": "或者",
+  "ORANGE": "橙子",
+  "ORDER": "秩序；命令",
+  "ORDINARY": "普通的",
+  "ORGANIZATION": "组织",
+  "ORGANIZE": "处理",
+  "ORGANIZED": "有条理的",
+  "ORIGINAL": "原来的；最初的",
+  "OSCAR": "奥斯卡",
+  "OTHER": "其他的；另一个",
+  "OURS": "我们的",
+  "OURSELVES": "我们自己",
+  "OUTDO": "超过",
+  "OUTDOOR": "户外的；室外的",
+  "OUTER": "外面的",
+  "OUTGOING": "外向的",
+  "OUTING": "远足；出游",
+  "OUTLINE": "提纲；概述",
+  "OUTSIDE": "在……外面；外面的",
+  "OVEN": "烤箱",
+  "OVER": "在…那边",
+  "OWN": "自己的",
+  "OWNER": "主人；所有者",
+  "PACK": "打包；收拾",
+  "PACKAGE": "把…… 包装好；n. 包，包装好的东西",
+  "PACKET": "小件包装；小袋",
+  "PAIN": "疼痛；痛苦",
+  "PAINFUL": "痛苦的；疼痛的",
+  "PAINT": "用颜料画；油漆",
+  "PAINTER": "画家；油漆匠",
+  "PAINTING": "绘画；油画",
+  "PAIR": "一条；一副",
+  "PALACE": "宫殿",
+  "PALE": "苍白的；白皙的",
+  "PALM": "手掌",
+  "PAN": "平底锅；烤盘",
+  "PANCAKE": "烙饼；薄饼",
+  "PANDA": "熊猫",
+  "PANIC": "惊慌",
+  "PAPER": "纸",
+  "PAPERMAKING": "造纸术；造纸业",
+  "PARADE": "游行；阅兵",
+  "PARAGRAPH": "段落",
+  "PARDON": "原谅；请再说一遍",
+  "PARENT": "父亲或母亲",
+  "PARIS": "巴黎",
+  "PARK": "公园",
+  "PARROT": "鹦鹉",
+  "PART": "部分",
+  "PARTNER": "搭档；同伴",
+  "PARTY": "聚会",
+  "PASS": "递；给",
+  "PASSAGE": "段落；走廊",
+  "PASSENGER": "乘客",
+  "PASSION": "激情；热爱",
+  "PASSPORT": "护照",
+  "PASSWORD": "密码",
+  "PAST": "过去；在……之后",
+  "PASTE": "粘贴",
+  "PATH": "路线；道路",
+  "PATIENCE": "耐心；忍耐力",
+  "PATIENT": "病人；有耐心的",
+  "PAULINE": "保利娜",
+  "PAUPER": "乞丐；贫民",
+  "PAY": "付钱",
+  "PE": "体育课",
+  "PEA": "豌豆",
+  "PEACE": "和平",
+  "PEAK": "山顶",
+  "PEANUT": "花生",
+  "PEAR": "梨",
+  "PEN": "钢笔",
+  "PENCIL": "铅笔",
+  "PENGUIN": "企鹅",
+  "PEONY": "牡丹；芍药",
+  "PEOPLE": "人们",
+  "PEPPER": "胡椒粉；菜椒",
+  "PER": "每",
+  "PERFECT": "完美的",
+  "PERFECTLY": "完美地；完全地",
+  "PERFORM": "表演；执行",
+  "PERFORMANCE": "演出",
+  "PERFORMER": "演奏者",
+  "PERHAPS": "也许；可能",
+  "PERIOD": "时期",
+  "PERSON": "人",
+  "PERSONAL": "个人的；私人的",
+  "PERSONALITY": "性格；品质",
+  "PERU": "秘鲁",
+  "PET": "宠物",
+  "PETER": "彼得",
+  "PHILIPPINES": "菲律宾",
+  "PHONE": "电话",
+  "PHOTO": "照片",
+  "PHOTOGRAPHER": "摄影师；拍照者",
+  "PHOTOGRAPHY": "摄影",
+  "PHUKET": "普吉岛",
+  "PHYSICAL": "身体的；物质的",
+  "PHYSICIST": "物理学家",
+  "PHYSICS": "物理",
+  "PIANIST": "钢琴家",
+  "PIANO": "钢琴",
+  "PICK": "采；摘",
+  "PICNIC": "野餐",
+  "PICTURE": "图画",
+  "PIE": "馅饼",
+  "PIECE": "片；块",
+  "PIG": "猪",
+  "PIGEON": "鸽子",
+  "PILL": "药丸",
+  "PILOT": "飞行员",
+  "PINK": "粉色",
+  "PIONEER": "先驱",
+  "PIPE": "管道",
+  "PIT": "深坑；深洞；深涧",
+  "PITY": "遗憾；同情",
+  "PIZZA": "比萨",
+  "PLA": "中国人民解放军",
+  "PLACE": "地方",
+  "PLAN": "计划",
+  "PLANE": "飞机",
+  "PLANET": "行星",
+  "PLANT": "种植；植物",
+  "PLASTIC": "塑料",
+  "PLATE": "盘子",
+  "PLAY": "玩；打（球）",
+  "PLAYER": "选手；运动员",
+  "PLAYFUL": "爱玩的",
+  "PLAYGROUND": "操场",
+  "PLEASANT": "宜人的；友好的",
+  "PLEASURE": "愉快；荣幸",
+  "PLENTY": "大量",
+  "PM": "下午",
+  "POCKET": "口袋",
+  "PODCAST": "播客",
+  "POEM": "诗",
+  "POET": "诗人",
+  "POINT": "观点；要点",
+  "POLAND": "波兰",
+  "POLICEMAN": "男警察",
+  "POLICEWOMAN": "女警察",
+  "POLISH": "波兰的；波兰人",
+  "POLITE": "有礼貌的",
+  "POLLEN": "花粉",
+  "POLLINATION": "授粉",
+  "POLLUTE": "污染；弄脏",
+  "POLLUTION": "污染；污染物",
+  "POND": "池塘",
+  "POOL": "水池",
+  "POOR": "不好的；贫穷的",
+  "POP": "流行音乐",
+  "POPULAR": "受欢迎的",
+  "POPULATION": "人口",
+  "PORCELAIN": "瓷器",
+  "PORK": "猪肉",
+  "PORRIDGE": "粥",
+  "PORT": "港口城市",
+  "POSITION": "位置；安置",
+  "POSITIVE": "积极的；乐观的",
+  "POSSIBLE": "可能的；合理的",
+  "POST": "帖子；邮寄",
+  "POSTCARD": "明信片",
+  "POSTER": "海报",
+  "POSTMAN": "邮递员",
+  "POT": "锅",
+  "POTATO": "土豆",
+  "POUND": "磅 (重量单位)；镑 (货币单位)",
+  "POUR": "倾倒",
+  "POWDER": "粉末；细面",
+  "POWER": "能量",
+  "POWERFUL": "强大的；有影响力的",
+  "PRACTICAL": "实用的",
+  "PRACTICE": "练习；实践",
+  "PRACTISE": "练习",
+  "PRAISE": "赞美",
+  "PRC": "中华人民共和国",
+  "PREDICTION": "预测",
+  "PREFER": "更喜欢",
+  "PREPARATION": "准备",
+  "PREPARE": "准备",
+  "PRESENT": "礼物；展现",
+  "PRESENTATION": "演出；介绍",
+  "PRESIDENT": "(公司) 董事长；主席；总统",
+  "PRESS": "按；压",
+  "PRESSURE": "压力",
+  "PRETEND": "假装",
+  "PRETTY": "漂亮的；相当",
+  "PRICE": "价格",
+  "PRIDE": "自豪",
+  "PRIMARY": "小学的；首要的",
+  "PRINCE": "王子",
+  "PRINCESS": "公主",
+  "PRINT": "打印；印刷品",
+  "PRINTER": "打印机",
+  "PRIVATE": "私人的；注重隐私的",
+  "PRIZE": "奖；奖品",
+  "PROBABLY": "很可能；大概",
+  "PROBLEM": "问题",
+  "PROCESS": "过程",
+  "PRODUCE": "生产",
+  "PRODUCT": "产品",
+  "PRODUCTION": "生产；制作",
+  "PROFESSION": "职业；行业",
+  "PROFESSOR": "教授",
+  "PROGRAM": "编程；程序",
+  "PROGRAMMER": "程序员",
+  "PROGRESS": "进步",
+  "PROJECT": "项目",
+  "PROJECTOR": "放映机；投影仪",
+  "PROMISE": "承诺",
+  "PRONOUNCE": "发 (音)；读 (音)",
+  "PRONUNCIATION": "发音",
+  "PROPER": "恰当的",
+  "PROTECT": "保护",
+  "PROTECTION": "保护；保护物",
+  "PROUD": "自豪的；骄傲的",
+  "PROUDLY": "自豪地",
+  "PROVE": "证明",
+  "PROVIDE": "提供",
+  "PROVINCE": "省",
+  "PUBLIC": "公共的",
+  "PUBLISH": "刊登",
+  "PULL": "拔出",
+  "PUMPKIN": "南瓜",
+  "PUNISH": "惩罚",
+  "PURPLE": "紫色",
+  "PURPOSE": "目的",
+  "PURR": "发出呼噜声",
+  "PUSH": "推；鞭策",
+  "PUT": "放",
+  "PYRAMID": "金字塔",
+  "QUALITY": "品质；质量",
+  "QUARTER": "一刻钟；四分之一",
+  "QUEEN": "女王；王后",
+  "QUESTION": "问题",
+  "QUEUE": "队伍",
+  "QUICK": "迅速的",
+  "QUICKLY": "很快地",
+  "QUIET": "安静的",
+  "QUIETLY": "轻声地",
+  "QUITE": "相当；完全",
+  "RABBIT": "兔子",
+  "RACE": "赛跑",
+  "RACKET": "球拍",
+  "RADIO": "收音机；无线电",
+  "RAIL": "铁路",
+  "RAILWAY": "铁路",
+  "RAIN": "下雨；雨",
+  "RAINBOW": "彩虹",
+  "RAINCOAT": "雨衣",
+  "RAINFALL": "降雨量",
+  "RAINSTORM": "暴雨",
+  "RAINY": "下雨的",
+  "RAISE": "升起；提高",
+  "RAP": "说唱",
+  "RAPID": "迅速的",
+  "RAPIDLY": "迅速地",
+  "RARE": "稀有的；罕见的",
+  "RATHER": "相当；更确切地说",
+  "RATING": "评分；等级",
+  "RE": "关于；事由",
+  "REACH": "伸手；到达",
+  "REACT": "作出反应",
+  "READ": "读；阅读",
+  "READER": "读者；简易读物",
+  "READY": "准备好的",
+  "REAL": "真的",
+  "REALITY": "现实",
+  "REALIZE": "意识到；实现",
+  "REALLY": "真的；非常",
+  "REASON": "原因；理由",
+  "REASONABLE": "合理的；公平的",
+  "RECALL": "回想",
+  "RECEIVE": "收到",
+  "RECENT": "最近的；最新的",
+  "RECENTLY": "最近",
+  "RECIPE": "食谱；烹饪法",
+  "RECOGNIZE": "认出；认可",
+  "RECOMMEND": "推荐；建议",
+  "RECOMMENDATION": "推荐",
+  "RECORD": "记录",
+  "RECREATE": "使再现",
+  "RECYCLE": "回收利用",
+  "RED": "红色",
+  "REDUCE": "减少",
+  "REDWOOD": "红杉",
+  "REEF": "礁",
+  "REFEREE": "裁判",
+  "REFORM": "改革",
+  "REFRIGERATOR": "冰箱",
+  "REFUSE": "拒绝",
+  "REGION": "区域",
+  "REGRET": "遗憾；懊悔",
+  "REGULAR": "规律的；平常的",
+  "REHEARSAL": "排练",
+  "RELATIONSHIP": "关系",
+  "RELATIVE": "亲戚",
+  "RELAX": "放松；休息",
+  "RELAXED": "放松的；镇定的",
+  "RELAXING": "令人放松的",
+  "RELAY": "接力赛",
+  "REMAIN": "继续存在；保持不变",
+  "REMAINS": "遗迹；残留物",
+  "REMEMBER": "记得",
+  "REMIND": "提醒；使想起",
+  "REMOVE": "移除",
+  "REPAIR": "修理；修补",
+  "REPEAT": "重复",
+  "REPLACE": "取代",
+  "REPLY": "回复",
+  "REPORT": "报道；汇报",
+  "REPORTER": "记者",
+  "REQUIRE": "要求；需要",
+  "RESCUE": "救援",
+  "RESEARCH": "研究；调查",
+  "RESEARCHER": "研究员",
+  "RESOLUTION": "决心；决定",
+  "RESOURCE": "资源",
+  "RESPECT": "尊敬",
+  "RESPONSIBLE": "有责任的",
+  "REST": "休息",
+  "RESTAURANT": "餐馆",
+  "RESULT": "结果；后果",
+  "RETELL": "复述",
+  "RETURN": "归还；返回",
+  "REUNION": "团聚；重逢",
+  "REUNITE": "(使) 再次团聚",
+  "REUSE": "重复使用",
+  "REVIEW": "复习；回顾",
+  "RHYTHM": "节奏",
+  "RICE": "米饭",
+  "RICH": "富有的；富含……的",
+  "RICK": "里克",
+  "RIDE": "骑",
+  "RIGHT": "对的",
+  "RING": "响；打电话",
+  "RISE": "起床；升起",
+  "RISK": "风险；冒险",
+  "RISKY": "危险的",
+  "RIVER": "河",
+  "RIVERBANK": "河岸；河堤",
+  "ROAD": "道路",
+  "ROBERT": "罗伯特",
+  "ROBOT": "机器人",
+  "ROBOTICS": "机器人学",
+  "ROCK": "岩石",
+  "ROCKET": "火箭",
+  "ROLE": "作用；角色",
+  "ROLL": "翻滚",
+  "ROMAN": "罗马的；罗马人",
+  "ROMANTIC": "浪漫的",
+  "ROOF": "屋顶",
+  "ROOM": "房间",
+  "ROOT": "根",
+  "ROPE": "绳子",
+  "ROSE": "罗丝",
+  "ROUGH": "崎岖的",
+  "ROUND": "圆的",
+  "ROUTINE": "常规",
+  "ROVER": "探测器",
+  "ROW": "划（船）；n. 一排，一列",
+  "RUB": "摩擦；揉",
+  "RUBBISH": "垃圾",
+  "RUDE": "粗鲁的",
+  "RULE": "规则",
+  "RULER": "尺子",
+  "RUN": "跑",
+  "RUNNER": "赛跑者",
+  "RUNNY": "流鼻涕的；流眼泪的",
+  "RUSH": "冲",
+  "RUSSIA": "俄罗斯",
+  "RUSSIAN": "俄罗斯的；俄罗斯人",
+  "SAD": "难过的",
+  "SADLY": "伤心地；遗憾地",
+  "SADNESS": "悲伤",
+  "SAFE": "安全的",
+  "SAFEGUARD": "保护",
+  "SAFETY": "安全",
+  "SALAD": "沙拉",
+  "SALE": "特价销售",
+  "SALLY": "萨莉",
+  "SALT": "盐",
+  "SAM": "萨姆",
+  "SAMBA": "桑巴舞",
+  "SAME": "相同的",
+  "SAND": "沙子",
+  "SANDSTORM": "沙尘暴",
+  "SANDWICH": "三明治",
+  "SANDY": "多沙的",
+  "SARAH": "萨拉",
+  "SATELLITE": "人造卫星",
+  "SATISFY": "使满意",
+  "SATURDAY": "星期六",
+  "SAVE": "拯救；保存",
+  "SAY": "说",
+  "SAYING": "谚语",
+  "SCARE": "惊吓；使害怕",
+  "SCARED": "害怕的",
+  "SCARF": "围巾",
+  "SCARY": "吓人的",
+  "SCENE": "景色；情景",
+  "SCENERY": "风景",
+  "SCHOOL": "学校",
+  "SCHOOLBAG": "书包",
+  "SCHOOLGIRL": "女学生",
+  "SCHOOLMATE": "同学",
+  "SCHOOLWORK": "学校作业",
+  "SCIENCE": "科学",
+  "SCIENTIFIC": "科学的",
+  "SCIENTIST": "科学家",
+  "SCISSORS": "剪刀",
+  "SCORE": "得分；比分",
+  "SCOTLAND": "苏格兰",
+  "SCOTTISH": "苏格兰的；苏格兰人的",
+  "SCREAM": "尖叫",
+  "SCREEN": "屏幕；银幕",
+  "SCULPTOR": "雕塑家",
+  "SEA": "大海",
+  "SEAFOOD": "海鲜",
+  "SEARCH": "寻找",
+  "SEASON": "季节",
+  "SEAT": "座位",
+  "SEATTLE": "西雅图",
+  "SECOND": "秒（时间单位）；第二（的）",
+  "SECONDLY": "其次",
+  "SECRET": "秘密；诀窍",
+  "SECRETLY": "秘密地",
+  "SECTION": "部分；地区",
+  "SECURITY": "安全；保安",
+  "SEE": "看见",
+  "SEED": "种子",
+  "SEEM": "似乎",
+  "SELDOM": "很少",
+  "SELFISH": "自私的",
+  "SELL": "卖",
+  "SEND": "寄；发送",
+  "SENIOR": "高级别的；年纪大的",
+  "SENSE": "感觉；意识到",
+  "SENTENCE": "句子；判决",
+  "SEPARATE": "单独的；分开",
+  "SEPTEMBER": "九月",
+  "SERIOUS": "严肃的；严重的",
+  "SERIOUSLY": "认真地；严肃地",
+  "SERVE": "提供；服务",
+  "SERVICE": "服务",
+  "SERVING": "分菜用的；一份",
+  "SET": "使处于某种状况",
+  "SEVEN": "七",
+  "SEVENTEEN": "十七",
+  "SEVERAL": "几个；一些",
+  "SHADOW": "影子；阴影",
+  "SHAKE": "握手；摇动",
+  "SHALL": "将要；将会",
+  "SHAME": "让人遗憾的事；羞愧",
+  "SHAPE": "形状；塑造",
+  "SHARE": "分享",
+  "SHARK": "鲨鱼",
+  "SHE": "她",
+  "SHEEP": "羊",
+  "SHELF": "架子",
+  "SHELTER": "庇护所",
+  "SHH": "嘘",
+  "SHINE": "发光",
+  "SHIP": "轮船",
+  "SHIRT": "衬衫",
+  "SHOCK": "震惊",
+  "SHOCKED": "震惊的",
+  "SHOE": "鞋",
+  "SHOOT": "幼苗；嫩芽",
+  "SHOP": "商店",
+  "SHORT": "短的；矮的",
+  "SHORTAGE": "短缺",
+  "SHORTS": "短裤",
+  "SHOULD": "应该",
+  "SHOULDER": "肩膀",
+  "SHOUT": "大声喊",
+  "SHOW": "节目",
+  "SHOWER": "淋浴",
+  "SHRIMP": "虾",
+  "SHUT": "关闭；合上",
+  "SHUTTLECOCK": "羽毛球",
+  "SHY": "害羞的",
+  "SIBERIA": "西伯利亚",
+  "SICK": "恶心的；生病的",
+  "SIDE": "一边；一面",
+  "SIGHT": "名胜；风景",
+  "SIGN": "标志",
+  "SILENT": "不说话的；沉默的",
+  "SILK": "丝绸",
+  "SILLY": "愚蠢的",
+  "SILVER": "银色的；银",
+  "SIMILAR": "相似的",
+  "SIMILARITY": "相似之处",
+  "SIMPLE": "简单的；朴素的",
+  "SIMPLY": "仅仅；简单地",
+  "SINCE": "自从；既然",
+  "SINCERE": "真诚的",
+  "SINCERELY": "真诚地",
+  "SING": "唱歌",
+  "SINGAPORE": "新加坡",
+  "SINGER": "歌手",
+  "SINGLE": "单个的；单身的",
+  "SIR": "先生",
+  "SISTER": "姐姐；妹妹",
+  "SIT": "坐",
+  "SITE": "场所；地方",
+  "SITUATION": "情况",
+  "SIX": "六",
+  "SIXTEEN": "十六",
+  "SIZE": "尺码",
+  "SKATE": "滑冰",
+  "SKATEBOARD": "滑板",
+  "SKATEBOARDING": "滑板运动",
+  "SKI": "滑雪",
+  "SKILL": "技能",
+  "SKILLED": "有效能的；熟练的",
+  "SKIN": "皮肤；皮",
+  "SKIRT": "裙子",
+  "SKY": "天空",
+  "SLEEP": "睡觉",
+  "SLEEPY": "困倦的",
+  "SLICE": "薄片；切片",
+  "SLIM": "苗条的；薄的",
+  "SLOW": "慢的",
+  "SLOWLY": "缓慢地",
+  "SMALL": "小的",
+  "SMART": "聪明的；智能的",
+  "SMELL": "闻",
+  "SMELLY": "有难闻气味的；有臭味的",
+  "SMILE": "微笑",
+  "SMITH": "史密斯",
+  "SMOG": "烟雾",
+  "SMOKE": "吸烟",
+  "SMOOTH": "顺利的；光滑的",
+  "SNACK": "点心；小吃",
+  "SNAKE": "蛇",
+  "SNOW": "雪；下雪",
+  "SNOWMAN": "雪人",
+  "SNOWSTORM": "暴风雪",
+  "SNOWY": "下雪的",
+  "SO": "这么；那么",
+  "SOCIAL": "社会的；社交的",
+  "SOCIALISM": "社会主义",
+  "SOCIALIST": "社会主义的；社会主义者",
+  "SOCIETY": "社会；社团",
+  "SOCK": "袜子",
+  "SOFA": "长沙发",
+  "SOFT": "柔软的",
+  "SOIL": "土壤",
+  "SOLAR": "太阳的",
+  "SOLDIER": "士兵",
+  "SOLUTION": "解决办法",
+  "SOLVE": "解决",
+  "SOME": "一些",
+  "SOMEBODY": "某人",
+  "SOMEONE": "某人",
+  "SOMETHING": "某事；某物",
+  "SOMETIME": "某个时候",
+  "SOMETIMES": "有时",
+  "SOMEWHERE": "在某处",
+  "SON": "儿子",
+  "SONG": "歌曲",
+  "SONGBOOK": "歌曲集",
+  "SOON": "很快",
+  "SORE": "酸痛的",
+  "SORRY": "对不起",
+  "SORT": "分类；种类",
+  "SOUL": "灵魂",
+  "SOUND": "听起来；声音",
+  "SOUNDLY": "酣睡地；彻底地",
+  "SOUP": "汤",
+  "SOUR": "酸的",
+  "SOUTH": "南方；南部",
+  "SOUTHERN": "南部的",
+  "SOUTHWESTERN": "西南的",
+  "SPACE": "太空",
+  "SPACECRAFT": "宇宙飞船",
+  "SPACESHIP": "宇宙飞船",
+  "SPAGHETTI": "意大利面",
+  "SPARE": "空闲的；备用的",
+  "SPEAK": "说（语言）",
+  "SPEAKER": "发言者",
+  "SPECIAL": "特别的",
+  "SPEECH": "演讲；发言",
+  "SPEED": "速度；加速",
+  "SPELL": "拼写",
+  "SPEND": "花费",
+  "SPHINX": "斯芬克斯",
+  "SPIRIT": "精神；情绪",
+  "SPOILED": "被宠坏的",
+  "SPOON": "勺子",
+  "SPORT": "体育运动",
+  "SPREAD": "传播",
+  "SPRING": "春天",
+  "SQUARE": "广场；正方形",
+  "SQUIRREL": "松鼠",
+  "STABLE": "稳定的",
+  "STADIUM": "体育场",
+  "STAGE": "舞台；阶段",
+  "STAMP": "邮票",
+  "STAND": "站",
+  "STANDARD": "标准",
+  "STAR": "明星",
+  "STARRY": "布满星星的",
+  "START": "开始",
+  "STATE": "状态；国家",
+  "STATION": "局；站",
+  "STATUE": "雕塑；雕像",
+  "STAY": "待着；保持",
+  "STEADY": "稳定的；持续的",
+  "STEAL": "偷；窃取",
+  "STEM": "茎",
+  "STEP": "步骤；脚步",
+  "STEPHEN": "斯蒂芬",
+  "STEVE": "史蒂夫",
+  "STICK": "粘贴；棍",
+  "STICKY": "黏的；闷热的",
+  "STILL": "仍然；还",
+  "STOCKHOLM": "斯德哥尔摩",
+  "STOMACH": "胃",
+  "STOMACHACHE": "胃痛；肚子疼",
+  "STONE": "石头",
+  "STONEHENGE": "巨石阵",
+  "STORE": "储存；商店",
+  "STORM": "暴风雨",
+  "STORMY": "暴风雨的",
+  "STORY": "故事",
+  "STOVE": "炉灶",
+  "STRAIGHT": "直接；笔直地",
+  "STRAIGHTFORWARD": "坦率的；简单的",
+  "STRANGE": "奇怪的；陌生的",
+  "STRANGER": "陌生人",
+  "STRATEGY": "策略",
+  "STRAWBERRY": "草莓",
+  "STREET": "街道",
+  "STRENGTH": "优势；力量",
+  "STRESS": "压力",
+  "STRICT": "严厉的；严格的",
+  "STROKE": "笔画；击球",
+  "STRONG": "强壮的",
+  "STRUCTURE": "结构",
+  "STUDENT": "学生",
+  "STUDY": "书房",
+  "STYLE": "风格",
+  "SUBJECT": "科目",
+  "SUBMERSIBLE": "潜水艇",
+  "SUBWAY": "地铁",
+  "SUCCEED": "成功；达到目标",
+  "SUCCESS": "成功",
+  "SUCCESSFUL": "成功的",
+  "SUCCESSFULLY": "成功地",
+  "SUCH": "这样的",
+  "SUDDEN": "突然的",
+  "SUDDENLY": "突然",
+  "SUFFER": "遭受；受苦",
+  "SUGAR": "糖",
+  "SUGGEST": "建议",
+  "SUGGESTION": "建议",
+  "SUIT": "适合；套装",
+  "SUITABLE": "合适的",
+  "SUMMARIZE": "总结",
+  "SUMMARY": "总结",
+  "SUMMER": "夏天",
+  "SUN": "太阳",
+  "SUNBATHE": "晒太阳",
+  "SUNDAY": "星期日",
+  "SUNFLOWER": "向日葵",
+  "SUNGLASSES": "太阳镜",
+  "SUNLIGHT": "阳光",
+  "SUNNY": "晴朗的",
+  "SUNRISE": "日出",
+  "SUNSET": "日落",
+  "SUNSHINE": "阳光",
+  "SUPER": "超级的",
+  "SUPERMARKET": "超市",
+  "SUPPLY": "供应",
+  "SUPPORT": "支持",
+  "SUPPOSE": "认为；推断",
+  "SURELY": "必定",
+  "SURFACE": "表面",
+  "SURPRISE": "惊讶；使惊讶",
+  "SURPRISED": "惊讶的",
+  "SURPRISING": "令人吃惊的",
+  "SURPRISINGLY": "出人意料地",
+  "SURVEY": "调查；测绘",
+  "SURVIVE": "生存",
+  "SUSAN": "苏珊",
+  "SUSHI": "寿司",
+  "SWAN": "天鹅",
+  "SWEATER": "毛衣",
+  "SWEEP": "扫",
+  "SWEET": "糖果；甜的",
+  "SWEETNESS": "甜味；愉悦",
+  "SWIM": "游泳",
+  "SWIMMER": "游泳者",
+  "SWIMMING": "游泳",
+  "SYDNEY": "悉尼",
+  "SYMBOL": "象征；符号",
+  "SYSTEM": "系统",
+  "TABLESPOON": "汤匙",
+  "TAIKONAUT": "中国航天员",
+  "TAIL": "尾巴",
+  "TAKE": "买下",
+  "TALENT": "才能；天赋",
+  "TALENTED": "有才能的",
+  "TALK": "说话；交谈",
+  "TALL": "高的",
+  "TAP": "轻敲；水龙头",
+  "TAPE": "磁带",
+  "TASK": "任务",
+  "TASTE": "尝",
+  "TAXI": "出租车",
+  "TEA": "茶",
+  "TEACH": "教",
+  "TEACHER": "老师",
+  "TEAM": "队",
+  "TEAMMATE": "队友",
+  "TEAMWORK": "团队合作",
+  "TEAR": "眼泪",
+  "TECHNICAL": "技术的；技能的",
+  "TECHNIQUE": "技巧",
+  "TECHNOLOGY": "科技；工艺",
+  "TEENAGE": "青少年的",
+  "TEENAGER": "青少年",
+  "TELEPHONE": "电话",
+  "TELESCOPE": "望远镜",
+  "TELL": "告诉；讲述",
+  "TEMPER": "脾气；怒气",
+  "TEMPERATURE": "温度",
+  "TEN": "十",
+  "TENNIS": "网球",
+  "TENT": "帐篷",
+  "TERM": "学期",
+  "TERRIBLE": "糟糕的",
+  "TERRIBLY": "非常；糟糕地",
+  "TERRY": "特里；特丽",
+  "TEST": "检查；测验",
+  "TEXT": "文本；发短信",
+  "TEXTBOOK": "教科书",
+  "THAI": "泰国的；泰国人",
+  "THAILAND": "泰国",
+  "THAN": "比",
+  "THANKFUL": "感激的",
+  "THANKFULLY": "幸亏",
+  "THANKSGIVING": "感恩节",
+  "THEATRE": "剧院",
+  "THEIR": "他们的",
+  "THEIRS": "他们的；她们的",
+  "THEM": "他们（宾格）",
+  "THEMSELVES": "他们自己",
+  "THEN": "然后；那时",
+  "THERE": "那里",
+  "THEREFORE": "因此",
+  "THESE": "这些",
+  "THICK": "厚的；浓密的",
+  "THIN": "瘦的",
+  "THING": "东西；事情",
+  "THINK": "想；思考",
+  "THINKER": "思想家",
+  "THINKING": "思考；想法",
+  "THIRDLY": "第三",
+  "THIRSTY": "渴的",
+  "THIRTEEN": "十三",
+  "THOMPSON": "汤普森",
+  "THOSE": "那些",
+  "THOUGH": "虽然",
+  "THOUGHT": "想法",
+  "THOUSAND": "一千",
+  "THREE": "三",
+  "THROAT": "喉咙",
+  "THROUGH": "穿过",
+  "THROUGHOUT": "遍及；自始至终",
+  "THROW": "扔；抛",
+  "THUNDER": "雷；打雷",
+  "THURSDAY": "星期四",
+  "TICK": "给……打钩",
+  "TICKET": "票",
+  "TIDY": "整洁的；整理",
+  "TIE": "系；领带",
+  "TIGER": "老虎",
+  "TIGHT": "紧的；憋气的",
+  "TILL": "直到…… 为止",
+  "TILLY": "蒂莉",
+  "TIME": "时间",
+  "TIMO": "蒂莫",
+  "TINA": "蒂娜",
+  "TINY": "极小的",
+  "TIP": "提示",
+  "TIRED": "累的",
+  "TIRING": "令人疲倦的",
+  "TITANIC": "泰坦尼克号",
+  "TITLE": "标题",
+  "TODAY": "今天",
+  "TOFU": "豆腐",
+  "TOGETHER": "一起",
+  "TOILET": "厕所",
+  "TOM": "汤姆",
+  "TOMATO": "西红柿",
+  "TOMB": "坟墓；冢",
+  "TOMORROW": "明天",
+  "TON": "吨",
+  "TONGUE": "舌头",
+  "TONIGHT": "今晚",
+  "TONY": "托尼",
+  "TOOL": "工具；手段",
+  "TOOTH": "牙齿",
+  "TOOTHACHE": "牙痛",
+  "TOOTHPASTE": "牙膏",
+  "TOP": "最高的",
+  "TOPIC": "话题",
+  "TORNADO": "龙卷风",
+  "TOTAL": "总数；总的",
+  "TOUCH": "触摸",
+  "TOUR": "旅游",
+  "TOURISM": "旅游业",
+  "TOURIST": "游客",
+  "TOWARDS": "向；朝",
+  "TOWER": "塔",
+  "TOWN": "镇；商业区",
+  "TRACK": "小路；轨道",
+  "TRADE": "贸易；买卖",
+  "TRADITION": "传统",
+  "TRADITIONAL": "传统的",
+  "TRAFFIC": "交通",
+  "TRAIN": "火车",
+  "TRAINING": "训练；培训",
+  "TRANSLATE": "翻译",
+  "TRANSPORT": "交通运输；运输",
+  "TRAP": "设网捕捉；卡住；n. 陷阱；罗网",
+  "TRAVEL": "旅行",
+  "TRAVELLER": "旅行者",
+  "TREASURE": "宝物；财富",
+  "TREAT": "对待；款待",
+  "TREE": "树",
+  "TRICK": "技巧；戏法",
+  "TRILLION": "万亿",
+  "TRIP": "旅行",
+  "TROUBLE": "困难；麻烦",
+  "TROUSERS": "裤子",
+  "TRUCK": "卡车",
+  "TRUE": "真实的",
+  "TRULY": "真正地",
+  "TRUMPET": "小号",
+  "TRUNK": "象鼻",
+  "TRUST": "信任",
+  "TRUTH": "真相；事实",
+  "TRYOUT": "预赛",
+  "TSUNAMI": "海啸",
+  "TUESDAY": "星期二",
+  "TUNNEL": "隧道",
+  "TURKEY": "火鸡",
+  "TURTLE": "海龟",
+  "TV": "电视",
+  "TWELVE": "十二",
+  "TWENTY": "二十",
+  "TWICE": "两次",
+  "TWIN": "双胞胎之一",
+  "TWO": "二",
+  "TYPE": "类型",
+  "TYPHOON": "台风",
+  "TYRE": "轮胎",
+  "UGLY": "丑陋的",
+  "UK": "英国",
+  "UMBRELLA": "雨伞",
+  "UN": "联合国",
+  "UNCLE": "叔叔；舅舅",
+  "UNCOMMON": "罕见的",
+  "UNDER": "在…下面",
+  "UNDERGROUND": "在地下；地面下的；n. 地铁",
+  "UNDERSTAND": "懂；理解",
+  "UNDERWATER": "水下的",
+  "UNFORGETTABLE": "难以忘怀的；令人难忘的",
+  "UNFORTUNATELY": "不幸地；可惜",
+  "UNHAPPY": "不开心的",
+  "UNIFORM": "制服；校服",
+  "UNIQUE": "独一无二的",
+  "UNIT": "单元",
+  "UNIVERSE": "宇宙",
+  "UNIVERSITY": "大学",
+  "UNLESS": "除非；如果不",
+  "UNLIKELY": "不大可能发生的",
+  "UNLOCK": "开锁；揭开",
+  "UNLUCKY": "不幸的",
+  "UNPLUG": "拔掉插头",
+  "UNSAFE": "不安全的",
+  "UNTIDY": "不整洁的",
+  "UNTIL": "直到",
+  "UNUSUAL": "不寻常的；特别的",
+  "UPON": "在……上",
+  "UPSET": "沮丧的；难过的",
+  "US": "我们",
+  "USA": "美国",
+  "USEFUL": "有用的",
+  "USUAL": "通常的",
+  "USUALLY": "通常",
+  "VACATION": "假期；度假",
+  "VALLEY": "山谷",
+  "VALUABLE": "宝贵的",
+  "VALUE": "价值",
+  "VANCOUVER": "温哥华",
+  "VEGETABLE": "蔬菜",
+  "VERSION": "版本",
+  "VERY": "很；非常",
+  "VICTOR": "维克托",
+  "VICTORY": "胜利；成功",
+  "VIDEO": "视频",
+  "VIENNA": "维也纳",
+  "VIEW": "景色",
+  "VILLAGE": "村庄",
+  "VILLAGER": "村民",
+  "VINCENT": "文森特",
+  "VIOLIN": "小提琴",
+  "VIRUS": "病毒",
+  "VISIBLE": "看得见的",
+  "VISIT": "看望；参观",
+  "VISITOR": "游客",
+  "VOCATION": "职业；工作",
+  "VOCATIONAL": "职业的；职业技术的",
+  "VOICE": "声音",
+  "VOLLEYBALL": "排球",
+  "VOLUNTARY": "自愿的；无偿的",
+  "VOLUNTEER": "志愿者",
+  "VOTE": "投票；选举",
+  "VR": "虚拟现实",
+  "WAIT": "等待",
+  "WAITER": "男服务员",
+  "WAITRESS": "女服务员",
+  "WAKE": "醒来（过去式 woke）",
+  "WALK": "散步；走",
+  "WALL": "墙",
+  "WALLET": "钱包",
+  "WANT": "想要",
+  "WAR": "战争",
+  "WARE": "陶器；制品",
+  "WARM": "温暖的",
+  "WARMLY": "热情地；温暖地",
+  "WARN": "警告",
+  "WAS": "曾是；曾在",
+  "WASH": "洗",
+  "WASTE": "浪费",
+  "WASTEWATER": "废水",
+  "WATCH": "看",
+  "WATER": "浇水；水",
+  "WATERFALL": "瀑布",
+  "WATERMELON": "西瓜",
+  "WAVE": "波浪；挥手",
+  "WAY": "方法；方式",
+  "WEAK": "虚弱的",
+  "WEALTH": "财产；财富",
+  "WEALTHY": "富有的；富裕的",
+  "WEAR": "穿；戴",
+  "WEATHER": "天气",
+  "WEBSITE": "网站",
+  "WEDNESDAY": "星期三",
+  "WEEK": "周；星期",
+  "WEEKDAY": "工作日",
+  "WEEKEND": "周末",
+  "WEIGH": "重……；称重",
+  "WEIGHT": "体重；重量",
+  "WEIGHTLESS": "失重的",
+  "WEST": "西方",
+  "WESTERN": "西方的；西部的",
+  "WET": "湿的",
+  "WHALE": "鲸",
+  "WHATEVER": "任何；无论什么",
+  "WHEEL": "车轮",
+  "WHEN": "当…时；何时",
+  "WHENEVER": "每当",
+  "WHERE": "在哪里",
+  "WHEREVER": "无论哪里",
+  "WHETHER": "是否",
+  "WHICH": "哪一个",
+  "WHILE": "一会儿；在……期间",
+  "WHITE": "白色",
+  "WHITEBOARD": "白板",
+  "WHO": "谁",
+  "WHOLE": "整个的；全部的",
+  "WHOM": "谁；什么人",
+  "WHOSE": "谁的",
+  "WHY": "为什么",
+  "WIDE": "宽的",
+  "WIDELY": "广泛地",
+  "WIDEN": "拓宽；扩展",
+  "WIFE": "妻子",
+  "WILD": "野生的",
+  "WILDFIRE": "野火",
+  "WILDLIFE": "野生动物",
+  "WILLING": "愿意的",
+  "WIN": "赢（过去式 won）",
+  "WIND": "风",
+  "WINDOW": "窗户",
+  "WINDY": "刮风的",
+  "WING": "翅膀",
+  "WINNER": "获胜者",
+  "WINTER": "冬天",
+  "WISDOM": "智慧",
+  "WISE": "明智的",
+  "WISELY": "聪明地",
+  "WISH": "希望",
+  "WITHIN": "在…… 时间之内，不到……",
+  "WITHOUT": "没有",
+  "WOLF": "狼",
+  "WOMAN": "女人",
+  "WONDER": "奇观；想知道",
+  "WONDERFUL": "精彩的",
+  "WOOD": "伍德",
+  "WOODWORK": "木工",
+  "WORD": "话语；单词",
+  "WORK": "做；工作",
+  "WORKBOOK": "练习册",
+  "WORKING": "工作的",
+  "WORKSHOP": "作坊；讲习班",
+  "WORLD": "世界",
+  "WORLDWIDE": "全世界的",
+  "WORRIED": "担心的",
+  "WORRY": "担心",
+  "WORSE": "更差的；更糟的",
+  "WORST": "最坏的；最糟的",
+  "WORTH": "值得",
+  "WOULD": "想要；将会",
+  "WOUND": "伤口；使受伤",
+  "WOUNDED": "受伤的",
+  "WOW": "哇",
+  "WRITE": "写",
+  "WRITER": "作家",
+  "WRONG": "错误的",
+  "YARD": "院子",
+  "YEAH": "是的",
+  "YEAR": "年；岁",
+  "YELLOW": "黄色",
+  "YESTERDAY": "昨天",
+  "YET": "还；但是",
+  "YOGA": "瑜伽",
+  "YOGURT": "酸奶",
+  "YOUNG": "年轻的",
+  "YOURS": "你的",
+  "YOURSELF": "你自己",
+  "YOUTH": "青年；青春",
+  "YUMMY": "好吃的",
+  "ZERO": "零",
+  "ZONE": "区域",
+  "ZOO": "动物园"
+ }
+}

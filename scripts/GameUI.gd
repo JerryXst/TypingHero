@@ -39,6 +39,13 @@ var upgrade_cards: Array = []
 var upgrade_hint: Label
 var upgrade_title: Label
 var pause_button: Button
+var speed_down_button: Button
+var speed_up_button: Button
+var speed_value_label: Label
+var fill_mode_button: Button
+var pause_fill_button: Button
+var sentence_mode_button: Button
+var sentence_mode_controller: Node = null
 var menu_overlay: Panel
 var pause_overlay: Panel
 var album: Control
@@ -47,6 +54,7 @@ var vocab_overlay: Control
 var keyboard = null
 var keyboard_layer: Control = null
 var theme_backdrop = null
+var battlefield_port: Node2D = null
 var menu_vocab_label: Label
 # BOSS 战顶部条：只剩几个词 + 倒计时
 var boss_panel: Panel
@@ -59,9 +67,11 @@ var _skip_next_wave_banner := false
 ## 上一波清空时的战绩，和「下一波主题」合成一条横幅一起显示（不互相覆盖）
 var _wave_report := ""
 
-const HINT_MAIN := "敲敌人头上的单词秒掉它\n错键不清空进度，Backspace 可退格\n连打对即可掌握当前词\n按教学进度自动闯关"
+const HINT_MAIN := "敲敌人头上的单词秒掉它\n错键不清空进度，可退格\n武器：解锁/切换，攒熟练升级\nEsc 暂停可调速度 / 切难度"
 const HINT_THEME := "敲敌人头上的单词秒掉它\n错键不清空进度，Backspace 可退格\n连打对即可学会一个词\n挑战局只出这个主题的词"
 const HINT_UNIT := "敲敌人头上的单词秒掉它\n错键不清空进度，Backspace 可退格\n连打对即可学会一个词\n自由练习：只出本单元的词"
+const HINT_FILL := "填空挑战：看中文，敲出整个单词\n保留的提示字母也要自己敲（最多只挖掉部分字母）\n错键不清空进度，可退格\nEsc 暂停可切回普通模式"
+const HINT_SENTENCE := "句子机甲：肩甲上是一整句英文\n按顺序输入整句（含空格与 , . ? ! ' 标点）\n同一时间场上只有一台机甲\n整句打完才消除整台机甲，Esc 暂停"
 
 func _ready():
 	# 暂停必须真的停住整个战场。以前这里写的是 PROCESS_MODE_ALWAYS，
@@ -81,6 +91,7 @@ func _ready():
 	_connect_global_signals()
 	_configure_game_over_panel()
 	_dock_ui()
+	_build_sentence_mode()
 	# 震动只晃战场，不晃 HUD（否则单词跟着拘看不清）
 	GameFeel.set_shake_target(middle_panel)
 	_show_main_menu()
@@ -106,6 +117,10 @@ func _connect_global_signals():
 		Global.skill_deactivated.connect(_on_skill_changed)
 	if not Global.weapon_changed.is_connected(_on_weapon_changed):
 		Global.weapon_changed.connect(_on_weapon_changed)
+	if not Global.weapon_upgraded.is_connected(_on_weapon_upgraded):
+		Global.weapon_upgraded.connect(_on_weapon_upgraded)
+	if not Global.weapon_mastery_changed.is_connected(_on_weapon_mastery_changed):
+		Global.weapon_mastery_changed.connect(_on_weapon_mastery_changed)
 	if not Global.input_updated.is_connected(_on_input_updated):
 		Global.input_updated.connect(_on_input_updated)
 	if not Global.typing_hint_updated.is_connected(_on_typing_hint_updated):
@@ -134,6 +149,10 @@ func _connect_global_signals():
 		Global.boss_battle_word_broken.connect(_on_boss_word_broken)
 	if not Global.boss_battle_ended.is_connected(_on_boss_battle_ended):
 		Global.boss_battle_ended.connect(_on_boss_battle_ended)
+	if not Global.enemy_speed_changed.is_connected(_on_enemy_speed_changed):
+		Global.enemy_speed_changed.connect(_on_enemy_speed_changed)
+	if not Global.fill_blank_changed.is_connected(_on_fill_blank_changed):
+		Global.fill_blank_changed.connect(_on_fill_blank_changed)
 	if not WordBank.lesson_cleared.is_connected(_on_lesson_cleared):
 		WordBank.lesson_cleared.connect(_on_lesson_cleared)
 	if not Global.key_hints_changed.is_connected(_on_key_hints_changed):
@@ -184,7 +203,7 @@ func _build_hud():
 	time_label = _make_label("TIME: 00:00", 17)
 	time_label.position = Vector2(168, 6)
 	middle_panel.add_child(time_label)
-	weapon_label = _make_label("WEAPON: PISTOL", 17)
+	weapon_label = _make_label("WEAPON: PISTOL Lv1", 17)
 	weapon_label.position = Vector2(300, 6)
 	middle_panel.add_child(weapon_label)
 
@@ -269,7 +288,7 @@ func _build_hud():
 	upgrade_label = _make_label("", 13)
 	upgrade_label.add_theme_color_override("font_color", Color(1.0, 0.86, 0.45))
 	upgrade_label.position = Vector2(12, 80)
-	upgrade_label.size = Vector2(232, 70)
+	upgrade_label.size = Vector2(232, 108)
 	upgrade_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	left_panel.add_child(upgrade_label)
 
@@ -397,7 +416,7 @@ func _build_menu_overlay():
 	box.pivot_offset = Vector2(300,285)
 	box.scale = Vector2.ONE*1.23
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	box.add_theme_constant_override("separation", 12)
+	box.add_theme_constant_override("separation", 10)
 	menu_overlay.add_child(box)
 	var title = _make_label("TYPING HERO", 70)
 	title.add_theme_color_override("font_color", Color("ffcf59"))
@@ -428,6 +447,68 @@ func _build_menu_overlay():
 	var album_button = _make_button("📚 单词图鉴 / 主题挑战")
 	album_button.pressed.connect(_on_album_pressed)
 	box.add_child(album_button)
+	var audio_row := HBoxContainer.new()
+	audio_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	audio_row.add_theme_constant_override("separation", 24)
+	for setting in [{"label": "音乐音量", "value": GameFeel.music_volume, "method": GameFeel.set_music_volume}, {"label": "音效音量", "value": GameFeel.sfx_volume, "method": GameFeel.set_sfx_volume}]:
+		var column := VBoxContainer.new()
+		column.custom_minimum_size.x = 230
+		var setting_label := _make_label(setting.label, 13)
+		setting_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		setting_label.add_theme_color_override("font_color", Color("91c9e8"))
+		column.add_child(setting_label)
+		var slider := HSlider.new()
+		slider.min_value = 0.0
+		slider.max_value = 1.0
+		slider.step = 0.01
+		slider.value = setting.value
+		slider.custom_minimum_size = Vector2(220, 24)
+		slider.value_changed.connect(setting.method)
+		column.add_child(slider)
+		audio_row.add_child(column)
+	box.add_child(audio_row)
+	var visual_row := HBoxContainer.new()
+	visual_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	visual_row.add_theme_constant_override("separation", 18)
+	var quality_label := _make_label("画质", 14)
+	quality_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	quality_label.add_theme_color_override("font_color", Color("91c9e8"))
+	visual_row.add_child(quality_label)
+	var quality_picker := OptionButton.new()
+	quality_picker.name = "EffectQualityPicker"
+	quality_picker.custom_minimum_size = Vector2(150, 34)
+	quality_picker.add_item("低特效 · 更流畅", 0)
+	quality_picker.add_item("标准特效", 1)
+	quality_picker.add_item("高特效 · 完整演出", 2)
+	quality_picker.select(GameFeel.effect_quality)
+	quality_picker.item_selected.connect(GameFeel.set_effect_quality)
+	visual_row.add_child(quality_picker)
+	var reduced_motion_check := CheckButton.new()
+	reduced_motion_check.name = "ReducedMotionToggle"
+	reduced_motion_check.text = "减少动态效果"
+	reduced_motion_check.button_pressed = GameFeel.reduced_motion
+	reduced_motion_check.add_theme_color_override("font_color", Color("b8d8ed"))
+	reduced_motion_check.toggled.connect(GameFeel.set_reduced_motion)
+	visual_row.add_child(reduced_motion_check)
+	box.add_child(visual_row)
+	var mode_row = HBoxContainer.new()
+	mode_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	mode_row.add_theme_constant_override("separation", 8)
+	box.add_child(mode_row)
+	fill_mode_button = _make_button("")
+	fill_mode_button.name = "FillModeButton"
+	fill_mode_button.custom_minimum_size = Vector2(280, 34)
+	fill_mode_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fill_mode_button.add_theme_font_size_override("font_size", 14)
+	fill_mode_button.pressed.connect(func(): Global.set_fill_blank_mode(not Global.fill_blank_mode))
+	mode_row.add_child(fill_mode_button)
+	sentence_mode_button = _make_button("句子机甲关卡")
+	sentence_mode_button.name = "SentenceDragonButton"
+	sentence_mode_button.custom_minimum_size = Vector2(220, 34)
+	sentence_mode_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sentence_mode_button.add_theme_font_size_override("font_size", 15)
+	sentence_mode_button.pressed.connect(_on_sentence_mode_pressed)
+	mode_row.add_child(sentence_mode_button)
 	box.add_child(_build_theme_stage_row())
 	var quit_button = _make_button("QUIT")
 	quit_button.pressed.connect(_on_quit_pressed)
@@ -442,16 +523,50 @@ func _build_pause_overlay():
 	add_child(pause_overlay)
 	var box = VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_CENTER)
-	box.offset_left = -140
-	box.offset_top = -120
-	box.offset_right = 140
-	box.offset_bottom = 120
+	box.offset_left = -190
+	box.offset_top = -160
+	box.offset_right = 190
+	box.offset_bottom = 160
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	box.add_theme_constant_override("separation", 12)
+	box.add_theme_constant_override("separation", 10)
 	pause_overlay.add_child(box)
 	var title = _make_label("PAUSED", 36)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
+	var speed_row = HBoxContainer.new()
+	speed_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	speed_row.add_theme_constant_override("separation", 8)
+	box.add_child(speed_row)
+	speed_down_button = _make_button("− 慢")
+	speed_down_button.name = "SpeedDownButton"
+	speed_down_button.custom_minimum_size = Vector2(78, 40)
+	speed_down_button.add_theme_font_size_override("font_size", 16)
+	speed_down_button.pressed.connect(func(): Global.step_enemy_speed(-1))
+	speed_row.add_child(speed_down_button)
+	speed_value_label = _make_label("", 18)
+	speed_value_label.name = "SpeedValueLabel"
+	speed_value_label.custom_minimum_size = Vector2(196, 40)
+	speed_value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	speed_value_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	speed_row.add_child(speed_value_label)
+	speed_up_button = _make_button("快 +")
+	speed_up_button.name = "SpeedUpButton"
+	speed_up_button.custom_minimum_size = Vector2(78, 40)
+	speed_up_button.add_theme_font_size_override("font_size", 16)
+	speed_up_button.pressed.connect(func(): Global.step_enemy_speed(1))
+	speed_row.add_child(speed_up_button)
+	var speed_hint = _make_label("只影响怪物前进速度 · 不写入存档", 13)
+	speed_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	speed_hint.add_theme_color_override("font_color", Color(0.64, 0.8, 0.94))
+	box.add_child(speed_hint)
+	_refresh_enemy_speed_ui()
+	pause_fill_button = _make_button("")
+	pause_fill_button.name = "PauseFillModeButton"
+	pause_fill_button.custom_minimum_size = Vector2(220, 36)
+	pause_fill_button.add_theme_font_size_override("font_size", 15)
+	pause_fill_button.pressed.connect(func(): Global.set_fill_blank_mode(not Global.fill_blank_mode))
+	box.add_child(pause_fill_button)
+	_refresh_fill_mode_ui()
 	var resume_button = _make_button("RESUME")
 	resume_button.pressed.connect(_on_resume_pressed)
 	box.add_child(resume_button)
@@ -472,16 +587,45 @@ func _make_button(text: String) -> Button:
 
 func _skin_button(button: Button):
 	var launch := button.text in ["START RUN", "RESUME"]
-	for state in ["normal","hover","pressed","focus"]:
+	for state in ["normal","hover","pressed","focus","disabled"]:
 		var bg := Color("ffc34b") if launch else Color("12355c")
 		if state == "hover": bg = bg.lightened(0.22)
 		if state == "pressed": bg = bg.darkened(0.2)
 		if state == "focus": bg = Color.TRANSPARENT
-		var style := _shell(bg,Color.WHITE if state == "focus" else Color("498eb4"))
+		if state == "disabled": bg = Color("0b223c")
+		var edge := Color.WHITE if state == "focus" else Color("498eb4")
+		if state == "disabled": edge = Color("294560")
+		var style := _shell(bg,edge)
 		style.border_width_bottom = 2 if state == "pressed" else 5
 		button.add_theme_stylebox_override(state,style)
-	for suffix in ["", "_hover", "_pressed", "_focus"]:
-		button.add_theme_color_override("font"+suffix+"_color", Color("092043") if launch else Color.WHITE)
+	for suffix in ["", "_hover", "_pressed", "_focus", "_disabled"]:
+		var col := Color("092043") if launch else Color.WHITE
+		if suffix == "_disabled": col = Color(0.55, 0.66, 0.8)
+		button.add_theme_color_override("font"+suffix+"_color", col)
+
+func _on_enemy_speed_changed(_scale: float):
+	_refresh_enemy_speed_ui()
+
+func _on_fill_blank_changed(_enabled: bool):
+	_refresh_fill_mode_ui()
+	_refresh_hint()
+	_render_input_label()
+
+func _refresh_fill_mode_ui():
+	if fill_mode_button != null:
+		fill_mode_button.text = "难度：填空挑战（看中文拼整词）" if Global.fill_blank_mode else "难度：普通模式（点击切换填空挑战）"
+	if pause_fill_button != null:
+		pause_fill_button.text = "切回普通模式" if Global.fill_blank_mode else "切换为填空挑战"
+
+func _refresh_enemy_speed_ui():
+	if speed_value_label == null:
+		return
+	var scale: float = Global.enemy_speed_scale
+	var percent := int(round(scale * 100.0))
+	speed_value_label.text = "怪物速度  %d%%" % percent
+	speed_value_label.add_theme_color_override("font_color", Color("ffcf59") if percent != 100 else Color.WHITE)
+	speed_down_button.disabled = scale <= float(Global.ENEMY_SPEED_STEPS[0]) + 0.001
+	speed_up_button.disabled = scale >= float(Global.ENEMY_SPEED_STEPS[-1]) - 0.001
 
 func _shell(bg: Color, edge: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
@@ -493,6 +637,7 @@ func _shell(bg: Color, edge: Color) -> StyleBoxFlat:
 
 func _dock_ui():
 	var port := preload("res://scripts/StarPort.gd").new()
+	battlefield_port = port
 	theme_backdrop.add_child(port)
 	theme_backdrop.move_child(port,1)
 	var skyline := preload("res://scripts/StarPort.gd").new()
@@ -511,6 +656,8 @@ func _dock_ui():
 		panel.add_theme_stylebox_override("panel",_shell(Color("07142a"),Color("20436c")))
 		panel.get_node("Label").add_theme_font_size_override("font_size",23)
 		panel.get_node("Label").add_theme_color_override("font_color",Color("6aebff"))
+	right_panel.get_node("Label").text = "WEAPONS · 解锁/切换"
+	right_panel.get_node("Label").add_theme_font_size_override("font_size",18)
 	for panel in [pause_overlay,game_over_panel]:
 		panel.z_index = 220 if panel == pause_overlay else 35
 		panel.add_theme_stylebox_override("panel",_shell(Color("06172cf5"),Color("245477")))
@@ -523,6 +670,7 @@ func _dock_ui():
 	$HBoxContainer/MiddlePanel/Turret/HeroFrame.offset.y = -20
 	input_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	for tag in [score_label,time_label,weapon_label,combo_label,wave_label,tier_label]: tag.add_theme_font_size_override("font_size",19)
+	weapon_label.add_theme_font_size_override("font_size", 16)
 	weapon_label.position.x = 330
 	for icon in ["PISTOL","SHIELD"]:
 		var badge := TextureRect.new()
@@ -577,6 +725,7 @@ func _build_vocab_overlay():
 	add_child(vocab_overlay)
 	vocab_overlay.start_curriculum_requested.connect(_on_vocab_start_requested)
 	vocab_overlay.unit_challenge_requested.connect(_on_unit_challenge_requested)
+	vocab_overlay.unit_sentence_requested.connect(_on_unit_sentence_requested)
 
 
 func _on_vocab_pressed():
@@ -635,7 +784,7 @@ func _show_main_menu():
 	get_tree().paused = true
 	if boss_panel != null:
 		boss_panel.hide()
-	GameFeel.stop_bgm(0.4)
+	GameFeel.play_bgm("menu", 0.7)
 	if album != null:
 		album.close()
 	if vocab_overlay != null:
@@ -660,12 +809,20 @@ func _show_main_menu():
 	_on_wave_changed(Global.current_wave, Global.wave_kills, Global.wave_target)
 
 func _on_combo_changed(combo: int) -> void:
+	GameFeel.set_combo_intensity(combo)
+	_update_starport_state()
 	if combo_label == null:
 		return
-	combo_label.text = "连击 x%d" % combo if combo >= 2 else ""
+	var tier := 4 if combo >= 20 else (3 if combo >= 10 else (2 if combo >= 5 else (1 if combo >= 3 else 0)))
+	var tier_names := ["", "", "", "能量连锁", "火力全开", "极限突破"]
+	var colors := [Color("7ee9ff"), Color("7ee9ff"), Color("7ee9ff"), Color("49f3ee"), Color("ffce62"), Color("ff73d2")]
+	combo_label.text = ("连击 x%d" % combo + ("  ·  " + tier_names[tier] if tier >= 3 else "")) if combo >= 2 else ""
+	combo_label.add_theme_color_override("font_color", colors[tier])
 	if combo >= 2:
-		combo_label.scale = Vector2.ONE * 1.25
-		create_tween().tween_property(combo_label,"scale",Vector2.ONE,0.18)
+		combo_label.scale = Vector2.ONE * (1.38 if combo in [3, 5, 10, 20] else 1.22)
+		var tw := create_tween()
+		tw.set_ignore_time_scale(true)
+		tw.tween_property(combo_label, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 ## 层级/教材进度刷新
@@ -675,6 +832,15 @@ func _refresh_tier_label() -> void:
 	if tier_label == null:
 		return
 	_refresh_hint()
+	if Global.sentence_mode:
+		var tag := ""
+		if sentence_mode_controller != null and sentence_mode_controller.get("unit_title") != null:
+			tag = String(sentence_mode_controller.get("unit_title"))
+		if tag != "":
+			tier_label.text = "句子机甲 · %s · 已击破 %d/%d" % [tag, Global.sentence_cleared_count, Global.SENTENCE_DRAGONS_PER_RUN]
+		else:
+			tier_label.text = "句子机甲 · 已击破 %d/%d" % [Global.sentence_cleared_count, Global.SENTENCE_DRAGONS_PER_RUN]
+		return
 	if Global.run_theme != "":
 		var progress: Dictionary = WordBank.theme_progress(Global.run_theme)
 		tier_label.text = "%s · 图鉴 %d/%d · 最高 %d" % [
@@ -696,7 +862,11 @@ func _refresh_tier_label() -> void:
 func _refresh_hint() -> void:
 	if hint_label == null:
 		return
-	if Global.run_theme != "":
+	if Global.sentence_mode:
+		hint_label.text = HINT_SENTENCE
+	elif Global.fill_blank_mode:
+		hint_label.text = HINT_FILL
+	elif Global.run_theme != "":
 		hint_label.text = HINT_THEME
 	elif Global.run_unit != "":
 		hint_label.text = HINT_UNIT
@@ -714,6 +884,65 @@ func _on_start_pressed():
 
 func _on_quit_pressed():
 	get_tree().quit()
+
+func _build_sentence_mode() -> void:
+	sentence_mode_controller = preload("res://scripts/SentenceMode.gd").new()
+	sentence_mode_controller.name = "SentenceMode"
+	add_child(sentence_mode_controller)
+
+## 当前教材主线进度对应的单元键；没有对应句库时明确进入选关，不偷偷换单元。
+func _current_textbook_unit_key() -> String:
+	var p: Dictionary = WordBank.lesson_progress()
+	var bid := String(p.get("book_id", "")).strip_edges()
+	var uid := String(p.get("unit_id", "")).strip_edges()
+	if bid == "" or uid == "":
+		return ""
+	return "%s::%s" % [bid, uid]
+
+
+func _on_sentence_mode_pressed():
+	var key := _current_textbook_unit_key()
+	var mode := sentence_mode_controller
+	if key != "" and mode != null and mode.can_play_unit(key):
+		_start_sentence_unit(key)
+		return
+	# 当前进度单元暂无对应句库（例如旧版高中单元 / 词长阶梯）：
+	# 直接回退到第一个可玩的句子单元并开局，不再把「句子模式」按钮变成词库入口。
+	if mode != null:
+		var p: Dictionary = WordBank.lesson_progress()
+		var fallback_key: String = mode.first_playable_unit(String(p.get("book_id", "")).strip_edges())
+		if fallback_key != "":
+			_start_sentence_unit(fallback_key)
+			return
+	# 句库完全缺失才明确提示，不偷偷开始别的模式。
+	if vocab_overlay != null:
+		vocab_overlay.open("curriculum")
+		vocab_overlay.show_sentence_hint("句库为空：无法开始句子关卡")
+
+
+func _on_unit_sentence_requested(book_id: String, unit_id: String):
+	var key := "%s::%s" % [book_id, unit_id]
+	var mode := sentence_mode_controller
+	if mode != null and not mode.can_play_unit(key):
+		if vocab_overlay != null:
+			vocab_overlay.show_sentence_hint("该单元暂无句子关卡，请选择带 🧩 的单元")
+		return
+	if vocab_overlay != null:
+		vocab_overlay.close()
+	_start_sentence_unit(key)
+
+
+func _start_sentence_unit(unit_key: String):
+	menu_overlay.hide()
+	pause_overlay.hide()
+	game_over_panel.hide()
+	if upgrade_overlay != null:
+		upgrade_overlay.hide()
+	_set_battlefield_chrome_visible(true)
+	GameFeel.reset()
+	_update_upgrade_label()
+	Global.start_sentence_run(unit_key)
+	_refresh_tier_label()
 
 func _on_pause_pressed():
 	Global.set_paused(true)
@@ -736,8 +965,9 @@ func _on_restart_pressed():
 func _on_game_started():
 	if boss_panel != null:
 		boss_panel.hide()
+	_apply_run_mode_ui()
 	_apply_theme_stage()
-	GameFeel.play_bgm("main", 0.9)
+	GameFeel.play_bgm("sentence" if Global.sentence_mode else "main", 0.9)
 	_on_hp_updated(Global.current_hp)
 	_on_score_updated(Global.score)
 	_on_weapon_changed(Global.current_weapon)
@@ -753,16 +983,32 @@ func _on_pause_changed(is_paused: bool):
 func _on_weapon_changed(new_weapon):
 	var badge = middle_panel.get_node_or_null("ModulePISTOL")
 	if badge: badge.texture = load("res://assets/dock/%s.svg" % new_weapon)
-	weapon_label.text = "WEAPON: %s" % new_weapon
-	weapon_timer_bar.max_value = Global.weapon_duration
-	weapon_timer_bar.value = Global.get_weapon_time_left()
+	weapon_label.text = "MODE: 句子机甲" if Global.sentence_mode else "WEAPON: %s Lv%d" % [new_weapon, Global.weapon_level(new_weapon)]
+	weapon_timer_bar.hide()
+	_update_upgrade_label()
 	if Global.is_game_active and new_weapon != "PISTOL":
 		_play_tone(660.0, 0.08, 0.18)
+
+func _on_weapon_upgraded(weapon_name: String, level: int):
+	if learn_toast == null:
+		return
+	var eff: Dictionary = Global.weapon_effective_stats(weapon_name)
+	var dmg := int(round(float(eff.get("damage", 0))))
+	var trait_text: String = Global.weapon_trait_text(weapon_name, level)
+	var verb := "解锁永久武器" if level == 1 else "熟练度达标 · 永久武器升级"
+	learn_toast.text = "[center][color=#ffd95c][font_size=21]%s：%s Lv%d[/font_size][/color]\n[color=#bce4ff][font_size=16]威力 %d · %s · 本局永久[/font_size][/color][/center]" % [verb, weapon_name, level, dmg, trait_text]
+	learn_toast.modulate.a = 1.0
+	if learn_toast_tween != null and learn_toast_tween.is_valid():
+		learn_toast_tween.kill()
+	learn_toast_tween = create_tween()
+	learn_toast_tween.tween_interval(1.8)
+	learn_toast_tween.tween_property(learn_toast, "modulate:a", 0.0, 0.45)
 
 func _on_score_updated(new_score):
 	score_label.text = "SCORE: %d" % new_score
 
 func _on_hp_updated(new_hp):
+	_update_starport_state()
 	if not hp_label:
 		return
 	if Global.has_skill("SHIELD"):
@@ -794,6 +1040,16 @@ func _on_input_updated(input_text: String, is_error: bool):
 func _render_input_label() -> void:
 	if input_label == null:
 		return
+	if Global.sentence_mode:
+		var shown := _input_text
+		if shown.length() > 26:
+			shown = "…" + shown.substr(shown.length() - 26)
+		var next_text := "?"
+		var dragons := get_tree().get_nodes_in_group("sentence_dragons")
+		if not dragons.is_empty() and dragons[0] != null and dragons[0].has_method("get_next_display"):
+			next_text = String(dragons[0].get_next_display())
+		input_label.text = "TYPE: %s   下一字符: %s" % [shown, next_text]
+		return
 	var text := "TYPE: %s" % _input_text
 	if Global.typing_pending_exact and _input_text != "":
 		text += "   [空格]确认"
@@ -801,7 +1057,7 @@ func _render_input_label() -> void:
 
 
 func _on_typing_hint_updated(expected_letters: Array) -> void:
-	if Global.upgrade_pending:
+	if Global.upgrade_pending or Global.sentence_mode:
 		return
 	_input_hint_expires_ms = 0
 	if input_label == null or expected_letters.is_empty():
@@ -831,16 +1087,63 @@ func _on_skill_changed(skill_name):
 		if Global.has_skill(String(skill_name)):
 			_show_skill_toast(label)
 
+func _apply_run_mode_ui() -> void:
+	if Global.sentence_mode:
+		left_panel.get_node("Label").text = "句子提示"
+		right_panel.get_node("Label").text = "整句挑战"
+		right_panel.get_node("Label").add_theme_font_size_override("font_size", 21)
+		hint_label.text = HINT_SENTENCE
+		input_label.add_theme_font_size_override("font_size", 22)
+		input_label.offset_left = -315.0
+		input_label.offset_right = 315.0
+		input_label.offset_top = -150.0
+		input_label.offset_bottom = -105.0
+		weapon_label.text = "MODE: 句子机甲"
+		if wave_banner != null:
+			wave_banner.modulate.a = 0.0
+		if wave_banner_bg != null:
+			wave_banner_bg.modulate.a = 0.0
+		if skill_label != null:
+			skill_label.visible = false
+		if upgrade_label != null:
+			upgrade_label.visible = false
+		if pause_fill_button != null:
+			pause_fill_button.visible = false
+	else:
+		if skill_label != null:
+			skill_label.visible = true
+		if upgrade_label != null:
+			upgrade_label.visible = true
+		left_panel.get_node("Label").text = "SKILLS"
+		right_panel.get_node("Label").text = "WEAPONS · 解锁/切换"
+		right_panel.get_node("Label").add_theme_font_size_override("font_size", 18)
+		input_label.add_theme_font_size_override("font_size", 26)
+		input_label.offset_left = -260.0
+		input_label.offset_right = 260.0
+		input_label.offset_top = -150.0
+		input_label.offset_bottom = -105.0
+		if pause_fill_button != null:
+			pause_fill_button.visible = true
+		_refresh_hint()
+
 func _on_game_over():
 	pause_overlay.hide()
 	game_over_panel.show()
 	_set_battlefield_chrome_visible(false)
 	if boss_panel != null:
 		boss_panel.hide()
-	GameFeel.stop_bgm(0.8)
+	GameFeel.play_bgm("victory" if Global.sentence_mode and Global.sentence_victory else "retry", 0.8)
 	_play_tone(110.0, 0.35, 0.18)
 	get_tree().paused = true
 	var label = game_over_panel.get_node("Label")
+	if Global.sentence_mode:
+		label.text = "%s\nScore: %d\nTime: %s\n句子机甲：%d / %d" % [
+			"句子机甲关卡通关！" if Global.sentence_victory else "句子机甲关卡结束",
+			Global.score, _format_time(Global.elapsed_time), Global.sentence_cleared_count, Global.SENTENCE_DRAGONS_PER_RUN]
+		var wb_lbl: Label = game_over_panel.get_node_or_null("WordBookLabel")
+		if wb_lbl != null:
+			wb_lbl.text = ""
+		return
 	label.text = "GAME OVER\nScore: %d\nTime: %s" % [Global.score, _format_time(Global.elapsed_time)]
 	if Global.best_combo >= 2:
 		label.text += "\n最高连击: x%d" % Global.best_combo
@@ -886,12 +1189,8 @@ func _show_word_book() -> void:
 	lbl.text = "\n".join(lines)
 
 func _update_weapon_timer_bar():
-	var time_left = Global.get_weapon_time_left()
-	if time_left > 0:
-		weapon_timer_bar.show()
-		weapon_timer_bar.value = time_left
-	else:
-		weapon_timer_bar.hide()
+	# 武器升级后永久保留，不再显示倒计时条。
+	weapon_timer_bar.hide()
 
 func _update_skill_label():
 	if skill_label == null:
@@ -914,6 +1213,8 @@ func _play_tone(frequency: float, duration: float, amplitude: float):
 	stream.mix_rate = 22050.0
 	stream.buffer_length = max(duration + 0.05, 0.1)
 	player.stream = stream
+	player.bus = "UI"
+	player.volume_db = GameFeel.master_volume_db
 	player.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(player)
 	player.play()
@@ -927,7 +1228,8 @@ func _play_tone(frequency: float, duration: float, amplitude: float):
 	cleanup.timeout.connect(player.queue_free)
 
 func _on_wave_changed(wave: int, kills: int, target: int) -> void:
-	if wave_label == null:
+	_update_starport_state(wave)
+	if wave_label == null or Global.sentence_mode:
 		return
 	if Global.wave_boss_active:
 		wave_label.text = "WAVE %d · BOSS" % wave
@@ -935,11 +1237,29 @@ func _on_wave_changed(wave: int, kills: int, target: int) -> void:
 		wave_label.text = "WAVE %d · %s (%d/%d)" % [wave, Global.modifier_cn(), kills, target]
 
 
+func _update_starport_state(wave: int = -1) -> void:
+	if not is_instance_valid(battlefield_port):
+		return
+	var current_wave := Global.current_wave if wave < 1 else wave
+	var hp_ratio := float(Global.current_hp) / float(maxi(Global.max_hp, 1))
+	battlefield_port.set_combat_state(Global.word_combo, hp_ratio, current_wave)
+
+
 func _on_boss_spawned(_boss) -> void:
 	_on_wave_changed(Global.current_wave, Global.wave_kills, Global.wave_target)
 	wave_label.text = '巡航翼龙  /  连打破甲'
 	wave_banner.modulate.a = 0
 	wave_banner_bg.modulate.a = 0
+	if boss_panel != null:
+		boss_panel.show()
+		boss_panel.scale = Vector2(0.76, 0.76)
+		boss_panel.pivot_offset = boss_panel.size * 0.5
+		var entrance := create_tween()
+		entrance.set_ignore_time_scale(true)
+		entrance.tween_property(boss_panel, "scale", Vector2.ONE, 0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		boss_title.text = "⚠ 目标接近 · 准备破甲"
+		boss_title.add_theme_color_override("font_color", Color("ff6a9d"))
+		GameFeel.play("boom", 0.72, -7.0)
 
 
 # ---------------------------------------------------------------- 全屏 BOSS 战（每 5 波）
@@ -1016,6 +1336,7 @@ func _on_boss_battle_started(boss, seconds: float) -> void:
 	if boss_panel == null:
 		return
 	boss_panel.show()
+	boss_panel.scale = Vector2.ONE
 	var total_words: int = 5
 	if is_instance_valid(boss) and boss.get("boss_words") != null:
 		total_words = maxi((boss.boss_words as Array).size(), 1)
@@ -1024,6 +1345,7 @@ func _on_boss_battle_started(boss, seconds: float) -> void:
 	GameFeel.play_bgm("boss", 0.45)
 	GameFeel.on_boss_battle_start()
 	boss_title.text = 'BOSS  /  天穹龙王 · 连打破甲'
+	boss_title.add_theme_color_override("font_color", Color(1.0, 0.62, 0.72))
 	wave_banner.modulate.a = 0
 	wave_banner_bg.modulate.a = 0
 
@@ -1077,6 +1399,12 @@ func _on_wave_cleared(wave: int) -> void:
 
 ## 新一波开始了：上面那行战绩 + 这一波的「性格」（急速 / 装甲 / 蜂群 / 精英）
 func _on_wave_modifier_changed(id: String, cn: String, tip: String) -> void:
+	if Global.sentence_mode:
+		if wave_banner != null:
+			wave_banner.modulate.a = 0.0
+		if wave_banner_bg != null:
+			wave_banner_bg.modulate.a = 0.0
+		return
 	_on_wave_changed(Global.current_wave, Global.wave_kills, Global.wave_target)
 	if wave_banner == null:
 		return
@@ -1252,6 +1580,9 @@ func _on_upgrade_ended() -> void:
 		upgrade_overlay.hide()
 
 
+func _on_weapon_mastery_changed(_weapon_name: String, _charge: int, _needed: int):
+	_update_upgrade_label()
+
 func _on_upgrade_picked(id: String) -> void:
 	var lv := Global.upgrade_level(id)
 	var name_text: String = UpgradeSystem.label_for(id)
@@ -1269,7 +1600,7 @@ func _on_upgrade_chosen(_id: String) -> void:
 func _update_upgrade_label() -> void:
 	if upgrade_label == null:
 		return
-	upgrade_label.text = "强化：%s" % UpgradeSystem.owned_summary()
+	upgrade_label.text = "强化：%s\n武器：%s" % [UpgradeSystem.owned_summary(), Global.weapon_status_text()]
 
 
 ## 已敲的前缀是哪张卡：匹配的那张亮起来，其余压暗，孩子知道自己在选哪个
@@ -1473,4 +1804,4 @@ func _set_battlefield_chrome_visible(on: bool) -> void:
 		turret.visible = on
 	var bar := middle_panel.get_node_or_null("WeaponTimerBar")
 	if bar != null:
-		bar.visible = on
+		bar.hide()

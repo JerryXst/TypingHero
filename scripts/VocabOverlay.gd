@@ -6,6 +6,7 @@ extends Control
 signal overlay_closed
 signal start_curriculum_requested
 signal unit_challenge_requested(book_id: String, unit_id: String)
+signal unit_sentence_requested(book_id: String, unit_id: String)
 
 const COLOR_BG := Color(0.04, 0.05, 0.08, 0.98)
 const COLOR_CARD := Color(0.09, 0.11, 0.15, 1.0)
@@ -19,6 +20,8 @@ var _stage_view: String = "all"
 var _selected_book_id: String = ""
 var _selected_unit_id: String = ""
 var _reset_confirm := false
+var _sentence_units: Dictionary = {}
+var _sentence_loaded := false
 
 var _summary_label: Label
 var _tab_buttons: Dictionary = {}
@@ -35,6 +38,8 @@ var _unit_detail_meta: Label
 var _btn_set_and_start: Button
 var _btn_set_only: Button
 var _btn_unit_challenge: Button
+var _btn_unit_sentence: Button
+var _sentence_status: Label
 
 # Tab 2: 规则配置
 var _cfg_summary: Label
@@ -79,7 +84,15 @@ func close() -> void:
 	if not visible:
 		return
 	visible = false
+	if _sentence_status != null:
+		_sentence_status.visible = false
 	overlay_closed.emit()
+
+
+func show_sentence_hint(msg: String) -> void:
+	if _sentence_status != null:
+		_sentence_status.text = msg
+		_sentence_status.visible = msg != ""
 
 
 func is_open() -> bool:
@@ -304,6 +317,20 @@ func _build_curriculum_tab() -> Control:
 	_btn_unit_challenge.pressed.connect(_on_unit_challenge_pressed)
 	action_row.add_child(_btn_unit_challenge)
 
+	var sentence_row := HBoxContainer.new()
+	sentence_row.add_theme_constant_override("separation", 10)
+	right_vbox.add_child(sentence_row)
+
+	_btn_unit_sentence = Button.new()
+	_btn_unit_sentence.text = "🧩 本单元句子关卡"
+	_btn_unit_sentence.custom_minimum_size = Vector2(230, 38)
+	_btn_unit_sentence.pressed.connect(_on_unit_sentence_pressed)
+	sentence_row.add_child(_btn_unit_sentence)
+
+	_sentence_status = _label("", 13, Color(1.0, 0.78, 0.45))
+	_sentence_status.visible = false
+	sentence_row.add_child(_sentence_status)
+
 	return box
 
 
@@ -416,6 +443,12 @@ func _refresh_unit_detail() -> void:
 	_btn_set_and_start.disabled = not has_target
 	_btn_set_only.disabled = not has_target
 	_btn_unit_challenge.disabled = not has_target
+	var sentence_count := _sentence_item_count(_selected_book_id, _selected_unit_id)
+	_btn_unit_sentence.disabled = not has_target or sentence_count <= 0
+	if sentence_count > 0:
+		_btn_unit_sentence.text = "🧩 本单元句子关卡（%d 句）" % sentence_count
+	else:
+		_btn_unit_sentence.text = "🧩 本单元暂无句子关卡"
 
 	if not has_target:
 		_unit_detail_title.text = "当前词库没有可展示的教材单元"
@@ -853,3 +886,47 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		close()
 		get_viewport().set_input_as_handled()
+
+
+# ---------------------------------------------------------------- 句子关卡数据
+
+func _load_sentence_units() -> void:
+	if _sentence_loaded:
+		return
+	_sentence_loaded = true
+	var path := "res://data/sentence_dragons.json"
+	if not FileAccess.file_exists(path):
+		return
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if parsed is Dictionary and parsed.get("units") is Dictionary:
+		_sentence_units = parsed.units
+
+
+func _sentence_items(book_id: String, unit_id: String) -> Array:
+	_load_sentence_units()
+	var key := "%s::%s" % [book_id, unit_id]
+	if not _sentence_units.has(key):
+		return []
+	var u = _sentence_units[key]
+	if not (u is Dictionary):
+		return []
+	var items = u.get("items", [])
+	return items if items is Array else []
+
+
+func _sentence_item_count(book_id: String, unit_id: String) -> int:
+	var items := _sentence_items(book_id, unit_id)
+	var n := 0
+	for it in items:
+		if it is Dictionary and String(it.get("en", "")).strip_edges() != "":
+			n += 1
+	return n
+
+
+func _on_unit_sentence_pressed() -> void:
+	if _selected_book_id == "" or _selected_unit_id == "":
+		return
+	if _sentence_item_count(_selected_book_id, _selected_unit_id) <= 0:
+		show_sentence_hint("该单元暂无句子关卡，请选择带 🧩 的单元")
+		return
+	unit_sentence_requested.emit(_selected_book_id, _selected_unit_id)

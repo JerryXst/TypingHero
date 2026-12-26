@@ -1,0 +1,2936 @@
+{
+  "version": 2,
+  "units": {
+    "pep-primary-g3-s1::u1": {
+      "title": "三上24 · Unit 1 Making friends",
+      "source": "https://yy.suyang123.com/xiaoxue/sannianji/rjbp_shangce_listen1.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Am I a good friend?",
+          "cn": "我是一个好朋友吗？",
+          "row": 108
+        },
+        {
+          "en": "Are you a good friend?",
+          "cn": "你是一个好朋友吗？",
+          "row": 134
+        },
+        {
+          "en": "What makes you a good friend?",
+          "cn": "是什么让你成为一个好朋友？",
+          "row": 5
+        },
+        {
+          "en": "I am a good friend!",
+          "cn": "我是一个好朋友！",
+          "row": 117
+        },
+        {
+          "en": "I help and share.",
+          "cn": "我帮助并分享。",
+          "row": 114
+        }
+      ]
+    },
+    "pep-primary-g3-s1::u2": {
+      "title": "三上24 · Unit 2 Different families",
+      "source": "https://yy.suyang123.com/xiaoxue/sannianji/rjbp_shangce_listen2.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "I have a big family.",
+          "cn": "我有一个大家庭。",
+          "row": 205
+        },
+        {
+          "en": "I have a small family.",
+          "cn": "我有一个小家庭。",
+          "row": 198
+        },
+        {
+          "en": "Sarah, you have a big family.",
+          "cn": "萨拉，你有一个大家庭。",
+          "row": 114
+        },
+        {
+          "en": "This family is big.",
+          "cn": "这个家庭很大。",
+          "row": 142
+        },
+        {
+          "en": "My family is big.",
+          "cn": "我的家庭很大。",
+          "row": 128
+        }
+      ]
+    },
+    "pep-primary-g3-s1::u3": {
+      "title": "三上24 · Unit 3 Our animal friends",
+      "source": "https://yy.suyang123.com/xiaoxue/sannianji/rjbp_shangce_listen3.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Let's go to the zoo!",
+          "cn": "我们一起去动物园吧！",
+          "row": 96
+        },
+        {
+          "en": "The giraffe is tall!",
+          "cn": "长颈鹿很高！",
+          "row": 121
+        },
+        {
+          "en": "Fish are fast too.",
+          "cn": "鱼也很快。",
+          "row": 194
+        },
+        {
+          "en": "The lion is fast!",
+          "cn": "狮子跑得很快！",
+          "row": 122
+        },
+        {
+          "en": "I like your dog.",
+          "cn": "我喜欢你的狗。",
+          "row": 24
+        }
+      ]
+    },
+    "pep-primary-g3-s1::u4": {
+      "title": "三上24 · Unit 4 Plants around us",
+      "source": "https://yy.suyang123.com/xiaoxue/sannianji/rjbp_shangce_listen4.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Plants need air, water and sun.",
+          "cn": "植物需要空气、水和阳光。",
+          "row": 108
+        },
+        {
+          "en": "Flowers need air, water and sun.",
+          "cn": "花需要空气、水和阳光。",
+          "row": 134
+        },
+        {
+          "en": "I can give them sun.",
+          "cn": "我可以给它们阳光。",
+          "row": 17
+        },
+        {
+          "en": "What can they give us?",
+          "cn": "它们可以给予我们什么？",
+          "row": 153
+        },
+        {
+          "en": "What does this fruit tree need?",
+          "cn": "这棵果树需要什么？",
+          "row": 121
+        }
+      ]
+    },
+    "pep-primary-g3-s1::u5": {
+      "title": "三上24 · Unit 5 The colourful world",
+      "source": "https://yy.suyang123.com/xiaoxue/sannianji/rjbp_shangce_listen5.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Let's draw some purple and brown birds.",
+          "cn": "我们一起画一些紫色和棕色的鸟吧。",
+          "row": 95
+        },
+        {
+          "en": "What colours do you see?",
+          "cn": "你看到了什么颜色？",
+          "row": 4
+        },
+        {
+          "en": "I like yellow, red and blue.",
+          "cn": "我喜欢黄色、红色和蓝色。",
+          "row": 164
+        },
+        {
+          "en": "Grass is green.",
+          "cn": "草是绿色的。",
+          "row": 8
+        },
+        {
+          "en": "I like red and pink.",
+          "cn": "我喜欢红色和粉色。",
+          "row": 92
+        }
+      ]
+    },
+    "pep-primary-g3-s1::u6": {
+      "title": "三上24 · Unit 6 Useful numbers",
+      "source": "https://yy.suyang123.com/xiaoxue/sannianji/rjbp_shangce_listen6.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "What numbers do you see?",
+          "cn": "你看到了什么数字？",
+          "row": 4
+        },
+        {
+          "en": "Where do you see numbers?",
+          "cn": "你在哪里看到了数字？",
+          "row": 5
+        },
+        {
+          "en": "I can count up from one to ten.",
+          "cn": "我能从一数到十。",
+          "row": 13
+        },
+        {
+          "en": "How old are you, my friend?",
+          "cn": "你多大了，我的朋友？",
+          "row": 14
+        },
+        {
+          "en": "I'm five years old.",
+          "cn": "我五岁了。",
+          "row": 28
+        }
+      ]
+    },
+    "pep-primary-g3-s2::u1": {
+      "title": "三下24 · Unit 1 Meeting new people",
+      "source": "https://yy.suyang123.com/xiaoxue/sannianji/rjbp_xiace_listen1.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "A new friend is here.",
+          "cn": "一位新朋友来了。",
+          "row": 8
+        },
+        {
+          "en": "He is from Canada.",
+          "cn": "他来自加拿大。",
+          "row": 124
+        },
+        {
+          "en": "He is also my neighbour.",
+          "cn": "他也是我的邻居。",
+          "row": 126
+        },
+        {
+          "en": "Don't be shy!",
+          "cn": "不要害羞！",
+          "row": 12
+        },
+        {
+          "en": "Where are you from?",
+          "cn": "你是哪里人？",
+          "row": 20
+        }
+      ]
+    },
+    "pep-primary-g3-s2::u2": {
+      "title": "三下24 · Unit 2 My words and actions",
+      "source": "https://yy.suyang123.com/xiaoxue/sannianji/rjbp_xiace_listen2.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "It has a long body and short legs.",
+          "cn": "它有长长的身体和短短的腿。",
+          "row": 38
+        },
+        {
+          "en": "It has long ears and a short tail.",
+          "cn": "它有长长的耳朵和短短的尾巴。",
+          "row": 51
+        },
+        {
+          "en": "It has a long body.",
+          "cn": "它有一个长长的身体。",
+          "row": 162
+        },
+        {
+          "en": "We can be fat or thin.",
+          "cn": "我们可以胖也可以瘦。",
+          "row": 216
+        },
+        {
+          "en": "We sing songs or dance.",
+          "cn": "我们唱歌或跳舞。",
+          "row": 121
+        }
+      ]
+    },
+    "pep-primary-g3-s2::u3": {
+      "title": "三下24 · Unit 3 Tools and senses for learning",
+      "source": "https://yy.suyang123.com/xiaoxue/sannianji/rjbp_xiace_listen3.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "I see and hear in class.",
+          "cn": "我在课堂上看和听。",
+          "row": 117
+        },
+        {
+          "en": "Can I use your eraser and ruler?",
+          "cn": "我能用你的橡皮擦和尺子吗？",
+          "row": 145
+        },
+        {
+          "en": "I smell with my nose.",
+          "cn": "我用鼻子闻。",
+          "row": 115
+        },
+        {
+          "en": "I can't find my ruler.",
+          "cn": "我找不到我的直尺了。",
+          "row": 47
+        },
+        {
+          "en": "I taste with my tongue.",
+          "cn": "我用舌头品尝。",
+          "row": 116
+        }
+      ]
+    },
+    "pep-primary-g3-s2::u4": {
+      "title": "三下24 · Unit 4 Healthy food",
+      "source": "https://yy.suyang123.com/xiaoxue/sannianji/rjbp_xiace_listen4.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "I like rice and meat.",
+          "cn": "我喜欢米饭和肉。",
+          "row": 9
+        },
+        {
+          "en": "I love vegetables and fruit.",
+          "cn": "我喜欢蔬菜和水果。",
+          "row": 10
+        },
+        {
+          "en": "This is my healthy plate for breakfast.",
+          "cn": "这是我早餐的健康餐盘。",
+          "row": 164
+        },
+        {
+          "en": "Whose plate is healthy?",
+          "cn": "谁的餐盘是健康的？",
+          "row": 155
+        },
+        {
+          "en": "Would you like some rice and meat?",
+          "cn": "要吃点儿米饭和肉吗？",
+          "row": 98
+        }
+      ]
+    },
+    "pep-primary-g3-s2::u5": {
+      "title": "三下24 · Unit 5 Old things",
+      "source": "https://yy.suyang123.com/xiaoxue/sannianji/rjbp_xiace_listen5.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "I put them in a box.",
+          "cn": "我把它们放在一个盒子里。",
+          "row": 117
+        },
+        {
+          "en": "Is it on the shelf?",
+          "cn": "在架子上吗？",
+          "row": 78
+        },
+        {
+          "en": "Is it in this box?",
+          "cn": "它在这个盒子里吗？",
+          "row": 174
+        },
+        {
+          "en": "Is it in the box?",
+          "cn": "在盒子里吗？",
+          "row": 84
+        },
+        {
+          "en": "Is it under the shelf?",
+          "cn": "它在架子下面吗？",
+          "row": 140
+        }
+      ]
+    },
+    "pep-primary-g3-s2::u6": {
+      "title": "三下24 · Unit 6 Numbers in life",
+      "source": "https://yy.suyang123.com/xiaoxue/sannianji/rjbp_xiace_listen6.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "How can numbers help us?",
+          "cn": "数字如何帮助我们？",
+          "row": 2
+        },
+        {
+          "en": "How about three for sixteen yuan?",
+          "cn": "十六元买三本怎么样？",
+          "row": 48
+        },
+        {
+          "en": "Let me count!",
+          "cn": "让我数一数！",
+          "row": 14
+        },
+        {
+          "en": "It's twenty yuan.",
+          "cn": "二十元。",
+          "row": 45
+        },
+        {
+          "en": "It's twelve yuan.",
+          "cn": "十二元。",
+          "row": 52
+        }
+      ]
+    },
+    "pep-primary-g4-s1::u1": {
+      "title": "四上24 · Unit 1 Helping at home",
+      "source": "https://yy.suyang123.com/xiaoxue/sinianji/rjbp_shangce_listen1.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "We sweep the floor.",
+          "cn": "我们扫地。",
+          "row": 89
+        },
+        {
+          "en": "I can clean my room.",
+          "cn": "我可以打扫我的房间。",
+          "row": 9
+        },
+        {
+          "en": "I sweep the floor.",
+          "cn": "我扫地。",
+          "row": 99
+        },
+        {
+          "en": "I can clean the room.",
+          "cn": "我会打扫房间。",
+          "row": 74
+        },
+        {
+          "en": "We cook together.",
+          "cn": "我们一起做饭。",
+          "row": 90
+        }
+      ]
+    },
+    "pep-primary-g4-s1::u2": {
+      "title": "四上24 · Unit 2 My friends",
+      "source": "https://yy.suyang123.com/xiaoxue/sinianji/rjbp_shangce_listen2.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "I often play football and basketball.",
+          "cn": "我经常踢足球和打篮球。",
+          "row": 140
+        },
+        {
+          "en": "She's quiet and kind.",
+          "cn": "她文静又友善。",
+          "row": 64
+        },
+        {
+          "en": "I play football.",
+          "cn": "我踢足球。",
+          "row": 128
+        },
+        {
+          "en": "We play football together.",
+          "cn": "我们一起踢足球。",
+          "row": 116
+        },
+        {
+          "en": "Who is my best friend?",
+          "cn": "谁是我最好的朋友？",
+          "row": 165
+        }
+      ]
+    },
+    "pep-primary-g4-s1::u3": {
+      "title": "四上24 · Unit 3 Places we live in",
+      "source": "https://yy.suyang123.com/xiaoxue/sinianji/rjbp_shangce_listen3.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "The park is my favourite place.",
+          "cn": "公园是我最喜欢的地方。",
+          "row": 17
+        },
+        {
+          "en": "There is a park in your community.",
+          "cn": "你们的社区里有一个公园。",
+          "row": 35
+        },
+        {
+          "en": "There is also a nice park over there.",
+          "cn": "那边还有一个很不错的公园。",
+          "row": 32
+        },
+        {
+          "en": "There is a playground in my community.",
+          "cn": "我的社区里有一个游乐场。",
+          "row": 78
+        },
+        {
+          "en": "There is a shop in our dream community.",
+          "cn": "在我们理想的社区里有一家商店。",
+          "row": 133
+        }
+      ]
+    },
+    "pep-primary-g4-s1::u4": {
+      "title": "四上24 · Unit 4 Helping in the community",
+      "source": "https://yy.suyang123.com/xiaoxue/sinianji/rjbp_shangce_listen4.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "What jobs are important in a community?",
+          "cn": "在一个社区里，哪些工作是重要的？",
+          "row": 5
+        },
+        {
+          "en": "Everyone is happy!",
+          "cn": "大家都很开心！",
+          "row": 85
+        },
+        {
+          "en": "You're a cleaner.",
+          "cn": "你是清洁工。",
+          "row": 62
+        },
+        {
+          "en": "Ms Lu cooks nice food.",
+          "cn": "陆女士烹饪美味的食物。",
+          "row": 153
+        },
+        {
+          "en": "Mr Zhang is a cleaner.",
+          "cn": "张先生是一名清洁工。",
+          "row": 157
+        }
+      ]
+    },
+    "pep-primary-g4-s1::u5": {
+      "title": "四上24 · Unit 5 The weather and us",
+      "source": "https://yy.suyang123.com/xiaoxue/sinianji/rjbp_shangce_listen5.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "What's the weather like in Sydney?",
+          "cn": "悉尼的天气怎么样？",
+          "row": 34
+        },
+        {
+          "en": "It's cool and sunny.",
+          "cn": "天气凉爽且阳光充足。",
+          "row": 44
+        },
+        {
+          "en": "It's warm and windy.",
+          "cn": "很暖和，有风。",
+          "row": 61
+        },
+        {
+          "en": "It's cold and snowy.",
+          "cn": "很冷有雪。",
+          "row": 79
+        },
+        {
+          "en": "It's cold and rainy.",
+          "cn": "天气寒冷又下雨。",
+          "row": 110
+        }
+      ]
+    },
+    "pep-primary-g4-s1::u6": {
+      "title": "四上24 · Unit 6 Changing for the seasons",
+      "source": "https://yy.suyang123.com/xiaoxue/sinianji/rjbp_shangce_listen6.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "What clothes can we wear?",
+          "cn": "我们可以穿什么衣服呢？",
+          "row": 10
+        },
+        {
+          "en": "In spring, wear a sweater.",
+          "cn": "在春天，穿一件毛衣。",
+          "row": 11
+        },
+        {
+          "en": "Whose sweater is it?",
+          "cn": "这是谁的毛衣？",
+          "row": 27
+        },
+        {
+          "en": "Which season do you like?",
+          "cn": "你喜欢哪个季节？",
+          "row": 52
+        },
+        {
+          "en": "Whose sweater is this, Mum?",
+          "cn": "这是谁的毛衣，妈妈？",
+          "row": 18
+        }
+      ]
+    },
+    "pep-primary-g4-s2::u1": {
+      "title": "四下24 · Unit 1 Class rules",
+      "source": "https://yy.suyang123.com/xiaoxue/sinianji/rjbp_xiace_listen1.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Don't be late for class!",
+          "cn": "上课别迟到！",
+          "row": 39
+        },
+        {
+          "en": "I clean my desk after class.",
+          "cn": "课后我清理了我的书桌。",
+          "row": 67
+        },
+        {
+          "en": "Don't be late or eat in class.",
+          "cn": "上课别迟到，也不要在课堂上吃东西。",
+          "row": 12
+        },
+        {
+          "en": "Let's put them on the classroom wall.",
+          "cn": "让我们把它们贴在教室的墙上。",
+          "row": 155
+        },
+        {
+          "en": "We don't want a messy room.",
+          "cn": "我们不想要一个乱糟糟的教室。",
+          "row": 13
+        }
+      ]
+    },
+    "pep-primary-g4-s2::u2": {
+      "title": "四下24 · Unit 2 Family rules",
+      "source": "https://yy.suyang123.com/xiaoxue/sinianji/rjbp_xiace_listen2.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "We work hard and follow the rules.",
+          "cn": "我们努力学习，并遵守规则。",
+          "row": 118
+        },
+        {
+          "en": "Mum, can I watch TV?",
+          "cn": "妈妈，我能看电视吗？",
+          "row": 31
+        },
+        {
+          "en": "Do my homework first.",
+          "cn": "先做作业。",
+          "row": 49
+        },
+        {
+          "en": "Do your homework first.",
+          "cn": "先做你的作业。",
+          "row": 59
+        },
+        {
+          "en": "Is she in the study?",
+          "cn": "她在书房吗？",
+          "row": 97
+        }
+      ]
+    },
+    "pep-primary-g4-s2::u3": {
+      "title": "四下24 · Unit 3 Time for school",
+      "source": "https://yy.suyang123.com/xiaoxue/sinianji/rjbp_xiace_listen3.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Just a minute.",
+          "cn": "等一下。",
+          "row": 142
+        },
+        {
+          "en": "It's time for lunch.",
+          "cn": "该吃午饭了。",
+          "row": 69
+        },
+        {
+          "en": "I want to play more!",
+          "cn": "我还想再玩一会儿！",
+          "row": 135
+        },
+        {
+          "en": "It's time for dinner.",
+          "cn": "该吃晚饭了。",
+          "row": 45
+        },
+        {
+          "en": "School is over.",
+          "cn": "放学了。",
+          "row": 37
+        }
+      ]
+    },
+    "pep-primary-g4-s2::u4": {
+      "title": "四下24 · Unit 4 Going shopping",
+      "source": "https://yy.suyang123.com/xiaoxue/sinianji/rjbp_xiace_listen4.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "How much are these shorts and sunglasses?",
+          "cn": "这条短裤和这副太阳镜多少钱？",
+          "row": 125
+        },
+        {
+          "en": "Those shorts are nice.",
+          "cn": "那些短裤很好。",
+          "row": 33
+        },
+        {
+          "en": "Can I buy a new pair?",
+          "cn": "我能买一双新的吗？",
+          "row": 19
+        },
+        {
+          "en": "How much is the jacket?",
+          "cn": "这件夹克多少钱？",
+          "row": 86
+        },
+        {
+          "en": "What clothes do they need?",
+          "cn": "他们需要什么衣服？",
+          "row": 54
+        }
+      ]
+    },
+    "pep-primary-g4-s2::u5": {
+      "title": "四下24 · Unit 5 Farms and us",
+      "source": "https://yy.suyang123.com/xiaoxue/sinianji/rjbp_xiace_listen5.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "They're bee boxes.",
+          "cn": "它们是蜂箱。",
+          "row": 87
+        },
+        {
+          "en": "I can make milk.",
+          "cn": "我会产奶。",
+          "row": 52
+        },
+        {
+          "en": "These are sheep.",
+          "cn": "这些是绵羊。",
+          "row": 121
+        },
+        {
+          "en": "I can lay eggs.",
+          "cn": "我会下蛋。",
+          "row": 55
+        },
+        {
+          "en": "My coat can keep you warm.",
+          "cn": "我的外套能让你保暖。",
+          "row": 61
+        }
+      ]
+    },
+    "pep-primary-g4-s2::u6": {
+      "title": "四下24 · Unit 6 From farm to table",
+      "source": "https://yy.suyang123.com/xiaoxue/sinianji/rjbp_xiace_listen6.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Can you please pass me the fork?",
+          "cn": "能帮我递下叉子吗？",
+          "row": 65
+        },
+        {
+          "en": "Can you please pass me the bowl?",
+          "cn": "能帮我递下碗吗？",
+          "row": 76
+        },
+        {
+          "en": "Mike, Amy, would you like a knife and fork?",
+          "cn": "迈克，埃米，你们需要餐刀和餐叉吗？",
+          "row": 51
+        },
+        {
+          "en": "The food is delicious!",
+          "cn": "这食物真好吃！",
+          "row": 58
+        },
+        {
+          "en": "Don't waste food anymore!",
+          "cn": "从此再也不浪费粮食啦！",
+          "row": 16
+        }
+      ]
+    },
+    "pep-primary-g5-s1::u1": {
+      "title": "五上24 · Unit 1 Different friends",
+      "source": "https://yy.suyang123.com/xiaoxue/wunianji/rjbp_shangce_listen1.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "She can play Chinese chess and jump rope.",
+          "cn": "她会下棋和跳绳。",
+          "row": 201
+        },
+        {
+          "en": "Jumping rope is easy and fun.",
+          "cn": "跳绳运动简单又有趣。",
+          "row": 175
+        },
+        {
+          "en": "She can also jump rope well.",
+          "cn": "她跳绳也跳得很好。",
+          "row": 245
+        },
+        {
+          "en": "Robin is a clever robot.",
+          "cn": "罗宾是个聪明的机器人。",
+          "row": 181
+        },
+        {
+          "en": "She's young and clever.",
+          "cn": "她年轻聪明。",
+          "row": 224
+        }
+      ]
+    },
+    "pep-primary-g5-s1::u2": {
+      "title": "五上24 · Unit 2 My feelings",
+      "source": "https://yy.suyang123.com/xiaoxue/wunianji/rjbp_shangce_listen2.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "But I'm afraid he's angry with me.",
+          "cn": "但我怕他生我的气。",
+          "row": 134
+        },
+        {
+          "en": "And we have to finish our project by Monday.",
+          "cn": "而且我们必须在周一之前完成项目。",
+          "row": 51
+        },
+        {
+          "en": "So you don't agree with each other?",
+          "cn": "所以你俩意见不一致？",
+          "row": 49
+        },
+        {
+          "en": "What's the matter, Oliver?",
+          "cn": "奥利弗，怎么回事？",
+          "row": 150
+        },
+        {
+          "en": "What's the matter, John?",
+          "cn": "约翰，怎么回事？",
+          "row": 126
+        }
+      ]
+    },
+    "pep-primary-g5-s1::u3": {
+      "title": "五上24 · Unit 3 Work and play",
+      "source": "https://yy.suyang123.com/xiaoxue/wunianji/rjbp_shangce_listen3.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "It is Monday night.",
+          "cn": "现在是星期一晚上。",
+          "row": 25
+        },
+        {
+          "en": "Is music your favourite subject?",
+          "cn": "你最喜欢的科目是音乐课吗？",
+          "row": 44
+        },
+        {
+          "en": "What's your favourite subject?",
+          "cn": "你最喜欢的科目是什么？",
+          "row": 56
+        },
+        {
+          "en": "What do you do at the weekend?",
+          "cn": "周末你做什么？",
+          "row": 149
+        },
+        {
+          "en": "Tuesday is his favourite day.",
+          "cn": "他最喜欢的日子是星期二。",
+          "row": 85
+        }
+      ]
+    },
+    "pep-primary-g5-s1::u4": {
+      "title": "五上24 · Unit 4 Healthy habits",
+      "source": "https://yy.suyang123.com/xiaoxue/wunianji/rjbp_shangce_listen4.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "You should brush your teeth twice a day.",
+          "cn": "你应该一天刷两次牙。",
+          "row": 130
+        },
+        {
+          "en": "And you should brush your teeth twice a day.",
+          "cn": "你应该一天刷两次牙。",
+          "row": 155
+        },
+        {
+          "en": "Do you check your phone often?",
+          "cn": "你经常查看手机吗？",
+          "row": 143
+        },
+        {
+          "en": "What should I do then?",
+          "cn": "那我应该做什么？",
+          "row": 107
+        },
+        {
+          "en": "You should exercise every day.",
+          "cn": "你应该每天坚持锻炼。",
+          "row": 53
+        }
+      ]
+    },
+    "pep-primary-g5-s1::u5": {
+      "title": "五上24 · Unit 5 Food we eat",
+      "source": "https://yy.suyang123.com/xiaoxue/wunianji/rjbp_shangce_listen5.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "How much is the coconut water?",
+          "cn": "椰子水多少钱？",
+          "row": 123
+        },
+        {
+          "en": "Does every plant have a seed?",
+          "cn": "每株植物都有种子吗？",
+          "row": 135
+        },
+        {
+          "en": "Where does my tea come from?",
+          "cn": "我的茶是从哪里来？",
+          "row": 102
+        },
+        {
+          "en": "Where does your coconut come from?",
+          "cn": "你的椰子是哪里的？",
+          "row": 120
+        },
+        {
+          "en": "Because coconut water is nice.",
+          "cn": "因为椰子水很好喝。",
+          "row": 115
+        }
+      ]
+    },
+    "pep-primary-g5-s1::u6": {
+      "title": "五上24 · Unit 6 Nature and us",
+      "source": "https://yy.suyang123.com/xiaoxue/wunianji/rjbp_shangce_listen6.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Is there a waterfall in the forest?",
+          "cn": "森林里有瀑布吗？",
+          "row": 33
+        },
+        {
+          "en": "There is often heavy fog on spring mornings.",
+          "cn": "春天的早晨经常有大雾。",
+          "row": 145
+        },
+        {
+          "en": "Why should we respect nature?",
+          "cn": "我们为什么应该尊重大自然？",
+          "row": 2
+        },
+        {
+          "en": "Are there any mountains in the nature park?",
+          "cn": "自然公园里有山吗？",
+          "row": 48
+        },
+        {
+          "en": "The wind is very strong outside.",
+          "cn": "外面的风非常大。",
+          "row": 73
+        }
+      ]
+    },
+    "pep-primary-g5-s2::u1": {
+      "title": "五下24 · Unit 1 Following the rules",
+      "source": "https://yy.suyang123.com/xiaoxue/wunianji/rjbp_xiace_listen1.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Why stand in line?",
+          "cn": "为什么要排队？",
+          "row": 189
+        },
+        {
+          "en": "He should stand in line.",
+          "cn": "他应该排队。",
+          "row": 107
+        },
+        {
+          "en": "Please stand in line.",
+          "cn": "请排队。",
+          "row": 96
+        },
+        {
+          "en": "We must wait.",
+          "cn": "我们必须等待。",
+          "row": 93
+        },
+        {
+          "en": "You must stay in the bus.",
+          "cn": "你们必须待在公共汽车上。",
+          "row": 32
+        }
+      ]
+    },
+    "pep-primary-g5-s2::u2": {
+      "title": "五下24 · Unit 2 Our community",
+      "source": "https://yy.suyang123.com/xiaoxue/wunianji/rjbp_xiace_listen2.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "We can recycle a lot of litter.",
+          "cn": "我们可以回收很多垃圾。",
+          "row": 122
+        },
+        {
+          "en": "Mr Lu lives near a train station.",
+          "cn": "陆先生住在火车站附近。",
+          "row": 175
+        },
+        {
+          "en": "The cinema is on your left.",
+          "cn": "电影院在你的左边。",
+          "row": 82
+        },
+        {
+          "en": "Walk along Dongfang Street.",
+          "cn": "沿着东方街走。",
+          "row": 185
+        },
+        {
+          "en": "Walk along Xinhua Street.",
+          "cn": "沿着新华街走。",
+          "row": 80
+        }
+      ]
+    },
+    "pep-primary-g5-s2::u3": {
+      "title": "五下24 · Unit 3 Life in different seasons",
+      "source": "https://yy.suyang123.com/xiaoxue/wunianji/rjbp_xiace_listen3.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "We celebrate Christmas in December too.",
+          "cn": "我们也在十二月庆祝圣诞节。",
+          "row": 135
+        },
+        {
+          "en": "We celebrate Dongzhi in late December.",
+          "cn": "我们在十二月底庆祝冬至。",
+          "row": 134
+        },
+        {
+          "en": "Is mom's birthday in December?",
+          "cn": "妈妈的生日在十二月吗？",
+          "row": 203
+        },
+        {
+          "en": "What do you think, dear brother March?",
+          "cn": "亲爱的三月兄弟，你觉得怎么样？",
+          "row": 290
+        },
+        {
+          "en": "What's in January?",
+          "cn": "一月有什么？",
+          "row": 90
+        }
+      ]
+    },
+    "pep-primary-g5-s2::u4": {
+      "title": "五下24 · Unit 4 My hometown",
+      "source": "https://yy.suyang123.com/xiaoxue/wunianji/rjbp_xiace_listen4.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "But I wish I could visit India.",
+          "cn": "但我希望我能去印度。",
+          "row": 127
+        },
+        {
+          "en": "What makes Italy special?",
+          "cn": "意大利有什么特别之处？",
+          "row": 131
+        },
+        {
+          "en": "What makes India special?",
+          "cn": "是什么让印度与众不同？",
+          "row": 139
+        },
+        {
+          "en": "What's special about your hometown, Oliver?",
+          "cn": "奥利弗，你的家乡有什么特别之处？",
+          "row": 200
+        },
+        {
+          "en": "Italy has big lakes and high mountains.",
+          "cn": "意大利有大湖和高山。",
+          "row": 144
+        }
+      ]
+    },
+    "pep-primary-g5-s2::u5": {
+      "title": "五下24 · Unit 5 Travelling around",
+      "source": "https://yy.suyang123.com/xiaoxue/wunianji/rjbp_xiace_listen5.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "We travel by train, by plane or by ship.",
+          "cn": "我们乘火车、飞机或轮船旅行。",
+          "row": 68
+        },
+        {
+          "en": "How do you come to school?",
+          "cn": "你们都是怎么来学校的？",
+          "row": 10
+        },
+        {
+          "en": "Are you going on foot?",
+          "cn": "你打算步行去吗？",
+          "row": 264
+        },
+        {
+          "en": "Sometimes I go by bus.",
+          "cn": "有时我坐公共汽车去。",
+          "row": 33
+        },
+        {
+          "en": "My mother goes to work by bike.",
+          "cn": "我妈妈骑自行车上班。",
+          "row": 66
+        }
+      ]
+    },
+    "pep-primary-g5-s2::u6": {
+      "title": "五下24 · Unit 6 Making a travel plan",
+      "source": "https://yy.suyang123.com/xiaoxue/wunianji/rjbp_xiace_listen6.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "How can you make a travel plan?",
+          "cn": "你如何制订旅行计划？",
+          "row": 141
+        },
+        {
+          "en": "How can you make a good plan?",
+          "cn": "你如何制订一个好的计划？",
+          "row": 2
+        },
+        {
+          "en": "How can we make a good travel plan?",
+          "cn": "我们如何制订一个好的旅行计划？",
+          "row": 76
+        },
+        {
+          "en": "How do people plan a trip?",
+          "cn": "人们如何计划旅行？",
+          "row": 10
+        },
+        {
+          "en": "We need to make a travel plan.",
+          "cn": "我们需要制订一个旅行计划。",
+          "row": 67
+        }
+      ]
+    },
+    "pep-primary-g6-s1::u1": {
+      "title": "六上24 · Unit 1 Amazing places",
+      "source": "https://yy.suyang123.com/xiaoxue/liunianji/rjbp_shangce_listen1.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "The view was so amazing!",
+          "cn": "景色美不胜收！",
+          "row": 225
+        },
+        {
+          "en": "Where did you go over the holidays?",
+          "cn": "你假期去哪里了？",
+          "row": 126
+        },
+        {
+          "en": "How was your weekend?",
+          "cn": "你周末过得怎么样？",
+          "row": 40
+        },
+        {
+          "en": "Where did you go over the summer holidays?",
+          "cn": "暑假你去哪里了？",
+          "row": 81
+        },
+        {
+          "en": "Where did you go?",
+          "cn": "你去哪里了？",
+          "row": 84
+        }
+      ]
+    },
+    "pep-primary-g6-s1::u2": {
+      "title": "六上24 · Unit 2 Getting together",
+      "source": "https://yy.suyang123.com/xiaoxue/liunianji/rjbp_shangce_listen2.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "The writer read his book to us.",
+          "cn": "这位作家给我们朗读了他的书。",
+          "row": 135
+        },
+        {
+          "en": "The writer read his book to the children.",
+          "cn": "作者给孩子们朗读了他写的书。",
+          "row": 121
+        },
+        {
+          "en": "Did you make cards for our teachers?",
+          "cn": "你给老师们做贺卡了吗？",
+          "row": 68
+        },
+        {
+          "en": "Did you go to the book fair yesterday?",
+          "cn": "你昨天去书展了吗？",
+          "row": 131
+        },
+        {
+          "en": "Then the judge counted down.",
+          "cn": "然后裁判开始倒数。",
+          "row": 154
+        }
+      ]
+    },
+    "pep-primary-g6-s1::u3": {
+      "title": "六上24 · Unit 3 Healthy life",
+      "source": "https://yy.suyang123.com/xiaoxue/liunianji/rjbp_shangce_listen3.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "How do you feel if you are ill?",
+          "cn": "如果你生病了，会有什么感觉？",
+          "row": 12
+        },
+        {
+          "en": "The girl has a little cough.",
+          "cn": "这个女孩有点咳嗽。",
+          "row": 20
+        },
+        {
+          "en": "Take care and get well soon!",
+          "cn": "保重身体，早日康复！",
+          "row": 56
+        },
+        {
+          "en": "I feel cold and I have a runny nose.",
+          "cn": "我觉得冷，还流鼻涕。",
+          "row": 61
+        },
+        {
+          "en": "Miss White gave her a glass of water.",
+          "cn": "怀特老师递给她一杯水。",
+          "row": 118
+        }
+      ]
+    },
+    "pep-primary-g6-s1::u4": {
+      "title": "六上24 · Unit 4 Managing money well",
+      "source": "https://yy.suyang123.com/xiaoxue/liunianji/rjbp_shangce_listen4.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "How can you manage money well?",
+          "cn": "你怎样才能管好钱？",
+          "row": 101
+        },
+        {
+          "en": "We use money to buy goods.",
+          "cn": "我们用钱购买商品。",
+          "row": 51
+        },
+        {
+          "en": "But what did the money look like?",
+          "cn": "但这些货币长什么样呢？",
+          "row": 142
+        },
+        {
+          "en": "How can we make money work for us?",
+          "cn": "我们怎样才能让钱为我们所用？",
+          "row": 2
+        },
+        {
+          "en": "How much pocket money do you have?",
+          "cn": "你有多少零花钱？",
+          "row": 74
+        }
+      ]
+    },
+    "pep-primary-g6-s1::u5": {
+      "title": "六上24 · Unit 5 Exploring space",
+      "source": "https://yy.suyang123.com/xiaoxue/liunianji/rjbp_shangce_listen5.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Let's talk about our planet Earth.",
+          "cn": "让我们一起来聊聊我们的家园，也就是地球。",
+          "row": 30
+        },
+        {
+          "en": "China put a rover on Mars.",
+          "cn": "中国在火星上放置了探测器。",
+          "row": 81
+        },
+        {
+          "en": "The sky is often blue in the daytime.",
+          "cn": "白天的天空通常是蓝色的。",
+          "row": 32
+        },
+        {
+          "en": "It's a planet in space.",
+          "cn": "它是太空中的一颗行星。",
+          "row": 13
+        },
+        {
+          "en": "We can look into space with telescopes.",
+          "cn": "我们可以用望远镜观测太空。",
+          "row": 90
+        }
+      ]
+    },
+    "pep-primary-g6-s1::u6": {
+      "title": "六上24 · Unit 6 Energy, nature and us",
+      "source": "https://yy.suyang123.com/xiaoxue/liunianji/rjbp_shangce_listen6.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "We can change our energy use.",
+          "cn": "我们可以改变我们使用能源的方式。",
+          "row": 56
+        },
+        {
+          "en": "Why is saving energy important?",
+          "cn": "为什么节约能源很重要？",
+          "row": 2
+        },
+        {
+          "en": "How do we make power from water?",
+          "cn": "我们如何从水中获取能量？",
+          "row": 42
+        },
+        {
+          "en": "Yes, but how can we save energy?",
+          "cn": "是的，但是我们怎样才能节约能源？",
+          "row": 55
+        },
+        {
+          "en": "What energy do you use every day?",
+          "cn": "你每天使用什么能源？",
+          "row": 79
+        }
+      ]
+    },
+    "pep-primary-g6-s2::u1": {
+      "title": "六下24 · Unit 1 Happy together",
+      "source": "https://zy.21cnjy.com/27142903",
+      "kind": "课文摘句",
+      "items": [
+        {
+          "en": "I made two new friends.",
+          "cn": "我交了两个新朋友。"
+        },
+        {
+          "en": "We laughed a lot.",
+          "cn": "我们笑得很开心。"
+        },
+        {
+          "en": "We played games and shared jokes.",
+          "cn": "我们玩游戏，分享笑话。"
+        },
+        {
+          "en": "We also talked in Chinese sometimes.",
+          "cn": "我们有时也用中文交谈。"
+        },
+        {
+          "en": "Ivan is from Russia and Akiko is from Japan.",
+          "cn": "伊万来自俄罗斯，明子来自日本。"
+        }
+      ]
+    },
+    "pep-primary-g6-s2::u2": {
+      "title": "六下24 · Unit 2 Our traditions",
+      "source": "https://zy.21cnjy.com/26795602",
+      "kind": "教材配套",
+      "items": [
+        {
+          "en": "This old book is full of wisdom.",
+          "cn": "这本古书充满智慧。"
+        },
+        {
+          "en": "People built the canal by hand.",
+          "cn": "人们用双手修建了这条渠。"
+        },
+        {
+          "en": "We visited the Mogao Caves in Dunhuang.",
+          "cn": "我们参观了敦煌莫高窟。"
+        },
+        {
+          "en": "Camels walked on the Silk Road.",
+          "cn": "骆驼曾走在丝绸之路上。"
+        },
+        {
+          "en": "People used simple tools long ago.",
+          "cn": "很久以前人们使用简单的工具。"
+        }
+      ]
+    },
+    "pep-primary-g6-s2::u3": {
+      "title": "六下24 · Unit 3 Then and now",
+      "source": "https://zy.21cnjy.com/26795602",
+      "kind": "教材配套",
+      "items": [
+        {
+          "en": "Communication is much easier now.",
+          "cn": "现在交流方便多了。"
+        },
+        {
+          "en": "He wrote a letter to me last week.",
+          "cn": "他上周给我写了封信。"
+        },
+        {
+          "en": "I sent him a message just now.",
+          "cn": "我刚才给他发了一条消息。"
+        },
+        {
+          "en": "We can talk easily on the phone.",
+          "cn": "我们能很方便地打电话交谈。"
+        },
+        {
+          "en": "Long ago, people sent letters by pigeon.",
+          "cn": "很久以前人们用鸽子送信。"
+        }
+      ]
+    },
+    "pep-primary-g6-s2::u4": {
+      "title": "六下24 · Unit 4 Great inventions",
+      "source": "https://zy.21cnjy.com/26795602",
+      "kind": "教材配套",
+      "items": [
+        {
+          "en": "Paper is a great invention.",
+          "cn": "纸是一项伟大的发明。"
+        },
+        {
+          "en": "This machine can print books quickly.",
+          "cn": "这台机器可以快速印书。"
+        },
+        {
+          "en": "My goal is to be an inventor.",
+          "cn": "我的目标是当发明家。"
+        },
+        {
+          "en": "Inventors need a lot of imagination.",
+          "cn": "发明家需要丰富的想象力。"
+        },
+        {
+          "en": "He made a model of the machine.",
+          "cn": "他做了这台机器的模型。"
+        }
+      ]
+    },
+    "pep-junior-g7-s1::starter1": {
+      "title": "七上24 · Starter Unit 1 Hello!",
+      "source": "https://yy.suyang123.com/chuzhong/qinianji/rjxmbb_shangce_listen1.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Good morning, Ella and Emma!",
+          "cn": "早上好，埃拉和埃玛！",
+          "row": 7
+        },
+        {
+          "en": "My name is Emma Miller.",
+          "cn": "我叫埃玛·米勒。",
+          "row": 104
+        },
+        {
+          "en": "Oh, that's the bell.",
+          "cn": "哦，上课铃响了。",
+          "row": 118
+        },
+        {
+          "en": "I'm Peter Brown.",
+          "cn": "我是彼得·布朗。",
+          "row": 35
+        },
+        {
+          "en": "How do you spell your name?",
+          "cn": "你的名字怎么拼？",
+          "row": 105
+        }
+      ]
+    },
+    "pep-junior-g7-s1::starter2": {
+      "title": "七上24 · Starter Unit 2 Keep Tidy!",
+      "source": "https://yy.suyang123.com/chuzhong/qinianji/rjxmbb_shangce_listen2.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "I have a bottle.",
+          "cn": "我有一个瓶子。",
+          "row": 8
+        },
+        {
+          "en": "What colour are the trousers?",
+          "cn": "这条裤子是什么颜色的？",
+          "row": 29
+        },
+        {
+          "en": "What colour is it, Teng Fei?",
+          "cn": "它是什么颜色的，滕飞？",
+          "row": 35
+        },
+        {
+          "en": "What do you have in your schoolbag?",
+          "cn": "你的书包里有什么？",
+          "row": 5
+        },
+        {
+          "en": "What colour are they, Dad?",
+          "cn": "爸爸，它是什么颜色的？",
+          "row": 161
+        }
+      ]
+    },
+    "pep-junior-g7-s1::starter3": {
+      "title": "七上24 · Starter Unit 3 Welcome!",
+      "source": "https://yy.suyang123.com/chuzhong/qinianji/rjxmbb_shangce_listen3.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "What else can you see on the farm?",
+          "cn": "你在农场还能看到什么？",
+          "row": 169
+        },
+        {
+          "en": "Is that a goose?",
+          "cn": "那是一只鹅吗？",
+          "row": 38
+        },
+        {
+          "en": "Mr Fu, what are those plants?",
+          "cn": "付先生，那些植物是什么？",
+          "row": 42
+        },
+        {
+          "en": "How many apple trees do you have?",
+          "cn": "您有多少棵苹果树？",
+          "row": 52
+        },
+        {
+          "en": "What kind of tree is this?",
+          "cn": "这是什么树？",
+          "row": 50
+        }
+      ]
+    },
+    "pep-junior-g7-s1::u1": {
+      "title": "七上24 · Unit 1 You and Me",
+      "source": "https://yy.suyang123.com/chuzhong/qinianji/rjxmbb_shangce_listen4.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Wow, we're in the same class!",
+          "cn": "哇，我们在同一个班！",
+          "row": 38
+        },
+        {
+          "en": "I'm from London, in the UK.",
+          "cn": "我来自英国伦敦。",
+          "row": 34
+        },
+        {
+          "en": "We're in the same class.",
+          "cn": "我们在同一个班级。",
+          "row": 119
+        },
+        {
+          "en": "Would you like to be my friend?",
+          "cn": "你愿意做我的朋友吗？",
+          "row": 252
+        },
+        {
+          "en": "Are Meimei and Peter in the same class?",
+          "cn": "美梅和彼得在同一个班吗？",
+          "row": 196
+        }
+      ]
+    },
+    "pep-junior-g7-s1::u2": {
+      "title": "七上24 · Unit 2 We're Family!",
+      "source": "https://yy.suyang123.com/chuzhong/qinianji/rjxmbb_shangce_listen5.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Fred is Jack and Sarah's son.",
+          "cn": "弗雷德是杰克和萨拉的儿子。",
+          "row": 220
+        },
+        {
+          "en": "Sam is seven, and he really likes chess.",
+          "cn": "萨姆七岁了，他非常喜欢下棋。",
+          "row": 208
+        },
+        {
+          "en": "Hi, I'm Lily from Ireland.",
+          "cn": "嗨，我是来自爱尔兰的莉莉。",
+          "row": 200
+        },
+        {
+          "en": "Oscar is Lily's pet dog.",
+          "cn": "奥斯卡是莉莉的宠物狗。",
+          "row": 222
+        },
+        {
+          "en": "My little brother, Sam, is on his knee.",
+          "cn": "我的弟弟是萨姆，坐在他的膝盖上。",
+          "row": 207
+        }
+      ]
+    },
+    "pep-junior-g7-s1::u3": {
+      "title": "七上24 · Unit 3 My School",
+      "source": "https://yy.suyang123.com/chuzhong/qinianji/rjxmbb_shangce_listen6.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "How is Peter's school similar to yours?",
+          "cn": "彼得的学校和你的学校有什么相似之处？",
+          "row": 249
+        },
+        {
+          "en": "Her office is in the teachers' building.",
+          "cn": "她的办公室在教师办公楼里。",
+          "row": 51
+        },
+        {
+          "en": "Every Monday we raise the flag there.",
+          "cn": "每周一，我们都会在那里举行升旗仪式。",
+          "row": 223
+        },
+        {
+          "en": "What's special in your classroom?",
+          "cn": "你的教室有什么特别的？",
+          "row": 138
+        },
+        {
+          "en": "Where's the dining hall?",
+          "cn": "餐厅在哪里？",
+          "row": 16
+        }
+      ]
+    },
+    "pep-junior-g7-s1::u4": {
+      "title": "七上24 · Unit 4 My Favourite Subject",
+      "source": "https://yy.suyang123.com/chuzhong/qinianji/rjxmbb_shangce_listen7.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "I like those subjects too.",
+          "cn": "我也喜欢那些科目。",
+          "row": 44
+        },
+        {
+          "en": "What subjects do Mike and Binbin both have?",
+          "cn": "迈克和斌斌都学什么科目？",
+          "row": 251
+        },
+        {
+          "en": "I want to be a singer in the future.",
+          "cn": "将来我想成为一名歌手。",
+          "row": 230
+        },
+        {
+          "en": "It feels like magic and is really fun.",
+          "cn": "感觉就像变魔术一样，真的很有趣。",
+          "row": 242
+        },
+        {
+          "en": "You don't like history?",
+          "cn": "你不喜欢历史吗？",
+          "row": 36
+        }
+      ]
+    },
+    "pep-junior-g7-s1::u5": {
+      "title": "七上24 · Unit 5 Fun Clubs",
+      "source": "https://yy.suyang123.com/chuzhong/qinianji/rjxmbb_shangce_listen8.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Do you want to join this club?",
+          "cn": "你想加入这个社团吗？",
+          "row": 12
+        },
+        {
+          "en": "What club do you want to join?",
+          "cn": "你们想加入哪个社团？",
+          "row": 132
+        },
+        {
+          "en": "Which club does each student want to join?",
+          "cn": "每个学生想加入哪个社团？",
+          "row": 22
+        },
+        {
+          "en": "I want to join the sports club.",
+          "cn": "我想加入体育社。",
+          "row": 179
+        },
+        {
+          "en": "I want to join the chess club.",
+          "cn": "我想加入国际象棋社。",
+          "row": 37
+        }
+      ]
+    },
+    "pep-junior-g7-s1::u6": {
+      "title": "七上24 · Unit 6 A Day in the Life",
+      "source": "https://yy.suyang123.com/chuzhong/qinianji/rjxmbb_shangce_listen9.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "It's already dark outside.",
+          "cn": "此时外面天已经黑了。",
+          "row": 239
+        },
+        {
+          "en": "Oh, I usually take a shower at night.",
+          "cn": "哦，我通常晚上洗澡。",
+          "row": 54
+        },
+        {
+          "en": "So Tom, what time do you usually get up?",
+          "cn": "所以汤姆，你通常几点起床？",
+          "row": 130
+        },
+        {
+          "en": "My name is Timo Halla.",
+          "cn": "我叫蒂莫·哈拉。",
+          "row": 223
+        },
+        {
+          "en": "I live with my parents in Helsinki, Finland.",
+          "cn": "我和父母住在芬兰赫尔辛基。",
+          "row": 225
+        }
+      ]
+    },
+    "pep-junior-g7-s1::u7": {
+      "title": "七上24 · Unit 7 Happy Birthday!",
+      "source": "https://yy.suyang123.com/chuzhong/qinianji/rjxmbb_shangce_listen10.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "We celebrate our own birthdays.",
+          "cn": "我们庆祝自己的生日。",
+          "row": 281
+        },
+        {
+          "en": "Where do you want to celebrate?",
+          "cn": "你们想在哪里庆祝？",
+          "row": 375
+        },
+        {
+          "en": "Why do we celebrate birthdays?",
+          "cn": "我们为什么要庆祝生日？",
+          "row": 3
+        },
+        {
+          "en": "Teng Fei, how about some yogurt?",
+          "cn": "滕飞，买些酸奶怎么样？",
+          "row": 204
+        },
+        {
+          "en": "When is China's National Day?",
+          "cn": "中国的国庆节是什么时候？",
+          "row": 293
+        }
+      ]
+    },
+    "pep-junior-g7-s2::u1": {
+      "title": "七下24 · Unit 1 Animal Friends",
+      "source": "https://yy.suyang123.com/chuzhong/qinianji/rjxmbb_xiace_listen1.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "However, they are in danger.",
+          "cn": "然而，它们处境危险。",
+          "row": 222
+        },
+        {
+          "en": "Hi, I'm Malee and I live in Thailand!",
+          "cn": "嗨，我是马莉，我住在泰国！",
+          "row": 203
+        },
+        {
+          "en": "People also kill elephants for their ivory.",
+          "cn": "人们还猎杀大象来获取象牙。",
+          "row": 224
+        },
+        {
+          "en": "How can we help save elephants?",
+          "cn": "我们如何帮助拯救大象？",
+          "row": 233
+        },
+        {
+          "en": "Why are elephants in danger now?",
+          "cn": "为什么大象现在处于危险之中？",
+          "row": 232
+        }
+      ]
+    },
+    "pep-junior-g7-s2::u2": {
+      "title": "七下24 · Unit 2 No Rules, No Order",
+      "source": "https://yy.suyang123.com/chuzhong/qinianji/rjxmbb_xiace_listen2.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Be polite and treat everyone with respect.",
+          "cn": "礼貌待人，尊重他人。",
+          "row": 25
+        },
+        {
+          "en": "Tony, you know you mustn't litter.",
+          "cn": "托尼，你知道你不能乱扔垃圾。",
+          "row": 41
+        },
+        {
+          "en": "Can Mary run in the hallway?",
+          "cn": "玛丽可以在走廊里跑吗？",
+          "row": 78
+        },
+        {
+          "en": "What is your advice for each rule?",
+          "cn": "你们对每一条规则有什么建议？",
+          "row": 235
+        },
+        {
+          "en": "What does Anne lend to Tom?",
+          "cn": "安妮借给了汤姆什么？",
+          "row": 147
+        }
+      ]
+    },
+    "pep-junior-g7-s2::u3": {
+      "title": "七下24 · Unit 3 Keep Fit",
+      "source": "https://yy.suyang123.com/chuzhong/qinianji/rjxmbb_xiace_listen3.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Maybe just once a year?",
+          "cn": "可能一年就一次吧？",
+          "row": 34
+        },
+        {
+          "en": "Whose baseball glove is this?",
+          "cn": "这是谁的棒球手套？",
+          "row": 39
+        },
+        {
+          "en": "Whose badminton racket is this?",
+          "cn": "这是谁的羽毛球拍？",
+          "row": 243
+        },
+        {
+          "en": "Well, practice makes perfect.",
+          "cn": "嗯，熟能生巧嘛。",
+          "row": 172
+        },
+        {
+          "en": "Is this baseball glove yours?",
+          "cn": "这是你的棒球手套吗？",
+          "row": 241
+        }
+      ]
+    },
+    "pep-junior-g7-s2::u4": {
+      "title": "七下24 · Unit 4 Eat Well",
+      "source": "https://yy.suyang123.com/chuzhong/qinianji/rjxmbb_xiace_listen4.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "What foods have lots of salt and fat?",
+          "cn": "哪些食物含有大量的盐和脂肪？",
+          "row": 223
+        },
+        {
+          "en": "How about a chicken and cabbage salad?",
+          "cn": "来一份鸡肉卷心菜沙拉怎么样？",
+          "row": 115
+        },
+        {
+          "en": "But soft drinks usually have a lot of sugar.",
+          "cn": "但软饮料通常含糖量很高。",
+          "row": 241
+        },
+        {
+          "en": "Do you have anything with tofu?",
+          "cn": "你们有用豆腐做的菜吗？",
+          "row": 108
+        },
+        {
+          "en": "Would you like juice or coffee?",
+          "cn": "你想要果汁还是咖啡？",
+          "row": 166
+        }
+      ]
+    },
+    "pep-junior-g7-s2::u5": {
+      "title": "七下24 · Unit 5 Here and Now",
+      "source": "https://yy.suyang123.com/chuzhong/qinianji/rjxmbb_xiace_listen5.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "What is he doing at the moment?",
+          "cn": "他此刻正在做什么？",
+          "row": 206
+        },
+        {
+          "en": "What are you doing at the moment?",
+          "cn": "你现在在做什么？",
+          "row": 25
+        },
+        {
+          "en": "May I speak to Adam, please?",
+          "cn": "我可以和亚当说话吗？",
+          "row": 35
+        },
+        {
+          "en": "Would you like to leave a message?",
+          "cn": "你要留言吗？",
+          "row": 190
+        },
+        {
+          "en": "What are people doing in Central Park?",
+          "cn": "人们在中央公园做什么？",
+          "row": 259
+        }
+      ]
+    },
+    "pep-junior-g7-s2::u6": {
+      "title": "七下24 · Unit 6 Rain or Shine",
+      "source": "https://yy.suyang123.com/chuzhong/qinianji/rjxmbb_xiace_listen6.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "How does the weather affect us?",
+          "cn": "天气如何影响我们？",
+          "row": 2
+        },
+        {
+          "en": "In the north, it's stormy.",
+          "cn": "在北方，暴风雨肆虐。",
+          "row": 23
+        },
+        {
+          "en": "We're at a rest area now.",
+          "cn": "我们现在来到了一个休息区。",
+          "row": 186
+        },
+        {
+          "en": "I'm so glad we're here at Bright Peak.",
+          "cn": "我们登上了光明顶，心中无比欢喜。",
+          "row": 193
+        },
+        {
+          "en": "How's the weather in Stockholm?",
+          "cn": "斯德哥尔摩的天气怎么样？",
+          "row": 107
+        }
+      ]
+    },
+    "pep-junior-g7-s2::u7": {
+      "title": "七下24 · Unit 7 A Day to Remember",
+      "source": "https://yy.suyang123.com/chuzhong/qinianji/rjxmbb_xiace_listen7.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "We went to a wastewater plant.",
+          "cn": "我们去了一家污水处理厂。",
+          "row": 209
+        },
+        {
+          "en": "How did he feel about the trip?",
+          "cn": "他觉得这次旅行怎么样？",
+          "row": 267
+        },
+        {
+          "en": "What did he learn from the trip?",
+          "cn": "他从这次旅行中学到了什么？",
+          "row": 268
+        },
+        {
+          "en": "Yes, there was a space exhibition.",
+          "cn": "看到了，有一个太空展览。",
+          "row": 29
+        },
+        {
+          "en": "How was your school trip?",
+          "cn": "你的学校旅行怎么样？",
+          "row": 192
+        }
+      ]
+    },
+    "pep-junior-g7-s2::u8": {
+      "title": "七下24 · Unit 8 Once upon a Time",
+      "source": "https://yy.suyang123.com/chuzhong/qinianji/rjxmbb_xiace_listen8.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Is the ugly duckling a real duck?",
+          "cn": "丑小鸭是真鸭子吗？",
+          "row": 180
+        },
+        {
+          "en": "Would the genie kill the fisherman?",
+          "cn": "精灵会杀死渔夫吗？",
+          "row": 238
+        },
+        {
+          "en": "Were they friendly to the ugly duckling?",
+          "cn": "他们对丑小鸭友好吗？",
+          "row": 208
+        },
+        {
+          "en": "What would the fisherman say to the genie?",
+          "cn": "渔夫会对精灵说什么？",
+          "row": 237
+        },
+        {
+          "en": "They were afraid to look silly too!",
+          "cn": "他们也害怕自己显得很傻！",
+          "row": 130
+        }
+      ]
+    },
+    "pep-junior-g8-s1::u1": {
+      "title": "八上24 · Unit 1 Happy Holiday",
+      "source": "https://yy.suyang123.com/chuzhong/banianji/rjxmbb_shangce_listen1.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "We took the Moscow Metro to travel around.",
+          "cn": "我们乘坐莫斯科地铁四处游览。",
+          "row": 266
+        },
+        {
+          "en": "Did you go anywhere interesting?",
+          "cn": "你去什么有趣的地方了吗？",
+          "row": 146
+        },
+        {
+          "en": "What places did Vincent visit?",
+          "cn": "文森特参观了哪些地方？",
+          "row": 248
+        },
+        {
+          "en": "How did he feel during the trip?",
+          "cn": "他在旅途中感觉如何？",
+          "row": 249
+        },
+        {
+          "en": "How was your vacation?",
+          "cn": "你的假期过得怎么样？",
+          "row": 19
+        }
+      ]
+    },
+    "pep-junior-g8-s1::u2": {
+      "title": "八上24 · Unit 2 Home Sweet Home",
+      "source": "https://yy.suyang123.com/chuzhong/banianji/rjxmbb_shangce_listen2.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "What is the name of the writer?",
+          "cn": "作者叫什么名字？",
+          "row": 233
+        },
+        {
+          "en": "Helen, can I borrow your chess set?",
+          "cn": "海伦，我能借你的国际象棋吗？",
+          "row": 158
+        },
+        {
+          "en": "Can you sort your things into those boxes?",
+          "cn": "你能把你的东西分类放进那些箱子里吗？",
+          "row": 23
+        },
+        {
+          "en": "I'll clean the bathroom.",
+          "cn": "我来打扫浴室。",
+          "row": 47
+        },
+        {
+          "en": "What does home mean to you?",
+          "cn": "家对你来说意味着什么？",
+          "row": 2
+        }
+      ]
+    },
+    "pep-junior-g8-s1::u3": {
+      "title": "八上24 · Unit 3 Same or Different?",
+      "source": "https://yy.suyang123.com/chuzhong/banianji/rjxmbb_shangce_listen3.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "In what ways is Stephen similar to Matt?",
+          "cn": "斯蒂芬和马特在哪些方面相似？",
+          "row": 283
+        },
+        {
+          "en": "Why is Diana glad to have an honest friend?",
+          "cn": "为什么戴安娜很高兴有一个诚实的朋友？",
+          "row": 285
+        },
+        {
+          "en": "How do we compare with each other?",
+          "cn": "我们如何相互比较？",
+          "row": 2
+        },
+        {
+          "en": "She has a great sense of humour too.",
+          "cn": "她也很有幽默感。",
+          "row": 273
+        },
+        {
+          "en": "Why don't you perform?",
+          "cn": "你为什么不表演呢？",
+          "row": 28
+        }
+      ]
+    },
+    "pep-junior-g8-s1::u4": {
+      "title": "八上24 · Unit 4 Amazing Plants and Animals",
+      "source": "https://yy.suyang123.com/chuzhong/banianji/rjxmbb_shangce_listen4.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Actually we eat bamboo shoots too.",
+          "cn": "实际上我们也吃竹笋。",
+          "row": 211
+        },
+        {
+          "en": "The cheetah runs the fastest.",
+          "cn": "猎豹跑得最快。",
+          "row": 41
+        },
+        {
+          "en": "What do people use bamboo for?",
+          "cn": "人们用竹子做什么？",
+          "row": 178
+        },
+        {
+          "en": "Is Ella interested in bamboo?",
+          "cn": "埃拉对竹子感兴趣吗？",
+          "row": 179
+        },
+        {
+          "en": "Welcome to the Bamboo Sea!",
+          "cn": "欢迎来到竹海！",
+          "row": 215
+        }
+      ]
+    },
+    "pep-junior-g8-s1::u5": {
+      "title": "八上24 · Unit 5 What a Delicious Meal!",
+      "source": "https://yy.suyang123.com/chuzhong/banianji/rjxmbb_shangce_listen5.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Next, pour the mixture into the pie crust.",
+          "cn": "接下来，将混合物倒入派皮中。",
+          "row": 234
+        },
+        {
+          "en": "Next, mix the eggs in a bowl.",
+          "cn": "接下来，在碗里打散鸡蛋。",
+          "row": 131
+        },
+        {
+          "en": "Bake the cake in the oven.",
+          "cn": "在烤箱里烤蛋糕。",
+          "row": 13
+        },
+        {
+          "en": "Then, we need some milk and butter.",
+          "cn": "然后，我们需要一些牛奶和黄油。",
+          "row": 28
+        },
+        {
+          "en": "What information should a recipe include?",
+          "cn": "食谱应该包括哪些信息？",
+          "row": 321
+        }
+      ]
+    },
+    "pep-junior-g8-s1::u6": {
+      "title": "八上24 · Unit 6 Plan for Yourself",
+      "source": "https://yy.suyang123.com/chuzhong/banianji/rjxmbb_shangce_listen6.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "I want to be a fashion designer.",
+          "cn": "我想成为一名时装设计师。",
+          "row": 31
+        },
+        {
+          "en": "Were you able to stick to the plans?",
+          "cn": "你能坚持计划吗？",
+          "row": 213
+        },
+        {
+          "en": "Some are about physical health.",
+          "cn": "有些与身体健康有关。",
+          "row": 228
+        },
+        {
+          "en": "What about you, Jason?",
+          "cn": "你呢，贾森？",
+          "row": 36
+        },
+        {
+          "en": "So how are you going to become a fireman?",
+          "cn": "那你打算如何成为一名消防员呢？",
+          "row": 26
+        }
+      ]
+    },
+    "pep-junior-g8-s1::u7": {
+      "title": "八上24 · Unit 7 When Tomorrow Comes",
+      "source": "https://yy.suyang123.com/chuzhong/banianji/rjxmbb_shangce_listen7.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "What will the future look like?",
+          "cn": "未来会是什么样子？",
+          "row": 2
+        },
+        {
+          "en": "Shall we go to see the sci-fi film?",
+          "cn": "我们要去看那部科幻电影吗？",
+          "row": 177
+        },
+        {
+          "en": "Many people will live in outer space.",
+          "cn": "许多人将生活在外太空。",
+          "row": 11
+        },
+        {
+          "en": "Will many people live in outer space?",
+          "cn": "会有许多人生活在外太空吗？",
+          "row": 52
+        },
+        {
+          "en": "Climate change will be worse.",
+          "cn": "气候变化将会加剧。",
+          "row": 12
+        }
+      ]
+    },
+    "pep-junior-g8-s1::u8": {
+      "title": "八上24 · Unit 8 Let's Communicate!",
+      "source": "https://yy.suyang123.com/chuzhong/banianji/rjxmbb_shangce_listen8.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "What makes good communication?",
+          "cn": "什么是良好的沟通？",
+          "row": 2
+        },
+        {
+          "en": "Can you pick me up later?",
+          "cn": "你能晚点来接我吗？",
+          "row": 19
+        },
+        {
+          "en": "Do you think the tips are reasonable?",
+          "cn": "你认为这些建议合理吗？",
+          "row": 231
+        },
+        {
+          "en": "Hi Dad, I have a rehearsal after school.",
+          "cn": "嗨爸爸，我放学后有一场排练。",
+          "row": 18
+        },
+        {
+          "en": "What do you think makes a good listener?",
+          "cn": "你认为怎样才能成为一个好的倾听者？",
+          "row": 230
+        }
+      ]
+    },
+    "pep-junior-g8-s2::u1": {
+      "title": "八下24 · Unit 1 Time to Relax",
+      "source": "https://yy.suyang123.com/chuzhong/banianji/rjxmbb_xiace_listen1.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "What did your instructor say?",
+          "cn": "你的教练说了什么？",
+          "row": 158
+        },
+        {
+          "en": "Will you teach me to write a poem?",
+          "cn": "你能教我写一首诗吗？",
+          "row": 116
+        },
+        {
+          "en": "Hi, Emma, how was your weekend?",
+          "cn": "嗨，埃玛，周末过得怎么样？",
+          "row": 56
+        },
+        {
+          "en": "I even like how the ink smells!",
+          "cn": "我甚至喜欢墨水的味道！",
+          "row": 113
+        },
+        {
+          "en": "Now I do calligraphy to relax.",
+          "cn": "现在我练习书法是为了放松。",
+          "row": 141
+        }
+      ]
+    },
+    "pep-junior-g8-s2::u2": {
+      "title": "八下24 · Unit 2 Stay Healthy",
+      "source": "https://yy.suyang123.com/chuzhong/banianji/rjxmbb_xiace_listen2.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "How do we take care of ourselves?",
+          "cn": "我们如何照顾自己？",
+          "row": 2
+        },
+        {
+          "en": "Would you like some snacks, Nancy?",
+          "cn": "南希，要吃点零食吗？",
+          "row": 25
+        },
+        {
+          "en": "I'm suffering from a sore throat now.",
+          "cn": "现在我嗓子很疼。",
+          "row": 39
+        },
+        {
+          "en": "What's wrong, Nancy?",
+          "cn": "怎么了，南希？",
+          "row": 88
+        },
+        {
+          "en": "Are you OK, Ben?",
+          "cn": "你没事吧，本？",
+          "row": 17
+        }
+      ]
+    },
+    "pep-junior-g8-s2::u3": {
+      "title": "八下24 · Unit 3 Growing Up",
+      "source": "https://yy.suyang123.com/chuzhong/banianji/rjxmbb_xiace_listen3.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "It's hard to control our anger sometimes.",
+          "cn": "有时候很难控制我们的怒火。",
+          "row": 20
+        },
+        {
+          "en": "I was upset, but he didn't care.",
+          "cn": "我很不高兴，但他不在乎。",
+          "row": 13
+        },
+        {
+          "en": "Why is Kelly thankful?",
+          "cn": "凯莉为什么心怀感激？",
+          "row": 165
+        },
+        {
+          "en": "What makes you upset?",
+          "cn": "什么让你感到心烦？",
+          "row": 3
+        },
+        {
+          "en": "How do we deal with our emotions?",
+          "cn": "我们该如何应对自己的情绪？",
+          "row": 2
+        }
+      ]
+    },
+    "pep-junior-g8-s2::u4": {
+      "title": "八下24 · Unit 4 The Wonders of Nature",
+      "source": "https://yy.suyang123.com/chuzhong/banianji/rjxmbb_xiace_listen4.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "The Great Barrier Reef is also alive!",
+          "cn": "大堡礁还是一个充满生机的地方！",
+          "row": 201
+        },
+        {
+          "en": "How deep is it?",
+          "cn": "它的深度是多少？",
+          "row": 32
+        },
+        {
+          "en": "Well, curiosity is one reason.",
+          "cn": "嗯，好奇心是一个原因。",
+          "row": 72
+        },
+        {
+          "en": "It's the Sahara Desert.",
+          "cn": "是撒哈拉沙漠。",
+          "row": 20
+        },
+        {
+          "en": "What is the biggest desert in the world?",
+          "cn": "世界上最大的沙漠是什么？",
+          "row": 156
+        }
+      ]
+    },
+    "pep-junior-g8-s2::u5": {
+      "title": "八下24 · Unit 5 Nature's Temper",
+      "source": "https://yy.suyang123.com/chuzhong/banianji/rjxmbb_xiace_listen5.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Did you have any trouble during the typhoon?",
+          "cn": "台风期间你们遇到麻烦了吗？",
+          "row": 73
+        },
+        {
+          "en": "The security guard was shocked.",
+          "cn": "保安很震惊。",
+          "row": 201
+        },
+        {
+          "en": "Even our roof nearly came off!",
+          "cn": "连我们的屋顶都差点被掀掉！",
+          "row": 90
+        },
+        {
+          "en": "Miss, how did the typhoon affect you?",
+          "cn": "这位女士，台风给你带来了什么影响吗？",
+          "row": 82
+        },
+        {
+          "en": "There was a landslide along our usual road.",
+          "cn": "我们常走的那条路上发生了山体滑坡。",
+          "row": 221
+        }
+      ]
+    },
+    "pep-junior-g8-s2::u6": {
+      "title": "八下24 · Unit 6 Crossing Cultures",
+      "source": "https://yy.suyang123.com/chuzhong/banianji/rjxmbb_xiace_listen6.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Do you kiss others on the cheek?",
+          "cn": "你们会行贴面礼吗？",
+          "row": 20
+        },
+        {
+          "en": "We don't bow either.",
+          "cn": "我们也不会鞠躬。",
+          "row": 22
+        },
+        {
+          "en": "Sorry, your bow surprised me.",
+          "cn": "抱歉，你鞠躬的举动让我挺意外。",
+          "row": 8
+        },
+        {
+          "en": "We could, but it's a little formal.",
+          "cn": "可以握手，但有点正式。",
+          "row": 18
+        },
+        {
+          "en": "Hey, Ji-Hoon, meet Marie.",
+          "cn": "嘿，智勋，来认识一下玛丽。",
+          "row": 27
+        }
+      ]
+    },
+    "pep-junior-g8-s2::u7": {
+      "title": "八下24 · Unit 7 A Good Read",
+      "source": "https://yy.suyang123.com/chuzhong/banianji/rjxmbb_xiace_listen7.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "What have you read recently?",
+          "cn": "你最近读了什么书？",
+          "row": 149
+        },
+        {
+          "en": "What have you read recently, Fu Xing?",
+          "cn": "付兴，你最近读了什么书？",
+          "row": 100
+        },
+        {
+          "en": "What other fantasy novels have you read?",
+          "cn": "你还读过哪些奇幻小说？",
+          "row": 24
+        },
+        {
+          "en": "Why should we read great books?",
+          "cn": "我们为什么要阅读好书？",
+          "row": 2
+        },
+        {
+          "en": "Over time, Colin grows stronger.",
+          "cn": "随着时间的推移，科林变得越来越强壮。",
+          "row": 178
+        }
+      ]
+    },
+    "pep-junior-g8-s2::u8": {
+      "title": "八下24 · Unit 8 Making a Difference",
+      "source": "https://yy.suyang123.com/chuzhong/banianji/rjxmbb_xiace_listen8.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Now, how often can you volunteer?",
+          "cn": "那么，你大概多久能来做一次志愿服务？",
+          "row": 95
+        },
+        {
+          "en": "Can I join your group of volunteers?",
+          "cn": "我可以加入你们的志愿者团队吗？",
+          "row": 152
+        },
+        {
+          "en": "What can we do to help?",
+          "cn": "我们如何给予帮助？",
+          "row": 3
+        },
+        {
+          "en": "Can I volunteer too?",
+          "cn": "我也可以来做志愿者吗？",
+          "row": 84
+        },
+        {
+          "en": "Have you been to our animal shelter before?",
+          "cn": "你以前去过我们的动物收容所吗？",
+          "row": 183
+        }
+      ]
+    },
+    "pep-junior-g9::u1": {
+      "title": "九上24 · Unit 1 The Changing World",
+      "source": "https://yy.suyang123.com/chuzhong/jiunianji/rjxmbb_shangce_listen1.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "The government provided support too.",
+          "cn": "政府也提供了支持。",
+          "row": 49
+        },
+        {
+          "en": "We found a small bush.",
+          "cn": "我们发现了一种小灌木。",
+          "row": 46
+        },
+        {
+          "en": "We began planting it in sandy areas.",
+          "cn": "我们开始把它种在沙地里。",
+          "row": 48
+        },
+        {
+          "en": "What do you think of your trip so far?",
+          "cn": "到目前为止，你觉得这次行程怎么样？",
+          "row": 21
+        },
+        {
+          "en": "Wasn't it difficult to plant so many bushes?",
+          "cn": "栽种这么多的灌木很不容易吧？",
+          "row": 50
+        }
+      ]
+    },
+    "pep-junior-g9::u2": {
+      "title": "九上24 · Unit 2 Inspiring People",
+      "source": "https://yy.suyang123.com/chuzhong/jiunianji/rjxmbb_shangce_listen2.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Class, who do you admire the most?",
+          "cn": "同学们，你们最钦佩的人是谁？",
+          "row": 7
+        },
+        {
+          "en": "She is full of courage and wisdom.",
+          "cn": "她具备非凡的胆识和智慧。",
+          "row": 134
+        },
+        {
+          "en": "Who do your parents or grandparents admire?",
+          "cn": "你父母或祖父母钦佩谁？",
+          "row": 19
+        },
+        {
+          "en": "I really admire Yuan Longping.",
+          "cn": "我十分敬佩袁隆平。",
+          "row": 9
+        },
+        {
+          "en": "What makes people admirable?",
+          "cn": "什么让人们钦佩？",
+          "row": 174
+        }
+      ]
+    },
+    "pep-junior-g9::u3": {
+      "title": "九上24 · Unit 3 Smart Learning",
+      "source": "https://yy.suyang123.com/chuzhong/jiunianji/rjxmbb_shangce_listen3.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "What makes a good learner?",
+          "cn": "什么造就了一个好的学习者？",
+          "row": 2
+        },
+        {
+          "en": "Why did Ella invite Binbin to her podcast?",
+          "cn": "埃拉为什么邀请斌斌参加她的播客节目？",
+          "row": 114
+        },
+        {
+          "en": "Hi, this is Ella's podcast.",
+          "cn": "嗨，这里是埃拉的播客节目。",
+          "row": 115
+        },
+        {
+          "en": "What do you mean by that?",
+          "cn": "你具体是指什么？",
+          "row": 24
+        },
+        {
+          "en": "How does that help?",
+          "cn": "这样做有什么帮助呢？",
+          "row": 32
+        }
+      ]
+    },
+    "pep-junior-g9::u4": {
+      "title": "九上24 · Unit 4 Our Memory",
+      "source": "https://yy.suyang123.com/chuzhong/jiunianji/rjxmbb_shangce_listen4.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Why do you look worried, Rick?",
+          "cn": "你怎么看起来愁眉苦脸的，里克？",
+          "row": 127
+        },
+        {
+          "en": "There are so many mysteries about our brain!",
+          "cn": "关于我们的大脑，还有如此多未解之谜！",
+          "row": 108
+        },
+        {
+          "en": "How can we have a good memory?",
+          "cn": "我们怎样才能拥有好的记忆力？",
+          "row": 2
+        },
+        {
+          "en": "Did you buy any sugar?",
+          "cn": "你买糖了吗？",
+          "row": 16
+        },
+        {
+          "en": "I learnt how to create a speech outline.",
+          "cn": "我学会了如何做演讲提纲。",
+          "row": 235
+        }
+      ]
+    },
+    "pep-junior-g9::u5": {
+      "title": "九上24 · Unit 5 Power of Ideas",
+      "source": "https://yy.suyang123.com/chuzhong/jiunianji/rjxmbb_shangce_listen5.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "What invention did you like the most?",
+          "cn": "你最喜欢哪项发明？",
+          "row": 81
+        },
+        {
+          "en": "Is only plastic used?",
+          "cn": "只用塑料吗？",
+          "row": 96
+        },
+        {
+          "en": "How do we turn ideas into reality?",
+          "cn": "我们如何将想法变为现实？",
+          "row": 173
+        },
+        {
+          "en": "They look like sunglasses.",
+          "cn": "看着像太阳镜。",
+          "row": 9
+        },
+        {
+          "en": "How do they help people to see?",
+          "cn": "它们是怎样帮人们看清东西的？",
+          "row": 13
+        }
+      ]
+    },
+    "pep-junior-g9::u6": {
+      "title": "九上24 · Unit 6 Beyond Earth",
+      "source": "https://yy.suyang123.com/chuzhong/jiunianji/rjxmbb_shangce_listen6.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "Well, it's a little hard to fall asleep.",
+          "cn": "嗯，入睡有点难。",
+          "row": 50
+        },
+        {
+          "en": "Can we visit the stars one day?",
+          "cn": "有朝一日，我们能否造访这些星辰？",
+          "row": 142
+        },
+        {
+          "en": "What does it take to explore space?",
+          "cn": "探索太空需要具备什么条件？",
+          "row": 2
+        },
+        {
+          "en": "What's difficult about living in space?",
+          "cn": "在太空生活有什么困难呢？",
+          "row": 49
+        },
+        {
+          "en": "Do you get bored?",
+          "cn": "您会觉得无聊吗？",
+          "row": 52
+        }
+      ]
+    },
+    "pep-junior-g9::u7": {
+      "title": "九上24 · Unit 7 Feel the Rhythm",
+      "source": "https://yy.suyang123.com/chuzhong/jiunianji/rjxmbb_shangce_listen7.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "What's your favourite, Clarice?",
+          "cn": "你最喜欢哪种呢，克拉丽斯？",
+          "row": 12
+        },
+        {
+          "en": "Wouldn't you agree, Debbie?",
+          "cn": "你说对吧，黛比？",
+          "row": 17
+        },
+        {
+          "en": "Folk music is great.",
+          "cn": "民间音乐确实很棒。",
+          "row": 11
+        },
+        {
+          "en": "It's a piece which everyone loves!",
+          "cn": "这可是一首人人都爱的曲子！",
+          "row": 53
+        },
+        {
+          "en": "Then what kind of music do you like?",
+          "cn": "那你喜欢什么样的音乐呢？",
+          "row": 19
+        }
+      ]
+    },
+    "pep-junior-g9::u8": {
+      "title": "九上24 · Unit 8 More than a Game",
+      "source": "https://yy.suyang123.com/chuzhong/jiunianji/rjxmbb_shangce_listen8.html",
+      "kind": "课文跟读",
+      "items": [
+        {
+          "en": "He passes the baton to Peter.",
+          "cn": "他把接力棒传给彼得了。",
+          "row": 105
+        },
+        {
+          "en": "Here comes the final handoff.",
+          "cn": "最后一棒的交接要来了。",
+          "row": 115
+        },
+        {
+          "en": "Sports Day is coming soon.",
+          "cn": "运动会快到了。",
+          "row": 7
+        },
+        {
+          "en": "Neither is really suitable for me.",
+          "cn": "这两个都不太适合我。",
+          "row": 14
+        },
+        {
+          "en": "Li Lei passes the baton to Xie Tao.",
+          "cn": "李雷把棒传给了谢涛。",
+          "row": 116
+        }
+      ]
+    },
+    "pep-junior-g9-s2::u1": {
+      "title": "九下24 · Unit 1 Let's Celebrate!",
+      "source": "https://zy.21cnjy.com/26989366",
+      "kind": "教材配套",
+      "items": [
+        {
+          "en": "It reminds me of my visit to Italy.",
+          "cn": "这让我想起了我的意大利之行。"
+        },
+        {
+          "en": "I believe that it is quite hot there.",
+          "cn": "我相信那里很热。"
+        },
+        {
+          "en": "I wonder if the two water festivals are similar.",
+          "cn": "我想知道这两个泼水节是否相似。"
+        },
+        {
+          "en": "The princess went pale.",
+          "cn": "公主脸色变得苍白。"
+        },
+        {
+          "en": "Then they'll have good luck in the new year.",
+          "cn": "那样他们在新的一年就会有好运。"
+        }
+      ]
+    },
+    "pep-junior-g9-s2::u2": {
+      "title": "九下24 · Unit 2 A Look into the Past",
+      "source": "https://zy.21cnjy.com/26989366",
+      "kind": "教材配套",
+      "items": [
+        {
+          "en": "It's similar to a mummy.",
+          "cn": "它像一具木乃伊。"
+        },
+        {
+          "en": "That must be a horn of some kind.",
+          "cn": "那一定是某种角。"
+        },
+        {
+          "en": "It can't be very heavy.",
+          "cn": "它不可能很重。"
+        },
+        {
+          "en": "They must be the faces of real soldiers.",
+          "cn": "这些一定是真实士兵的面孔。"
+        },
+        {
+          "en": "You must enjoy being an archaeologist.",
+          "cn": "你一定很喜欢当考古学家。"
+        }
+      ]
+    },
+    "pep-junior-g9-s2::u3": {
+      "title": "九下24 · Unit 3 A Taste of Art",
+      "source": "https://zy.21cnjy.com/26989366",
+      "kind": "教材配套",
+      "items": [
+        {
+          "en": "I can't say for sure.",
+          "cn": "我说不准。"
+        },
+        {
+          "en": "They used their art to express their feelings.",
+          "cn": "他们用艺术表达情感。"
+        },
+        {
+          "en": "The bowl is thought to be very old and rare.",
+          "cn": "人们认为这只碗很古老也很罕见。"
+        },
+        {
+          "en": "He plans to go on a diet.",
+          "cn": "他打算节食。"
+        },
+        {
+          "en": "What a beauty!",
+          "cn": "真美啊！"
+        }
+      ]
+    },
+    "pep-junior-g9-s2::u4": {
+      "title": "九下24 · Unit 4 Reduce, Reuse, Recycle",
+      "source": "https://zy.21cnjy.com/26989366",
+      "kind": "教材配套",
+      "items": [
+        {
+          "en": "I'm really worried about it.",
+          "cn": "我真的很担心这件事。"
+        },
+        {
+          "en": "Why should we protect our environment?",
+          "cn": "我们为什么应该保护环境？"
+        },
+        {
+          "en": "While recycling is good, not everything can be recycled.",
+          "cn": "回收虽好，但并非一切都能回收。"
+        },
+        {
+          "en": "I never realized that there are so many kinds of rubbish!",
+          "cn": "我从没意识到垃圾有这么多种！"
+        },
+        {
+          "en": "We organize the rubbish into different groups as soon as it arrives.",
+          "cn": "垃圾一到，我们就立刻分类。"
+        }
+      ]
+    },
+    "pep-junior-g9-s2::u5": {
+      "title": "九下24 · Unit 5 Open to New Beginnings",
+      "source": "https://zy.21cnjy.com/26989366",
+      "kind": "教材配套",
+      "items": [
+        {
+          "en": "Diligence leads to success.",
+          "cn": "勤奋带来成功。"
+        },
+        {
+          "en": "Hard work will not fail you.",
+          "cn": "努力不会辜负你。"
+        },
+        {
+          "en": "I'm already starting to miss China.",
+          "cn": "我已经开始想念中国了。"
+        },
+        {
+          "en": "It has been a great journey for me.",
+          "cn": "对我来说这是一段美好的旅程。"
+        },
+        {
+          "en": "Every end opens a new beginning.",
+          "cn": "每一次结束都开启新的起点。"
+        }
+      ]
+    }
+  }
+}

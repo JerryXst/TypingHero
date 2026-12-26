@@ -169,10 +169,23 @@ func _test_backspace_and_unlock() -> void:
 	_send_backspace()
 	if TE.current_input != "D" or G.locked_enemy != enemy:
 		_fail("Backspace should remove one character and keep the target locked")
+	if not _backspace_sfx_is_active():
+		_fail("Backspace did not play its typing sound")
 	_send_backspace()
 	if TE.current_input != "" or G.locked_enemy != null:
 		_fail("Backspace to empty should release the target")
 	_clear_enemies()
+
+
+func _backspace_sfx_is_active() -> bool:
+	var mixer = root.get_node_or_null("/root/GameFeel/AudioMixer")
+	if mixer == null:
+		return false
+	var variants: Array = mixer.stream_variants.get("backspace", [])
+	for player in mixer.players:
+		if player.playing and variants.has(player.stream):
+			return true
+	return false
 
 
 func _test_side_word_recovery() -> void:

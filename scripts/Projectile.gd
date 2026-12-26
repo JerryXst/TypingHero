@@ -12,6 +12,11 @@ var max_range: float = 600.0
 var distance_traveled: float = 0.0
 var hit_list: Array = []
 var shot_model := "PISTOL"
+## 多发弹道的落点横向偏移（画布像素）：让升级后的多弹道呈小扇面而不是完全重叠。
+var aim_offset: Vector2 = Vector2.ZERO
+## 升级后的弹体尺寸与爆炸视觉尺寸（火箭/手雷升级会变大）。
+var projectile_scale: float = 1.0
+var explosion_scale: float = 1.0
 var has_hit: bool = false
 
 var explosion_scene = preload("res://scenes/Explosion.tscn")
@@ -22,7 +27,10 @@ func _ready():
 	art.name = 'ProceduralWeaponArt'
 	art.set_script(preload('res://scripts/StarShot.gd'))
 	art.set("weapon", shot_model)
+	art.scale = Vector2.ONE * projectile_scale
 	add_child(art)
+	if has_node("CollisionShape2D"):
+		$CollisionShape2D.scale = Vector2.ONE * projectile_scale
 	if has_node('Sprite2D'): $Sprite2D.visible = false
 	area_entered.connect(_on_area_entered)
 
@@ -33,6 +41,9 @@ func _exit_tree():
 
 func setup(p_target, p_data: Dictionary):
 	shot_model = str(p_data.get("weapon", "PISTOL"))
+	aim_offset = p_data.get("aim_offset", Vector2.ZERO)
+	projectile_scale = float(p_data.get("projectile_scale", 1.0))
+	explosion_scale = float(p_data.get("explosion_scale", 1.0))
 	target = p_target
 	damage = float(p_data.damage)
 	speed = p_data.get("speed", 600.0)
@@ -57,8 +68,10 @@ func _process(delta):
 	if not Global.is_game_active:
 		queue_free()
 		return
-	if is_instance_valid(target) and type != "AOE" and penetration_type == "NONE":
-		rotation = (target.global_position - global_position).angle()
+	if is_instance_valid(target) and penetration_type == "NONE":
+		# 普通弹与爆炸弹（火箭/手雷）都持续追踪目标，避免右下角或目标被击退后打空。
+		# 穿透类子弹（狙击/手枪贯穿）保持直线弹道（penetration_type != NONE）。
+		rotation = (target.global_position + aim_offset - global_position).angle()
 	var step = Vector2.RIGHT.rotated(rotation) * speed * delta
 	position += step
 	distance_traveled += step.length()
@@ -66,7 +79,7 @@ func _process(delta):
 		queue_free()
 
 func _predict_target_position() -> Vector2:
-	var aim_pos = target.global_position
+	var aim_pos = target.global_position + aim_offset
 	if target.get("speed") != null:
 		var enemy_speed = float(target.get("speed")) * Global.CANVAS_SCALE
 		if target.get("is_frozen") == true:
@@ -89,7 +102,8 @@ func hit_enemy(enemy):
 		if type != "AOE" and penetration_type == "NONE" and target.has_method("register_incoming_damage"):
 			target.register_incoming_damage(-int(damage))
 	hit_list.append(enemy)
-	if enemy.has_method("take_damage"):
+	# AOE 只由爆炸按距中心衰减结算一次；避免直击 + 同格溅射造成双重伤害。
+	if enemy.has_method("take_damage") and type != "AOE":
 		enemy.take_damage(int(damage))
 	if splash_radius > 0:
 		explode_splash(global_position)
@@ -110,6 +124,8 @@ func explode_splash(center_pos: Vector2):
 	if type == "AOE":
 		var explosion = explosion_scene.instantiate()
 		explosion.global_position = center_pos
+		if "size_scale" in explosion:
+			explosion.size_scale = explosion_scale
 		get_tree().root.add_child(explosion)
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if not is_instance_valid(enemy):
@@ -122,9 +138,8 @@ func explode_splash(center_pos: Vector2):
 			var splash_damage = int(damage * falloff)
 			if splash_damage > 0 and enemy.has_method("take_damage"):
 				enemy.take_damage(splash_damage)
-				if enemy.has_method("apply_knockback"):
-					var direction = (enemy.global_position - center_pos).normalized()
-					var reduction = pow(0.7, dist / 20.0)
-					var final_force = current_knockback_force * reduction
-					if final_force > 10.0:
-						enemy.apply_knockback(direction * final_force)
+				if enemy.has_method("apply_explosion_knockback"):
+					enemy.apply_explosion_knockback(center_pos, maxf(0.35, falloff))
+				elif enemy.has_method("apply_knockback"):
+					# 兼容旧敌人节点：宁可不推，也不能用天文数字击退把怪甩到屏幕角上。
+					enemy.apply_knockback(Vector2(0.0, -260.0 * Global.CANVAS_SCALE))

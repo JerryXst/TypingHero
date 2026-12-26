@@ -64,6 +64,18 @@ func _process(_delta: float) -> bool:
 		4:
 			if ticks >= 30:
 				_check_field("900x600 缩窗后")
+				root.size = Vector2i(1920, 1080)
+				step = 5
+				ticks = 0
+		5:
+			if ticks >= 30:
+				_check_field("1920x1080")
+				root.size = Vector2i(2304, 1296)
+				step = 6
+				ticks = 0
+		6:
+			if ticks >= 30:
+				_check_field("2304x1296 原生分辨率")
 				_report()
 				quit()
 	return false
@@ -98,7 +110,7 @@ func _check_field(tag: String) -> void:
 		if not is_instance_valid(e) or bool(e.get("is_dying")):
 			continue
 		alive.append(e)
-	print("CHECK[%s] 战场宽=%d 敌人数=%d" % [tag, width, alive.size()])
+	print("CHECK[%s] viewport=%s 战场宽=%d 敌人数=%d" % [tag, str(root.size), width, alive.size()])
 
 	var seen_words := {}
 	for e in alive:

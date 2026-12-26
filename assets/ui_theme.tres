@@ -1,7 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://b8w0xtnmh8mkd"]
 
 [sub_resource type="SystemFont" id="SystemFont_cjk"]
-font_names = PackedStringArray("PingFang SC", "Hiragino Sans GB", "Heiti SC", "Songti SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Arial Unicode MS")
+font_names = PackedStringArray("STHeiti Medium", "STHeiti Light", "Songti")
 
 [resource]
 default_font = SubResource("SystemFont_cjk")

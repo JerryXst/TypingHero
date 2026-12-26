@@ -23,12 +23,15 @@ func _on_lesson_cleared(_old: int, _next: int) -> void:
 	_schedule_refill()
 
 func _schedule_refill() -> void:
-	if Global.is_game_active and not Global.boss_battle_active:
+	if Global.is_game_active and not Global.boss_battle_active and not Global.sentence_mode:
 		spawn_timer.start(0.15)
 
 func _on_game_started():
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		enemy.queue_free()
+	if Global.sentence_mode:
+		spawn_timer.stop()
+		return
 	spawn_timer.wait_time = 2.0
 	spawn_timer.start()
 
@@ -36,7 +39,7 @@ func _on_game_started():
 ## 场上太干净就提前补刷：一口气清完怪不该让孩子干等定时器。
 ## 以前平均每波 65 秒，一半时间是站在原地等下一只怪，就是被这个拖出来的。
 func _process(_delta: float) -> void:
-	if not Global.is_game_active or get_tree().paused:
+	if not Global.is_game_active or get_tree().paused or Global.sentence_mode:
 		return
 	if Global.boss_battle_active or Global.wave_boss_active:
 		return
@@ -67,7 +70,7 @@ func _has_alive_boss() -> bool:
 
 
 func _on_spawn_timer_timeout():
-	if not Global.is_game_active or Global.upgrade_pending or get_tree().paused:
+	if not Global.is_game_active or Global.upgrade_pending or get_tree().paused or Global.sentence_mode:
 		return
 	# 先把下一次的间隔排好（特殊分支会用更慢的值覆盖）；
 	# 补刷走 start(0.15)，下一次 timeout 又会恢复成正常节奏

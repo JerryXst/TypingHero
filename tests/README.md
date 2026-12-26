@@ -123,7 +123,7 @@ rm -f "$HOME/Library/Application Support/Godot/app_userdata/TypingHero/typing_pr
 
 ```bash
 python3 tools/gen_sfx.py   # assets/sfx/*.wav（键音/打对/打错/爆炸/漏怪/各武器）
-python3 tools/gen_bgm.py   # assets/bgm/*.wav（平时一首 + BOSS 战一首，整数小节无缝循环）
+python3 tools/gen_bgm.py   # assets/bgm/*.wav（菜单/战斗/Boss/句子/胜利/结算 + 战斗鼓组与主旋律分轨）
 ```
 
 改完参数重新跑一遍，再用 Godot 编辑器开一次让新 wav 被导入（`Godot --headless --editor --quit`）。
@@ -168,3 +168,15 @@ python3 tools/gen_bgm.py   # assets/bgm/*.wav（平时一首 + BOSS 战一首，
 
 # 视觉自检（真渲染，要开窗口）：主题舞台 + 指法键盘，看 vis_stage_*.png / vis_keyboard_lit.png
 /Applications/Godot.app/Contents/MacOS/Godot --path . --fixed-fps 60 --script res://tests/visual_stage.gd
+
+# 句子机甲·教材句子关卡库：93 个新版教材单元各 5 句、字符全部可输入
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/sentence_library_test.gd
+
+# 句子机甲·选关接线：教材页按所选单元开局，无句库单元明确提示不偷换
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/sentence_unit_select_test.gd
+
+# 句子机甲整局：单机甲、整句输入、破甲消除、5 台通关
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/sentence_dragon_test.gd
+
+# 句子模式菜单入口：当前进度单元无句库（旧版高中 / 词长阶梯）时点句子入口直接开局，不跳词库页
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --fixed-fps 60 --script res://tests/sentence_menu_entry_test.gd

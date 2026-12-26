@@ -66,6 +66,10 @@ func reset_words():
 	next_word_id = 1
 	for item in get_tree().get_nodes_in_group("word_items"):
 		item.queue_free()
+	if Global.sentence_mode:
+		timer_left.stop()
+		timer_right.stop()
+		return
 	_update_timer_speeds()
 
 func _on_game_over():
@@ -87,7 +91,7 @@ func _on_spawn_right():
 	_update_timer_speeds()
 
 func _can_spawn(side: String) -> bool:
-	if not Global.is_game_active:
+	if not Global.is_game_active or Global.sentence_mode:
 		return false
 	var words = active_words_left if side == "left" else active_words_right
 	return words.size() < _max_words_for_side(side)

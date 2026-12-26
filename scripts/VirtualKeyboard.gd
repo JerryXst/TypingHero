@@ -270,13 +270,24 @@ func flash(letter: String, correct: bool) -> void:
 	var ch := String(letter).to_upper()
 	if not _keys.has(ch):
 		return
-	var rect: ColorRect = _keys[ch].flash
-	rect.color = Color(1.0, 1.0, 1.0) if correct else Color(1.0, 0.25, 0.25)
-	rect.modulate.a = 0.55
+	var entry: Dictionary = _keys[ch]
+	var rect: ColorRect = entry.flash
+	var panel: Panel = entry.panel
+	var color: Color = entry.color
+	var impact := Color(0.94, 0.98, 1.0) if correct else Color(1.0, 0.24, 0.28)
+	rect.color = impact
+	rect.modulate.a = 0.72 if correct else 0.58
+	panel.pivot_offset = Vector2(KEY_W, KEY_H) * 0.5
+	panel.scale = Vector2(0.91, 0.88) if correct else Vector2(1.06, 0.96)
+	var style: StyleBoxFlat = entry.style
+	style.border_color = Color.WHITE if correct else Color(1.0, 0.22, 0.28)
 	var tw := create_tween()
 	tw.set_ignore_time_scale(true)
 	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	tw.tween_property(rect, "modulate:a", 0.0, 0.18)
+	tw.set_parallel(true)
+	tw.tween_property(rect, "modulate:a", 0.0, 0.20)
+	tw.tween_property(panel, "scale", Vector2.ONE, 0.13).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(func(): _style_key(ch, _expected.has(ch))).set_delay(0.13)
 
 
 ## ---------------------------------------------------------------- 悬浮拖动

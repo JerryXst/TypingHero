@@ -143,8 +143,8 @@ func _boss_panel():
 ## 音乐真的在放了才算数：BGM 文件存在、循环打开、播放器在跑
 func _check_bgm() -> void:
 	var players = GF.get("_bgm_players")
-	if players == null or (players as Dictionary).size() != 2:
-		failures.append("背景音乐播放器没建起来（应该是 main + boss 两首）")
+	if players == null or (players as Dictionary).size() != 8:
+		failures.append("背景音乐播放器没建齐（应有六首曲目和两条动态分轨）")
 		return
 	var p = (players as Dictionary).get("boss")
 	if p == null:
